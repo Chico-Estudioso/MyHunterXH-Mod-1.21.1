@@ -5,10 +5,13 @@ import com.myhunterxh.boss.fight.CueArea;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.common.registry.ModSounds;
+import com.myhunterxh.entity.ai.FoeMeleeGoal;
+import com.myhunterxh.foe.Schools;
 import com.myhunterxh.hatsu.HatsuImpact;
 import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.hatsu.NenControl;
 import com.myhunterxh.hatsu.clash.Clashes;
+import com.myhunterxh.mentor.post.Post;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -37,7 +40,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -59,6 +61,10 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
     private int auraBlastTimer = 0;
     /** Hatsus lanzados, ticks que lleva cargando el de ahora (-1 si no carga) y hasta dónde llega. */
     private int casts, gathering = -1;
+    /** El de ahora es de los corrientes: avisa menos, pega lo de siempre y no se choca con él. */
+    private boolean quick;
+    /** Lo que sabe un luchador del Coliseo que no es lo de la persona de quien toma la manera de pelear, o null. */
+    private @org.jetbrains.annotations.Nullable java.util.Set<com.myhunterxh.foe.Habit> ownHabits;
     /** Cuándo acertó su último golpe, en el Coliseo. */
     private int lastBlow;
     private CueArea reach;
@@ -83,6 +89,19 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
     private Lesson lesson;
     /** Es una silueta de la lección de Sombras: no se guarda, no pega y desaparece con ella. */
     private boolean shade;
+    /** Es de un pueblo que lo pone y lo recoge. */
+    private boolean lodger;
+    /** En qué postura se le ve, o ninguna: cubriéndose, apretando o como siempre, mientras pelea en serio. */
+    public com.myhunterxh.nen.NenTechnique posture() { return mind().posture(); }
+
+    /** Pelea en el Coliseo así, y no como la persona de quien toma el tipo. */
+    public void school(java.util.Set<com.myhunterxh.foe.Tactic> tactics, @org.jetbrains.annotations.Nullable java.util.Set<com.myhunterxh.foe.Habit> habits) {
+        ownHabits = habits;
+        mind().learns(tactics);
+    }
+
+    protected @org.jetbrains.annotations.Nullable java.util.Set<com.myhunterxh.foe.Habit> ownHabits() { return ownHabits; }
+
     /** Está esperando a alguien en su sitio: lo que haga lo dice su encuentro. */
     private @org.jetbrains.annotations.Nullable com.myhunterxh.mentor.meet.Meeting meeting;
     /** Tick hasta el que sigue con la rodilla en el suelo; 0 si está de pie. */
@@ -125,7 +144,7 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(0, new BusyGoal());
-        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.2, true));
+        this.goalSelector.addGoal(1, new FoeMeleeGoal(this, 1.2, true));
         // De un monstruo se defiende solo; contra quien juega decide hurtServer.
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this) {
             @Override
@@ -160,6 +179,9 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
     /** Vino por una llamada: se va solo y no se guarda. */
     public boolean isVisiting() { return getPersistentData().getBoolean(com.myhunterxh.phone.Visits.VISITOR); }
 
+    /** Vive en una Caldera: lo pone y lo recoge su pueblo, como a los demás de allí. */
+    public void lodge() { lodger = true; }
+
     public void setMeeting(com.myhunterxh.mentor.meet.Meeting meeting) { this.meeting = meeting; }
 
     /** Vive ahí: ni ha venido por una llamada, ni espera a nadie en concreto. */
@@ -172,7 +194,7 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
     public boolean isBusy() { return lesson != null || sparring || isMentorHostile() || isKneeling(); }
 
     @Override
-    public boolean shouldBeSaved() { return !shade && meeting == null && !isVisiting() && super.shouldBeSaved(); }
+    public boolean shouldBeSaved() { return !shade && !lodger && meeting == null && !isVisiting() && super.shouldBeSaved(); }
 
     /** Se acabó la pelea: hinca la rodilla y, al poco, se levanta como si nada. Un instructor no se muere. */
     private void kneel(ServerLevel level) {
@@ -190,6 +212,7 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
         setTarget(null);
         warned = null;
         alone = 0;
+        mind().learns(java.util.Set.of());
         applyStats(null, false);
     }
 
@@ -223,9 +246,10 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
                 attacker.displayClientMessage(
                         Component.translatable("mentor.myhunterxh.regret", getDisplayName()), true);
                 ModSounds.play(this, ModSounds.REN, 1.0F, 1.0F); // abre su aura: va en serio
+                mind().learns(Schools.of(this));
                 // Al entrar en combate escala su poder con la fuerza del jugador que lo reta y
                 // despliega su perfil canon (letal y destructivo, propio del personaje).
-                if (attacker instanceof ServerPlayer sp) applyStats(sp, true);
+                if (attacker instanceof ServerPlayer sp) matches(sp, true);
             }
             this.setTarget(attacker);
         }
@@ -261,8 +285,8 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
         }
         if (sparring) {
             tickSpar(level);
-            // Los retadores de Nen (Coliseo 200+) lanzan Hatsu durante el duelo (no letal).
-            if (sparring && arenaUsesNen) fight(level);
+            // Los retadores de Nen (Coliseo 200+) lanzan Hatsu durante el duelo (no letal). Los demás que saben pelear, no.
+            if (sparring && (arenaUsesNen || mind().fightsBack())) fight(level);
             return;
         }
         if (isMentorHostile()) fight(level);
@@ -271,7 +295,15 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
     /** Pelea con Nen: lo que sabe hacer y, cuando no está en eso, sus Hatsus. */
     private void fight(ServerLevel level) {
         if (!isCharging()) mind().tick();
-        if (!mind().isBusy()) castPeriodicHatsu(level);
+        if (mind().isBusy()) return;
+        if (isCharging() || arenaUsesNen || !sparring) castPeriodicHatsu(level);
+        else strikesHard();
+    }
+
+    /** Sin Hatsus de por medio, de vez en cuando engaña o da su golpe fuerte. Ocupa el sitio de un golpe de los suyos: no es uno más. */
+    private void strikesHard() {
+        if (auraBlastTimer-- > 0 || mind().isSpent() || Clashes.holds(this) || NenControl.isSilenced(this) || !(getTarget() instanceof ServerPlayer p)) return;
+        auraBlastTimer = mind().tricks(p) || mind().smashes(p, getMentorType()) ? NenConfig.COMMON.rivalKoRest.get() : 20;
     }
 
     /** Desata una Hatsu periodica contra el objetivo respetando la cadencia del perfil. Una de cada varias la carga. */
@@ -286,39 +318,60 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
         if (target == null || NenControl.isSilenced(this)) return;
         // Margen extra sobre el radio para que los Emisores ataquen también a media distancia.
         if (distanceTo(target) > NenConfig.COMMON.mentorHatsuRadius.get() + 6) return;
+        if (target instanceof ServerPlayer p && mind().fightsBack()) {
+            schooled(p, NenConfig.COMMON.mentorHatsuRadius.get());
+            return;
+        }
 
         auraBlastTimer = hatsuIntervalTicks();
         int radius = NenConfig.COMMON.mentorHatsuRadius.get();
         if (target instanceof ServerPlayer p) {
             if (mind().tricks(p)) return;
             if (distanceTo(p) < radius && ++casts % NenConfig.COMMON.clashRivalEvery.get() == 0) {
-                gather(p, radius);
+                gather(p, radius, false);
                 return;
             }
         }
-        castHatsu(level, target, null);
+        castHatsu(level, target, null, hatsuDamage());
+    }
+
+    /** Quien sabe pelear avisa de todos sus Hatsus, no los tira donde no llegan y a veces da un Ko en su lugar. */
+    private void schooled(ServerPlayer p, int radius) {
+        if (distanceTo(p) >= radius || mind().bides(p, getMentorType())) {
+            auraBlastTimer = 1;
+            return;
+        }
+        auraBlastTimer = hatsuIntervalTicks();
+        if (mind().tricks(p) || mind().smashes(p, getMentorType())) return;
+        mind().casts();
+        gather(p, radius, ++casts % NenConfig.COMMON.clashRivalEvery.get() != 0);
     }
 
     // ── El que carga ──────────────────────────────────────────────────────────
 
     /** ¿Está cargando? Se queda quieto y avisa: se puede esquivar, y se puede chocar. */
     public boolean isCharging() { return gathering >= 0; }
+    /** Está cargando uno de los grandes: con ese se puede chocar. */
+    public boolean canClash() { return isCharging() && !quick; }
 
     /** Ve cargar a {@code p} y contesta con la suya. False si no está a tiro. */
     public boolean answer(ServerPlayer p) {
         int radius = NenConfig.COMMON.mentorHatsuRadius.get();
         if (isCharging() || distanceTo(p) >= radius) return false;
         auraBlastTimer = hatsuIntervalTicks();
-        gather(p, radius);
+        gather(p, radius, false);
         return true;
     }
 
-    private void gather(ServerPlayer p, int radius) {
+    private int windup() { return (quick ? NenConfig.COMMON.rivalWindup : NenConfig.COMMON.clashRivalWindup).get(); }
+
+    private void gather(ServerPlayer p, int radius, boolean quick) {
         gathering = 0;
+        this.quick = quick;
         reach = CueArea.circle(position(), radius);
         triggerAnim("wind_gather");
         ModSounds.play(this, ModSounds.REN, 0.8F, 1.3F);
-        PacketDistributor.sendToPlayer(p, new BossCuePacket(reach, NenConfig.COMMON.clashRivalWindup.get(), BossBrain.DANGER, false));
+        PacketDistributor.sendToPlayer(p, new BossCuePacket(reach, windup(), BossBrain.DANGER, false));
     }
 
     private void gather(ServerLevel level, LivingEntity target) {
@@ -330,10 +383,10 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
         if (++gathering % 2 == 0) {
             level.sendParticles(new GlowParticleOptions(getMentorType().getColor(), 0.5F), getX(), getY() + getBbHeight() * 0.6, getZ(), 2, 0.5, 0.6, 0.5, 0.02);
         }
-        if (gathering < NenConfig.COMMON.clashRivalWindup.get()) return;
+        if (gathering < windup()) return;
         CueArea area = reach;
         gathering = -1;
-        castHatsu(level, target, area);
+        castHatsu(level, target, area, quick ? hatsuDamage() : chargedDamage());
         triggerAnim("hit_release");
     }
 
@@ -358,7 +411,7 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
 
     /** Ticks entre dos Hatsus suyos, con la cadencia de su perfil actual. */
     public int hatsuIntervalTicks() {
-        return Math.max(1, (int) (NenConfig.COMMON.mentorHatsuIntervalTicks.get() * hatsuIntervalMult));
+        return Math.max(1, (int) (NenConfig.COMMON.mentorHatsuIntervalTicks.get() * hatsuIntervalMult * (mind().fightsBack() ? NenConfig.COMMON.rivalPace.get() : 1)));
     }
 
     /** Vida, daño por golpe y velocidad con los que pelea un mentor. */
@@ -382,6 +435,33 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
     }
 
     /**
+     * Las de un instructor contra alguien de ese nivel. En un duelo pide lo que el Coliseo a su altura, sea quien sea. Enfadado cae antes, y lo que tiene cada uno de
+     * especial se nota en la vida y en el golpe.
+     */
+    public static BaseStats against(com.myhunterxh.hatsu.MentorRank rank, int playerLevel, ModEntities.CombatProfile prof, boolean angry) {
+        NenConfig cfg = NenConfig.COMMON;
+        BaseStats plain = baseStats(rank, playerLevel, ModEntities.CombatProfile.DEFAULT);
+        double own = angry ? cfg.rivalOwn.get() : 0;
+        return new BaseStats(plain.health() * com.myhunterxh.nen.system.HeavensArena.healthAt(playerLevel) * (1 + (prof.hpMult() - 1) * own) * (angry ? cfg.rivalAngry.get() : 1),
+                plain.attack() * com.myhunterxh.nen.system.HeavensArena.blowAt(playerLevel) * (1 + (prof.dmgMult() - 1) * own), plain.speed() * (angry ? prof.speedMult() : 1));
+    }
+
+    /** Se pone a la altura de quien tiene delante. */
+    private void matches(ServerPlayer p, boolean angry) {
+        applyStats(p, angry);
+        BaseStats stats = against(getMentorRank(), foughtLevel, getCombatProfile(), angry);
+        lasts(stats.health());
+        base(Attributes.ATTACK_DAMAGE, stats.attack());
+    }
+
+    /** Aguanta eso. Lo que no cabe en la barra de Minecraft se resta de los golpes. */
+    private void lasts(double health) {
+        toughness = (float) Math.max(1.0, health / HEALTH_CAP);
+        base(Attributes.MAX_HEALTH, Math.min(health, HEALTH_CAP));
+        setHealth(getMaxHealth());
+    }
+
+    /**
      * Ajusta vida, daño y velocidad del mentor. Escala con su rango y, si se le pasa el
      * jugador que lo enfrenta, también con su nivel de Cazador (cuanto más fuerte el
      * jugador, más fuerte el mentor). Valores de {@link NenConfig}. Cura a vida máxima.
@@ -394,8 +474,15 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
         applyStats(scaleWith == null ? 0 : NenCapabilityProvider.get(scaleWith).getHunterLevel(), hostile);
     }
 
+    /** El nivel para el que ha medido sus fuerzas: el de quien pelea contra él, o 0 si aún no ha peleado con nadie. */
+    private int foughtLevel;
+
+    public int foughtLevel() { return foughtLevel; }
+
     private void applyStats(int playerLevel, boolean hostile) {
         rankStatsApplied = true;
+        foughtLevel = playerLevel;
+        toughness = 1.0F;
         ModEntities.CombatProfile prof = hostile ? getCombatProfile() : ModEntities.CombatProfile.DEFAULT;
         hatsuIntervalMult = prof.hatsuIntervalMult();
 
@@ -502,18 +589,17 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
      * Desata una técnica Hatsu tematizada por el tipo de Nen del mentor sobre su objetivo
      * y los enemigos cercanos: daño en área + efecto característico + impacto ambiental.
      *
-     * @param marked la zona que ha avisado, si la ha cargado: pega más, y solo a quien siga dentro
+     * @param marked la zona que ha avisado, si la ha avisado: solo le da a quien siga dentro
      */
-    private void castHatsu(ServerLevel level, LivingEntity target, CueArea marked) {
+    private void castHatsu(ServerLevel level, LivingEntity target, CueArea marked, float dmg) {
         NenType type = getMentorType();
         int radius = NenConfig.COMMON.mentorHatsuRadius.get();
-        float dmg = marked == null ? hatsuDamage() : chargedDamage();
 
         AABB area = new AABB(getX() - radius, getY() - 3, getZ() - radius,
                 getX() + radius, getY() + 3, getZ() + radius);
         List<LivingEntity> affected = level.getEntitiesOfClass(LivingEntity.class, area,
                 e -> e != this && (e == target || e instanceof Player) && (marked == null || marked.contains(e.position())));
-        DamageSource src = damageSources().magic();
+        DamageSource src = damageSources().indirectMagic(this, this); // se sabe quién lo lanza: se puede parar
         for (LivingEntity e : affected) {
             e.hurt(src, dmg);
             applyTypeEffect(type, e);
@@ -563,6 +649,8 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
         Teacher teacher = Teacher.of(this);
         if (hand != InteractionHand.MAIN_HAND || teacher == null || shade || isTwin() || isHidden()) return InteractionResult.PASS;
         if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
+        // Si le traen un recado, lo primero es eso.
+        if (!isBusy() && !isBoss() && (Post.deliver(p, teacher) || isResident() && Meetings.gather(p, teacher, blockPosition()))) return InteractionResult.SUCCESS;
         if (meeting != null && meeting.greet(p)) return InteractionResult.SUCCESS;
         if (isBusy()) {
             p.displayClientMessage(Component.translatable("mentor.myhunterxh.busy", getDisplayName()), true);
@@ -603,8 +691,10 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
         sparPlayerId = player.getId();
         sparPlayerUuid = player.getUUID();
         sparStartTick = this.tickCount;
-        applyStats(player, false); // escala al jugador y cura a tope para un duelo justo (sin perfil letal)
+        if (arena) applyStats(player, false); // cuánto aguanta y cuánto pega lo dice el piso
+        else matches(player, false);
         setTarget(player);
+        if (!arena) mind().learns(Schools.of(this)); // el Coliseo dice lo suyo según el piso
         com.myhunterxh.nen.system.Sparring.add(player.getUUID());
         triggerAnim("greet");
         if (!arena) {
@@ -625,14 +715,11 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
         arenaBout = true;
         arenaUsesNen = useNen;
         var hpAttr = getAttribute(Attributes.MAX_HEALTH);
-        double health = hpAttr == null ? getMaxHealth() : hpAttr.getBaseValue() * hpMult;
-        toughness = (float) Math.max(1.0, health / HEALTH_CAP);
-        base(Attributes.MAX_HEALTH, Math.min(health, HEALTH_CAP));
+        lasts(hpAttr == null ? getMaxHealth() : hpAttr.getBaseValue() * hpMult);
         var atkAttr = getAttribute(Attributes.ATTACK_DAMAGE);
         if (atkAttr != null) atkAttr.setBaseValue(atkAttr.getBaseValue() * dmgMult);
         base(Attributes.KNOCKBACK_RESISTANCE, NenConfig.COMMON.arenaKnockback.get());
         lastBlow = tickCount;
-        setHealth(getMaxHealth());
         return true;
     }
 
@@ -676,9 +763,12 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
         arenaBout = false;
         arenaUsesNen = false;
         sparring = false;
+        mind().stop(false);
+        if (isCharging()) spill();
+        mind().learns(java.util.Set.of());
         sparPlayerId = -1;
         setTarget(null);
-        setHealth(getMaxHealth()); // el mentor se recupera del sparring
+        applyStats(foughtLevel, false); // se recupera, y vuelve a ser el de siempre
         // Siempre liberamos al jugador del registro (aunque ya no este accesible).
         if (sparPlayerUuid != null) {
             com.myhunterxh.nen.system.Sparring.remove(sparPlayerUuid);

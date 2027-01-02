@@ -4,6 +4,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.nen.HunterAttribute;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.nen.technique.Mastery;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
@@ -48,14 +49,14 @@ public final class NenRegeneration {
         float perSecond = switch (cap.getActiveTechnique()) {
             // Resistencia 90: Ken ya no gasta aura.
             case KEN -> HunterAttributes.has(cap, HunterAttribute.RESISTENCIA, 3) ? 0.0F
-                    : -cfg.kenCostPerSecond.get().floatValue() * upkeep;
-            case REN -> -cfg.renDrainPerSecond.get().floatValue() * upkeep;
-            case RYU -> -cfg.ryuDrainPerSecond.get().floatValue() * upkeep;
+                    : -cfg.kenCostPerSecond.get().floatValue() * upkeep * Mastery.KEN.cost(cap);
+            case REN -> -cfg.renDrainPerSecond.get().floatValue() * upkeep * Mastery.REN.cost(cap);
+            case RYU -> -cfg.ryuDrainPerSecond.get().floatValue() * upkeep * Mastery.RYU.cost(cap);
             default -> recovery(cap);
         };
-        // En: gasta por su cuenta y, mientras percibes, no recuperas.
+        // En: gasta por su cuenta y, mientras percibes, no recuperas. Quien lo tiene firme, la mitad.
         if (cap.isEnActive()) {
-            perSecond = Math.min(0.0F, perSecond) - cfg.enCostPerSecond.get().floatValue() * upkeep;
+            perSecond = (perSecond > 0 ? perSecond * Mastery.enRegen(cap) : perSecond) - cfg.enCostPerSecond.get().floatValue() * upkeep * Mastery.EN.cost(cap);
         }
         if (perSecond > 0.0F) {
             // Ayuno de Nen (contraparte de un Hatsu propio) y Ojo de Aura con los nodos cerrados: no vuelve nada.
@@ -74,7 +75,7 @@ public final class NenRegeneration {
         float perSecond = cap.getMaxAura() / cfg.regenRefillSeconds.get()
                 * ClanPassives.auraRegenMultiplier(cap)
                 * com.myhunterxh.hatsu.umbrella.HatsuUpgrades.regenMult(cap)
-                * HunterAttributes.regenMult(cap);
+                * HunterAttributes.regenMult(cap) * Mastery.regen(cap);
         if (!com.myhunterxh.hatsu.custom.CustomHatsuCast.isInCombat(cap)) {
             perSecond *= cfg.regenOutOfCombat.get().floatValue();
         }

@@ -1,6 +1,6 @@
 package com.myhunterxh.entity.ai;
 
-import com.myhunterxh.entity.WorldNpcEntity;
+import com.myhunterxh.entity.AbstractNenNpc;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 
@@ -10,10 +10,13 @@ import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
  */
 public class FoeMeleeGoal extends MeleeAttackGoal {
 
-    private final WorldNpcEntity foe;
+    private final AbstractNenNpc foe;
 
-    public FoeMeleeGoal(WorldNpcEntity foe, double speed) {
-        super(foe, speed, false);
+    public FoeMeleeGoal(AbstractNenNpc foe, double speed) { this(foe, speed, false); }
+
+    /** {@code follows}: va a por él aunque lo pierda de vista. */
+    public FoeMeleeGoal(AbstractNenNpc foe, double speed, boolean follows) {
+        super(foe, speed, follows);
         this.foe = foe;
     }
 

@@ -31,6 +31,9 @@ Los scripts están en `art_templates/modelos/`. Se llaman desde esa carpeta.
 **Lo que se vaya a hacer más de una vez se deja hecho.** Antes de escribir algo, se mira si ya está en [las plantillas](#las-plantillas). Si no está y va a hacer falta otra vez (un esqueleto, un gesto, una cuenta, una comprobación), se guarda como script en `art_templates/modelos/`, por medidas y no para un solo modelo, y se apunta en esa tabla: qué es, qué se le dice y quién lo estrena. Lo que haya salido mal, en [los fallos](#fallos-que-ya-han-pasado), con su arreglo. Un modelo no está terminado sin esto.
 
 Para tener `Taller` en Blockbench hay que ejecutar una vez la línea que hay al principio de `blockbench.js`. Si se cambia ese archivo, se ejecuta otra vez.
+
+**Sin Blockbench instalado** vale `sin_ventana.js`: lo abre en un Chrome sin ventana y hace lo mismo desde la terminal. `node sin_ventana.js "Taller.load('<id>')" "Taller.save('<id>')"`. Arriba, en ese archivo, pone cómo se prepara, que es una vez. Lo que exporta sale igual que lo de siempre, byte a byte, en el modelo y las animaciones; en la textura, los mismos píxeles.
+
 Un modelo nuevo se apunta en `tipos.json` (qué animaciones le tocan) y en `laminas.json` (qué se fotografía). Un jefe con los siete huesos de `nen_npc` es `jefe`; con codos, rodillas y dedos, como los siete, `jefe_grande`; y si no es una persona, `jefe_criatura`. **Quien ya tenga piel en el juego se llama `<nombre>_body`**, o al exportar se pisa su piel ([los siete jefes](JEFES.md#cómo-se-hace-otro)).
 
 En `laminas.json` se puede pedir, además: `posturas`, unos momentos en grande que se repiten en silueta, para ver si se distinguen; `cogido`, una persona puesta donde diga un hueso, como cuando alguien la lleva en la mano; `suelo`, un suelo para ver lo que sale de debajo; y `al_lado`, a cuánto se pone el jugador, siempre a la derecha de la foto.
@@ -157,11 +160,12 @@ Rasos, guardianes, instructores: el cuerpo del jugador y la skin de siempre, con
 | `hold`, `zurdo`, `flota`, en `sencillo.js` | `hold`: los brazos que llevan algo y no se balancean. `zurdo`: pega con la izquierda. `flota`: los píxeles que va por encima del suelo; no pisa ni se agacha |
 | `detalles.js` | **Mirarlo antes de hacer una pieza:** arriba está la lista entera, con un ejemplo de cada una. Ropa (kimono, falda, capa, capucha, botas, solapas), lo que va en la mano (`empuna`, abanico, katana, kunais), pelo y cabeza (rayos, rizos, boina, cuernos, casco), y `tramo`, una pieza de un punto a otro: patas, antenas, ramas |
 | `pieles/serie.py`, `pieles/kimono.py` y `pieles/ropa.py` | Los dibujos de esas piezas. En `ropa.py`, también traje, tiras, desgarrones, lava, llamas y tatuajes |
+| `version.js`, y `s.como(…)` en `piel.py` | **La misma persona en otra versión:** de joven, sin sombrero, con gafas. Parte de un cuerpo ya hecho, al que no toca: `sin` es lo que deja de llevar, `con` lo que lleva de más, y lo demás son las opciones de `sencillo.js` que cambien. La pintura, igual: `s.como('vesna_body', ROJO=OTRA_RAMPA)` y, después, lo suyo. Sirve también sobre otra versión. Lo estrenan [seis caras de las tramas](GENTE.md#la-misma-persona-en-otra-versión) |
 | `calcar.py` | La skin normal de 64 × 64, calcada del modelo. Sale sola si la piel acaba en `carita(s)` |
 | `enganchar.js` | La línea de `NpcBody` de cada uno: tamaño, paso y altura, leídos del modelo |
 | `corta.py` | Resume lo que dice `comprobar.js` cuando sale MAL: qué piezas, por su nombre, y en qué animación |
 | `pieles/retoques.py` | Retoca una skin de 64 × 64 sin pasar por el modelo: parte de `pieles/originales/` y deja `pieles/skins/`. `skins.py` las enseña por los cuatro lados y `lienzo.js` es el cuerpo donde pinta |
-| `grupos.json` | Quién sale en cada lámina |
+| `grupos.json` | Quién sale en cada lámina. Con `filas` en vez de `gente`, cada persona junto a sus otras versiones |
 
 ```
 python hacer.py porpora_vidente_body                     el modelo y su textura
@@ -171,6 +175,7 @@ Taller.group('guardianes-porpora')                       las fotos de todo el gr
 python lamina.py grupo:guardianes-porpora                → docs/img/modelo-guardianes-porpora.png
 Taller.faces('serie')      python mirar.py caras serie   las caras de todos, de cerca. Lo primero que hay que mirar
 Taller.fichas(['a_body', 'b_body'])   python mirar.py vistas a_body b_body   cuerpo y cara de hasta tres, mientras se hacen
+Taller.fichas([…])   python lamina.py versiones:caras-de-la-trama           → docs/img/caras-de-la-trama.jpg, la misma persona en cada versión
 Taller.parade('serie', 0, 4)   python mirar.py desfile serie salida.webp     todos a la vez en un vídeo (de cuatro en cuatro)
 ```
 
@@ -308,6 +313,7 @@ Las pinta `pintar.py`, a 32 píxeles por bloque, en grises: el juego las tiñe d
 | Una cara que tenía que dar miedo sonreía | La nariz y los ojos dibujados con pocos píxeles se leen como una carita | Tapar los ojos (una venda) y dejar solo grietas finas: de lejos se lee el color, no el dibujo |
 | Una foto mala que ya estaba arreglada | Era de la tanda anterior, en la misma carpeta | `nube.py` vacía la carpeta antes de bajar las nuevas |
 | Fotos con el menú de pausa delante | La ventana perdió el foco | `pauseOnLostFocus = false`, y las fotos, en la nube |
+| `No está abierto: …`, con `sin_ventana.js` | Cada orden abre un Blockbench nuevo, sin nada dentro | Cargar en la misma orden todo lo que se vaya a fotografiar |
 | Las fotos de Blockbench salen vacías | Se pidieron en la misma llamada que `Taller.load`, y el modelo aún no estaba | En dos llamadas distintas |
 | Una mancha que cruza varias piezas sale rota | Cada pieza está un poco más dentro o más fuera que la de al lado, y el dibujo da escalones | Una sola pieza fina, inclinada, encima de todas. El ojo blanco de la orca |
 | Una fila de la lámina sale cortada | El centro de las cuatro vistas está puesto para que quepa el jugador, y a un cuerpo pequeño no le vale | Su propio `centro` en cada animación, en `laminas.json` |

@@ -14,38 +14,38 @@ import java.util.Map;
 public enum CalamityForm {
 
     /** Va enroscada en un travesaño que cuelga del badajo de la campana grande: baja de ahí y ahí se vuelve. */
-    HELLBELL(Realm.DUNAS, From.BELL, 4.2, 2, 1.6F, "", 0, 0, 60, Map.of(
+    HELLBELL(Realm.DUNAS, false, 4.2, 2, 1.6F, "", 0, 0, 60, Map.of(
             Move.BLOW, new Gesture("attack", 24, 24, 44, 1),
             Move.SWEEP, new Gesture("cast", 14, 34, 52, 1),
             Move.ASK, new Gesture("listen", 54, 54, 68, 2),
             Move.ROAR, new Gesture("phase2", 16, 30, 48, 1))),
     /** De las rodillas para abajo son raíces: los pies no se mueven, y se gira por la cintura, hasta donde haga falta, como un tallo. */
-    BRION(Realm.TIERRA_ROJA, From.PIT, 0, 2, 0, "waist", 360, 2.2F, 64, Map.of(
+    BRION(Realm.TIERRA_ROJA, true, 0, 2, 0, "waist", 360, 2.2F, 64, Map.of(
             Move.BLOW, new Gesture("attack", 26, 26, 48, 0),
             Move.SWEEP, new Gesture("cast", 34, 34, 58, 1),
             Move.ASK, new Gesture("drink", 46, 46, 66, 2),
             Move.ROAR, new Gesture("phase2", 16, 30, 52, 1))),
-    TIZNE(Realm.FRAGUAS, From.PIT, 0, 2, 2.4F, "head", 35, 4, 80, Map.of(
+    TIZNE(Realm.FRAGUAS, true, 0, 2, 2.4F, "head", 35, 4, 80, Map.of(
             Move.BLOW, new Gesture("attack", 28, 56, 78, 1),
             Move.SWEEP, new Gesture("cast", 34, 34, 60, 1),
             Move.ASK, new Gesture("brand", 52, 52, 68, 1), // espera a dar el tercer martillazo
             Move.ROAR, new Gesture("phase2", 17, 30, 56, 1))),
     /** La cuna pesa: ella gira la cabeza antes. */
-    NANA(Realm.TIERRA_VIVA, From.PIT, 0, 2, 0.8F, "head", 50, 3, 88, Map.of(
+    NANA(Realm.TIERRA_VIVA, true, 0, 2, 0.8F, "head", 50, 3, 88, Map.of(
             Move.BLOW, new Gesture("attack", 22, 22, 40, 1),
             Move.ASK, new Gesture("hush", 48, 48, 64, 2),
             Move.NOTE, new Gesture("cast", 8, 8, 22, 1),
             Move.LISTEN, new Gesture("listen", 0, 0, 0, 1),
             Move.ROAR, new Gesture("phase2", 17, 30, 56, 1))),
     /** Cuelga boca abajo de un trozo de su lago. Cierra el ojo cuando no está donde la ves, y lo pasea como un faro cuando te busca. */
-    NUMA(Realm.MAR_COLGANTE, From.WATER, 5.5, 2, 1.4F, "head", 25, 3, 72, Map.of(
+    NUMA(Realm.MAR_COLGANTE, false, 5.5, 2, 1.4F, "head", 25, 3, 72, Map.of(
             Move.BLOW, new Gesture("attack", 28, 28, 48, 1),
             Move.SWEEP, new Gesture("cast", 40, 52, 64, 1),
             Move.ASK_EN, new Gesture("veil", 50, 50, 62, 1),
             Move.ASK_ZETSU, new Gesture("search", 50, 50, 64, 1),
             Move.ROAR, new Gesture("phase2", 17, 30, 52, 1))),
     /** Sentada en el suelo, sin levantarse nunca. La postura que pide la hace ella antes. */
-    ZOBAE(Realm.BLANCO, From.PIT, 0, 2, 1, "head", 35, 3, 64, Map.of(
+    ZOBAE(Realm.BLANCO, true, 0, 2, 1, "head", 35, 3, 64, Map.of(
             Move.BLOW, new Gesture("attack", 24, 28, 46, 1),
             Move.SWEEP, new Gesture("cast", 30, 30, 52, 1),
             Move.ASK_TEN, new Gesture("ask_ten", 48, 48, 62, 1),
@@ -55,23 +55,16 @@ public enum CalamityForm {
             Move.ASK_RYU, new Gesture("ask_ryu", 48, 48, 62, 1),
             Move.ROAR, new Gesture("phase2", 30, 38, 52, 1))),
     /** Un montón de pelo que se gira entero, con los suyos atados. Los latigazos caen tan seguidos que tirar de ti y abrazarte pasan por delante. */
-    PAP(Realm.GRIETA, From.PIT, 0, 2, 1.2F, "", 0, 0, 72, Map.of(
+    PAP(Realm.GRIETA, true, 0, 2, 1.2F, "", 0, 0, 72, Map.of(
             Move.BLOW, new Gesture("attack", 26, 26, 38, 0),
             Move.SWEEP, new Gesture("cast", 26, 48, 60, 1),
             Move.ASK, new Gesture("hug", 48, 48, 68, 2),
             Move.ROAR, new Gesture("phase2", 30, 38, 52, 1))),
     /** Son ocho, en corro por fuera del círculo: en medio taparían los huecos del gas. No pide nada: se suelta. */
-    AI(Realm.SELVA, From.PIT, 0, 2.6F, 0, "", 0, 0, 76, Map.of(
+    AI(Realm.SELVA, true, 0, 2.6F, 0, "", 0, 0, 76, Map.of(
             Move.BLOW, new Gesture("attack", 26, 26, 44, 0),
             Move.SWEEP, new Gesture("cast", 74, 74, 94, 1),
             Move.ROAR, new Gesture("phase2", 28, 42, 52, 1)));
-
-    /** Por dónde sale, y por dónde se va. */
-    public enum From {
-        /** Del foso, de abajo arriba. */ PIT,
-        /** De dentro de la campana grande, de arriba abajo. */ BELL,
-        /** Del agua de la que cuelga: se abre un charco en el aire, y cae de él. */ WATER
-    }
 
     /** Lo que se le puede pedir. Cada una lo hace a su manera, y lo que no tenga no lo hace. */
     public enum Move {
@@ -111,7 +104,8 @@ public enum CalamityForm {
 
     public final String id;
     public final Realm realm;
-    public final From from;
+    /** Despierta del todo, con su Aliento de vuelta, crece un poco. Las que cuelgan de algo, no: se saldrían. */
+    public final boolean grows;
     /** Lo alto que va sobre el suelo. */
     public final double lift;
     /** Lo que crece al salir del taller: allí se modelan, casi todas, a la mitad. */
@@ -125,10 +119,10 @@ public enum CalamityForm {
     public final int sleep;
     private final Map<Move, Gesture> gestures = new EnumMap<>(Move.class);
 
-    CalamityForm(Realm realm, From from, double lift, float size, float turn, String neck, float twist, float bend, int sleep, Map<Move, Gesture> gestures) {
+    CalamityForm(Realm realm, boolean grows, double lift, float size, float turn, String neck, float twist, float bend, int sleep, Map<Move, Gesture> gestures) {
         this.id = realm.calamity;
         this.realm = realm;
-        this.from = from;
+        this.grows = grows;
         this.lift = lift;
         this.size = size;
         this.turn = turn;

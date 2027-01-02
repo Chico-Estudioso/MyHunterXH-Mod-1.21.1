@@ -9,6 +9,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
 
 import java.util.EnumMap;
@@ -32,6 +33,8 @@ public final class Fates extends SavedData {
         final LongSet[] mended = new LongSet[Repair.MOST];
         /** El cofre de la apagada, ya abierto. */
         boolean looted;
+        /** Le han ganado a Furnadoom: ya es de los suyos. */
+        boolean friend;
         /** Quién tiene ya el plano. */
         final Set<UUID> gifted = new HashSet<>();
         /** Cómo va quien la ocupa. */
@@ -55,6 +58,7 @@ public final class Fates extends SavedData {
             tag.putInt("parts", parts);
             tag.putInt("settled", settled);
             tag.putBoolean("looted", looted);
+            tag.putBoolean("friend", friend);
             for (int i = 0; i < mended.length; i++) tag.putLongArray("mended" + i, mended[i].toLongArray());
             ListTag who = new ListTag();
             gifted.forEach(id -> who.add(NbtUtils.createUUID(id)));
@@ -68,6 +72,7 @@ public final class Fates extends SavedData {
             f.parts = tag.getInt("parts");
             f.settled = tag.getInt("settled");
             f.looted = tag.getBoolean("looted");
+            f.friend = tag.getBoolean("friend");
             for (int i = 0; i < f.mended.length; i++) f.mended[i] = new LongOpenHashSet(tag.getLongArray("mended" + i));
             for (Tag t : tag.getList("gifted", Tag.TAG_INT_ARRAY)) f.gifted.add(NbtUtils.loadUUID(t));
             f.band = tag.getCompound("band");
@@ -80,6 +85,12 @@ public final class Fates extends SavedData {
     static Fates of(MinecraftServer server) { return server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(Fates::new, Fates::load), FILE); }
 
     static Fate of(MinecraftServer server, Calderas.Kind kind) { return of(server).all.computeIfAbsent(kind, k -> new Fate()); }
+
+    /** Como al cerrar la partida y volver a abrirla: lo que no se escriba, se pierde. */
+    static void reload(ServerLevel level) {
+        CompoundTag kept = of(level.getServer()).save(new CompoundTag(), level.registryAccess());
+        level.getServer().overworld().getDataStorage().set(FILE, load(kept, level.registryAccess()));
+    }
 
     /** Como si no hubiera pasado nada. */
     void forget(Calderas.Kind kind) {

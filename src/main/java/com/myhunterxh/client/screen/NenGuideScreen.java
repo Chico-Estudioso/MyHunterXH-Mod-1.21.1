@@ -8,6 +8,7 @@ import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hatsu.element.Element;
 import com.myhunterxh.hatsu.element.Elements;
 import com.myhunterxh.hatsu.element.Reaction;
@@ -283,7 +284,7 @@ public class NenGuideScreen extends PickScreen {
                 ElementAffinity element = cap == null ? ElementAffinity.NONE : cap.getElementAffinity();
                 out.append(type.getFlavor());
                 if (type == NenType.TRANSMUTER && element != ElementAffinity.NONE) out.append("\n\n").append(tr("you.element", element.getDisplayName()));
-                out.append("\n\n").append(tr(type == NenType.UNKNOWN ? "you.unknown" : "you.text"));
+                out.append("\n\n").append(tr(type == NenType.UNKNOWN ? "you.unknown" : Loadout.mauKey(cap, "you.text")));
             }
             case "techniques" -> {
                 out.append(tr("techniques.text"));
@@ -310,6 +311,8 @@ public class NenGuideScreen extends PickScreen {
                     out.append("\n\n").append(Component.translatable(id).withStyle(ChatFormatting.GOLD)).append("\n").append(Component.translatable(id + ".train"));
                 }
             }
+            case "hatsu" -> out.append(tr("hatsu.text", slots()));
+            case "mau_shu" -> out.append(tr("mau_shu.text", tr(Loadout.mauKey(ClientNenData.localPlayer(), "mau_shu.how"))));
             default -> out.append(tr(c.id() + ".text"));
         }
         return out;
@@ -319,6 +322,11 @@ public class NenGuideScreen extends PickScreen {
     private static String sentence(String key) {
         String text = Component.translatable(key).getString();
         return text.substring(0, 1).toUpperCase(Locale.ROOT) + text.substring(1) + ".";
+    }
+
+    private static int slots() {
+        INenCapability cap = ClientNenData.localPlayer();
+        return cap == null ? Loadout.USUAL : Loadout.slots(cap);
     }
 
     private static MutableComponent white(MutableComponent c) { return c.withStyle(ChatFormatting.WHITE); }
@@ -392,7 +400,7 @@ public class NenGuideScreen extends PickScreen {
             g.drawString(this.font, bound, x + w - tw + 4, y, GOLD, false);
             y += 12;
         }
-        NenUI.fitText(g, this.font, tr("keys.text"), x, y + 4, w, DIM);
+        NenUI.fitText(g, this.font, tr("keys.text", slots()), x, y + 4, w, DIM);
     }
 
     @Override

@@ -223,6 +223,9 @@ public final class DossierTests {
         final int hunter;
         final long was;
         boolean knows, fought, open;
+        /** Lo que lanza solo le da a uno: así lo que se compara es la regla, y no a cuántos pilla un Hatsu. */
+        Hand hand;
+        int bare;
         int swings, took, opens, first;
         float lost, last;
         /** La vida de los que han venido. Cada vez son otros, con más o con menos, así que lo que se compara es lo que se tarda por punto de vida. */
@@ -253,6 +256,10 @@ public final class DossierTests {
             p.removeAllEffects();
             p.setHealth(p.getMaxHealth());
             last = p.getHealth();
+            cap().setCurrentAura(cap().getMaxAura()); // los dos combates, con las mismas fuerzas
+            if (hand != null) hand.end();
+            hand = Hand.aiming(p);
+            bare = p.getInventory().selected;
             stand(0, 3);
             if (knows) prepare();
             Dossiers.begin(p, who, true);
@@ -299,7 +306,8 @@ public final class DossierTests {
 
         void fight(Ambush it, Duel duel) {
             CastEntity foe = duel.foes().stream().min(Comparator.comparingDouble(f -> f.distanceToSqr(p))).orElseThrow();
-            boolean pays = knows && who == Rogue.MERK && ((DebtDuel) duel).debt() == 0; // le deja cobrar la primera, que es la barata
+            boolean pays = knows && who == Rogue.MERK && ((DebtDuel) duel).owed() < 0.4; // le deja cobrar pronto, que es cuando sale barato
+            boolean waits = pays && it.field().isDanger(p.position(), 0); // y le espera ahí quieto: si va tras él, falla, y cada fallo encarece el siguiente
             boolean stays = !knows && who == Rogue.SEGUNDA && swings % 4 < 2; // no cae en que lo que vuelve es su golpe: se come la mitad
             if (!pays && !stays && it.field().isDanger(p.position(), REACT)) {
                 step(way(it.field()), 0);
@@ -311,17 +319,16 @@ public final class DossierTests {
             } else if (knows && who == Rogue.OSCOS && duel.phase().equals("dark")) { // la lleva a la luz
                 step(mid, 0);
                 return;
-            } else close(it.field(), foe.position(), 2);
-            if (!ready() || foe.distanceTo(p) > 3) return;
+            } else if (!waits) close(it.field(), foe.position(), 2);
             p.setSprinting(knows && who == Rogue.ROEN);
-            swing(foe);
+            if (!hand.play(foe)) return;
             swings++;
-            if (knows && who == Rogue.PELL) p.getInventory().selected = 3 - p.getInventory().selected;
+            if (knows && who == Rogue.PELL) p.getInventory().selected = p.getInventory().selected == bare ? 1 : bare; // un puñetazo y un espadazo
         }
 
         /** Cómo iba la pelea, para cuando no se acaba. */
         String how() {
-            StringBuilder s = new StringBuilder(swings + " espadazos, con " + p.getMainHandItem() + " (" + Math.round(p.getAttributeValue(Attributes.ATTACK_DAMAGE)) + ") y " + p.getActiveEffects());
+            StringBuilder s = new StringBuilder(swings + " golpes y " + hand.casts + " Hatsus, con " + p.getMainHandItem() + " (" + Math.round(p.getAttributeValue(Attributes.ATTACK_DAMAGE)) + ") y " + p.getActiveEffects());
             s.append(", en ").append(cap().getActiveTechnique()).append(" con ").append(Math.round(cap().getCurrentAura())).append(" de aura");
             if (Dossiers.scene(p) instanceof Ambush it && it.duel() != null) {
                 s.append(", ").append(it.duel().phase());
@@ -331,8 +338,8 @@ public final class DossierTests {
         }
 
         void over() {
-            MyHunterXH.LOGGER.info(String.format(Locale.ROOT, "EXPEDIENTE %s nivel %d %s: %d s contra %d de vida, %d espadazos, le deja sin defensa %d veces, le dan %d y le quitan %.1f vidas", who.id(), hunter, knows ? "sabiendo" : "sin saber",
-                    ticks / 20, Math.round(life), swings, opens, took, lost / p.getMaxHealth()));
+            MyHunterXH.LOGGER.info(String.format(Locale.ROOT, "EXPEDIENTE %s nivel %d %s: %d s contra %d de vida, %d golpes y %d Hatsus, le deja sin defensa %d veces, le dan %d y le quitan %.1f vidas", who.id(), hunter, knows ? "sabiendo" : "sin saber",
+                    ticks / 20, Math.round(life), swings, hand.casts, opens, took, lost / p.getMaxHealth()));
             if (!knows) {
                 first = ticks;
                 firstLife = life;
@@ -342,6 +349,7 @@ public final class DossierTests {
             level.setDayTime(was);
             check(first / firstLife > ticks / life * 1.3, who + ": saber cómo se le gana casi no ayuda (" + first / 20 + " s sin saber, contra " + Math.round(firstLife) + " de vida, y " + ticks / 20 + " sabiendo, contra " + Math.round(life) + ")");
             check(ticks > 15 * 20 && ticks < 120 * 20, who + " dura " + ticks / 20 + " s");
+            hand.end();
             finish();
         }
     }

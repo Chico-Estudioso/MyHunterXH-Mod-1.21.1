@@ -49,7 +49,7 @@ import java.util.function.Supplier;
 /**
  * Lo Olvidado jugado en un servidor de verdad: que el Primero dé la Brújula, entrar, los ecos a cada hondura, caer y levantarse,
  * las cuatro pruebas de una grieta y la Fila entera. Quien juega es alguien a nivel 100 con netherita y los atributos a 70, en Ten,
- * solo con la espada y sin esquivar nada: juega lo peor que se puede. La Fila la hace además sin haber entrenado, como los
+ * que pelea con {@link Hand} y no esquiva nada: juega lo peor que se puede. La Fila la hace además sin haber entrenado, como los
  * combates de {@link BossCheck}. Parte de {@link IslandCheck}.
  */
 final class EcoCheck {
@@ -67,6 +67,7 @@ final class EcoCheck {
     private static int heldX = Integer.MIN_VALUE, heldZ;
     private static int ticks, swings, had, falls, shield;
     private static float lost, worst;
+    private static Hand mine;
 
     private EcoCheck() {}
 
@@ -363,7 +364,7 @@ final class EcoCheck {
         }
         steps.add(once(() -> {
             int medal = state().medal(Row.Mode.LINE), record = state().record(Row.Mode.LINE);
-            MyHunterXH.LOGGER.info("ECO la Fila: {} con la espada y en Ten, medalla {}, {} de ceniza", Row.time(record), medal, state().ash() - had);
+            MyHunterXH.LOGGER.info("ECO la Fila: {} en Ten, medalla {}, {} de ceniza", Row.time(record), medal, state().ash() - had);
             expect.accept(record > 0 && record < 30_000, "La Fila no apunta la marca: " + record);
             expect.accept(state().trophies().size() == Bosses.ordered().size(), "La Fila da " + state().trophies().size() + " trofeos");
             for (var trophy : ModBlocks.TROPHIES.values()) {
@@ -379,6 +380,7 @@ final class EcoCheck {
     }
 
     private static void home() {
+        putDown();
         clear();
         NamelessTrip.handle(p(), "leave");
         BossCheck.settle();
@@ -395,10 +397,16 @@ final class EcoCheck {
     }
 
     private static void begin() {
+        putDown();
         ticks = swings = falls = 0;
         shield = p().invulnerableTime;
         lost = worst = 0;
         p().setHealth(p().getMaxHealth());
+    }
+
+    private static void putDown() {
+        if (mine != null) mine.end();
+        mine = null;
     }
 
     /** Dónde está quien juega y dónde el que queda, para saber por qué no se alcanzan. */
@@ -417,7 +425,7 @@ final class EcoCheck {
         return land().getEntitiesOfClass(LivingEntity.class, p().getBoundingBox().inflate(90), e -> e.isAlive() && (Echoes.isEcho(e) || e instanceof AlphaEntity));
     }
 
-    /** Va a por el más cercano y le da cuando la espada está lista. No esquiva nada. Acaba cuando no queda nadie o se pasa el tiempo. */
+    /** Va a por el más cercano, lanza lo que tenga y le da cuando el brazo ha vuelto. No esquiva nada. Acaba cuando no queda nadie o se pasa el tiempo. */
     private static boolean fight(int most) {
         ServerPlayer p = p();
         ticks++;
@@ -452,10 +460,10 @@ final class EcoCheck {
                 p.setPos(at.x, ground(at), at.z);
             }
         }
-        if (near != null && near.distanceTo(p) < 3.4 && p.getAttackStrengthScale(0.5F) >= 0.95F) {
-            p.attack(near);
-            p.resetAttackStrengthTicker();
-            swings++;
+        if (near != null) {
+            if (mine == null) mine = Hand.fighting(p);
+            if (mine.strike(near)) swings++;
+            mine.shoot(near);
         }
         return false;
     }

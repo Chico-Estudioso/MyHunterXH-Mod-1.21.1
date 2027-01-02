@@ -5,6 +5,7 @@ import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.NenTier;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.nen.guard.Guard;
 import com.myhunterxh.nen.in.Unseen;
 import com.myhunterxh.nen.skills.SkillTree;
 import com.myhunterxh.nen.system.HunterAttributes;
@@ -60,6 +61,7 @@ public final class Stances {
     /** Multiplicador de los golpes en esta postura. 0 = el golpe no lleva aura. */
     public static float offense(INenCapability cap) {
         NenConfig cfg = NenConfig.COMMON;
+        if (Guard.isOpen(cap)) return 0.0F; // con la guardia rota no se junta aura en el puño
         return switch (cap.getActiveTechnique()) {
             case TEN -> cfg.tenOffenseMultiplier.get().floatValue();
             case RYU -> cfg.ryuStrikeMultiplier.get().floatValue();
@@ -78,7 +80,12 @@ public final class Stances {
     }
 
     /** Parte del daño que para (0-1), ya con la Resistencia del jugador. */
-    public static float defense(LivingEntity entity, INenCapability cap) {
+    public static float defense(LivingEntity entity, INenCapability cap) { return defense(entity, cap, false); }
+
+    /** {@code people}: se lo hace otra persona, y entonces la Resistencia cuenta menos. */
+    public static float defense(LivingEntity entity, INenCapability cap, boolean people) {
+        // Un instructor o un rival del Coliseo no lleva postura por dentro: solo se cubre el rato que se pone en Ken.
+        if (entity instanceof NenMentor mentor && !mentor.isBoss() && mentor.posture() == NenTechnique.KEN) return NenConfig.COMMON.rivalKen.get().floatValue();
         // Un jefe no va por tramos de nivel: su aguante depende de si está entero, abierto o aturdido. Escondido en Zetsu, como
         // Illumi, queda igual que aturdido: sin nada, cualquier golpe le entraba ocho veces más fuerte.
         if (entity instanceof NenMentor boss && boss.isBoss()) {
@@ -87,12 +94,12 @@ public final class Stances {
             // De lo que no ve venir no se cubre.
             return Unseen.surprises(boss) ? Math.min(boss.getAuraGuard(), cfg.bossOpenGuard.get().floatValue()) : boss.getAuraGuard();
         }
-        NenTechnique stance = cap.getActiveTechnique();
+        NenTechnique stance = Guard.stance(entity, cap);
         if (!cap.isNenActivated() || stance == NenTechnique.NONE || stance == NenTechnique.ZETSU) return 0.0F;
         NenTier tier = NenTier.fromLevel(cap.getHunterLevel());
         float guard = guard(stance);
         float resist = tier.tenResistance() + (tier.kenResistance() - tier.tenResistance()) * guard;
-        return resist * HunterAttributes.auraDefense(entity, cap, guard);
+        return resist * HunterAttributes.auraDefense(entity, cap, guard, people);
     }
 
     /** Cuánto le entra un golpe con aura a quien está en esta postura. */
@@ -104,6 +111,6 @@ public final class Stances {
         }
         if (cap.getActiveTechnique() == NenTechnique.NONE) return cfg.combatDamageAuraOnly.get().floatValue();
         float ten = cfg.combatDamageTen.get().floatValue(), ken = cfg.combatDamageKen.get().floatValue();
-        return ten + (ken - ten) * guard(cap.getActiveTechnique());
+        return ten + (ken - ten) * guard(Guard.stance(entity, cap));
     }
 }

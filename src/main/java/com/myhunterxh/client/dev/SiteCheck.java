@@ -2,6 +2,8 @@ package com.myhunterxh.client.dev;
 
 import com.mojang.datafixers.util.Pair;
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.caldera.FurnadoomEntity;
+import com.myhunterxh.caldera.FurnadoomFight;
 import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.dimension.Landing;
 import com.myhunterxh.dimension.Porpora;
@@ -12,6 +14,7 @@ import com.myhunterxh.squad.Garrison;
 import com.myhunterxh.squad.Ground;
 import com.myhunterxh.squad.Grounds;
 import com.myhunterxh.squad.Layout;
+import com.myhunterxh.story.StoryEncounters;
 import com.myhunterxh.village.Villages;
 import com.myhunterxh.worldgen.Calderas;
 import com.myhunterxh.worldgen.SitePiece;
@@ -27,7 +30,11 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.decoration.Painting;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
@@ -42,6 +49,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.function.BooleanSupplier;
 
 /**
  * Los edificios del mundo en un mundo normal, con sus montes y sus árboles: busca cada {@link Site}, va hasta él y le hace una foto por fuera
@@ -85,6 +93,8 @@ final class SiteCheck {
         TOWN.put("-valle", new Vec3[] {new Vec3(30, 55, 40), new Vec3(-4, 4, -4)});
         TOWN.put("-plaza", new Vec3[] {new Vec3(11.5, 8, 31.5), new Vec3(-3, 6, 14)});
         TOWN.put("-prensa", new Vec3[] {new Vec3(-6, 6, 8), new Vec3(0.5, 4, -2)});
+        TOWN.put("-puesto", new Vec3[] {new Vec3(-16.5, 3.2, 25), new Vec3(-20.5, 1, 19)}); // Virsical y sus agujeros
+        TOWN.put("-puerta", new Vec3[] {new Vec3(-6, 2.8, 23), new Vec3(-2.5, 1.4, 18.5)}); // Ronoban, barriendo encima de la casa de Virsical
     }
 
     private static void town(Minecraft mc) {
@@ -145,12 +155,18 @@ final class SiteCheck {
         });
         Map<String, Vec3[]> views = new LinkedHashMap<>();
         views.put("-plaza", TOWN.get("-plaza"));
-        if (kind == Calderas.Kind.TAKEN) views.put("-sotano", new Vec3[] {new Vec3(9.5, -5.6, 3.4), new Vec3(-3, -8, -6)});
-        else views.put("-prensa", TOWN.get("-prensa"));
+        if (kind == Calderas.Kind.TAKEN) {
+            views.put("-sotano", new Vec3[] {new Vec3(9.5, -5.6, 3.4), new Vec3(-3, -8, -6)});
+            views.put("-celda", new Vec3[] {new Vec3(8.6, -7.2, -2.4), new Vec3(13.5, -7.9, -3.5)});
+        } else {
+            views.put("-prensa", TOWN.get("-prensa"));
+            views.put("-horno", new Vec3[] {new Vec3(10.4, 2.6, -3.4), new Vec3(12.5, 1.5, -9.5)});
+        }
         views.forEach((name, view) -> {
             ClientCheck.then(1, () -> { if (found != null) aim(mc, view[0], view[1]); });
             ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> { if (found != null) photo(mc, "edificio-caldera-" + now + name); });
         });
+        if (kind == Calderas.Kind.DARK) furnadoom(mc);
         ClientCheck.then(1, () -> {
             if (found == null) return;
             aim(mc, TOWN.get("-plaza")[0], TOWN.get("-plaza")[1]);
@@ -163,14 +179,71 @@ final class SiteCheck {
         ClientCheck.then(1, () -> ClientCheck.server(p -> p.setGameMode(GameType.SPECTATOR)));
     }
 
+    /** Dónde se le pone delante quien juega, y desde dónde se la mira: de tres cuartos, a la altura de los ojos. */
+    private static final Vec3 BEFORE = new Vec3(0, 1, 8), FROM = new Vec3(5.5, 2.9, 10), ON = new Vec3(0, 1.7, 5);
+    private static volatile FurnadoomFight fight;
+
+    /**
+     * Furnadoom: dormida, levantándose, sus dos golpes en el tick en que caen, con el horno abierto, vencida y de aliada. Menos la primera, todas con visión nocturna: la nave está a
+     * oscuras y lo que hay que mirar es el cuerpo.
+     */
+    private static void furnadoom(Minecraft mc) {
+        ClientCheck.then(1, () -> {
+            fight = null;
+            if (found == null) return;
+            ClientCheck.server(p -> {
+                Towns.watch(p.serverLevel(), false);
+                Vec3 at = world(BEFORE), to = world(ON).subtract(at);
+                p.getAbilities().flying = false;
+                p.onUpdateAbilities();
+                p.connection.teleport(at.x, at.y, at.z, (float) Math.toDegrees(Math.atan2(-to.x, to.z)), 0);
+            });
+        });
+        ClientCheck.then(30, () -> { if (found != null) aim(mc, FROM, ON); });
+        ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> {
+            if (found == null) return;
+            photo(mc, "furnadoom-dormida");
+            ClientCheck.server(p -> {
+                p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 600, 0, false, false));
+                FurnadoomEntity it = Towns.furnadoom();
+                if (it != null) p.interactOn(it, InteractionHand.MAIN_HAND);
+                fight = StoryEncounters.current(p) instanceof FurnadoomFight f ? f : null;
+                if (fight == null) ClientCheck.error("Furnadoom no se despierta: " + (it == null ? "no está" : it.mood()));
+            });
+        });
+        ClientCheck.when(() -> found == null || fight != null, 100, () -> { if (found != null) aim(mc, FROM, ON); }, 1);
+        shot(mc, "se-levanta", () -> fight.age() >= 30, 1);
+        shot(mc, "alto", () -> fight.age() >= FurnadoomEntity.Act.WAKE.length + 14, 1);
+        shot(mc, "palazo", () -> fight.blows() >= 1, 19);
+        shot(mc, "llamarada-aviso", () -> fight.blows() >= 3, 14);
+        shot(mc, "llamarada", () -> fight.isOpen(), 1);
+        shot(mc, "horno-abierto", () -> fight.isOpen(), 16);
+        ClientCheck.then(1, () -> ClientCheck.server(p -> { if (fight != null) fight.machine().setHealth(1); }));
+        shot(mc, "rodilla", () -> fight.isWon(), 60);
+        shot(mc, "aliada", () -> fight.machine().mood() == FurnadoomEntity.Mood.FRIEND, 70);
+        ClientCheck.then(1, () -> ClientCheck.server(p -> {
+            if (found != null && !Towns.isFriend(p.serverLevel())) ClientCheck.error("Vencida, Furnadoom no se queda de aliada");
+            p.removeEffect(MobEffects.NIGHT_VISION);
+            StoryEncounters.forget(p);
+        }));
+    }
+
+    /** Una suya, cuando pase eso y unos ticks después. */
+    private static void shot(Minecraft mc, String name, BooleanSupplier ready, int after) {
+        ClientCheck.when(() -> fight == null || ready.getAsBoolean(), 1200, () -> {
+            if (fight != null && !ready.getAsBoolean()) ClientCheck.error("Furnadoom no llega a hacer lo de la foto " + name);
+        }, 1);
+        ClientCheck.then(after, () -> { if (fight != null) photo(mc, "furnadoom-" + name); });
+    }
+
     // ── Las aldeas ────────────────────────────────────────────────────────────
 
-    /** Desde la pared del norte, desde la casa del Huésped, al entrar (un paso por delante de quien juega, que si no se ve su cabeza por dentro), y en la piedra con los suyos. */
+    /** Desde la pared del norte, desde la casa del Huésped, el callejón desde encima de la plaza (desde dentro, el puente lo tapa), y en la piedra con los suyos. */
     private static final Map<String, Vec3[]> VILLAGE = new LinkedHashMap<>();
     static {
         VILLAGE.put("", new Vec3[] {new Vec3(14, 44, -62), new Vec3(0, 2, 6)});
         VILLAGE.put("-desde-arriba", new Vec3[] {new Vec3(0, 24, 30), new Vec3(0, 3, -12)});
-        VILLAGE.put("-callejon", new Vec3[] {new Vec3(0, 2.7, -43), new Vec3(0, 6, 0)});
+        VILLAGE.put("-callejon", new Vec3[] {new Vec3(1.5, 14.5, -9), new Vec3(0, 4, -44)});
         VILLAGE.put("-plaza", new Vec3[] {new Vec3(-7, 3.4, -8), new Vec3(2, 3, 12)});
     }
 
@@ -257,6 +330,7 @@ final class SiteCheck {
             photo(mc, "edificio-" + site.id);
             ClientCheck.server(p -> people(p, site));
         });
+        posters(mc, site);
         if (site == Site.BRIDGE || site == Site.FORTRESS || site == Site.BARRACKS || site == Site.BEAST_FOREST) inside(mc, site);
         if (site.hall == null) return;
         ClientCheck.then(1, () -> {
@@ -266,6 +340,30 @@ final class SiteCheck {
             aim(mc, new Vec3(h[0] + 2, y + 4.5, h[2] + 2), new Vec3(x + 2, y + 0.5, (h[2] + h[5]) / 2.0 + 2));
         });
         ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> { if (found != null) photo(mc, "edificio-" + site.id + "-sala"); });
+    }
+
+    /** Los carteles de «Se busca» que hay colgados, de cerca: en el porche y dentro del Puesto, y a los dos lados de la Sede. */
+    private static void posters(Minecraft mc, Site site) {
+        if (site == Site.HUNTER_POST) {
+            wall(mc, "cartel-puesto-porche", new Vec3(-0.5, 4.2, -7), new Vec3(-0.5, 4.3, -2));
+            wall(mc, "cartel-puesto", new Vec3(-0.5, 4.6, 3.4), new Vec3(-1.5, 4.3, 0));
+        } else if (site == Site.ASSOCIATION_HQ) {
+            wall(mc, "cartel-sede", new Vec3(0, 5, -2), new Vec3(0, 5, 10));
+            wall(mc, "cartel-sede-entrada", new Vec3(0, 5, 7), new Vec3(-5, 5, -7));
+        }
+    }
+
+    private static void wall(Minecraft mc, String name, Vec3 from, Vec3 to) {
+        ClientCheck.then(1, () -> { if (found != null) aim(mc, from, to); });
+        ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> {
+            if (found == null) return;
+            SitePiece here = found;
+            ClientCheck.server(p -> {
+                int hung = p.serverLevel().getEntitiesOfClass(Painting.class, AABB.of(here.getBoundingBox())).size(), plan = here.drawing().pictures.size();
+                if (hung != plan) ClientCheck.error(name + ": hay " + hung + " carteles colgados y el plano tiene " + plan);
+            });
+            photo(mc, name);
+        });
     }
 
     private static void photo(Minecraft mc, String name) {

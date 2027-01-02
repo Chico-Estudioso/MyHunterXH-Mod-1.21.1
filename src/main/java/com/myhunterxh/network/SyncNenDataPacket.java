@@ -78,6 +78,7 @@ public record SyncNenDataPacket(
         boolean hatsuTreeUnlocked,
         boolean characterCreated,
         String equippedMau,
+        String quickMau,
         List<String> unlockedMaus,
         List<Integer> attributes,
         int storyStage,
@@ -95,7 +96,9 @@ public record SyncNenDataPacket(
         net.minecraft.nbt.CompoundTag shapes,
         net.minecraft.nbt.CompoundTag meet,
         int armsUsed,
-        net.minecraft.nbt.CompoundTag letters
+        net.minecraft.nbt.CompoundTag letters,
+        net.minecraft.nbt.CompoundTag post,
+        net.minecraft.nbt.CompoundTag mastery
 ) implements CustomPacketPayload {
 
     public static final Type<SyncNenDataPacket> TYPE =
@@ -163,6 +166,7 @@ public record SyncNenDataPacket(
                 cap.isHatsuTreeUnlocked(),
                 cap.isCharacterCreated(),
                 cap.getEquippedMau(),
+                cap.getQuickMau(),
                 new ArrayList<>(cap.getUnlockedMaus()),
                 com.myhunterxh.nen.system.HunterAttributes.pack(cap),
                 cap.getStoryStage(),
@@ -180,7 +184,9 @@ public record SyncNenDataPacket(
                 cap.getShapes(),
                 cap.meet().save(),
                 cap.getArmsUsed(),
-                cap.letters().save());
+                cap.letters().save(),
+                cap.post().save(),
+                cap.mastery().save());
     }
 
     /** Aplica los campos recibidos sobre una capability del lado cliente. */
@@ -253,6 +259,7 @@ public record SyncNenDataPacket(
         cap.setHatsuTreeUnlocked(hatsuTreeUnlocked);
         cap.setCharacterCreated(characterCreated);
         cap.setEquippedMau(equippedMau);
+        cap.setQuickMau(quickMau);
         cap.getUnlockedMaus().clear();
         cap.getUnlockedMaus().addAll(unlockedMaus);
         com.myhunterxh.nen.system.HunterAttributes.unpack(cap, attributes);
@@ -271,6 +278,8 @@ public record SyncNenDataPacket(
         cap.meet().load(meet);
         cap.setArmsUsed(armsUsed);
         cap.letters().load(letters);
+        cap.post().load(post);
+        cap.mastery().load(mastery);
         mentorLoyalty.forEach((id, points) -> cap.addMentorLoyalty(id, points - cap.getMentorLoyalty(id)));
     }
 
@@ -370,6 +379,7 @@ public record SyncNenDataPacket(
         buf.writeBoolean(p.hatsuTreeUnlocked);
         buf.writeBoolean(p.characterCreated);
         buf.writeUtf(p.equippedMau);
+        buf.writeUtf(p.quickMau);
         buf.writeVarInt(p.unlockedMaus.size());
         for (String id : p.unlockedMaus) {
             buf.writeUtf(id);
@@ -398,6 +408,8 @@ public record SyncNenDataPacket(
         buf.writeNbt(p.meet);
         buf.writeVarInt(p.armsUsed);
         buf.writeNbt(p.letters);
+        buf.writeNbt(p.post);
+        buf.writeNbt(p.mastery);
     }
 
     private static SyncNenDataPacket decode(RegistryFriendlyByteBuf buf) {
@@ -459,6 +471,7 @@ public record SyncNenDataPacket(
                 buf.readBoolean(),
                 buf.readBoolean(),
                 buf.readUtf(),
+                buf.readUtf(),
                 readStringList(buf),
                 readIntList(buf),
                 buf.readVarInt(),
@@ -476,6 +489,8 @@ public record SyncNenDataPacket(
                 buf.readNbt(),
                 buf.readNbt(),
                 buf.readVarInt(),
+                buf.readNbt(),
+                buf.readNbt(),
                 buf.readNbt());
     }
 

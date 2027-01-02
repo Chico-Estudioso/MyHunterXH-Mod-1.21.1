@@ -8,10 +8,12 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.entity.AbstractNenNpc;
+import com.myhunterxh.entity.Citizen;
 import com.myhunterxh.entity.MentorEntity;
 import com.myhunterxh.entity.NpcBody;
 import com.myhunterxh.entity.NpcFeat;
 import com.myhunterxh.entity.WorldNpcEntity;
+import com.myhunterxh.nen.system.HeavensArena;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -22,8 +24,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.awt.image.BufferedImage;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import javax.imageio.ImageIO;
@@ -199,7 +203,11 @@ public final class BodyTests {
     /** Quien lleva cada lado con su dibujo los tiene pintados los dos: si no, saldría sin brazo o sin pierna izquierda. */
     @GameTest(template = FLOOR)
     public static void bothSidesArePainted(GameTestHelper helper) throws Exception {
-        for (String skin : NpcBody.SIDED) {
+        List<String> all = new ArrayList<>(NpcBody.SIDED);
+        for (Citizen who : Citizen.values()) all.add(who.texture().getPath());
+        for (HeavensArena.Rival who : HeavensArena.fighters()) all.add("textures/entity/" + who.face().split("#")[1] + ".png");
+        for (String skin : all) {
+            check(helper, NpcBody.isSided(MyHunterXH.id(skin)), skin + " no lleva cada lado con su dibujo");
             check(helper, NpcBody.of(MyHunterXH.id(skin)) == null, skin + " tiene cuerpo propio: sobra en SIDED");
             try (var in = BodyTests.class.getResourceAsStream("/assets/" + MyHunterXH.MOD_ID + "/" + skin)) {
                 check(helper, in != null, "Falta " + skin);
@@ -221,7 +229,7 @@ public final class BodyTests {
             NpcBody body = who.body();
             String name = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(who.getType()).getPath();
             check(helper, body == null || body.id().equals(name + "_body"), name + " lleva el cuerpo de " + body);
-            who.disguise("buscado/gabardina_0", Component.literal("Otro"));
+            who.disguise("buscado/gabardina_0_0", Component.literal("Otro"));
             check(helper, who.body() == null, name + " con otra cara sigue con su cuerpo");
         }
         AbstractNenNpc netero = ModEntities.NETERO.get().create(helper.getLevel());

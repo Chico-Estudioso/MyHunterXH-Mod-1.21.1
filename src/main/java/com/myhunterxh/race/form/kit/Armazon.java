@@ -101,7 +101,7 @@ public final class Armazon extends FormKit {
         Vec3 eye = p.getEyePosition(), to = aim == null ? look() : aim.getBoundingBox().getCenter().subtract(eye).normalize(), end = wall(eye, eye.add(to.scale(reach)));
         List<LivingEntity> row = Aim.row(p, end, PUNCH_WIDE);
         for (LivingEntity e : row) {
-            s.hurt(e, hit(0));
+            s.strike(e, hit(0));
             s.pushFrom(e, p.position(), 0.35, 0.1);
         }
         s.line(shoulder(hand), end, 0.3F);

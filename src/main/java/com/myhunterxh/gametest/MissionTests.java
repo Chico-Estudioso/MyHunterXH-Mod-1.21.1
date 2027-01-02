@@ -35,6 +35,8 @@ import com.myhunterxh.network.OpenExamBriefPacket;
 import com.myhunterxh.network.StoryStepPacket;
 import com.myhunterxh.phone.GonStory;
 import com.myhunterxh.phone.PhoneLogic;
+import com.myhunterxh.race.Race;
+import com.myhunterxh.race.gift.Gifts;
 import com.myhunterxh.story.ExamKit;
 import com.myhunterxh.story.FirstStep;
 import com.myhunterxh.story.StoryGuide;
@@ -95,6 +97,7 @@ public final class MissionTests {
     /** Lo que se le ha mandado a su pantalla de una clase. */
     static <T extends CustomPacketPayload> List<T> sent(ServerPlayer p, Class<T> kind) {
         List<T> out = new ArrayList<>();
+        p.connection.getConnection().flushChannel(); // en mitad de un tick, Minecraft lo guarda y lo manda todo junto al final
         for (Object o : ((EmbeddedChannel) p.connection.getConnection().channel()).outboundMessages()) {
             if (o instanceof ClientboundCustomPayloadPacket packet && kind.isInstance(packet.payload())) out.add(kind.cast(packet.payload()));
         }
@@ -287,12 +290,21 @@ public final class MissionTests {
             listed(helper, cap, "con " + lives + " renaceres");
             cap.innate().forgetChoices();
         }
+        // A cada raza se le cuenta lo suyo hasta que lo conoce entero, y ni a una persona ni a un autómata.
+        for (Race race : Race.values()) {
+            cap.race().setRace(race);
+            listed(helper, cap, "siendo " + race.id);
+            helper.assertTrue(kinds(cap, told(cap)).contains(Kind.GIFT) == (Gifts.need(cap) > 0), "A " + race.id + " no se le cuenta lo suyo como toca");
+        }
+        cap.race().setRace(Race.VAMPIRO);
+        cap.race().tryOut(1);
+        helper.assertTrue(!kinds(cap, told(cap)).contains(Kind.GIFT), "Después de usarlo se le sigue contando");
         bye(p);
         helper.succeed();
     }
 
     private static MissionLog.Live told(INenCapability cap) {
-        return new MissionLog.Live(FirstStep.isOver(cap) ? StoryGuide.current(cap) : null, null, HappeningKind.PREY, false, 75, Component.literal("Levanta la Sede"), true, 0, MissionLog.Bond.of(cap));
+        return new MissionLog.Live(FirstStep.isOver(cap) ? StoryGuide.current(cap) : null, null, HappeningKind.PREY, false, 75, Component.literal("Levanta la Sede"), true, true, 0, MissionLog.Bond.of(cap));
     }
 
     private static void listed(GameTestHelper helper, INenCapability cap, String when) {

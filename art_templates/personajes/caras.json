@@ -42,7 +42,7 @@
   ]
  ],
  [
-  "Tres con la misma cara",
+  "Los que compartían cara, con la nueva",
   [
    [
     "estudiante_medicina",
@@ -55,11 +55,59 @@
    [
     "candidate",
     "Candidato al Examen"
+   ],
+   [
+    "jefe_mafioso",
+    "Jefe Mafioso"
+   ],
+   [
+    "cazador_experimentado",
+    "Cazador Experimentado"
+   ],
+   [
+    "naipe",
+    "Naipe"
+   ],
+   [
+    "personaje/yevia_agente",
+    "Cartel Yevia, al teléfono"
+   ],
+   [
+    "cazador_renegado",
+    "Cazador Renegado"
+   ],
+   [
+    "delincuente_nen",
+    "Delincuente con Nen"
+   ],
+   [
+    "cazador_elite",
+    "Cazador de Élite"
+   ],
+   [
+    "cazador_novel",
+    "Cazador Novel"
+   ],
+   [
+    "guardia_mafia",
+    "Guardia de Mafia"
+   ],
+   [
+    "examiner",
+    "Examinador"
+   ],
+   [
+    "carretero",
+    "Carretero"
+   ],
+   [
+    "subastador",
+    "Subastador"
    ]
   ]
  ],
  [
-  "La Caldera: cuatro caras para quince vecinos",
+  "La Caldera: los cuatro de antes, que siguen",
   [
    [
     "caldera_obrero",

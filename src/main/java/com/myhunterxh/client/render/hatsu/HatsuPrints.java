@@ -61,7 +61,7 @@ final class HatsuPrints {
     private record Done(Print print, NativeImage image) {}
 
     private static final ExecutorService PAINTING = Executors.newSingleThreadExecutor(run -> {
-        Thread t = new Thread(run, "MyHunterXH hatsu");
+        Thread t = new Thread(run, "Nen Reborn hatsu");
         t.setDaemon(true);
         t.setPriority(Thread.NORM_PRIORITY - 1);
         return t;

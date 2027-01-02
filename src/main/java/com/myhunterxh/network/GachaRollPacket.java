@@ -14,7 +14,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /**
  * Cliente -> servidor: tira una vez en el Gacha. El servidor comprueba fichas, gasta una, elige un
- * Mau extra de tu tipo (por rareza), lo desbloquea y devuelve el resultado ({@link GachaResultPacket}).
+ * premio (una Mau de tu tipo que te falte, o lo demás) y devuelve el resultado ({@link GachaResultPacket}).
  */
 public record GachaRollPacket() implements CustomPacketPayload {
 
@@ -34,8 +34,8 @@ public record GachaRollPacket() implements CustomPacketPayload {
                 return;
             }
             Gacha.consumeTokens(player, Gacha.ROLL_COST);
-            // Tabla de premios variada (Mau extra de tu tipo, Jenny, viales, fichas, cartas...): siempre
-            // da algo, incluso con todos los Maus ya desbloqueados.
+            // Tabla de premios variada (una Mau de tu tipo que te falte, Jenny, viales, fichas, cartas...): siempre
+            // da algo, incluso con todas las Maus.
             PacketDistributor.sendToPlayer(player, new GachaResultPacket(com.myhunterxh.gacha.GachaPrize.grant(player, cap)));
         });
     }

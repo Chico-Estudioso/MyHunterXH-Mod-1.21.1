@@ -33,8 +33,10 @@ public final class HatsuUmbrellas {
     /** Un Hatsu-paraguas de un mentor: nombre, mentor, tipo, rango y sus nodos (raíz en el índice 0). */
     public record Umbrella(String id, String display, String mentorId, NenType type, MentorRank rank,
                            List<Node> nodes) {
-        public Node root() { return nodes.get(0); }
-        public String rootTechniqueId() { return nodes.get(0).techniqueId(); }
+        /** No enseña ningún Hatsu: lo suyo es otra cosa ({@code weapon/Drill}). No sale en {@link #all}. */
+        public boolean isBare() { return nodes.isEmpty(); }
+        /** Su primera técnica, o "" si no enseña ninguna. */
+        public String rootTechniqueId() { return isBare() ? "" : nodes.get(0).techniqueId(); }
         /** Clave de traducción del nombre del paraguas (lang). {@link #display()} es el literal de respaldo. */
         public String nameKey() { return "hatsu_umbrella.myhunterxh." + id; }
     }
@@ -49,14 +51,10 @@ public final class HatsuUmbrellas {
     private static void def(String id, String display, String mentorId, NenType type, MentorRank rank,
                             String... techniqueIds) {
         List<Node> nodes = new ArrayList<>();
-        String root = techniqueIds[0];
-        nodes.add(new Node(root, "", 0));
-        for (int i = 1; i < techniqueIds.length; i++) {
-            // Todas cuelgan de la raíz; la profundidad (su sitio en la lista) es lo que hace que cada una pida más que la anterior.
-            nodes.add(new Node(techniqueIds[i], root, i));
-        }
+        // Todas cuelgan de la primera; la profundidad (su sitio en la lista) es lo que hace que cada una pida más que la anterior.
+        for (int i = 0; i < techniqueIds.length; i++) nodes.add(new Node(techniqueIds[i], i == 0 ? "" : techniqueIds[0], i));
         Umbrella u = new Umbrella(id, display, mentorId, type, rank, nodes);
-        ALL.add(u);
+        if (!u.isBare()) ALL.add(u);
         BY_ID.put(id, u);
         BY_MENTOR.put(mentorId, u);
         for (Node n : nodes) BY_TECHNIQUE.put(n.techniqueId(), u);

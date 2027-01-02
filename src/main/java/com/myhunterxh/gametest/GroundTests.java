@@ -15,6 +15,7 @@ import com.myhunterxh.squad.Herd;
 import com.myhunterxh.squad.Faction;
 import com.myhunterxh.squad.Layout;
 import com.myhunterxh.squad.Place;
+import com.myhunterxh.squad.Poachers;
 import com.myhunterxh.squad.SquadEvents;
 import com.myhunterxh.squad.Stance;
 import com.myhunterxh.story.underworld.UnderworldStory;
@@ -328,6 +329,26 @@ public final class GroundTests {
             f.ground = Grounds.open(f.level, f.layout, null, f.p);
         }).thenExecuteAfter(45, () -> {
             check(helper, f.ground.isWon() && f.people().standing().isEmpty(), "Al volver están otra vez");
+            f.bye();
+        }).thenSucceed();
+    }
+
+    /** Los cazadores furtivos también se quedan un puente. Son todos de los suyos, no escuchan a nadie, y echarlos cuenta. */
+    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = 800)
+    public static void poachersHoldTheBridge(GameTestHelper helper) {
+        Field f = new Field(helper, 8, 45, Place.BRIDGE, Faction.POACHERS);
+        int[] known = {0};
+        helper.startSequence().thenWaitUntil(() -> f.ready(f.layout.posts().size())).thenExecute(() -> {
+            f.log(f.people().standing().size() + " en pie, " + f.people().verdict(f.p));
+            check(helper, f.people().stance(f.p) == Stance.FOE, "Lo tratan como a " + f.people().stance(f.p));
+            check(helper, f.people().standing().stream().allMatch(Poachers::isOne), "Hay quien no es de los suyos: " + f.people().standing());
+            check(helper, f.people().standing().stream().noneMatch(Poachers::isBoss), "La jefa está en un puente");
+            f.freeze();
+            known[0] = f.cap().getReputationAssociation();
+            for (WorldNpcEntity e : f.people().standing()) f.kill(e);
+        }).thenWaitUntil(() -> helper.assertTrue(f.ground.isWon(), "Caen todos y no se gana: quedan " + f.people().standing().size())).thenExecuteAfter(2, () -> {
+            check(helper, f.cap().getReputationAssociation() == known[0] + NenConfig.COMMON.groundFame.get(), "Reputación de " + known[0] + " a " + f.cap().getReputationAssociation());
+            check(helper, f.cap().hunt().driven() == 1, "Los echa y no cuenta");
             f.bye();
         }).thenSucceed();
     }

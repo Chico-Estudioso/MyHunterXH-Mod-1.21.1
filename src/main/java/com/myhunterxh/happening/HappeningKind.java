@@ -13,7 +13,9 @@ public enum HappeningKind {
     PREY("prey", 0xFFD98E4A, () -> new ItemStack(ModItems.HUNTING_KNIFE.get())),
     CARAVAN("caravan", 0xFF7FD36B, () -> new ItemStack(Items.CHEST_MINECART)),
     WANTED("wanted", 0xFFFF6B5E, () -> new ItemStack(Items.CROSSBOW)),
-    ROCK("rock", 0xFF8FD8FF, () -> new ItemStack(ModItems.RAW_NEN_CRYSTAL.get()));
+    ROCK("rock", 0xFF8FD8FF, () -> new ItemStack(ModItems.RAW_NEN_CRYSTAL.get())),
+    /** Solo desde cierto nivel, y a quien no tenga ya la espada ({@link Happenings#pool}). */
+    WANDERER("wanderer", 0xFF37B8A6, () -> new ItemStack(ModItems.WILLFUL_BLADE.get()));
 
     public final String id;
     public final int color;

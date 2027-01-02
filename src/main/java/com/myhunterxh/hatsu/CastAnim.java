@@ -26,6 +26,8 @@ public final class CastAnim {
     private record Charge(String techniqueId, long since) {}
 
     private static final Map<UUID, Charge> CHARGING = new HashMap<>();
+    /** Lo cargada que salió cada técnica la última vez, de 0 a 1: lo que tarde en llegar sigue sabiéndolo. */
+    private static final Map<UUID, Map<String, Float>> LAUNCHED = new HashMap<>();
     /** Margen por el retraso de la red. */
     private static final int LAG_TICKS = 6;
 
@@ -64,12 +66,21 @@ public final class CastAnim {
         return c == null ? 0 : (int) (player.serverLevel().getGameTime() - c.since);
     }
 
+    /** Sale cargada a {@code pct}. */
+    public static void launched(ServerPlayer player, String techniqueId, float pct) { LAUNCHED.computeIfAbsent(player.getUUID(), k -> new HashMap<>()).put(techniqueId, pct); }
+
+    /** Lo cargada que salió esa técnica la última vez, o 0. */
+    public static float power(ServerPlayer player, String techniqueId) { return LAUNCHED.getOrDefault(player.getUUID(), Map.of()).getOrDefault(techniqueId, 0F); }
+
     /** Deja la carga sin lanzar nada. */
     public static void cancelCharge(ServerPlayer player) {
         if (CHARGING.remove(player.getUUID()) != null) stop(player);
     }
 
-    public static void forget(ServerPlayer player) { CHARGING.remove(player.getUUID()); }
+    public static void forget(ServerPlayer player) {
+        CHARGING.remove(player.getUUID());
+        LAUNCHED.remove(player.getUUID());
+    }
 
     // ── Avisos ────────────────────────────────────────────────────────────────
 

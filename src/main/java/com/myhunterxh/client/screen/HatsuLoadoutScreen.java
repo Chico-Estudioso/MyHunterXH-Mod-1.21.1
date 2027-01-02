@@ -12,6 +12,7 @@ import com.myhunterxh.hatsu.HatsuCategory;
 import com.myhunterxh.hatsu.HatsuMastery;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hatsu.element.Element;
 import com.myhunterxh.hatsu.element.Elements;
 import com.myhunterxh.hatsu.custom.HatsuLookup;
@@ -29,17 +30,17 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
 /**
- * Tus Hatsus y las ocho ranuras de combate. Se elige una técnica en la lista, a la derecha se ve qué hace, y se equipa con el
+ * Tus Hatsus y las ranuras de combate: ocho, o nueve si eres un autómata. Se elige una técnica en la lista, a la derecha se ve qué hace, y se equipa con el
  * botón, pinchándola otra vez o pulsando el número de la ranura. Clic derecho en una ranura la vacía. Se guarda al momento. Quien tiene la forma de su
  * raza, se transforma desde aquí: arriba, junto al de cerrar.
  */
 public class HatsuLoadoutScreen extends PickScreen {
 
-    private static final int SLOTS = 8;
     private static final int SLOT_H = 32;
 
     /** Las otras pantallas de técnicas, desde la cabecera. */
@@ -47,7 +48,8 @@ public class HatsuLoadoutScreen extends PickScreen {
     private static final List<Link> LINKS = List.of(new Link("mau", MauSelectScreen::new), new Link("shu", ShuSelectScreen::new),
             new Link("tree", UmbrellaTreeScreen::new));
 
-    private final String[] equipped = new String[SLOTS];
+    /** Una por ranura. Se rellena al abrirla: hasta entonces no se sabe cuántas son. */
+    private String[] equipped = {};
     private final List<HatsuCategory> pages = new ArrayList<>();
     private List<HatsuTechnique> list = List.of();
     private int page;
@@ -60,10 +62,7 @@ public class HatsuLoadoutScreen extends PickScreen {
     @Override
     protected void init() {
         INenCapability cap = ClientNenData.localPlayer();
-        for (int i = 0; i < SLOTS; i++) {
-            String id = cap != null && i < cap.getEquippedHatsus().size() ? cap.getEquippedHatsus().get(i) : "";
-            equipped[i] = id == null ? "" : id;
-        }
+        equipped = cap == null ? Collections.nCopies(Loadout.USUAL, "").toArray(String[]::new) : cap.getEquippedHatsus().toArray(String[]::new);
         pages.clear();
         for (HatsuCategory c : HatsuCategory.values()) if (!learned(c).isEmpty()) pages.add(c);
         page = Math.min(page, Math.max(0, pages.size() - 1));
@@ -86,14 +85,14 @@ public class HatsuLoadoutScreen extends PickScreen {
     private static int color(HatsuCategory c) { return 0xFF000000 | c.getColor(); }
 
     private int slotOf(String id) {
-        for (int i = 0; i < SLOTS; i++) if (id.equals(equipped[i])) return i;
+        for (int i = 0; i < equipped.length; i++) if (id.equals(equipped[i])) return i;
         return -1;
     }
 
     /** La ranura donde caería la próxima técnica: la elegida, o la primera vacía. */
     private int target() {
         if (slot >= 0) return slot;
-        for (int i = 0; i < SLOTS; i++) if (equipped[i].isEmpty()) return i;
+        for (int i = 0; i < equipped.length; i++) if (equipped[i].isEmpty()) return i;
         return 0;
     }
 
@@ -101,7 +100,7 @@ public class HatsuLoadoutScreen extends PickScreen {
         int before = slotOf(id);
         if (before >= 0) equipped[before] = "";
         equipped[at] = id;
-        slot = (at + 1) % SLOTS;
+        slot = (at + 1) % equipped.length;
         save();
     }
 
@@ -286,13 +285,13 @@ public class HatsuLoadoutScreen extends PickScreen {
 
     // ── Ranuras ───────────────────────────────────────────────────────────────
 
-    private int slotW() { return (W - 16) / SLOTS; }
+    private int slotW() { return (W - 16) / equipped.length; }
     private int slotX(int i) { return left() + 8 + i * slotW(); }
     private int slotY() { return top() + H - SLOT_H - 7; }
 
     private void slots(GuiGraphics g, int mouseX, int mouseY) {
         int y = slotY(), w = slotW() - 3;
-        for (int i = 0; i < SLOTS; i++) {
+        for (int i = 0; i < equipped.length; i++) {
             int x = slotX(i);
             HatsuTechnique t = equipped[i].isEmpty() ? null : HatsuLookup.resolve(ClientNenData.localPlayer(), equipped[i]);
             boolean on = i == target(), hover = hit(mouseX, mouseY, x, y, w, SLOT_H);
@@ -314,7 +313,7 @@ public class HatsuLoadoutScreen extends PickScreen {
             tip.addAll(this.font.split(Component.translatable("form.myhunterxh.button.how", NenKeyMappings.NEN_BEAST.getTranslatedKeyMessage()).withStyle(ChatFormatting.DARK_GRAY), 200));
             g.renderTooltip(this.font, tip, mouseX, mouseY);
         }
-        for (int i = 0; i < SLOTS; i++) {
+        for (int i = 0; i < equipped.length; i++) {
             if (!hit(mouseX, mouseY, slotX(i), slotY(), slotW() - 3, SLOT_H) || equipped[i].isEmpty()) continue;
             HatsuTechnique t = HatsuLookup.resolve(ClientNenData.localPlayer(), equipped[i]);
             if (t != null) g.renderTooltip(this.font, Component.translatable(t.nameKey()), mouseX, mouseY);
@@ -323,7 +322,7 @@ public class HatsuLoadoutScreen extends PickScreen {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
-        for (int i = 0; i < SLOTS; i++) {
+        for (int i = 0; i < equipped.length; i++) {
             if (!hit(mx, my, slotX(i), slotY(), slotW() - 3, SLOT_H)) continue;
             click();
             if (button == 1) clear(i);
@@ -336,7 +335,7 @@ public class HatsuLoadoutScreen extends PickScreen {
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
         int i = key - GLFW.GLFW_KEY_1;
-        if (i >= 0 && i < SLOTS && !list.isEmpty()) {
+        if (i >= 0 && i < equipped.length && !list.isEmpty()) {
             click();
             put(list.get(sel).id(), i);
             return true;

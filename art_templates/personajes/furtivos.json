@@ -1,0 +1,107 @@
+[
+ [
+  "Novatos: el ojeador (desde la licencia)",
+  [
+   [
+    "cartel_novata_correo",
+    "Ojeadora furtiva"
+   ],
+   [
+    "cartel_novato_muelle",
+    "Ojeador furtivo"
+   ],
+   [
+    "cartel_novato_ojeador",
+    "Ojeador furtivo"
+   ],
+   [
+    "cartel_novata_guia",
+    "Ojeadora furtiva"
+   ],
+   [
+    "cartel_novato_pugil",
+    "Ojeador furtivo"
+   ]
+  ]
+ ],
+ [
+  "Veteranos: el trampero y el rastreador (desde ★1)",
+  [
+   [
+    "cartel_veterana_vigia",
+    "Trampera furtiva"
+   ],
+   [
+    "cartel_veterana_cobradora",
+    "Trampera furtiva"
+   ],
+   [
+    "cartel_veterano_escolta",
+    "Trampero furtivo"
+   ],
+   [
+    "cartel_veterano_rastreador",
+    "Rastreador furtivo"
+   ],
+   [
+    "cartel_veterano_sabueso",
+    "Rastreador furtivo"
+   ]
+  ]
+ ],
+ [
+  "Élite: la tiradora, el médico y el duelista (desde ★2)",
+  [
+   [
+    "cartel_elite_tiradora",
+    "Tiradora furtiva"
+   ],
+   [
+    "cartel_elite_medico",
+    "Médico furtivo"
+   ],
+   [
+    "cartel_elite_duelista",
+    "Duelista"
+   ],
+   [
+    "cartel_elite_sombra",
+    "Duelista"
+   ]
+  ]
+ ],
+ [
+  "Quien manda: capitanes (desde ★3)",
+  [
+   [
+    "cartel_capitan_puerto",
+    "Capitán furtivo"
+   ],
+   [
+    "cartel_capitana_rutas",
+    "Capitana furtiva"
+   ],
+   [
+    "cartel_capitan_cantera",
+    "Capitán furtivo"
+   ]
+  ]
+ ],
+ [
+  "Lugartenientes (desde tu nivel 50) y la jefa (desde el 70)",
+  [
+   [
+    "cartel_lugarteniente_cobros",
+    "Lugarteniente"
+   ],
+   [
+    "cartel_lugarteniente_caza",
+    "Lugarteniente"
+   ],
+   [
+    "cartel_jefa",
+    "Jefa de los furtivos"
+   ]
+  ]
+ ]
+]

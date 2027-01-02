@@ -21,6 +21,7 @@ import com.myhunterxh.dossier.Dossiers;
 import com.myhunterxh.dossier.Rogue;
 import com.myhunterxh.expedition.Districts;
 import com.myhunterxh.happening.HappeningKind;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hatsu.MentorRank;
 import com.myhunterxh.hunt.PreyBook;
 import com.myhunterxh.heist.HeistState;
@@ -34,13 +35,19 @@ import com.myhunterxh.mentor.NextTechnique;
 import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.mentor.meet.MeetState;
 import com.myhunterxh.mentor.meet.Meetings;
+import com.myhunterxh.mentor.post.Affair;
+import com.myhunterxh.mentor.post.Post;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.HunterRole;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.innate.Recall;
+import com.myhunterxh.nen.mau.MauRegistry;
+import com.myhunterxh.nen.mau.MauTechnique;
+import com.myhunterxh.nen.mau.MauUnlocks;
 import com.myhunterxh.nen.system.HunterAttributes;
 import com.myhunterxh.nen.system.StarTrials;
+import com.myhunterxh.nen.technique.Mastery;
 import com.myhunterxh.plot.Plot;
 import com.myhunterxh.plot.PlotState;
 import com.myhunterxh.plot.caja.SiempreLlegaAntes;
@@ -48,7 +55,9 @@ import com.myhunterxh.plot.cuenta.LaMismaCuenta;
 import com.myhunterxh.plot.nombre.ElNombre;
 import com.myhunterxh.plot.voz.LaVoz;
 import com.myhunterxh.profession.Professions;
+import com.myhunterxh.race.Race;
 import com.myhunterxh.race.birth.Births;
+import com.myhunterxh.race.gift.Gifts;
 import com.myhunterxh.story.FirstStep;
 import com.myhunterxh.story.StoryGuide;
 import com.myhunterxh.story.underworld.UnderworldChapter;
@@ -90,8 +99,8 @@ public final class MissionLog {
     /** Qué es cada línea. Su nombre es el que se guarda al seguirla. */
     public enum Kind {
         STORY(Group.STORY), STEP(Group.STORY), AHEAD(Group.STORY),
-        JOB(Group.OPEN), NO_JOB(Group.OPEN), PLOT(Group.OPEN), DOSSIER(Group.OPEN), LOST(Group.OPEN), HEIST(Group.OPEN), TOMB(Group.OPEN), CONSULT(Group.OPEN), ORIGIN(Group.OPEN), TECHNIQUE(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN), MEET(Group.OPEN), DEBT(Group.OPEN),
-        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), CALLS(Group.FREE), HEISTS(Group.FREE), TOMBS(Group.FREE), CONSULTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE), PEOPLE(Group.FREE), LETTERS(Group.FREE), ARMS(Group.FREE), VENOMS(Group.FREE),
+        JOB(Group.OPEN), NO_JOB(Group.OPEN), PLOT(Group.OPEN), DOSSIER(Group.OPEN), LOST(Group.OPEN), HEIST(Group.OPEN), TOMB(Group.OPEN), CONSULT(Group.OPEN), ORIGIN(Group.OPEN), TECHNIQUE(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN), MEET(Group.OPEN), DEBT(Group.OPEN), FAVOUR(Group.OPEN),
+        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), CALLS(Group.FREE), HEISTS(Group.FREE), TOMBS(Group.FREE), CONSULTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE), FURNADOOM(Group.FREE), PEOPLE(Group.FREE), LETTERS(Group.FREE), MASTERY(Group.FREE), MAUS(Group.FREE), ARMS(Group.FREE), VENOMS(Group.FREE), POACHERS(Group.FREE), AFFAIRS(Group.FREE), GIFT(Group.FREE),
         BEASTS(Group.OPEN), PAST(Group.DONE);
 
         public final Group group;
@@ -132,12 +141,12 @@ public final class MissionLog {
         }
     }
 
-    /** Lo que cambia por momentos y cada lado mira a su manera. {@code job}, {@code story} y {@code happening} pueden faltar; {@code clan} vacío es que no hay consejo. */
-    public record Live(@Nullable StoryGuide.Step story, @Nullable Job job, @Nullable HappeningKind happening, boolean settled, int seconds, Component clan, boolean caldera, long day, Bond bond) {
-        public static final Live NONE = new Live(null, null, null, false, 0, CommonComponents.EMPTY, false, 0, Bond.NONE);
+    /** Lo que cambia por momentos y cada lado mira a su manera. {@code job}, {@code story} y {@code happening} pueden faltar; {@code clan} vacío es que no hay consejo; {@code watch}, que Furnadoom sigue esperando. */
+    public record Live(@Nullable StoryGuide.Step story, @Nullable Job job, @Nullable HappeningKind happening, boolean settled, int seconds, Component clan, boolean caldera, boolean watch, long day, Bond bond) {
+        public static final Live NONE = new Live(null, null, null, false, 0, CommonComponents.EMPTY, false, false, 0, Bond.NONE);
     }
 
-    private static final int GOLD = 0xFFFFD23C, GREY = 0xFF62626E, GREEN = 0xFF8FE6A0, CYAN = 0xFF55CCFF, HUNT = 0xFFD98E4A, CARD = 0xFFCC88FF, STEAM = 0xFFC8A070, BOUNTY = 0xFFFF9A5A, HUNTER = 0xFFE8C860, LOST = 0xFF9AD8C0, HEIST = 0xFFB388FF, TOMB = 0xFFE0C48A, CLINIC = 0xFFFF9AA8, RAVEN = 0xFFB79CFF, BLADE = 0xFFC8D4E8, INK = 0xFFB48CFF;
+    private static final int GOLD = 0xFFFFD23C, GREY = 0xFF62626E, GREEN = 0xFF8FE6A0, CYAN = 0xFF55CCFF, HUNT = 0xFFD98E4A, CARD = 0xFFCC88FF, STEAM = 0xFFC8A070, BOUNTY = 0xFFFF9A5A, HUNTER = 0xFFE8C860, LOST = 0xFF9AD8C0, HEIST = 0xFFB388FF, TOMB = 0xFFE0C48A, CLINIC = 0xFFFF9AA8, RAVEN = 0xFFB79CFF, BLADE = 0xFFC8D4E8, INK = 0xFFB48CFF, LOVE = 0xFFE08CFF;
 
     private MissionLog() {}
 
@@ -152,6 +161,7 @@ public final class MissionLog {
         else first(cap, out, past);
         origin(cap, live, out, past);
         meet(cap, over, out);
+        favours(cap, out);
         technique(cap, over, out);
         job(cap, live, out);
         plot(cap, out, past);
@@ -333,6 +343,17 @@ public final class MissionLog {
         }
     }
 
+    /** Lo que lleva de un instructor a otro: a quién, qué es y dónde está. */
+    private static void favours(INenCapability cap, List<Entry> out) {
+        // Primero, los que se pueden llevar ya.
+        for (Affair a : Arrays.stream(Affair.values()).sorted(Comparator.comparing(cap.post()::isWaiting)).toList()) {
+            if (!cap.post().isOpen(a)) continue;
+            Teacher to = a.to(cap.post().step(a));
+            out.add(new Entry(Kind.FAVOUR, null, cap.post().isWaiting(a) ? State.LATER : State.OPEN, Post.goal(cap.post(), a), Post.goalText(cap, a), cap.post().step(a) - 1, Affair.SCENE, 0xFF000000 | to.type().getColor(), false,
+                    () -> new ItemStack(Items.PAPER), to.id));
+        }
+    }
+
     /**
      * La próxima técnica: los usos y el vínculo que le faltan o, si no le queda ninguna, a quién llamar. Con el voto hecho no sale: lo que enseñan los
      * instructores duerme. Mientras aprende el primer Hatsu, ya lo cuentan las primeras misiones.
@@ -455,6 +476,28 @@ public final class MissionLog {
         }
     }
 
+    /** La postura o la técnica de aura que tiene más cerca de subir de grado, y qué es usarla bien. */
+    private static void mastery(INenCapability cap, boolean over, List<Entry> out) {
+        boolean begun = Arrays.stream(Mastery.values()).anyMatch(m -> cap.mastery().uses(m) > 0);
+        if (!over && !begun || Arrays.stream(Mastery.values()).noneMatch(m -> m.skill.isUnlocked(cap))) return;
+        Mastery next = Mastery.next(cap);
+        Supplier<ItemStack> icon = () -> new ItemStack(ModItems.HUNTER_CARD.get());
+        if (next == null) {
+            if (Arrays.stream(Mastery.values()).allMatch(m -> m.grade(cap) == Mastery.DOMINADA)) out.add(line(Kind.MASTERY, tr("mastery"), tr("mastery.done"), 1, 1, CYAN, icon));
+            return;
+        }
+        out.add(line(Kind.MASTERY, tr("mastery"), tr(begun ? "mastery.text" : "mastery.first", next.title(), next.how()), cap.mastery().uses(next), next.needs(next.grade(cap) + 1), CYAN, icon));
+    }
+
+    /** Las Maus que le faltan, y de dónde sale cada una. Con las cuatro ya no hay nada que hacer. */
+    private static void maus(INenCapability cap, boolean over, List<Entry> out) {
+        int mine = MauUnlocks.owned(cap).size(), all = MauRegistry.of(cap.getNenType()).size();
+        if (mine == all || !over && mine < 2) return;
+        List<Component> left = new ArrayList<>();
+        for (MauUnlocks.Source from : MauUnlocks.Source.values()) for (MauTechnique m : MauUnlocks.missing(cap, from)) left.add(tr("maus.from." + from.id, m.title()));
+        out.add(line(Kind.MAUS, tr("maus"), tr(Loadout.mauKey(cap, "maus.text"), ComponentUtils.formatList(left, c -> c)), mine, all, 0xFF000000 | cap.getNenType().getColor(), () -> new ItemStack(ModItems.AURA_CORE.get())));
+    }
+
     /** Las cuatro armas y, cuando ya sabe usar una, los venenos. Dice cuáles faltan. */
     private static void arms(INenCapability cap, boolean over, List<Entry> out) {
         List<Component> left = Arrays.stream(Arm.values()).filter(a -> !a.isUsed(cap)).map(Arm::label).toList();
@@ -475,6 +518,13 @@ public final class MissionLog {
             out.add(line(Kind.PROFESSION, tr("profession.yours", Component.translatable(job.getTranslationKey()), Professions.roman(grade)), Component.translatable(job.getTranslationKey() + ".earns"),
                     have, need, 0xFF000000 | job.getColor(), () -> new ItemStack(ModItems.HUNTER_CARD.get())));
         } else if (over) out.add(line(Kind.PROFESSION, tr("profession"), tr("profession.text"), 0, 1, GOLD, () -> new ItemStack(ModItems.HUNTER_CARD.get())));
+        if (cap.post().mended() < Affair.values().length && !cap.getMentorContacts().isEmpty()) {
+            out.add(line(Kind.AFFAIRS, tr("affairs"), tr("affairs.text"), cap.post().mended(), Affair.values().length, LOVE, () -> new ItemStack(Items.PAPER)));
+        }
+        // Lo que solo tiene su raza, hasta que lo conozca entero.
+        Race race = cap.race().race();
+        int knows = Gifts.have(cap), all = Gifts.need(cap);
+        if (over && knows < all) out.add(line(Kind.GIFT, tr("gift"), tr("gift." + race.id, Math.round(NenConfig.COMMON.racePuddleFar.get())), knows, all, 0xFF000000 | race.color, race::emblem));
         int letters = cap.letters().known();
         if (letters < Glyph.values().length && (over || letters > 0)) {
             out.add(line(Kind.LETTERS, tr("letters"), tr(letters == 0 ? "letters.first" : "letters.text"), letters, Glyph.values().length, INK, () -> new ItemStack(ModItems.NEN_BRUSH.get())));
@@ -511,12 +561,18 @@ public final class MissionLog {
         }
         int species = cap.hunt().species(), prey = PreyBook.all().size();
         if (over || species > 0) out.add(line(Kind.HUNT, tr("hunt"), tr(species < prey ? "hunt.text" : "hunt.done"), species, prey, HUNT, () -> new ItemStack(ModItems.HUNTING_KNIFE.get())));
+        mastery(cap, over, out);
+        maus(cap, over, out);
         arms(cap, over, out);
+        int chased = cap.hunt().driven() + cap.hunt().freed(), goal = NenConfig.COMMON.poachGoal.get();
+        boolean amber = cap.hunt().knowsAmber(), led = !amber && cap.getHunterLevel() >= NenConfig.COMMON.poachBossLevel.get(); // a su nivel ya puede salir la jefa: se le dice
+        if (over || chased > 0) out.add(line(Kind.POACHERS, tr(amber ? "poachers.amber" : "poachers"), tr(chased < goal ? "poachers.text" : led ? "poachers.led" : "poachers.done", cap.hunt().driven(), cap.hunt().freed()), Math.min(chased, goal), goal, HUNT, () -> new ItemStack(Items.IRON_BARS)));
         int floor = cap.getArenaFloor();
         boolean been = cap.coliseum().hasVisited();
         if (over || been) out.add(line(Kind.COLISEUM, floor > 0 ? tr("coliseum.floor", floor) : tr("coliseum"), been ? tr("coliseum.text") : Component.translatable("coliseum.myhunterxh.first_walk"), 0, 1, GOLD, () -> new ItemStack(Items.GOLDEN_SWORD)));
         int cards = (int) cap.getOwnedCards().entrySet().stream().filter(e -> e.getValue() > 0 && Cards.byId(e.getKey()) != null).count();
         if (cards > 0 || Bonds.isIslandOpen(cap)) out.add(line(Kind.CARDS, tr("cards"), tr("cards.text"), cards, Cards.all().size(), CARD, () -> new ItemStack(ModItems.CARD_BOOK.get())));
         if (live.caldera) out.add(line(Kind.CALDERA, Component.translatable("screen.myhunterxh.phone.gps.caldera"), Component.translatable("screen.myhunterxh.phone.gps.caldera.desc"), 0, 1, STEAM, () -> new ItemStack(Items.BLAST_FURNACE)));
+        if (live.watch) out.add(line(Kind.FURNADOOM, tr("furnadoom"), tr("furnadoom.text"), 0, 1, STEAM, () -> new ItemStack(Items.IRON_SHOVEL)));
     }
 }

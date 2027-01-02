@@ -106,6 +106,8 @@ public final class TourneyTests {
         /** Sin saber cuál de los que vuelan es, acierta las veces que tocan, ni una más: si fuera al azar, un día de suerte mediría como si lo supiera. */
         double luck;
         boolean flying, lucky;
+        /** Lo que lanza solo le da a uno: con los que dan a todo lo que hay delante, ni los gemelos ni la nube serían lo que son. */
+        Hand hand;
 
         Fight(GameTestHelper helper, Round round) {
             super(helper, new BlockPos(FAR, 0, FAR + (1 + round.ordinal()) * APART), HUNTER, HunterRole.HUNTER);
@@ -128,6 +130,8 @@ public final class TourneyTests {
             cap().setGyoActiveTicks(0);
             cap().setGyoCooldownTicks(0);
             cap().village().set(Hollow.HUMANA, round.ordinal());
+            if (hand != null) hand.end();
+            hand = Hand.aiming(p);
             stand(0, -4);
             bout = Tourney.start(p, round, Hollow.HUMANA, level, at);
         }
@@ -173,9 +177,7 @@ public final class TourneyTests {
                 cap().setGyoCooldownTicks(360);
             }
             close(bout.field(), foe.position(), 2);
-            if (!ready() || foe.distanceTo(p) > 3) return;
-            swing(foe);
-            swings++;
+            if (hand.play(foe)) swings++;
         }
 
         CastEntity pick(List<CastEntity> up) {
@@ -199,14 +201,14 @@ public final class TourneyTests {
         }
 
         String how() {
-            StringBuilder s = new StringBuilder(swings + " espadazos, " + bout.phase() + String.format(Locale.ROOT, ", a %.1f del centro", p.position().subtract(mid).horizontalDistance()));
+            StringBuilder s = new StringBuilder(swings + " golpes y " + hand.casts + " Hatsus, " + bout.phase() + String.format(Locale.ROOT, ", a %.1f del centro", p.position().subtract(mid).horizontalDistance()));
             for (CastEntity f : bout.foes()) s.append(String.format(Locale.ROOT, ", %s con %.0f de %.0f a %.1f bloques", f.cast(), f.getHealth(), f.getMaxHealth(), f.distanceTo(p)));
             return s.toString();
         }
 
         void over() {
-            MyHunterXH.LOGGER.info(String.format(Locale.ROOT, "TORNEO %s nivel %d %s: %d s contra %d de vida, %d espadazos, le deja sin defensa %d veces, le dan %d y le quitan %.1f vidas", round.id(), HUNTER, knows ? "sabiendo" : "sin saber",
-                    fought / 20, Math.round(life), swings, opens, took, lost / p.getMaxHealth()));
+            MyHunterXH.LOGGER.info(String.format(Locale.ROOT, "TORNEO %s nivel %d %s: %d s contra %d de vida, %d golpes y %d Hatsus, le deja sin defensa %d veces, le dan %d y le quitan %.1f vidas", round.id(), HUNTER, knows ? "sabiendo" : "sin saber",
+                    fought / 20, Math.round(life), swings, hand.casts, opens, took, lost / p.getMaxHealth()));
             check(cap().village().wins(Hollow.HUMANA) == round.ordinal() + 1, round + ": ganar no le deja pasar al siguiente");
             if (!knows) {
                 first = fought;
@@ -216,6 +218,7 @@ public final class TourneyTests {
             }
             check(first / firstLife > fought / life * 1.3, round + ": saber su regla casi no ayuda (" + first / 20 + " s sin saber, contra " + Math.round(firstLife) + " de vida, y " + fought / 20 + " sabiendo, contra " + Math.round(life) + ")");
             check(fought > 15 * 20 && fought < 120 * 20, round + " dura " + fought / 20 + " s");
+            hand.end();
             finish();
         }
     }

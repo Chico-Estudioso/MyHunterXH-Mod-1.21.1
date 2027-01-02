@@ -1,6 +1,7 @@
 package com.myhunterxh.network;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -41,7 +42,7 @@ public record SetLoadoutPacket(List<String> ids) implements CustomPacketPayload 
             if (!cap.isNenUnlocked()) return;
 
             List<String> clean = new ArrayList<>();
-            for (String id : payload.ids) {
+            for (String id : payload.ids.subList(0, Math.min(payload.ids.size(), Loadout.slots(cap)))) {
                 clean.add((id != null && !id.isEmpty() && cap.hasLearnedHatsu(id)) ? id : "");
             }
             cap.setEquippedHatsus(clean);

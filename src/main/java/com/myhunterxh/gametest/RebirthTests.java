@@ -23,6 +23,9 @@ import com.myhunterxh.nen.innate.GearLimit;
 import com.myhunterxh.nen.innate.InnateState;
 import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.nen.innate.Rebirth;
+import com.myhunterxh.nen.mau.MauRegistry;
+import com.myhunterxh.nen.mau.MauTechnique;
+import com.myhunterxh.nen.mau.MauUnlocks;
 import com.myhunterxh.nen.system.HunterAttributes;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.network.PrestigeActionPacket;
@@ -88,6 +91,8 @@ public final class RebirthTests {
         cap.addReputationMafia(40);
         cap.setIslandAnswer("nada");
         cap.setStoryChapter("fin");
+        MauRegistry.of(NenType.EMITTER).forEach(m -> cap.unlockMau(m.id()));
+        MauUnlocks.choose(cap, MauUnlocks.fromTable(NenType.EMITTER));
 
         var registries = helper.getLevel().registryAccess();
         CompoundTag before = cap.serializeNBT(registries);
@@ -101,6 +106,9 @@ public final class RebirthTests {
 
         if (!after.isNenUnlocked() || !after.isCharacterCreated() || after.getNenType() != NenType.EMITTER
                 || after.getHunterClan() != cap.getHunterClan()) helper.fail("Se pierde quién es");
+        if (MauUnlocks.owned(after).size() != 4 || MauUnlocks.chosen(after) != MauUnlocks.fromTable(NenType.EMITTER) || MauUnlocks.quick(after) != MauUnlocks.fromTable(NenType.EMITTER)) {
+            helper.fail("Pierde sus Maus: se queda con " + MauUnlocks.owned(after).stream().map(MauTechnique::id).toList());
+        }
         if (!after.getBestiaryDiscovered().contains("meruem") || !after.getCompletedAchievements().contains("prueba")
                 || after.getOwnedCards().isEmpty()) helper.fail("Se pierde el Bestiario, un logro o una carta");
         if (com.myhunterxh.story.underworld.UnderworldChapter.of(after) != com.myhunterxh.story.underworld.UnderworldChapter.ENCARGO || !after.getIslandAnswer().isEmpty()) {

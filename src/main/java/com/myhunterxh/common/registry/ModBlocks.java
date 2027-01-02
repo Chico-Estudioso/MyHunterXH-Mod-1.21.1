@@ -53,6 +53,12 @@ public final class ModBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.WATER).replaceable().noCollission().noLootTable().strength(100.0F).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)
                     .liquid().sound(SoundType.EMPTY).dynamicShape());
 
+    /** Los de las Maus: la tierra de Tu elemento, el hielo y la luz de Paso elemental, y los Peldaños. */
+    public static final DeferredBlock<com.myhunterxh.block.LentBlock> LENT_STONE = BLOCKS.registerBlock("lent_stone", com.myhunterxh.block.LentBlock::new, lent(MapColor.STONE, 1.5F, SoundType.STONE));
+    public static final DeferredBlock<com.myhunterxh.block.LentSheetBlock> LENT_ICE = BLOCKS.registerBlock("lent_ice", p -> new com.myhunterxh.block.LentSheetBlock(p, 0, 1.5), lent(MapColor.ICE, 0.3F, SoundType.GLASS).friction(0.9F).noOcclusion());
+    public static final DeferredBlock<com.myhunterxh.block.LentSheetBlock> LENT_STEP = BLOCKS.registerBlock("lent_step", p -> new com.myhunterxh.block.LentSheetBlock(p, 11, 16), lent(MapColor.METAL, 1.0F, SoundType.METAL).noOcclusion());
+    public static final DeferredBlock<com.myhunterxh.block.LentLightBlock> LENT_LIGHT = BLOCKS.registerBlock("lent_light", com.myhunterxh.block.LentLightBlock::new, lent(MapColor.NONE, 0.0F, SoundType.EMPTY).noCollission().noOcclusion().replaceable().lightLevel(s -> 13));
+
     private static BlockBehaviour.Properties lent(MapColor color, float strength, SoundType sound) {
         return BlockBehaviour.Properties.of().mapColor(color).strength(strength).sound(sound).noLootTable().isValidSpawn((s, l, p, t) -> false).pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK);
     }

@@ -1,4 +1,8 @@
-# MyHunterXH — Mod de Hunter × Hunter para Minecraft (NeoForge 1.21.1)
+# Hunter x Hunter – Nen Reborn
+
+<img src="src/main/resources/pack.png" alt="Logotipo de Nen Reborn" width="128" height="128">
+
+*El mundo te olvida, pero tú no.*
 
 Un mod de Minecraft (**NeoForge 1.21.1**) que recrea el sistema de **Nen** de *Hunter × Hunter*:
 conviértete en Cazador, despierta tu aura, sube de rango y domina técnicas propias. El mod apuesta por
@@ -17,7 +21,7 @@ mantener la esencia **vanilla** de Minecraft y añadir sistemas encima (efectos 
   contrapartes/juramentos, con **balance por puntos**, vista previa 3D y export/import compartible.
 - **Shu (周)** — recubre tus ítems de aura: aplicaciones por categoría (espada, hacha, pala, azada, arco,
   tridente, maza, pesca…), maestría, emblemas y sellos permanentes.
-- **Mau (触)** — técnica de firma por tipo de Nen (Shift + clic derecho), con selección y desbloqueo.
+- **Mau (触)** — cuatro técnicas cortas por tipo de Nen, que se eligen con la rueda y se lanzan con la 9.
 - **Examen de Cazador**, **mentores** (21) que enseñan Hatsus, **jefes**, **Coliseo del Cielo**, **misiones**,
   **teléfono de Cazador** (GPS, bestiario, contactos, duelos), **cartas de Greed Island**, banco de Jenny.
 - **Mundo** — estructuras propias (sede de la Asociación, guaridas mafiosas, puestos, campos de entrenamiento,
@@ -62,6 +66,10 @@ El mod está en desarrollo activo. El **mapa completo y el estado al día** de t
 - **NeoForge** 21.1.x (Minecraft 1.21.1).
 - **GeckoLib** 4.8.x (modelos/animaciones — obligatoria).
 - **JEI** (opcional, visor de recetas).
+
+## Licencia
+
+Todos los derechos reservados. **Se puede meter en paquetes de mods** sin preguntar, sin modificarlo, citando el mod con un enlace y sin cobrar por él. Lo que se puede y lo que no, en [`LICENSE`](LICENSE).
 
 ## Atribuciones
 

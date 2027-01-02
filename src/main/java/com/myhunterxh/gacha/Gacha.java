@@ -1,19 +1,19 @@
 package com.myhunterxh.gacha;
 
 import com.myhunterxh.common.registry.ModItems;
-import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
-import com.myhunterxh.nen.mau.MauRegistry;
+import com.myhunterxh.nen.mau.MauTechnique;
+import com.myhunterxh.nen.mau.MauUnlocks;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * Gacha de Nen: gastas <b>Fichas de Gacha</b> ({@link ModItems#GACHA_TOKEN}) para tirar y desbloquear
- * un <b>Mau extra de tu tipo</b> (ponderado por rareza). Fuente de los Maus extra de la 1ª tanda.
+ * Gacha de Nen: gastas <b>Fichas de Gacha</b> ({@link ModItems#GACHA_TOKEN}) para tirar. Además de premios sueltos, de aquí salen las dos
+ * Maus de tu tipo que no vienen de la Copa ni de la Mesa de Alquimia ({@link MauUnlocks}).
  * Toda la lógica es de servidor (esta clase solo son utilidades puras + lectura de inventario).
  */
 public final class Gacha {
@@ -47,27 +47,9 @@ public final class Gacha {
         return true;
     }
 
-    /**
-     * Elige un Mau <b>extra</b> (ni base ni Quimera) <b>de tu tipo</b> aún no desbloqueado, ponderado
-     * por rareza (común más probable). Devuelve su id, o {@code null} si ya los tienes todos.
-     */
-    public static String roll(INenCapability cap) {
-        NenType type = cap.getNenType();
-        String defaultId = type.getSerialName();
-        String quimeraId = defaultId + "_quimera";
-        List<String> pool = new ArrayList<>();
-        for (String id : MauRegistry.allIds()) {
-            if (MauRegistry.requiredType(id) != type) continue;
-            if (id.equals(defaultId) || id.equals(quimeraId)) continue; // solo los extra
-            if (cap.getUnlockedMaus().contains(id)) continue;           // no repetir
-            int weight = switch (MauRegistry.rarityOf(id)) {
-                case COMUN -> 6;
-                case RARA -> 3;
-                case EPICA -> 1;
-            };
-            for (int i = 0; i < weight; i++) pool.add(id);
-        }
-        if (pool.isEmpty()) return null;
-        return pool.get(ThreadLocalRandom.current().nextInt(pool.size()));
+    /** Una de las Maus de tu tipo que salen de aquí y que aún no tienes, o null si ya las tienes todas. */
+    public static @Nullable MauTechnique roll(INenCapability cap) {
+        List<MauTechnique> left = MauUnlocks.missing(cap, MauUnlocks.Source.GACHA);
+        return left.isEmpty() ? null : left.get(ThreadLocalRandom.current().nextInt(left.size()));
     }
 }

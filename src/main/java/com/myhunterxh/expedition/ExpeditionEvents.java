@@ -52,7 +52,10 @@ public final class ExpeditionEvents {
         }
         WallCall.tick(event.getServer());
         if (now % Expedition.STEP != 0) return;
-        if (island != null) for (ServerPlayer p : List.copyOf(island.players())) Expedition.tick(p);
+        if (island != null) {
+            for (ServerPlayer p : List.copyOf(island.players())) Expedition.tick(p);
+            Sleepers.tick(island);
+        }
         for (ServerPlayer p : event.getServer().getPlayerList().getPlayers()) {
             if (NenCapabilityProvider.get(p).expedition().takeDirty()) ExpeditionSyncPacket.send(p);
         }
@@ -96,7 +99,7 @@ public final class ExpeditionEvents {
         if (event.getLevel().dimension() != Porpora.DIM) return;
         BlockPos pos = event.getPos();
         BlockState state = event.getLevel().getBlockState(pos);
-        boolean altar = state.is(ContinentBlocks.CALAMITY_ALTAR.get()), beacon = state.is(ContinentBlocks.EXPEDITION_BEACON.get());
+        boolean altar = state.is(ContinentBlocks.CALAMITY_ALTAR.get()) || Sleepers.isBed(event.getEntity(), pos), beacon = state.is(ContinentBlocks.EXPEDITION_BEACON.get());
         boolean memory = state.is(ContinentBlocks.MEMORY_PLATE.get()), door = isDoor(state);
         if (!altar && !beacon && !memory && !door && !state.is(Blocks.LECTERN)) return;
         ContinentSite site = ContinentSite.near(pos.getX(), pos.getZ(), 0);

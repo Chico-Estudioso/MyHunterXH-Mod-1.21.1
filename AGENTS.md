@@ -1,4 +1,4 @@
-# AGENTS.md — MyHunterXH
+# AGENTS.md — Hunter x Hunter – Nen Reborn
 
 Guía mínima para que cualquier agente entienda el proyecto al instante.
 
@@ -27,15 +27,17 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
    dedicado aunque en un jugador vaya bien. Desde un objeto o paquete se llama a un método de `client/`.
 10. **Icono por técnica**: cada `HatsuTechnique` nueva necesita `textures/gui/hatsu/<id>.png` o la CI falla.
 11. **Atributos del Cazador**: todas sus reglas viven en `nen/system/HunterAttributes`. Los rivales no tienen números a
-    mano: su hexágono sale de `RivalSheets`. Un enemigo nuevo se añade a `phone/Bestiary` para poder compararse con él.
+    mano: su hexágono sale de `RivalSheets`. Un enemigo nuevo se añade a `phone/Bestiary` para poder compararse con él, y su ficha va en
+    `bestiary.myhunterxh.<id>`, en los dos idiomas. Su nombre es el de su criatura.
 12. **Historia**: un combate de capítulo hereda de `story/StoryEncounter`, que crea, vigila y recoge a sus enemigos. Lo que
     se gana se guarda **antes** de hablar. Para probar un capítulo: `/hxh capitulo <n>`.
 
 13. **Isla de Pórpora**: su forma y sus planos viven en `dimension/island/`, sin clases de Minecraft. Se cambian ahí, no en el
     generador. Los habitantes de una estructura se colocan con `worldgen/StructureNpcs`, nunca con `addFreshEntity` directo.
+    Los seis Guardianes se miden en su isla, con `IslandCheck`: mirar sus líneas `ENEMIGO`.
 
 14. **Posturas de aura**: se entra y se sale solo por `nen/technique/Stances`. No llamar a `setActiveTechnique` desde otro sitio:
-    deja el Ren contando o la velocidad del Zetsu puesta.
+    deja el Ren contando o la velocidad del Zetsu puesta. **De quién esconde el Zetsu** lo dice solo `nen/technique/Hiding`: mirar sus líneas `ZETSU`.
 15. **La ficha de cada Hatsu** (`hatsu/HatsuSheets`): una línea por técnica con quién la enseña, su gesto, su elemento, la herida que deja, con qué choca, si solo te toca a ti y si ya tiene dibujo. Las listas de `CastFocus`, `Elements`, `Wounds`, `Clashing`, `InHandler`,
     `HatsuLook` y `HatsuUmbrellas` salen de ahí: **no se apunta nada en ellas**. Sin ficha, la CI falla.
 16. **Pantallas**: `renderBackground` al principio, `super.render` al final, y todo dentro de 480×270. Una pantalla nueva se añade
@@ -107,7 +109,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     golpes más fuertes.** Lo que venda un mercader tiene que servir para algo y decirlo en su descripción (`ShopScreen.unexplained` lo mira en la CI). Las descripciones
     largas se añaden con `items/Lore.add`, que las parte en líneas.
 
-36. **Túnica** (`robe/`): una pegatina nueva es una línea **al final** de `Sticker`, doce píxeles más en `textures/gui/robe_stickers.png` y sus textos; un motivo, una entrada en
+36. **Túnica** (`robe/`): una pegatina nueva es una línea **al final** de `Sticker`, su dibujo en `art_templates/robe_stickers/generar.py`, que rehace `textures/gui/robe_stickers.png`, y sus textos; un motivo, una entrada en
     `RobeMotif`. Lo que se pinta llega siempre por `RobeDesign.load` y `RobeState.setDraft`, que quitan lo que no vale. **Mientras se pinta es un borrador: ni se gasta la tela ni se lleva puesta hasta `RobeState.seal`**, y después solo cambian las pegatinas (`restick`). La falda y
     el cuello son tela, no cajas: su forma sale de `RobeCloth`, sin clases de Minecraft, y `RobeTests.clothCoversTheBody` falla si el cuerpo la atraviesa. **No da estadísticas.** Algo nuevo que se vea puesto en el
     jugador se añade a `RobeExtra`, para poder esconderlo. A la gente del clan se la pone `UniformLayer`. Si se toca el dibujo del jugador o el de la gente del clan, mirar las fotos `tunica-*` y `clan-tunica` de la CI. Para probar: `/hxh tunica`.
@@ -152,11 +154,12 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     `BlockKeeper.fade`. **Ignorarlo no cuesta nada.** Lo que se dice de alguien, `Happenings.say`; lo que cuesta algo en una tienda, solo `ShopCatalog.price`: comprar para vender no puede dar dinero (`HappeningTests` lo mira). Quien no pelea es `WorldNpcEntity.isCivilian`. Mirar las líneas `SUCESO`. Para probar: `/hxh suceso <cuál>` y `/hxh rumor bien|mal|nada`.
 50. **Alguien de tu clan va contigo** (`company/Escort`, `docs/archivados/DISENO-ACOMPANANTE.md`): lo que hace en el mundo está ahí y solo ahí; quién es, en `Member`, con `away == Member.ESCORT`. **No remata, no pega más del 25 % y no muere.** Donde pelear sea cosa de quien juega,
     se aparta: un sitio nuevo así se añade a `stepsAside`. La mochila es de quien fundó el clan (`Clans.pack`). Mirar las líneas `ESCOLTA`. Para probar: `/hxh clan contigo <tipo>`.
-51. **Gestos rápidos, corazones y estandarte** (`docs/archivados/DISENO-AJUSTES.md`): algo que salte agachado y con clic derecho se pregunta antes a `nen/QuickUse`, que es donde se apaga, y no se come el clic si no hace nada. Una Mau nueva se apunta en
-    `CastFocus.BY_MAU`; un gesto nuevo, en `CastFocus`, en `art_templates/player_animations/generar.py` y en la foto `quick` de `ClientCheck`. Un gesto nunca frena un golpe. Cómo se pinta la vida lo dice solo `HeartRow`. El estandarte del clan es
+51. **Gestos rápidos, corazones y estandarte** (`docs/archivados/DISENO-AJUSTES.md`): algo que salte agachado y con clic derecho se pregunta antes a `nen/QuickUse`, que es donde se apaga, y no se come el clic si no hace nada. El gesto de una Mau va en
+    su línea de `MauRegistry`; uno nuevo, en `CastFocus`, en `art_templates/player_animations/generar.py` y en la foto `quick` de `ClientCheck`. Un gesto nunca frena un golpe. Cómo se pinta la vida lo dice solo `HeartRow`. El estandarte del clan es
     `company/Flag` y lo cuelga `Works.hang`: un edificio nuevo dice en su plano de dónde, con `flag(x, y, z, cara)`, o `AdjustTests` falla.
 52. **Quién habla y cómo** (`docs/archivados/DISENO-LLAMADAS.md`): una frase de la historia se dice con `story/Speech.tell` o, si son varias, con `StoryDialogue.play`; nunca con `sendSystemMessage`. La línea empieza por su nombre, `§6[Netero] §f…`, y quien no
     esté en `story/Speaker` hace fallar a `SpeechTests`. Sin nombre es una acotación. Si después de hablar se abre una pantalla, va en el `after` de `play`: con una abierta, lo dicho espera. Los gritos de un jefe en combate siguen en el chat.
+    **Lo que se pinte en medio de la pantalla** pregunta a `client/speech/SpeechOverlay` (`left`, `center`) dónde cabe mientras alguien habla.
 53. **Edificios del mundo** (`docs/archivados/DISENO-ESTRUCTURAS.md`): uno nuevo es una línea en `worldgen/site/Site`, su plano en `*Plans` (la puerta hacia −z, el suelo en `y = 0` y con `Kit` para lo que se repite) y su JSON con `"type": "myhunterxh:site"`. `SiteTests` recorre el plano a pie y
     falla si alguien no cabe o no se llega. Donde pase un capítulo, la sala se apunta en `hall`: de ahí la saca `StoryPlaces`. Lo que se gira, siempre con `SitePiece.at`. Mirar las fotos `edificio-*` de la CI. Las texturas de los bloques salen de `art_templates/world_blocks/generar.py`.
 54. **Campamentos** (`squad/`, `docs/archivados/DISENO-ESCUADRONES.md`): un tamaño es una entrada en `SquadKind` y su plano en `CampPlans`, donde cada cosa va suelta: antes de dibujarla se dice con `Ground` en qué suelo se apoya. Quién pega y quién espera lo dice solo `Band.waits`. **A más gente,
@@ -166,6 +169,9 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     Mirar las líneas `LUGAR` de la CI.
 56. **Razas** (`race/`, `docs/DISENO-RAZAS.md`): lo que hace cada una lo dice solo `Races`; quien lo aplica pregunta ahí. Una ventaja o una pega nueva es una entrada en `Trait` con sus dos textos (`race.myhunterxh.trait.<nombre>` y `.desc`). **Ninguna raza pega más
     fuerte** (`RaceTests.noRaceHitsHarder`) ni puede quedarse sin comer o sin curarse. Una criatura nueva de la que un caníbal saque carne se apunta en `Flesh`; nadie de la historia. El aspecto sale de `art_templates/races/generar.py`, y mirar las fotos `raza-*` y `carnet-*`. Para probar: `/hxh raza <cuál>`.
+    **Su ventaja propia** va en `race/gift/`, una clase por raza, con lo que recuerda en `RaceState` (solo se le manda a su dueño y se borra al cambiar de raza) y cuánto falta por conocerla en `Gifts`, que es su misión. Los atributos que se le dan mejor y peor están en `Race`: **quien
+    calcule un daño pregunta por `HunterAttributes.blow` o `blowAura`, nunca por `value`**, o la raza pegaría más fuerte. Un premio de atributo que dé más golpe o más Hatsus se apunta en `isEarned`: la raza no lo adelanta. Cuántos Hatsus caben en la barra lo dice solo `hatsu/Loadout.slots`
+    (ocho; un autómata, nueve, y su Mau sale solo con el gesto): **nadie cuenta ocho ni da por hecho que la 9 es la Mau**, y un texto que hable de la 9 lleva su pareja `.hand` (`Loadout.mauKey`). Qué cambia en una pelea larga: `curva.py ranuras`. Lo que presta una carne es una entrada en `Taste`, con su icono. Lo juega `GiftTests`: mirar las líneas `RAZA`. Para probar: `/hxh raza ventaja`.
 57. **Piezas del cuerpo** (`race/piece/`, `docs/DISENO-RAZAS.md`): una pieza es una línea en `Piece` con lo bueno, su pega y de qué se hace (`Need`), su dibujo en `art_templates/race_pieces/generar.py` y sus textos. Lo que cambia es un `Change`: un solo número, que va de lo
     que vale con una D a lo que vale con una SS. Si toca el cuerpo, va en `Pieces.BODY`; si toca algo que pasa, en `PieceEvents`, y siempre se pregunta con `RaceState.worth`. **Ninguna pega más fuerte** (`PieceTests.noPieceHitsHarder`) y ninguna pega deja sin jugar. La nota la da lo que se
     usa: carne y sangre, `Blood.gradeOf`; agua, `Water.grade`. Los modelos de las mesas salen de `art_templates/race_tables/generar.py`. Mirar las fotos `piezas-*` y `raza-*-piezas-*`. Para probar: `/hxh raza piezas <nota>`.
@@ -177,6 +183,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     `Press`; lo gastado hoy, `PressLog`. **Prensar para vender no puede compensar** (`CalderaTests.nobodyLivesOffThePress`). El terreno ya explorado no tiene Caldera: quien la busque lo pregunta a `Calderas.standing`. Lo que ha pasado en cada una se guarda con el
     mundo en `Fates`, y arreglarla es cambiar lo que no es como en la encendida (`Repair`): **lo que se añada al plano de una se añade al de las tres**. Quien ocupa la tomada es `squad/Occupation`; encender la apagada, `Relight`. `TownTests` las juega enteras. Para probar: `/hxh caldera [prensa]` y
     `/hxh caldera tomada|apagada [nueva|arreglada]`. Mirar las líneas `CALDERA` y las fotos `edificio-caldera*` y `prensa*` de la CI.
+    **Furnadoom**, la máquina de la apagada, es siempre la misma `FurnadoomEntity`, dormida, peleando y de aliada: la pone `Town` en `CalderaPlans.WATCH`, su combate es `FurnadoomFight` y que ya le han ganado lo guarda `Fates`. **No muere nunca**, y lo que dice no cuenta nada de la fábrica. Un golpe suyo es un gesto de
+    `FurnadoomEntity.Act`, con los tiempos de su animación. `FurnadoomTests` la juega tres veces: mirar sus líneas `FURNADOOM` antes de tocar un número, y las fotos `furnadoom-*`. Para probar: `/hxh caldera vigia [aliada]`.
 60. **El aura** (`client/aura/`, `docs/archivados/DISENO-AURA.md`): el dibujo es solo de `AuraPainter`, sin clases de Minecraft y sin azar fuera de su semilla: se mira fuera del juego con `art_templates/aura/probar.py` y se enseña antes de cambiarlo. Una técnica nueva es una `Shape` y su rama
     en `AuraBody`. **Nunca se pinta en el hilo que dibuja el juego** (`AuraSheet`) ni se ve a través de una pared. Lo que se sepa de otro llega por `nen/system/AuraLook`, que vale para jugadores y enemigos: lo que tenga que estar escondido no se manda (el tipo de un enemigo, que es su color,
     solo va a quien lo ha mirado con Gyo: `AuraLook.knows`). Mirar las líneas `AURA` y las fotos `aura-*` de la CI.
@@ -197,12 +205,14 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 66. **Antes de programar algo, mirar si ya está modelado; antes de modelarlo, si ya está programado** (`docs/blockbench/LO-QUE-YA-HAY.md`): los ataques salen de las animaciones que haya, y las animaciones, de los ataques que haya, con sus tiempos. Mirar también las ramas `claude/blockbench-…` sin juntar. **Qué está modelado y nadie usa lo dice
     `python3 art_templates/modelos/sin_enganchar.py ramas`**, también de lo que traen los PR abiertos de Blockbench: la sesión del código lo pasa al empezar cada bloque y cuando entra uno. Un modelo nuevo se engancha o se apunta en `esperan.json`, o la CI falla. Un personaje con cuerpo propio es una línea en `entity/NpcBody` (`docs/blockbench/GENTE.md`): mirar las fotos `serie-*` de la CI.
 67. **Profesiones** (`profession/`, `docs/archivados/DISENO-PROFESIONES.md`): con qué sube cada una y lo que da cada grado lo dice solo `Professions`; quien lo aplica pregunta ahí, y quien da puntos llama a `earn`. **Ninguna pega más fuerte** (`ProfessionTests.noneHitsHarder`). Las tramas esperan al autor (OF6).
-68. **Carteles de «Se busca»** (`bounty/`): todo lo de un cartel sale de su semilla (`Poster`), sin azar fuera de ella. Una ropa nueva es una entrada en `Look.Outfit` y sus skins, de `art_templates/bounty/generar.py`; un apodo, un delito o una excusa, sus textos y su número en `Poster`. **Con las tres pistas tiene que quedar
-    una sola persona** (`BountyTests.threeCluesAreEnough`), y su aura no se manda a la pantalla. Lo que hay en el mundo lo pone y lo recoge `Pursuit`. Mirar las líneas `BUSCADO` y las fotos `cartel*` de la CI. Para probar: `/hxh buscado [peligro]`.
+68. **Carteles de «Se busca»** (`bounty/`): todo lo de un cartel sale de su semilla (`Poster`), sin azar fuera de ella. Una ropa nueva es una entrada en `Look.Outfit` y sus skins, de `art_templates/bounty/generar.py`; el papel, los retratos y los cuadros, de `carteles.py`; un apodo, un delito o una excusa, sus textos y su número en `Poster`. **Con las tres pistas tiene que quedar
+    una sola persona** (`BountyTests.threeCluesAreEnough`), y su aura no se manda a la pantalla. Lo que hay en el mundo lo pone y lo recoge `Pursuit`. Mirar las líneas `BUSCADO` y las fotos `cartel*` de la CI. Las cuatro personas del fuego llevan **la cara del cartel, cada una de otro color, y el color nunca es una pista**:
+    el retrato va en sepia. La cifra la escribe `client/ui/WantedSheet`, y es la que se cobra. Un cuadro en un edificio se pone en su plano, con `painting(…)`. Para probar: `/hxh buscado [peligro]`.
 69. **Enemigos enormes** (`giant/`, `docs/DISENO-GIGANTES.md`): uno nuevo es una entrada en `GiantKind` con los tiempos de su animación, su clase que hereda de `GiantFight` y sus textos. **Cada golpe es un gesto que su modelo ya tiene** y cae cuando él lo da (`GiantTests.gesturesMatchTheModel`). Qué es un jefe se
     pregunta con `entity/Boss.is`, nunca con `NenMentor`. Los avisos del suelo son de `CueField`. Mirar las líneas `GIGANTE` y las fotos `gigante-*` de la CI. En la historia salen dormidos (`GiantEntity.asleep`), delante del trono: ver el punto 76. Para probar: `/hxh gigante <cuál>`.
 70. **Tramas de las profesiones** (`plot/`, `docs/PROPUESTA-TRAMAS.md`): cuándo llama alguien y dónde pasa cada parte lo dice solo `Plots`; qué pasa, el `Script` de cada una, y lo que hay en el mundo, sus `Scene`. Una parte nueva es un nombre en `beats()` con sus dos textos (`goal.` y `next.`); un personaje, una
     entrada en `Cast`, su cara de `art_templates/plots/generar.py` y su línea en `Speaker`. **Nunca puede quedarse parada** ni matar a nadie de ella, y su premio no pega más fuerte. El guion se escribe antes, y si una frase cambia en el juego, cambia en el guion. Mirar las líneas `TRAMA` y las fotos `trama-*` de la CI. En las pruebas, quien la juega hereda de `PlotTale`. Para probar: `/hxh trama <capítulo> [cartel|fase]`.
+    **La de un linaje la puede jugar quien no es de él** (orden del autor): con otra versión de cada frase que lo dé por hecho, y más difícil, porque llega con más nivel ([la regla](docs/DISENO-BLOQUE-GRANDE.md#si-la-trama-no-es-de-tu-linaje)).
 71. **Ampliar el mod** (`docs/AMPLIAR-EL-MOD.md`): para añadir un Hatsu, un uso de Shu, un gesto, una carta o un sonido se empieza por ahí: qué archivos, en qué orden y qué copiar de `art_templates/plantillas/`. Antes de darlo por
     acabado, `python3 art_templates/plantillas/que-falta.py hatsu <id>` (o `shu`, `gesto`, `carta`, `sonido`). **Hay olvidos que no caza ninguna prueba:** el elemento, la herida, quién lo enseña y los textos. Si una de esas listas cambia de sitio, se cambia también en el script.
 
@@ -252,6 +262,9 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 86. **Conocer a un instructor** (`mentor/meet/`, [`docs/GUION-INSTRUCTORES.md`](docs/GUION-INSTRUCTORES.md)): alguien te habla de él (`Tells`), la brújula te lleva a su sitio (`Places`), te pide algo y te enseña. **Lo que pide cada uno es una clase que hereda de `Errand`**, su línea en `Meetings.MAKERS` y `Trial.ERRAND` en `Teacher`;
     cómo se hace, en [`AMPLIAR-EL-MOD.md`](docs/AMPLIAR-EL-MOD.md#7-el-encargo-de-un-instructor). **Salir mal no cuesta nada y nunca se queda parado**: lo que haya que recordar va en `MeetState`, que sobrevive a salir y a morir. Nadie le da su número a nadie sin conocerse: para que alguien hable de otra persona, `Meetings.hear`, no `Bonds.meet`.
     El primero es siempre de tu tipo y está cerca. Quien tiene casa hace su encargo dentro (`Places.house`): `HomeErrandTests` la levanta y lo juega. Mirar las líneas `ENCARGO` y las fotos `encargo-*` y `gui-encargo-*` de la CI. Para probar: `/hxh instructor <quién>` y `/hxh instructor deuda`.
+    El que pasa en un sitio que existe o no según el mundo (una casa, una aldea, una Caldera) hereda de `HomeErrand` o `TownErrand`, y si no lo hay, espera en otro lado y pide algo parecido.
+    **Después de conocerse** (`mentor/post/`): un mensaje al día como mucho (`Post`), y los asuntos entre dos instructores, en `Affair`, con sus textos `affair.myhunterxh.<id>.*`, su escena (`meet/Reunion`) y su pegatina. Se apunta antes de decirlo y no se queda parado nunca: lo mira `PostTests`.
+    Mirar las líneas `ASUNTO` y las fotos `asunto-*` y `agenda-*`. Para probar: `/hxh instructor mensaje` y `/hxh instructor asunto <cuál>`.
 87. **Clones** (`hatsu/trick/Clones`, [`docs/DISENO-BLOQUE-GRANDE.md`](docs/DISENO-BLOQUE-GRANDE.md#4--los-clones)): no tienen dibujo propio; `client/render/hatsu/Lookalikes` dibuja otra vez a su dueño. Algo nuevo que se pinte alrededor de un jugador se repite en `Lookalikes.of(p)`, o se sabrá cuál es. Un Hatsu que puedan lanzar todos lleva
     `.shared()` en su ficha: se carga y sale de quien lo lanza hacia donde mira. **Entre todos no pegan por cuatro** (`trickClonePower`). Lo que salga de un clon lleva su número en `HatsuLook.from`. Mirar las líneas `CLONES` y las fotos `clones-*` y `red-clones*` de la CI.
 88. **Armas y venenos** (`weapon/`, [`docs/DISENO-BLOQUE-GRANDE.md`](docs/DISENO-BLOQUE-GRANDE.md#cómo-han-quedado-las-armas-y-los-venenos)): un arma es una línea en `Arm` y su clase con lo que hace; un veneno, una línea en `Venom` ([cómo](docs/AMPLIAR-EL-MOD.md#8-un-arma-o-un-veneno)). Lo suyo lo hacen solo con el Shu puesto: se pregunta con `Arm.awake`.
@@ -261,6 +274,21 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     `.unwritten()` en su ficha. Mirar las líneas `LETRA` y `PERGAMINO` y las fotos `gui-letras*` y `letras-*` de la CI. Para probar: `/hxh letra [todas|trampa|escondida|olvidar]`.
 90. **Golpes letales** (`boss/fight/Doom`, [`docs/DISENO-GOLPES-LETALES.md`](docs/DISENO-GOLPES-LETALES.md)): tumban aunque se tenga toda la vida. Solo los llevan los jefes finales, y los siete de las cartas, en su versión fuerte. Uno nuevo avisa con `Doom.announce` o `.doom(ticks)`, **siempre más de dos segundos y medio** (el segundo de una tanda, más de dos), deja siempre un sitio
     donde no cae y lleva sus dos textos (`doom.myhunterxh.<id>` y `.how`, que dice cómo librarse en 36 letras). El color negro es solo suyo. Mientras viene uno en una guarida no cae nada más. Mirar las líneas `golpes letales` y las fotos `*-letal*` de la CI.
+91. **Cazadores furtivos** (`squad/Poachers`, [`docs/DISENO-FURTIVOS.md`](docs/DISENO-FURTIVOS.md)): **un tipo de enemigo por papel, no uno por cara**. Una cara es una palabra en la lista de `Poachers` y su `cartel_<nombre>.png`; un papel, su línea en `ModWorldNpcs` y su clase, que hereda de `foe/Poacher` y se apunta en `Knack.of`.
+    **Hace una sola cosa, avisa y se puede evitar**: `PoacherTests` la juega con alguien que reacciona a tiempo. **Ninguno pega más que el de siempre de su nivel**, y al vencer a la jefa se descubre que son el Cártel Ámbar (`Poachers.unmask`); ni ella ni los suyos llevan nombre propio hasta que lo diga el autor. En las pruebas y las fotos, `id#n` pone la cara. Mirar las líneas `FURTIVO` y `ESCUADRON … de furtivos` y las fotos
+    `gente-furtivos*`, `campamento-furtivos-*` y `furtivo-*` de la CI. Para probar: `/hxh furtivos <destacamento|escuadron|compania|jefa>`.
+92. **Lo que pesa cada cosa en una pelea** (`nen/system/Weight`, [`BALANCE.md`](BALANCE.md) §46): orden del autor (2027-01-01) y **regla fija: primero los Hatsus, después los puños con una postura y lo último las armas.** Contra quien domina el Nen, un arma apenas hace nada y de una vez nunca más que un puñetazo; cada golpe que llega devuelve aura.
+    Contra quien no lo usa, y contra los de la calle (`FoeGrowth.isStreet`), un arma hace lo de siempre. **Las de caza entran enteras contra lo que se caza** (`Weight.isHunting`), no contra personas ni jefes. Algo que haga golpear más rápido, a puño es más aura por golpe (`Weight.pace`). Solo cuenta para lo que pega quien juega. Lo que pegue un arma sin ser un golpe de cerca (un corte que vuela, una flecha que salta) va dentro de `Weight.with(arma, …)`; lo que sea un puñetazo dado con otra forma, en `Weight.bare(…)`; lo demás cuenta como Hatsu.
+    **Los números se tocan en la sección `weight`, no en el daño de un Hatsu.** Quien pelee por una persona en una prueba lo hace con `gametest/Hand`, que lanza lo que esa persona podría tener y pega entre medias, y se cierra con `end()`: `fighting`, `aiming` si el rival tiene una regla que descubrir, `measuring` para medir. Las líneas
+    `ENEMIGO`, `ALFA` y `EQUIPO` cuentan espadazos enteros: son vida, no tiempo. Mirar las líneas `PESO` de la CI.
+93. **Caras y skins** (`entity/Citizen`, [`docs/blockbench/SKINS.md`](docs/blockbench/SKINS.md#cómo-se-ponen)): las skins del autor se guardan y se ponen con `art_templates/personajes/poner.py`, nunca a mano. Un vecino es una línea en `Citizen` y su texto; en el juego solo es una cara, y **una cara no cambia cómo pelea nadie**. Quien tenga
+    nombre lleva la suya: si dos personas acaban con el mismo dibujo, `SkinTests` falla. En las pruebas y las fotos, `id#nombre` pone la cara. Mirar las fotos `gente-ciudadanos-*`, `gente-coliseo-*` y `caldera-gente` de la CI.
+94. **Abrir y parar guardias, y cómo pelean los instructores y el Coliseo** (`nen/guard/Guard`, `nen/technique/Mastery`, `foe/Schools`, [`docs/DISENO-MAESTRIA.md`](docs/DISENO-MAESTRIA.md)): contra quién vale parar y abrir lo dice solo `Guard.between`: entre personas y contra quien va en serio, todo; contra un enemigo corriente, solo parar; **contra
+    jefes, el Examen, los capítulos y los expedientes, nada**. Quien vea a alguien usar bien una técnica llama a `Mastery.X.well(p, rival)`, y lo que da cada grado se pregunta ahí. **La maestría no pega más fuerte** y se pierde al renacer. Un instructor o un rival nuevo es una línea en `Schools` y otra en `Habits`: solo cuenta cuando va en serio, **avisa siempre**
+    y de un golpe no quita más del 20 % (`rivals.most`). Su historia, sus encargos y sus lecciones van aparte. Antes de tocar un número, `maestria.py` ([cómo](docs/AMPLIAR-EL-MOD.md#6-la-dificultad-de-los-enemigos)). En las pruebas, quien mira es `gametest/Eyes`. Mirar las líneas `MAESTRIA` y `COLISEO` y las fotos `guardia-*` y `gui-tarjeta-maestria` de la CI. Para probar: `/hxh maestria [técnica] [grado]`.
+95. **Maus** (`nen/mau/`, [`docs/DISENO-MAU.md`](docs/DISENO-MAU.md)): son las veinticuatro que decidió el autor. Una es una línea en `MauRegistry`, su método en el `kit/` de su tipo, sus números en la sección `mau`, sus textos y su icono ([cómo](docs/AMPLIAR-EL-MOD.md#11-una-mau)). **Nunca sustituye a un Hatsu**: `MauTests.noneReplacesAHatsu` falla si pega
+    como el de Principiante más flojo. A quién le da y qué le hace, solo con `MauHits`; lo que dura, con `MauEffects.add`, y su `close()` recoge lo que haya puesto; lo que cambia un golpe, una marca en `MauMarks` y su rama en `MauEvents`. Quien la lanza es `ActivateMauPacket.fire`: **si devuelve `NO`, ni gasta ni deja recarga.** Cuáles tiene alguien y de
+    dónde sale la que le falta se pregunta a `MauUnlocks`, que también pasa las de las partidas de antes: un nombre publicado no se cambia. Su dibujo lo hace Blockbench; mientras, `MauSparks`. Mirar las líneas `MAU` y las fotos `mau-*` de la CI. Para probar: `/hxh mau [tipo o elemento]`.
 
 ## Estado del proyecto (traspaso de sesión)
 
@@ -562,7 +590,7 @@ mergear, y el seguimiento al día (ver «Cómo se trabaja aquí», arriba).
 
 ## Identidad
 
-- **Mod**: MyHunterXH — mod de Hunter x Hunter (sistema de Nen completo).
+- **Mod**: Hunter x Hunter – Nen Reborn. En los menús se abrevia a Nen Reborn. El identificador técnico sigue siendo `myhunterxh`.
 - **Mod ID**: `myhunterxh` · **Paquete raíz**: `com.myhunterxh`
 - **Plataforma**: NeoForge 1.21.1 · **Java**: 21 · **Build**: Gradle (ModDevGradle).
 - **Dependencias**: GeckoLib 4 (animación de entidades). Patchouli **no** se
@@ -655,16 +683,12 @@ loadout, el botón «Árbol» abre el **Árbol de Hatsu** (`HatsuTreeScreen`): a
 técnicas de tu tipo (+ adyacentes). Lo que pide cada rama lo dice solo `mentor/Learning`, se mire desde el árbol o hablando con el instructor.
 
 ### Técnicas Mau (触, instinto innato del tipo)
-Mecánica innata de cada tipo de Nen, en `nen/mau/`. Se activa con **Shift + clic derecho
-con la mano vacía** (`client/MauInput` → `ActivateMauPacket` C2S → el servidor valida
-tipo/cooldown/aura y ejecuta `MauRegistry.forType(type)`). Coste bajo (`mau.aura_cost`) y
-cooldown corto (`mau.cooldown_ticks`, reusa el mapa `hatsuCooldowns` con la clave "mau").
-Los efectos con duración (rayo del Emisor, zona del Especialista, levitación del
-Manipulador) se ticking en `MauEffects` (`ServerTickEvent.Post`). El **Transmutador** tiene
-una `ElementAffinity` aleatoria (capability + sync, asignada al revelar el tipo en la Copa)
-que determina su proyectil elemental. La afinidad se muestra en HUD (anillo+nombre en el orbe),
-Tarjeta y Libro; el Mau usa estela/partículas del elemento + aviso en action bar (veneno deja charco). El **Conjurador** invoca `ConjuredNenPistolItem`
-(`nen_pistol`, 5 balas hitscan). **Las Mau no tocan los valores de daño del Nen existentes.**
+Cuatro por tipo de Nen: una ofensiva, las que abren hueco y una para explorar. Se llevan todas las que se
+tengan. Con la barra de Nen abierta ocupan la **novena ranura**: la rueda elige y la **9** lanza (un autómata lleva
+ahí su noveno Hatsu, y la Mau le sale con el gesto). Con la barra cerrada, **Shift + clic derecho con las manos
+vacías** lanza la de explorar. Una sola recarga para todas (la clave "mau" de `hatsuCooldowns`), según el papel: `MauRole`. Las reglas, en el punto 95. El **Transmutador** tiene una
+`ElementAffinity` aleatoria (capability + sync, asignada al revelar el tipo en la Copa), y sus cuatro Maus salen
+de ella. Se muestra en el HUD (anillo+nombre en el orbe), la Tarjeta y el Libro.
 
 ### Tipo de Nen oculto hasta la Copa
 Tras el examen, `cap.setNenType(NenType.UNKNOWN)` (blanco, "???") — el tipo real se decide

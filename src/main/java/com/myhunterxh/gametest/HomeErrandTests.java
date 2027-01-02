@@ -3,28 +3,46 @@ package com.myhunterxh.gametest;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.bounty.Bounties;
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.entity.CastEntity;
+import com.myhunterxh.entity.ConjuredEntity;
 import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.entity.SmokeSoldierEntity;
 import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.mentor.meet.BiscuitErrand;
 import com.myhunterxh.mentor.meet.GingErrand;
+import com.myhunterxh.mentor.meet.InfernalErrand;
+import com.myhunterxh.mentor.meet.KallutoErrand;
+import com.myhunterxh.mentor.meet.KomonrraErrand;
 import com.myhunterxh.mentor.meet.KortopiErrand;
+import com.myhunterxh.mentor.meet.KuinLilaErrand;
+import com.myhunterxh.mentor.meet.MachiErrand;
 import com.myhunterxh.mentor.meet.MeetState;
 import com.myhunterxh.mentor.meet.Meeting;
 import com.myhunterxh.mentor.meet.Meetings;
+import com.myhunterxh.mentor.meet.MelodyErrand;
 import com.myhunterxh.mentor.meet.MorelErrand;
+import com.myhunterxh.mentor.meet.NobunagaErrand;
+import com.myhunterxh.mentor.meet.PorporonchoErrand;
+import com.myhunterxh.mentor.meet.QuilateErrand;
+import com.myhunterxh.mentor.meet.RonobanErrand;
 import com.myhunterxh.mentor.meet.ShizukuErrand;
+import com.myhunterxh.mentor.meet.SostaErrand;
+import com.myhunterxh.mentor.meet.VirsicalErrand;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.HunterRole;
+import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.technique.Stances;
 import com.myhunterxh.phone.Compass;
 import com.myhunterxh.plot.Cast;
+import com.myhunterxh.prestige.Pouch;
 import com.myhunterxh.story.StoryChoices;
 import com.myhunterxh.story.StoryDialogue;
+import com.myhunterxh.weapon.Drill;
 import com.myhunterxh.worldgen.SitePiece;
 import com.myhunterxh.worldgen.site.Site;
 import net.minecraft.core.BlockPos;
@@ -39,12 +57,15 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -57,7 +78,9 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -68,7 +91,7 @@ import java.util.Map;
 @PrefixGameTestTemplate(false)
 public final class HomeErrandTests {
 
-    private static final String FLOOR = "test_floor", BATCH = "encargos_casa", NIGHTS = "encargos_casa_noche";
+    private static final String FLOOR = "test_floor", BATCH = "encargos_casa", NEW = "encargos_casa_nuevos", NIGHTS = "encargos_casa_noche";
     private static final int FAR = 53_000, APART = 1024, LONG = 6_000, NIGHT = 11_000;
     /** Lo que se levanta una casa del suelo de las pruebas, que es muy fino. */
     private static final int UP = 6;
@@ -103,6 +126,65 @@ public final class HomeErrandTests {
     @GameTest(template = FLOOR, batch = NIGHTS, timeoutTicks = NIGHT)
     public static void shizuku(GameTestHelper helper) { new Stranger(helper, 8).run(); }
 
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void machiAtHome(GameTestHelper helper) { new Sewing(helper, 9, Site.TAILOR).run(); }
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void machiOutside(GameTestHelper helper) { new Sewing(helper, 10, null).run(); }
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void kallutoAtHome(GameTestHelper helper) { new Doll(helper, 11, Site.PAPER_SHRINE).run(); }
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void kallutoOutside(GameTestHelper helper) { new Doll(helper, 12, null).run(); }
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void nobunagaAtHome(GameTestHelper helper) { new Circle(helper, 13, Site.EMPTY_HALL).run(); }
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void nobunagaOutside(GameTestHelper helper) { new Circle(helper, 14, null).run(); }
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void melodyAtHome(GameTestHelper helper) { new Song(helper, 15, Site.QUIET_GLADE).run(); }
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void melodyOutside(GameTestHelper helper) { new Song(helper, 16, null).run(); }
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void komonrraAtHome(GameTestHelper helper) { new Weary(helper, 17, Site.BATH_HOUSE).run(); }
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void komonrraOutside(GameTestHelper helper) { new Weary(helper, 18, null).run(); }
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void kuinLilaAtHome(GameTestHelper helper) { new Chase(helper, 19, Site.WINDMILL).run(); }
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void kuinLilaOutside(GameTestHelper helper) { new Chase(helper, 20, null).run(); }
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void porporonchoAtHome(GameTestHelper helper) { new Ink(helper, 21, Site.PAINTED_HOUSE).run(); }
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void porporonchoOutside(GameTestHelper helper) { new Ink(helper, 22, null).run(); }
+
+    // Los de las Calderas, en su sitio, están en TownTests: aquí, como se montan donde no hay Caldera.
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void quilateOutside(GameTestHelper helper) { new Debt(helper, 23).run(); }
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void virsicalOutside(GameTestHelper helper) { new Buried(helper, 24).run(); }
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void ronobanOutside(GameTestHelper helper) { new Scraps(helper, 25).run(); }
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void sostaOutside(GameTestHelper helper) { new Cage(helper, 26).run(); }
+
+    @GameTest(template = FLOOR, batch = NEW, timeoutTicks = LONG)
+    public static void infernalOutside(GameTestHelper helper) { new Mouths(helper, 27).run(); }
+
     // ── De principio a fin ────────────────────────────────────────────────────
 
     /** Va, hace lo que le pide y se lo enseña. Lo que ponga se tiene que recoger, y lo que había tiene que seguir ahí. */
@@ -136,6 +218,10 @@ public final class HomeErrandTests {
         /** Lo que más puede tardar, en segundos. */
         int most() { return 180; }
         String note() { return ""; }
+        /** ¿Puede salir mal lo que pide? Entonces tiene que haber salido mal una vez. */
+        boolean canFail() { return true; }
+        /** ¿Le ha enseñado ya? Con quien no tiene Hatsus, basta con que le abra lo suyo. */
+        final boolean isTaught() { return cap().hasUnlockedUmbrella(who.umbrella().id()) && (who.umbrella().isBare() || cap().hasLearnedHatsu(who.umbrella().rootTechniqueId())); }
 
         @Override
         void begin() {
@@ -167,7 +253,7 @@ public final class HomeErrandTests {
                 return;
             }
             check(ticks < most() * 20, "El encargo de " + who + " no se acaba en " + most() + " s: va por " + state().goal() + ", " + state().have() + " de " + state().need() + " y " + state().tries() + " fallos" + note());
-            if (cap().hasLearnedHatsu(who.umbrella().rootTechniqueId())) {
+            if (isTaught()) {
                 learned();
                 return;
             }
@@ -191,6 +277,14 @@ public final class HomeErrandTests {
             p.setDeltaMovement(Vec3.ZERO);
         }
 
+        /** Mira ahí. */
+        final void look(Vec3 at) {
+            Vec3 to = at.subtract(p.getEyePosition());
+            p.setYRot((float) Math.toDegrees(Math.atan2(-to.x, to.z)));
+            p.setYHeadRot(p.getYRot());
+            p.setXRot((float) -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance())));
+        }
+
         final boolean near(Vec3 to, double far) { return p.position().subtract(to).horizontalDistance() < far; }
 
         /** Se le acerca y le habla. */
@@ -212,7 +306,7 @@ public final class HomeErrandTests {
             check(Bonds.knows(cap(), who) && Bonds.passed(cap(), who), "Le enseña y no le da su número");
             check(state().current() == null && !state().hasHeard(who) && !Meetings.canGo(cap(), who), "Sigue pendiente de ir a ver a " + who);
             check(Compass.goal(p) == null, "La brújula sigue puesta");
-            check(fails > 0 || who == Teacher.GING, "No ha salido mal ninguna vez: la prueba no prueba que se pueda repetir");
+            check(fails > 0 || !canFail(), "No ha salido mal ninguna vez: la prueba no prueba que se pueda repetir");
             List<String> said = cap().speech().entries().stream().map(e -> Component.Serializer.fromJson(e.text(), p.registryAccess()).getString()).toList();
             check(!said.isEmpty() && said.stream().noneMatch(t -> t.contains("myhunterxh.")), "Alguien dice algo sin escribir: " + said);
             before.keySet().stream().filter(pos -> last != null && last.owns(pos)).forEach(put::add);
@@ -398,10 +492,7 @@ public final class HomeErrandTests {
                 return;
             }
             check(level.noCollision(p), "No se cabe delante de la vasija " + one.subtract(at));
-            Vec3 to = Vec3.atCenterOf(one).subtract(p.getEyePosition());
-            p.setYRot((float) Math.toDegrees(Math.atan2(-to.x, to.z)));
-            p.setYHeadRot(p.getYRot());
-            p.setXRot((float) -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance())));
+            look(Vec3.atCenterOf(one));
             watched++;
             if (all.trembles(p)) {
                 seen++;
@@ -518,6 +609,9 @@ public final class HomeErrandTests {
         BlockPos lives() { return home.at(3, 42, 2); }
 
         @Override
+        boolean canFail() { return false; }
+
+        @Override
         int most() { return 240; }
 
         /** El suelo de ahí. Junto a la torre, el de su patio: encima tiene balcones y las aspas. */
@@ -586,6 +680,548 @@ public final class HomeErrandTests {
 
         @Override
         String note() { return ", " + lecterns.size() + " notas, " + duels + " duelos, " + walked / 20 + " s andando"; }
+    }
+
+    // ── Machi ─────────────────────────────────────────────────────────────────
+
+    /** Sujeta el brazo con el retraso de una persona, aparta la vista una vez y vuelve. */
+    private static final class Sewing extends Task {
+
+        private final Deque<Vec3> seen = new ArrayDeque<>();
+        private int stitches;
+
+        Sewing(GameTestHelper helper, int place, @Nullable Site site) { super(helper, place, Teacher.MACHI, site); }
+
+        @Override
+        BlockPos lives() { return home.at(0, 1, 5); }
+
+        @Override
+        void work(@Nullable Meeting it) {
+            if (!(it instanceof MachiErrand shop)) return;
+            if (!state().isAsked()) {
+                greet(it);
+                return;
+            }
+            Vec3 bed = shop.people().getFirst().position(), her = shop.host().position(), by = bed.add(bed.subtract(her).multiply(1, 0, 1).normalize().scale(1.4));
+            walk(new Vec3(by.x, her.y, by.z), 0);
+            if (!near(by, 0.1)) return;
+            check(level.noCollision(p), "Junto a la cama no se cabe");
+            p.setShiftKeyDown(true);
+            seen.addLast(shop.wound());
+            if (seen.size() > REACT) seen.removeFirst();
+            stitches = Math.max(stitches, state().have());
+            if (!erred && state().tries() > 0) {
+                erred = true;
+                check(state().have() == 2, "Al soltarle el brazo quedan " + state().have() + " puntadas de 3");
+            } else if (!erred && state().have() == 3) {
+                p.setXRot(-80);
+                return;
+            }
+            look(seen.getFirst());
+        }
+
+        @Override
+        String note() { return ", " + stitches + " puntadas"; }
+    }
+
+    // ── Kalluto ───────────────────────────────────────────────────────────────
+
+    /** Lo moja, le llega otro, se va a ver a otra persona con él encima y vuelve al acabar el día. */
+    private static final class Doll extends Task {
+
+        private static final int SOON = 4;
+        private final BlockState wet = Blocks.LIGHT.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true);
+        private @Nullable BlockPos pool;
+        private BlockState dry = wet;
+        private boolean left;
+
+        Doll(GameTestHelper helper, int place, @Nullable Site site) { super(helper, place, Teacher.KALLUTO, site); }
+
+        @Override
+        BlockPos lives() { return home.at(0, 2, 1); }
+
+        private int dolls() { return Pouch.count(p, s -> s.is(ModItems.PAPER_DOLL.get())); }
+
+        @Override
+        void work(@Nullable Meeting it) {
+            if (state().is(who) && state().goal().equals("back")) {
+                check(Compass.goal(p) != null, "Ha pasado el día y la brújula no dice adónde volver");
+                check(dolls() == 1, "Vuelve con " + dolls() + " muñecos");
+                if (it != null && it.teacher == who) greet(it);
+                return;
+            }
+            if (state().doll() < 0) {
+                if (it != null) greet(it);
+                return;
+            }
+            if (!erred) {
+                if (dolls() == 1 && pool == null) {
+                    pool = p.blockPosition();
+                    dry = level.getBlockState(pool);
+                    level.setBlock(pool, wet, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                }
+                if (pool != null) p.setPos(Vec3.atBottomCenterOf(pool));
+                if (state().soaked() == 0) return;
+                level.setBlock(pool, dry, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                erred = true;
+                check(dolls() == 0 && state().doll() == 0 && state().need() * 60 < NenConfig.COMMON.meetDoll.get(), "Se moja y quedan " + dolls() + " muñecos, " + state().doll() + " s y " + state().need() + " minutos");
+                return;
+            }
+            if (dolls() == 0) return; // ya llegará otro
+            if (!left) {
+                left = true;
+                int had = state().doll();
+                Meetings.hear(p, cap(), Teacher.HISOKA, "netero");
+                Meetings.handle(p, Teacher.HISOKA.id);
+                check(state().is(Teacher.HISOKA) && state().doll() == had, "Por ir a ver a otro se pierde lo que llevaba el muñeco");
+                if (home != null) Meetings.go(p, who, lives());
+                else Meetings.handle(p, who.id);
+                return;
+            }
+            if (it == null || it.teacher != who) return;
+            check(state().isAsked() || ++late < 40, "Vuelve con el muñeco encima y Kalluto no sabe de qué le habla");
+            if (state().isAsked()) state().carry(Math.max(state().doll(), KallutoErrand.wanted(state()) - SOON)); // el resto del día
+        }
+
+        @Override
+        void gone() {
+            super.gone();
+            check(dolls() == 0 && state().doll() < 0, "Ya le ha enseñado y el muñeco sigue ahí");
+        }
+    }
+
+    // ── Nobunaga ──────────────────────────────────────────────────────────────
+
+    /** Entra y se queda parado; después, se aparta de lo que ve venir. */
+    private static final class Circle extends Task {
+
+        private int warned, dodged;
+
+        Circle(GameTestHelper helper, int place, @Nullable Site site) { super(helper, place, Teacher.NOBUNAGA, site); }
+
+        @Override
+        BlockPos lives() { return home.at(0, 2, 0); }
+
+        @Override
+        void work(@Nullable Meeting it) {
+            if (!(it instanceof NobunagaErrand hall)) return;
+            Vec3 he = hall.host().position();
+            if (!state().isAsked()) {
+                if (ticks < 12) p.setPos(he.add(0, 0, 7));
+                else walk(he, 1);
+                return;
+            }
+            double far = p.position().subtract(he).horizontalDistance();
+            if (state().tries() > 0 && !erred) { // le ha echado
+                if (far < NobunagaErrand.CIRCLE + 0.5) walk(he.add(p.position().subtract(he).multiply(1, 0, 1).normalize().scale(7)), 0);
+                else erred = true;
+                return;
+            }
+            if (!erred) {
+                walk(he, 2.5);
+                return;
+            }
+            warned = hall.isDanger(p.position()) ? warned + 1 : 0;
+            if (warned == 0 && far > 2.6) walk(he, 2.5);
+            if (warned < REACT) return;
+            if (warned == REACT) dodged++;
+            Vec3 best = null;
+            for (double d = 0.4; d < 7 && best == null; d += 0.4) for (int i = 0; i < 24; i++) {
+                Vec3 to = p.position().add(Math.cos(i * Math.PI / 12) * d, 0, Math.sin(i * Math.PI / 12) * d);
+                if (to.distanceTo(he) < NobunagaErrand.CIRCLE - 0.3 && !hall.isDanger(to) && (best == null || to.distanceTo(he) < best.distanceTo(he))) best = to;
+            }
+            if (best != null) walk(best, 0);
+        }
+
+        @Override
+        void gone() {
+            super.gone();
+            check(Drill.knows(cap()), "Nobunaga no le enseña lo suyo");
+        }
+
+        @Override
+        String note() { return ", " + dodged + " veces apartándose"; }
+    }
+
+    // ── Melody ────────────────────────────────────────────────────────────────
+
+    /** Se mueve a mitad de la canción, y luego no. */
+    private static final class Song extends Task {
+
+        private int heard;
+
+        Song(GameTestHelper helper, int place, @Nullable Site site) { super(helper, place, Teacher.MELODY, site); }
+
+        @Override
+        BlockPos lives() { return home.at(0, 2, 1); }
+
+        @Override
+        void work(@Nullable Meeting it) {
+            if (!(it instanceof MelodyErrand glade)) return;
+            if (!state().isAsked()) {
+                greet(it);
+                return;
+            }
+            heard = Math.max(heard, state().have());
+            if (!erred && glade.isPlaying() && state().have() == 5) {
+                int was = state().need();
+                p.setPos(p.position().add(0.9, 0, 0));
+                erred = true;
+                late = was;
+            } else if (erred && late > 0 && state().tries() > 0) {
+                check(state().need() < late && state().have() == 0 && !glade.isPlaying(), "Tras moverse la canción dura " + state().need() + " y va por " + state().have());
+                late = 0;
+            }
+            p.setDeltaMovement(Vec3.ZERO);
+        }
+
+        @Override
+        void gone() {
+            super.gone();
+            check(level.getEntitiesOfClass(ItemEntity.class, AABB.of(area).inflate(8), e -> e.getItem().is(Items.DIAMOND)).isEmpty(), "Lo que brillaba se queda en la hierba");
+        }
+
+        @Override
+        String note() { return ", " + heard + " s de canción"; }
+    }
+
+    // ── Komonrra ──────────────────────────────────────────────────────────────
+
+    /** Le lleva a alguien que no está cansado, y luego a los tres que sí, yendo a su paso. */
+    private static final class Weary extends Task {
+
+        private final List<Vec3> way = new ArrayList<>();
+        private int now = -1, trips;
+
+        Weary(GameTestHelper helper, int place, @Nullable Site site) { super(helper, place, Teacher.KOMONRRA, site); }
+
+        @Override
+        BlockPos lives() { return home.at(4, 1, 3); }
+
+        @Override
+        int most() { return 260; }
+
+        private void by(int x, int z) { way.add(Vec3.atBottomCenterOf(home.at(x, 1, z))); }
+
+        /** De donde está esa persona a Komonrra: sin casa, en línea recta; con ella, por delante y por la puerta. */
+        private void plan(KomonrraErrand baths, Vec3 from) {
+            way.clear();
+            if (home == null) way.add(baths.host().position().add(1.5, 0, 0));
+            else {
+                Vec3 door = Vec3.atBottomCenterOf(home.at(0, 1, -12)), left = Vec3.atBottomCenterOf(home.at(-15, 1, -13)), right = Vec3.atBottomCenterOf(home.at(15, 1, -13));
+                if (from.distanceTo(door) > 9) way.add(from.distanceTo(left) < from.distanceTo(right) ? left : right);
+                by(0, -12);
+                by(0, -6);
+                by(0, 0);
+                by(3, 2);
+            }
+        }
+
+        @Override
+        void work(@Nullable Meeting it) {
+            if (!(it instanceof KomonrraErrand baths)) return;
+            if (!state().isAsked()) {
+                greet(it);
+                return;
+            }
+            erred |= state().tries() > 0;
+            if (now >= 0 && (state().has(now) || baths.folk(now) == null)) now = -1;
+            if (now < 0) {
+                for (int i = 0; i < 5 && now < 0; i++) if (baths.folk(i) != null && !state().has(i) && KomonrraErrand.isTired(state(), i) == erred) now = i;
+                check(now >= 0, "No queda nadie a quien llevar");
+                trips++;
+                way.clear();
+                return;
+            }
+            CastEntity one = baths.folk(now);
+            if (!baths.follows(now)) {
+                walk(one.position(), 1.5);
+                if (near(one.position(), 2) && ticks % 20 == 0) {
+                    baths.talk(p, one);
+                    plan(baths, one.position());
+                }
+                return;
+            }
+            if (way.isEmpty() || one.distanceTo(p) > 6) return; // a su paso
+            walk(way.getFirst(), 0);
+            if (way.size() > 1 && near(way.getFirst(), 0.1) && one.distanceTo(p) < 3.5) way.removeFirst();
+        }
+
+        @Override
+        String note() { return ", " + trips + " viajes"; }
+    }
+
+    // ── Kuin Lila ─────────────────────────────────────────────────────────────
+
+    /** Primero corre detrás; después, se agacha y llega despacio. */
+    private static final class Chase extends Task {
+
+        private static final double SNEAK = 0.065;
+        private int leaps;
+        private boolean up;
+
+        Chase(GameTestHelper helper, int place, @Nullable Site site) { super(helper, place, Teacher.KUIN_LILA, site); }
+
+        @Override
+        BlockPos lives() { return home.at(0, 14, -6); }
+
+        @Override
+        int most() { return 240; }
+
+        @Override
+        void work(@Nullable Meeting it) {
+            if (!(it instanceof KuinLilaErrand mill)) return;
+            Vec3 who = mill.host().position(), to = new Vec3(who.x, home != null ? who.y : mid.y, who.z);
+            if (!state().isAsked()) {
+                walk(to, 1.6);
+                if (near(to, 2)) p.interactOn(mill.host(), InteractionHand.MAIN_HAND);
+                return;
+            }
+            if (mill.isLeaping() != up) {
+                up = !up;
+                if (up) leaps++;
+            }
+            if (up) return;
+            erred |= state().tries() > 0;
+            boolean soft = erred && near(to, 7);
+            p.setShiftKeyDown(soft);
+            Vec3 left = to.subtract(p.position()).multiply(1, 0, 1);
+            if (!soft) walk(to, erred ? 6.8 : 1);
+            else p.setPos(p.position().add(left.normalize().scale(SNEAK)));
+        }
+
+        @Override
+        String note() { return ", " + leaps + " saltos"; }
+    }
+
+    // ── Porporoncho Sharp ─────────────────────────────────────────────────────
+
+    /** Sigue la tinta hasta que el dibujo se cansa, se adelanta demasiado y lo espera. */
+    private static final class Ink extends Task {
+
+        private int found = -1, waits;
+
+        Ink(GameTestHelper helper, int place, @Nullable Site site) { super(helper, place, Teacher.PORPORONCHO_SHARP, site); }
+
+        @Override
+        boolean canFail() { return false; }
+
+        @Override
+        BlockPos lives() { return home.at(0, 1, 2); }
+
+        @Override
+        void work(@Nullable Meeting it) {
+            if (!(it instanceof PorporonchoErrand house)) return;
+            if (!state().isAsked()) {
+                greet(it);
+                return;
+            }
+            ConjuredEntity ink = house.drawing();
+            if (ink == null) return;
+            Vec3 his = house.host().position();
+            if (!state().goal().equals("bring")) {
+                found = Math.max(found, state().have());
+                walk(ink.position(), 1);
+                return;
+            }
+            if (ink.distanceTo(p) > 5 && ++waits > 0) return; // le espera
+            walk(new Vec3(his.x, his.y, his.z), 1.5);
+        }
+
+        @Override
+        void gone() {
+            super.gone();
+            check(ConjuredEntity.of(p).isEmpty(), "El dibujo sigue suelto");
+        }
+
+        @Override
+        String note() { return ", " + (found + 1) + " escondites, " + waits / 20 + " s esperándole"; }
+    }
+
+    // ── Quilate ───────────────────────────────────────────────────────────────
+
+    /** Sin dinero no se le ofrece pagar; con él, sí, y lo que paga sale de su bolsillo. */
+    private static final class Debt extends Task {
+
+        private int had = -1;
+        private boolean looked;
+
+        Debt(GameTestHelper helper, int place) { super(helper, place, Teacher.QUILATE, null); }
+
+        @Override
+        boolean canFail() { return false; }
+
+        @Override
+        BlockPos lives() { return at; }
+
+        /** La última: pagar del propio bolsillo. */
+        @Override
+        int pick() { return 2; }
+
+        @Override
+        void work(@Nullable Meeting it) {
+            if (!(it instanceof QuilateErrand town)) return;
+            if (!state().isAsked() || state().goal().equals("back")) {
+                if (had >= 0 && state().isAsked()) check(cap().getJenny() == had - NenConfig.COMMON.meetDebt.get(), "Ha pagado " + (had - cap().getJenny()));
+                greet(it);
+                return;
+            }
+            walk(town.owed().position(), 1.5);
+            if (!near(town.owed().position(), 2) || ticks % 10 != 0) return;
+            if (!looked) {
+                looked = true;
+                cap().addJenny(-cap().getJenny());
+                town.talk(p, town.owed());
+                StoryChoices.answer(p, StoryChoices.openTicket(p), 2);
+                check(state().goal().equals("pay") && cap().getJenny() == 0, "Sin dinero le dejan pagar");
+                return;
+            }
+            had = NenConfig.COMMON.meetDebt.get() + 50;
+            cap().addJenny(had - cap().getJenny());
+            town.talk(p, town.owed());
+        }
+    }
+
+    // ── Virsical ──────────────────────────────────────────────────────────────
+
+    /** Escucha, y va hacia donde le dicen. */
+    private static final class Buried extends Task {
+
+        private int listened;
+
+        Buried(GameTestHelper helper, int place) { super(helper, place, Teacher.VIRSICAL, null); }
+
+        @Override
+        boolean canFail() { return false; }
+
+        @Override
+        BlockPos lives() { return at; }
+
+        @Override
+        void work(@Nullable Meeting it) {
+            if (!(it instanceof VirsicalErrand dig)) return;
+            if (!state().isAsked()) greet(it);
+            else if (listen(p, dig)) listened++;
+        }
+
+        @Override
+        String note() { return ", " + listened + " escuchas"; }
+    }
+
+    // ── Ronoban ───────────────────────────────────────────────────────────────
+
+    /** Llega corriendo y las asusta; después, andando. */
+    private static final class Scraps extends Task {
+
+        Scraps(GameTestHelper helper, int place) { super(helper, place, Teacher.RONOBAN, null); }
+
+        @Override
+        BlockPos lives() { return at; }
+
+        @Override
+        void work(@Nullable Meeting it) {
+            if (!(it instanceof RonobanErrand sweep)) return;
+            erred |= state().tries() > 0;
+            if (!state().isAsked() || state().goal().equals("back")) greet(it);
+            else gather(p, sweep, state(), erred);
+        }
+
+        @Override
+        void gone() {
+            p.setSprinting(false);
+            check(level.getEntitiesOfClass(ItemEntity.class, AABB.of(area).inflate(12), e -> e.getItem().is(Items.IRON_NUGGET)).isEmpty(), "Quedan virutas por el suelo");
+        }
+    }
+
+    // ── Sosta ─────────────────────────────────────────────────────────────────
+
+    /** La reja no cede con la mano; con el Ren, sí. */
+    private static final class Cage extends Task {
+
+        private boolean tried;
+
+        Cage(GameTestHelper helper, int place) { super(helper, place, Teacher.SOSTA, null); }
+
+        @Override
+        boolean canFail() { return false; }
+
+        @Override
+        BlockPos lives() { return at; }
+
+        @Override
+        void work(@Nullable Meeting it) {
+            if (!(it instanceof SostaErrand cage)) return;
+            if (!state().isAsked() || state().goal().equals("tell")) {
+                Vec3 out = cage.host().position().add(0, 0, -3); // desde fuera, por el hueco
+                walk(out, 0);
+                if (near(out, 0.1)) p.interactOn(cage.host(), InteractionHand.MAIN_HAND);
+                return;
+            }
+            if (ticks % 10 != 0) return;
+            if (!tried) {
+                tried = true;
+                click(cage.bar());
+                check(cage.bar() != null && state().goal().equals("free"), "La reja cede sin aura");
+                return;
+            }
+            Stances.enter(p, cap(), NenTechnique.REN);
+            click(cage.bar());
+            check(cage.bar() == null && state().goal().equals("tell"), "Con el Ren no cede");
+        }
+    }
+
+    // ── Ínfernal ──────────────────────────────────────────────────────────────
+
+    /** Enciende una y espera a que se apague; después, las tres seguidas. */
+    private static final class Mouths extends Task {
+
+        Mouths(GameTestHelper helper, int place) { super(helper, place, Teacher.INFERNAL, null); }
+
+        @Override
+        BlockPos lives() { return at; }
+
+        @Override
+        void work(@Nullable Meeting it) {
+            if (!(it instanceof InfernalErrand fire)) return;
+            if (!state().isAsked() || state().goal().equals("tell")) {
+                greet(it);
+                return;
+            }
+            erred |= state().tries() > 0;
+            if (cap().getActiveTechnique() != NenTechnique.REN) Stances.enter(p, cap(), NenTechnique.REN);
+            cap().setCurrentAura(cap().getMaxAura());
+            for (int i = 0; i < fire.mouths().size(); i++) {
+                if (fire.burns(i)) {
+                    if (!erred) return; // con una basta, hasta que se apague
+                    continue;
+                }
+                Vec3 to = Vec3.atBottomCenterOf(fire.mouths().get(i));
+                walk(to, 1.6);
+                if (near(to, 1.8)) click(fire.mouths().get(i));
+                return;
+            }
+        }
+    }
+
+    /** Un tick buscándola: agachado un par de segundos y unos pasos hacia allí. True cada vez que echa a andar. */
+    static boolean listen(ServerPlayer p, VirsicalErrand dig) {
+        long beat = p.level().getGameTime() % 60;
+        p.setShiftKeyDown(beat < 45);
+        Vec3 way = dig.house().subtract(p.position()).multiply(1, 0, 1);
+        if (beat >= 45 && way.length() > 0.3) p.setPos(p.position().add(way.normalize().scale(Math.min(0.25, way.length()))));
+        p.setDeltaMovement(Vec3.ZERO);
+        return beat == 45;
+    }
+
+    /** Un tick detrás de la que tenga más cerca. */
+    static void gather(ServerPlayer p, RonobanErrand sweep, MeetState s, boolean slowly) {
+        Vec3 next = null;
+        for (int i = 0; i < s.need(); i++) if (!s.has(i) && (next == null || sweep.scrap(i).distanceTo(p.position()) < next.distanceTo(p.position()))) next = sweep.scrap(i);
+        p.setSprinting(!slowly);
+        p.setDeltaMovement(Vec3.ZERO);
+        if (next == null || slowly && sweep.areScared()) return;
+        Vec3 way = next.subtract(p.position()).multiply(1, 0, 1);
+        if (way.length() > 0.5) p.setPos(p.position().add(way.normalize().scale(slowly ? 0.2 : 0.3)));
     }
 
     // ── Reglas ────────────────────────────────────────────────────────────────

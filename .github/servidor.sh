@@ -62,6 +62,6 @@ cierra() {
   for _ in $(seq 1 30); do vivo || break; sleep 1; done
   vivo && { falla "El servidor se queda abierto después de guardar"; mata; }
   # Un fallo del mod, aunque el servidor siga en pie.
-  if grep -nE '/(ERROR|FATAL)\]' servidor.log | grep -iE 'myhunterxh' | head -20 | grep .; then falla "El registro del servidor trae errores del mod"; fi
+  if grep -nE '/(ERROR|FATAL)\]' servidor.log | grep -iE 'myhunterxh|nen ?reborn' | head -20 | grep .; then falla "El registro del servidor trae errores del mod"; fi
   grep -E '/(ERROR|FATAL)\]' servidor.log | sort | uniq -c | sort -rn | head -10 || true
 }

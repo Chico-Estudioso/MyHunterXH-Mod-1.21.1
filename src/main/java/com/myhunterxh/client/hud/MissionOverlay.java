@@ -112,6 +112,7 @@ public final class MissionOverlay implements LayeredDraw.Layer {
         if (goal == null && view == null && signal == null && alarm == null && tomb == null) return;
 
         int x = onLeft ? MARGIN : g.guiWidth() - W - MARGIN, y = onLeft ? LEFT_TOP : RIGHT_TOP, room = floor(mc, g, delta, x) - y;
+        if (TitleFit.covers(mc, g, x, x + W, delta.getGameTimeDeltaPartialTick(false))) return; // el cartel grande, un momento, va antes
         // Lo que se busca va lo primero: sin las rayas no se encuentra a nadie.
         List<FormattedText> notes = signal == null && tomb == null ? List.of() : mc.font.getSplitter().splitLines(tomb != null ? tomb.line() : Lost.notes(Lost.of(cap)), W - 14, Style.EMPTY);
         int told = signal == null && alarm == null && tomb == null || room < SIGNAL + PAD ? 0 : SIGNAL + LINE * Math.min(Math.min(tomb != null ? WALL : MOST_NOTES, notes.size()), (room - SIGNAL - PAD) / LINE);
@@ -138,10 +139,11 @@ public final class MissionOverlay implements LayeredDraw.Layer {
 
     /** Hasta dónde puede bajar sin tapar a nadie. */
     private static int floor(Minecraft mc, GuiGraphics g, DeltaTracker delta, int x) {
-        if (onLeft) return ClientParty.others().isEmpty() ? g.guiHeight() - 104 : LEFT_TOP + HEAD + NEEDLE + PAD; // el medallón, o el grupo
-        int floor = g.guiHeight() - 62, speech = SpeechOverlay.top(mc, g.guiHeight(), delta.getGameTimeDeltaPartialTick(false));
-        if (TrackerOverlay.isShown(mc)) floor = speech < floor ? RIGHT_TOP : RIGHT_TOP + HEAD + NEEDLE + PAD;
-        if (GyoReadingOverlay.isShown(mc) && GyoReadingOverlay.right(g) > x) floor = Math.min(floor, GyoReadingOverlay.top(g) - 2);
+        float partial = delta.getGameTimeDeltaPartialTick(false);
+        int gyo = GyoReadingOverlay.isOver(mc, g, x, x + W, partial) ? GyoReadingOverlay.top(g) - 2 : g.guiHeight();
+        if (onLeft) return Math.min(gyo, ClientParty.others().isEmpty() ? g.guiHeight() - 104 : LEFT_TOP + HEAD + NEEDLE + PAD); // el medallón, o el grupo
+        int floor = Math.min(gyo, g.guiHeight() - 62), speech = SpeechOverlay.top(mc, g.guiHeight(), partial);
+        if (TrackerOverlay.isShown(mc)) floor = Math.min(gyo, speech < floor ? RIGHT_TOP : RIGHT_TOP + HEAD + NEEDLE + PAD);
         return Math.min(floor, speech - 2);
     }
 

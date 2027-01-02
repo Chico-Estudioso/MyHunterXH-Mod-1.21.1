@@ -1,10 +1,13 @@
 package com.myhunterxh.caldera;
 
 import com.myhunterxh.common.registry.ModWorldNpcs;
+import com.myhunterxh.entity.Citizen;
 import com.myhunterxh.entity.WorldNpcEntity;
+import com.myhunterxh.worldgen.SiteDrawing;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
 
+import java.util.List;
 import java.util.Locale;
 import java.util.function.Supplier;
 
@@ -64,6 +67,36 @@ public enum Folk {
     public EntityType<WorldNpcEntity> type() { return type.get(); }
 
     public Component label() { return Towns.tr(id()); }
+
+    /** Cómo se le llama con esa cara: por lo que es, si es de allí. Quien vende, siempre por su tienda, para que se sepa que la tiene. */
+    public Component label(int face) { return vendor.isEmpty() && Citizen.byFace(face) instanceof Citizen who && who.isSteam() ? who.label() : label(); }
+
+    /** Las caras de su oficio, por el orden del plano. Si no llegan, el último lleva la de su tipo; y el autómata, quien se está curando y quien lleva la Prensa en la tomada, siempre. */
+    private List<Citizen> faces() {
+        return switch (this) {
+            case STATION -> List.of(Citizen.JEFE_ESTACION);
+            case WORKER -> List.of(Citizen.FONTANERO, Citizen.CAPATAZ, Citizen.MINERA);
+            case SMITH -> List.of(Citizen.CALDERERO, Citizen.HERRERO, Citizen.CARPINTERA, Citizen.CANTERO); // quien va en el último taller, con el cortapiedras
+            case STOKER -> List.of(Citizen.FOGONERO, Citizen.MOZO_CUADRAS);
+            case WALKER -> List.of(Citizen.TERRATENIENTE, Citizen.MENSAJERA, Citizen.PILOTO, Citizen.RELOJERA);
+            case MAKER -> List.of(Citizen.INGENIERA_JEFA);
+            case MEDIC -> List.of(Citizen.MEDICO);
+            case TRADER -> List.of(Citizen.ADMINISTRADOR);
+            case GROCER -> List.of(Citizen.FRUTERA);
+            case INNKEEPER -> List.of(Citizen.TABERNERA);
+            case PATRON -> List.of(Citizen.CAPITAN);
+            case KID -> List.of(Citizen.APRENDIZ, Citizen.PREGONERA);
+            case PRESS, PATIENT, KEEPER -> List.of();
+        };
+    }
+
+    /** La cara de quien va en ese puesto del plano. Como nadie de allí se guarda, no hace falta más: cada visita, la misma, y en las tres Calderas igual. */
+    public static int face(List<SiteDrawing.Person> plan, int i) {
+        String who = plan.get(i).who();
+        List<Citizen> faces = byId(who).faces();
+        int nth = (int) plan.subList(0, i).stream().filter(p -> p.who().equals(who)).count();
+        return nth < faces.size() ? faces.get(nth).face() : 0;
+    }
 
     public static Folk byId(String id) {
         for (Folk f : values()) if (f.id().equals(id)) return f;

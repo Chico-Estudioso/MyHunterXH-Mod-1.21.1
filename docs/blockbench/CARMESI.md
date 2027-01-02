@@ -129,7 +129,7 @@ Cada uno es **una línea en `entity/NpcBody`**, como [la gente sencilla](GENTE.m
 |---|---|---|
 | **Corazón** | `phase2` al clavarse el talismán. `open` y `shut` cada vez que le cambian los nodos, y mientras dura, `idle_open`, `walk_open` y los de `shut`. `wind_roots` con el aviso de las raíces y `hit_roots` cuando brotan | `HeartEncounter` |
 | **Arteria** | `lights` dos tics después de salir, que es lo que tarda en llegar a la pantalla | `AuctionEncounter` |
-| **La Vena** | `charge` en los 25 tics de su aviso y `dash` al aparecer | `VeinDuel` |
+| **La Vena** | `charge` en los 25 tics de su aviso, **parada**, y `dash` al aparecer | `VeinDuel` |
 | **Polo** | `talk_left` con su primera frase, `broken` con cada máquina y `alone` con la última | `WorkshopEncounter` |
 | **El Forzado** | `burst` al soltarlo. El fuego que se le va al perder vida es dorado | `EmptyBodyEncounter` |
 
@@ -142,7 +142,6 @@ Cada uno es **una línea en `entity/NpcBody`**, como [la gente sencilla](GENTE.m
 
 **Lo que no casa del todo:**
 
-- **La Vena no se para mientras avisa:** si anda, patina agachada; si pega, el gesto se corta. Pararla sería cambiar el combate. Lo decide el autor: [V1](../DECISIONES.md#5-sueltas).
 - El golpe de cerca quita vida en el tic 0 y el gesto llega en el 3, como en los doce de la serie.
 - **La Arteria suelta por el mundo** se puede registrar si la has marcado. Esa cae como todos y deja cuerpo.
 

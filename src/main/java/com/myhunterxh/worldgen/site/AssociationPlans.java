@@ -107,7 +107,7 @@ final class AssociationPlans {
         for (int x = -2; x <= 0; x++) p.set(x, 1, -5, stair("spruce_stairs", "south"));
         p.box(-2, 2, -4, 0, 2, -4, SitePen.AIR);
         p.box(-1, 2, -1, -1, 3, -1, SitePen.AIR);
-        p.clear(-2, 2, -2, 0, 4, -2);
+        p.clear(-3, 2, -2, 1, 5, -2);
         p.door(-1, 2, -1, "spruce_door", "south", "left");
         p.hang(-4, 6, -3, 1, "lantern");
         p.hang(2, 6, -3, 1, "lantern");
@@ -133,6 +133,12 @@ final class AssociationPlans {
         p.set(3, 2, 1, "cartography_table");
         p.set(4, 2, 1, "fletching_table");
         p.set(3, 2, 3, stair("spruce_stairs", "south"));
+        // Carteles de «Se busca»: los de poca monta. Dos en el porche, dos dentro a los lados de la puerta y uno encima del hogar.
+        p.painting(-2, 4, -2, "north", "wanted_1");
+        p.painting(1, 4, -2, "north", "wanted_2");
+        p.painting(-4, 4, 0, "south", "wanted_3");
+        p.painting(1, 4, 0, "south", "wanted_4");
+        p.painting(-6, 5, 2, "east", "wanted_5");
         // Torre de vigía.
         p.box(7, 0, 1, 11, 0, 5, Kit.STONE);
         for (int x = 7; x <= 11; x += 4) for (int z = 1; z <= 5; z += 4) p.post(x, z, 1, 14, "spruce_log");
@@ -229,6 +235,17 @@ final class AssociationPlans {
         p.set(-2, 3, 5, "bell");
         p.set(0, 2, 10, "myhunterxh:reinforced_mission_board");
         p.box(-1, 3, 10, 1, 3, 10, (x, y, z) -> x == 0 ? LAMP : null);
+        // Carteles de «Se busca»: los otros diez. Los cuatro peores, detrás del mostrador; los demás, a los lados y junto a la entrada.
+        p.painting(9, 5, 10, "north", "wanted_12");
+        p.painting(4, 5, 10, "north", "wanted_13");
+        p.painting(-3, 5, 10, "north", "wanted_14");
+        p.painting(-8, 5, 10, "north", "wanted_15");
+        p.painting(-13, 5, -3, "east", "wanted_6");
+        p.painting(-13, 5, 1, "east", "wanted_7");
+        p.painting(13, 5, -4, "west", "wanted_8");
+        p.painting(13, 5, 0, "west", "wanted_9");
+        p.painting(-5, 5, -7, "south", "wanted_10");
+        p.painting(4, 5, -7, "south", "wanted_11");
         // Escaleras a los lados, hasta la galería.
         p.both(() -> {
             for (int i = 0; i < 7; i++) {

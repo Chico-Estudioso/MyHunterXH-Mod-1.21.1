@@ -1,9 +1,12 @@
 package com.myhunterxh.race;
 
+import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModItems;
+import com.myhunterxh.nen.HunterAttribute;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -13,19 +16,24 @@ import java.util.List;
  */
 public enum Race {
     /** La de siempre: es la única que elige linaje. */
-    HUMANA("humana", 0xD6AA5A),
-    VAMPIRO("vampiro", 0xD62842),
-    AUTOMATA("automata", 0x60CEE2),
-    AGUA("agua", 0x3C96DC),
-    LOBO("lobo", 0xC4A078),
-    CANIBAL("canibal", 0xC83C7C);
+    HUMANA("humana", 0xD6AA5A, null),
+    VAMPIRO("vampiro", 0xD62842, HunterAttribute.RESISTENCIA, HunterAttribute.PERCEPCION, HunterAttribute.AGILIDAD),
+    AUTOMATA("automata", 0x60CEE2, HunterAttribute.AGILIDAD, HunterAttribute.RESISTENCIA, HunterAttribute.CONTROL),
+    AGUA("agua", 0x3C96DC, HunterAttribute.FUERZA, HunterAttribute.AURA, HunterAttribute.CONTROL),
+    LOBO("lobo", 0xC4A078, HunterAttribute.CONTROL, HunterAttribute.AGILIDAD, HunterAttribute.PERCEPCION),
+    CANIBAL("canibal", 0xC83C7C, HunterAttribute.CONTROL, HunterAttribute.RESISTENCIA, HunterAttribute.AGILIDAD);
 
     public final String id;
     public final int color;
+    /** Los atributos que se le dan mejor y el que se le da peor. Cuánto, en {@code HunterAttributes.race}. A la humana, ninguno. */
+    public final List<HunterAttribute> better;
+    public final @Nullable HunterAttribute worse;
 
-    Race(String id, int color) {
+    Race(String id, int color, @Nullable HunterAttribute worse, HunterAttribute... better) {
         this.id = id;
         this.color = color;
+        this.worse = worse;
+        this.better = List.of(better);
     }
 
     /** El nombre del pueblo: «Vampiros». */
@@ -36,6 +44,14 @@ public enum Race {
 
     /** Una línea sobre quiénes son. */
     public Component about() { return Component.translatable("race.myhunterxh." + id + ".about"); }
+
+    /** «▲ Percepción, Agilidad +10». Solo tiene sentido donde hay un {@link #worse}. */
+    public Component gains() {
+        return Component.translatable("race.myhunterxh.gains", Component.translatable(better.get(0).key()), Component.translatable(better.get(1).key()), NenConfig.COMMON.raceBetter.get());
+    }
+
+    /** «▼ Resistencia −10». */
+    public Component loses() { return Component.translatable("race.myhunterxh.loses", Component.translatable(worse.key()), NenConfig.COMMON.raceWorse.get()); }
 
     public List<Trait> traits() { return Trait.of(this); }
 

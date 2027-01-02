@@ -355,6 +355,25 @@ def mafia_floor():
     t.set(0, 0, GOLD[4]); t.set(1, 1, GOLD[2])
 
 
+def lent_step():
+    """Un Peldaño de los Conjuradores: hierro con remaches y el canto de luz verde, como todo lo que conjuran."""
+    t = Tile("lent_step")
+    t.grain(STEEL, low=1, high=3, points=18)
+    t.frame(GREEN, 4, 3, 2)
+    for i in range(1, 15):
+        t.set(i, 1, STEEL[4]); t.set(1, i, STEEL[4]); t.set(i, 14, STEEL[0]); t.set(14, i, STEEL[0])
+    for x, y in ((3, 3), (12, 3), (3, 12), (12, 12)):
+        t.set(x, y, STEEL[5]); t.set(x + 1, y + 1, STEEL[0])
+    for x in range(4, 12, 2):
+        t.set(x, 7, STEEL[5]); t.set(x + 1, 8, STEEL[0])
+    s = Tile("lent_step_side")
+    s.grain(STEEL, low=0, high=2, points=14)
+    for i in range(N):
+        s.set(i, 0, GREEN[4]); s.set(i, 1, GREEN[2]); s.set(i, 4, STEEL[0])
+    for x in (2, 7, 13):
+        s.set(x, 3, STEEL[5])
+
+
 # ── Luces ───────────────────────────────────────────────────────────────────
 
 def lamp_top(name, metal, glow):
@@ -554,7 +573,7 @@ def porpora():
         v.set(x, y, P_LEAF[5])
 
 
-for make in (mission_board, reinforced_mission_board, nen_forge, jenny_vault, training_dummy, meditation_stone, exam_arena_tile, mafia_floor,
+for make in (mission_board, reinforced_mission_board, nen_forge, jenny_vault, training_dummy, meditation_stone, exam_arena_tile, mafia_floor, lent_step,
              aura_lantern, hunter_association_lamp, crystals, nen_ore, porpora):
     make()
 

@@ -33,7 +33,8 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     private float bonusMaxAura = 0.0F;
     private String attunedTalisman = "";
     private String equippedRelic = "";
-    private String equippedMau = ""; // id de la Mau equipada ("" = la de tu tipo por defecto)
+    private String equippedMau = ""; // la Mau elegida en la barra ("" = la que viene con el tipo)
+    private String quickMau = "";
     private int hunterXP = 0;
     private HunterRank hunterRank = HunterRank.NONE;
     private int hunterLevel = 1;
@@ -73,10 +74,9 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     private final Set<String> mentorContacts = new HashSet<>();
     private final Map<String, Integer> mentorLoyalty = new HashMap<>();
     private final Set<String> bestiaryDiscovered = new HashSet<>();
-    /** Numero de ranuras de la barra de combate de Hatsu. */
-    public static final int EQUIP_SLOTS = 8;
+    /** La barra de Hatsus, con sitio para quien mas ranuras tiene. Cuantas son suyas lo dice {@code Loadout.slots}. */
     private final java.util.List<String> equippedHatsus =
-            new java.util.ArrayList<>(java.util.Collections.nCopies(EQUIP_SLOTS, ""));
+            new java.util.ArrayList<>(java.util.Collections.nCopies(com.myhunterxh.hatsu.Loadout.MOST, ""));
     private final Map<String, Integer> hatsuCooldowns = new HashMap<>();
     private boolean defeatedMeruem = false;
     private int reputationAssociation = 0;
@@ -121,10 +121,12 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     private final com.myhunterxh.race.form.FormState form = new com.myhunterxh.race.form.FormState();
     private final com.myhunterxh.hatsu.trick.TrickState tricks = new com.myhunterxh.hatsu.trick.TrickState();
     private final com.myhunterxh.letter.LetterState letters = new com.myhunterxh.letter.LetterState();
+    private final com.myhunterxh.mentor.post.PostState post = new com.myhunterxh.mentor.post.PostState();
     private final com.myhunterxh.robe.RobeState robe = new com.myhunterxh.robe.RobeState();
     private final com.myhunterxh.race.RaceState race = new com.myhunterxh.race.RaceState();
     private final com.myhunterxh.village.VillageState village = new com.myhunterxh.village.VillageState();
     private final com.myhunterxh.nen.StarState stars = new com.myhunterxh.nen.StarState();
+    private final com.myhunterxh.nen.technique.MasteryState mastery = new com.myhunterxh.nen.technique.MasteryState();
     private final com.myhunterxh.profession.ProfessionState profession = new com.myhunterxh.profession.ProfessionState();
     private final com.myhunterxh.coliseum.ColiseumPass coliseum = new com.myhunterxh.coliseum.ColiseumPass();
     private final com.myhunterxh.happening.Talk talk = new com.myhunterxh.happening.Talk();
@@ -185,6 +187,8 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     @Override public void setEquippedMau(String mauId) {
         this.equippedMau = mauId == null ? "" : mauId;
     }
+    @Override public String getQuickMau() { return quickMau; }
+    @Override public void setQuickMau(String mauId) { this.quickMau = mauId == null ? "" : mauId; }
     @Override public Set<String> getUnlockedMaus() { return unlockedMaus; }
     @Override public void unlockMau(String mauId) {
         if (mauId != null && !mauId.isEmpty()) unlockedMaus.add(mauId);
@@ -317,9 +321,10 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         return true;
     }
 
-    @Override public java.util.List<String> getEquippedHatsus() { return equippedHatsus; }
+    @Override public java.util.List<String> getEquippedHatsus() { return equippedHatsus.subList(0, com.myhunterxh.hatsu.Loadout.slots(this)); }
+    // Entran todas: a su pantalla le puede llegar la barra antes que la raza. Las que no son suyas no salen de aqui.
     @Override public void setEquippedHatsus(java.util.List<String> ids) {
-        for (int i = 0; i < EQUIP_SLOTS; i++) {
+        for (int i = 0; i < equippedHatsus.size(); i++) {
             String id = (ids != null && i < ids.size() && ids.get(i) != null) ? ids.get(i) : "";
             equippedHatsus.set(i, id);
         }
@@ -376,14 +381,6 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     private java.util.UUID primedTarget = null;
     @Override public java.util.UUID getPrimedTarget() { return primedTarget; }
     @Override public void setPrimedTarget(java.util.UUID target) { this.primedTarget = target; }
-
-    // Ventanas transitorias de Maus con enganche de combate (no se guardan ni se sincronizan).
-    private int punoCerteroUntilTick = 0;
-    private int mantoUntilTick = 0;
-    @Override public int getPunoCerteroUntilTick() { return punoCerteroUntilTick; }
-    @Override public void setPunoCerteroUntilTick(int tick) { this.punoCerteroUntilTick = tick; }
-    @Override public int getMantoUntilTick() { return mantoUntilTick; }
-    @Override public void setMantoUntilTick(int tick) { this.mantoUntilTick = tick; }
 
     @Override public Map<String, Integer> getHatsuCooldowns() { return hatsuCooldowns; }
     @Override public int getHatsuCooldown(String id) { return hatsuCooldowns.getOrDefault(id, 0); }
@@ -495,6 +492,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     @Override public com.myhunterxh.robe.RobeState robe() { return robe; }
     @Override public com.myhunterxh.race.RaceState race() { return race; }
     @Override public com.myhunterxh.nen.StarState stars() { return stars; }
+    @Override public com.myhunterxh.nen.technique.MasteryState mastery() { return mastery; }
     @Override public com.myhunterxh.profession.ProfessionState profession() { return profession; }
     @Override public com.myhunterxh.coliseum.ColiseumPass coliseum() { return coliseum; }
     @Override public com.myhunterxh.happening.Talk talk() { return talk; }
@@ -516,6 +514,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     @Override public com.myhunterxh.race.form.FormState form() { return form; }
     @Override public com.myhunterxh.hatsu.trick.TrickState tricks() { return tricks; }
     @Override public com.myhunterxh.letter.LetterState letters() { return letters; }
+    @Override public com.myhunterxh.mentor.post.PostState post() { return post; }
 
     @Override public String getIslandAnswer() { return islandAnswer; }
     @Override public void setIslandAnswer(String answer) { this.islandAnswer = answer == null ? "" : answer; }
@@ -564,6 +563,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         this.attunedTalisman = other.getAttunedTalisman();
         this.equippedRelic = other.getEquippedRelic();
         this.equippedMau = other.getEquippedMau();
+        this.quickMau = other.getQuickMau();
         this.hunterXP = other.getHunterXP();
         this.hunterRank = other.getHunterRank();
         this.hunterLevel = other.getHunterLevel();
@@ -665,10 +665,12 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         this.form.copyFrom(other.form());
         this.tricks.copyFrom(other.tricks());
         this.letters.load(other.letters().save());
+        this.post.load(other.post().save());
         this.robe.copyFrom(other.robe());
         this.race.copyFrom(other.race());
         this.village.copyFrom(other.village());
         this.stars.copyFrom(other.stars());
+        this.mastery.copyFrom(other.mastery());
         this.profession.copyFrom(other.profession());
         this.coliseum.copyFrom(other.coliseum());
         this.talk.copyFrom(other.talk());
@@ -704,6 +706,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         tag.putString("attunedTalisman", attunedTalisman);
         tag.putString("equippedRelic", equippedRelic);
         tag.putString("equippedMau", equippedMau);
+        tag.putString("quickMau", quickMau);
         tag.putInt("hunterXP", hunterXP);
         tag.putString("hunterRank", hunterRank.getSerialName());
         tag.putInt("hunterLevel", hunterLevel);
@@ -808,7 +811,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         tag.put("bestiaryDiscovered", bestiary);
 
         ListTag equipped = new ListTag();
-        for (String id : equippedHatsus) {
+        for (String id : getEquippedHatsus()) {
             equipped.add(StringTag.valueOf(id));
         }
         tag.put("equippedHatsus", equipped);
@@ -858,10 +861,12 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         tag.put("form", form.save());
         tag.put("tricks", tricks.save());
         tag.put("letters", letters.save());
+        tag.put("post", post.save());
         tag.put("hearts", tricks.saveHearts());
         tag.put("robe", robe.save());
         tag.put("race", race.save(provider));
         tag.put("stars", stars.save());
+        tag.put("mastery", mastery.save());
         tag.put("profession", profession.save());
         tag.put("coliseum", coliseum.save());
         tag.put("talk", talk.save());
@@ -901,6 +906,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         attunedTalisman = tag.getString("attunedTalisman");
         equippedRelic = tag.getString("equippedRelic");
         equippedMau = tag.getString("equippedMau");
+        quickMau = tag.getString("quickMau");
         currentAura = Mth.clamp(tag.getFloat("currentAura"), 0.0F, maxAura);
         hunterXP = tag.getInt("hunterXP");
         hunterRank = HunterRank.byName(tag.getString("hunterRank"));
@@ -951,6 +957,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         for (int i = 0; i < mausTag.size(); i++) {
             unlockedMaus.add(mausTag.getString(i));
         }
+        com.myhunterxh.nen.mau.MauUnlocks.settle(this); // las partidas de antes de la 0.173 guardan otras
 
         shuApps.clear();
         CompoundTag shuAppsTag = tag.getCompound("shuApps");
@@ -1012,7 +1019,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         }
 
         ListTag equipped = tag.getList("equippedHatsus", Tag.TAG_STRING);
-        for (int i = 0; i < EQUIP_SLOTS; i++) {
+        for (int i = 0; i < equippedHatsus.size(); i++) {
             equippedHatsus.set(i, i < equipped.size() ? equipped.getString(i) : "");
         }
 
@@ -1068,11 +1075,13 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         form.load(tag.getCompound("form"));
         tricks.load(tag.getCompound("tricks"));
         letters.load(tag.getCompound("letters"));
+        post.load(tag.getCompound("post"));
         tricks.loadHearts(tag.getCompound("hearts"));
         robe.load(tag.getCompound("robe"));
         race.load(tag.getCompound("race"), provider);
         village.load(tag.getCompound("village"));
         stars.load(tag.getCompound("stars"));
+        mastery.load(tag.getCompound("mastery"));
         profession.load(tag.getCompound("profession"));
         // Antes el Forajido ganaba un punto con cada enemigo: ahora valen diez veces más.
         if (!tag.contains("profession")) rolePrestige.computeIfPresent(com.myhunterxh.nen.HunterRole.OUTLAW.getSerialName(), (role, points) -> points / 10);

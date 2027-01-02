@@ -510,7 +510,7 @@ public final class HuntTests {
 
     // ── Las alfas ──────────────────────────────────────────────
 
-    /** Con golpes de verdad: duran una pelea a cualquier nivel, y ninguna mata de dos golpes ni se queda en nada. */
+    /** En espadazos enteros, que dicen la vida que tienen; jugadas de verdad están en {@link #alphasAgainstAWholeBar}. Duran una pelea a cualquier nivel, y ninguna mata de dos golpes ni se queda en nada. */
     @GameTest(template = FLOOR)
     public static void alphasHoldAFight(GameTestHelper helper) {
         ServerPlayer p = player(helper);
@@ -547,6 +547,71 @@ public final class HuntTests {
         }
         if (!wrong.isEmpty()) helper.fail(String.join("; ", wrong));
         bye(helper, p);
+    }
+
+    /**
+     * Jugadas con la barra que se puede tener a cada nivel y los puños: duran una pelea, no un suspiro ni una eternidad. Y otra vez solo con un arma de caza, que contra
+     * ellas entra entera: sirve, y no le gana a la barra. Quietas y sin pegar: lo que se mide es lo que aguantan.
+     */
+    @GameTest(template = FLOOR, batch = "alfas_jugadas", skyAccess = true, timeoutTicks = 60_000)
+    public static void alphasAgainstAWholeBar(GameTestHelper helper) {
+        ServerPlayer p = player(helper);
+        int[] levels = {30, 60, 100};
+        Vec3 spot = helper.absoluteVec(new Vec3(3.5, 2, 1));
+        List<String> wrong = new ArrayList<>();
+        StringBuilder line = new StringBuilder();
+        AlphaEntity[] alpha = {null};
+        Hand[] mine = {null};
+        int each = levels.length * 2;
+        int[] now = {0, 0, 0, 0}; // cuál, sus ticks, los que lleva sin nadie delante y lo que duró con la barra
+        helper.onEachTick(() -> {
+            AlphaKind kind = now[0] / each < AlphaKind.values().length ? AlphaKind.values()[now[0] / each] : null;
+            boolean armed = now[0] % 2 == 1;
+            if (now[2] > 0) {
+                now[2]--; // que se apague lo que quede en el aire
+                return;
+            }
+            if (kind == null) {
+                if (now[0]++ > AlphaKind.values().length * each) return;
+                if (!wrong.isEmpty()) helper.fail(String.join("; ", wrong));
+                bye(helper, p);
+                return;
+            }
+            int level = levels[now[0] / 2 % levels.length];
+            if (alpha[0] == null) {
+                at(p, level);
+                if (armed) p.setItemSlot(EquipmentSlot.MAINHAND, HuntForge.finish(new ItemStack(ModItems.HUNT_WEAPONS.get("claw_blade").get()), level >= 100 ? Grade.SS : level >= 60 ? Grade.A : Grade.B));
+                p.setPos(spot);
+                alpha[0] = ModEntities.ALPHAS.get(kind).get().create(helper.getLevel());
+                alpha[0].setPos(spot.add(0, 0, 2 + alpha[0].getBbWidth() / 2));
+                alpha[0].setNoAi(true);
+                helper.getLevel().addFreshEntity(alpha[0]);
+                alpha[0].setTarget(p);
+                NenCapabilityProvider.get(p).setCurrentAura(NenCapabilityProvider.get(p).getMaxAura());
+                mine[0] = armed ? Hand.measuring(p, Hand.Plan.ARM) : Hand.fighting(p);
+                now[1] = 0;
+            }
+            p.setPos(spot);
+            p.setDeltaMovement(Vec3.ZERO);
+            p.setHealth(p.getMaxHealth());
+            p.getFoodData().setFoodLevel(18);
+            alpha[0].setPos(spot.add(0, 0, 2 + alpha[0].getBbWidth() / 2));
+            mine[0].play(alpha[0]);
+            p.doTick();
+            if (alpha[0].isAlive() && ++now[1] < 2_400) return;
+            line.append(String.format(Locale.ROOT, armed ? ", y con un arma de caza %.0f s" : " | con %2$d: %1$.0f s, %3$d golpes y %4$d Hatsus", now[1] / 20.0, level, mine[0].blows, mine[0].casts));
+            if (now[1] < 120 || now[1] > 1_200) wrong.add(kind + " dura " + now[1] / 20 + " s a nivel " + level + (armed ? " con un arma de caza" : ""));
+            if (!armed) now[3] = now[1];
+            else if (level >= 60 && now[1] < now[3]) wrong.add("con un arma de caza, " + kind + " cae antes que con la barra a nivel " + level);
+            mine[0].end();
+            alpha[0].discard();
+            alpha[0] = null;
+            bodies(helper).forEach(Entity::discard);
+            now[2] = 100;
+            if (++now[0] % each != 0) return;
+            MyHunterXH.LOGGER.info("ALFA JUGADA {}{}", kind.id, line);
+            line.setLength(0);
+        });
     }
 
     /** Cada alfa tiene su modelo, los huesos con los que mira y un gesto por golpe; y el gesto pega cuando se llena el aviso, por mucho que cambie lo que avisa. */

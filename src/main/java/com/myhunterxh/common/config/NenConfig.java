@@ -91,6 +91,7 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue alphaRest;
     public final ModConfigSpec.IntValue alphaBackMinutes;
     public final ModConfigSpec.DoubleValue alphaXpPerLevel;
+    public final ModConfigSpec.DoubleValue alphaHatsuMost;
     // Equipo de caza: lo que da cada armadura entera en SS, y la parte que da cada letra.
     public final ModConfigSpec.DoubleValue huntBeastDamage;
     public final ModConfigSpec.DoubleValue huntScaleKnockback;
@@ -124,7 +125,7 @@ public final class NenConfig {
     // --- Regeneracion ---
     public final ModConfigSpec.IntValue regenRefillSeconds;
     public final ModConfigSpec.DoubleValue regenOutOfCombat;
-    public final ModConfigSpec.DoubleValue regenZetsu;
+    public final ModConfigSpec.DoubleValue regenZetsu, zetsuNotice;
     public final ModConfigSpec.DoubleValue regenAuraOff;
 
     // --- Ren (estado sostenido) ---
@@ -214,13 +215,21 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue calderaSee, villageSee, sayingEvery, tourneyWindow, tourneyOpenTicks, tourneyWrong, pressEach, pressDaily, pressCoal, pressExtra, pressSave;
     public final ModConfigSpec.DoubleValue calderaDrain, calderaBurst;
     public final ModConfigSpec.IntValue calderaCoal;
+    // Furnadoom
+    public final ModConfigSpec.DoubleValue furnadoomHealth, furnadoomHealthLevel, furnadoomShut, furnadoomWide, furnadoomMost, furnadoomShovel, furnadoomBlaze;
+    public final ModConfigSpec.IntValue furnadoomOpen, furnadoomLevel, furnadoomXp;
     public final ModConfigSpec.IntValue groundSee, groundLeash, groundFriend, groundFoe, groundGrace, groundAnger, groundFame;
     public final ModConfigSpec.DoubleValue groundToll, groundGift, groundBeastLevel, groundBeastPart;
     public final ModConfigSpec.IntValue squadCell, squadDays, squadSee, squadSlope, squadSight, squadSightZetsu, squadLeash, squadShout, squadClose, squadRanged, squadStay, auraGroupSee, auraGroupLeast;
+    // Los cazadores furtivos
+    public final ModConfigSpec.IntValue poachLose, poachWhistleTicks, poachWhistleRest, poachMarkTicks, poachSnareMost, poachSnareArm, poachSnareTicks, poachSnareHold, poachTrackTicks;
+    public final ModConfigSpec.IntValue poachShotAim, poachShotLock, poachShotRest, poachMendTicks, poachMendRest, poachGuardTicks, poachAnswerTicks, poachGuardOpen, poachNetTicks, poachNetHold;
+    public final ModConfigSpec.IntValue poachSecondLevel, poachBossLevel, poachFame, poachPreyFame, poachGoal;
+    public final ModConfigSpec.DoubleValue poachZetsu, poachCallRange, poachSnareHit, poachTrackRange, poachShotRange, poachShotHit, poachMendBelow, poachMendHeals, poachMendRange, poachAnswerHit, poachNetRadius, poachShare, poachBossHealth;
     public final ModConfigSpec.DoubleValue squadChance, squadChiefHealth, squadChiefDamage, squadLedDamage, squadYield, squadWorthLow, squadWorthHigh, squadStolen;
     public final ModConfigSpec.BooleanValue happenOn;
-    public final ModConfigSpec.IntValue happenEvery, happenLast, happenFrom, happenTo, happenSee, happenCaravanFoes, happenCaravanBlows, happenCaravanStay, happenRockOre;
-    public final ModConfigSpec.DoubleValue happenPreyHealth, happenPreyDamage, happenWantedHealth, happenWantedDamage, happenWantedPay, happenCaravanPrice, talkDays, talkGood, talkBad, fleeRadius;
+    public final ModConfigSpec.IntValue happenEvery, happenLast, happenFrom, happenTo, happenSee, happenCaravanFoes, happenCaravanBlows, happenCaravanStay, happenRockOre, happenWandererLevel, happenWandererOpenTicks;
+    public final ModConfigSpec.DoubleValue happenPreyHealth, happenPreyDamage, happenWantedHealth, happenWantedDamage, happenWantedPay, happenCaravanPrice, happenWandererHealth, happenWandererLunge, happenWandererSweep, happenWandererGuard, happenWandererOpen, happenWandererPay, happenWandererLost, talkDays, talkGood, talkBad, fleeRadius;
     public final ModConfigSpec.IntValue partySize, partyInviteSeconds, duelMaxSeconds;
     public final ModConfigSpec.DoubleValue partyReach, partyXpShare, partyJobMore, partyStoryReach, partyStoryTough, duelRadius;
     // Elementos
@@ -238,18 +247,21 @@ public final class NenConfig {
             tacticKoChance, tacticKoCost, tacticKoMiss, tacticKoHit, tacticKoFury, tacticKoMost, tacticKoSpill, tacticKoDodge, tacticRenCost, tacticRenBelow, tacticZetsuBelow, tacticZetsuBack, tacticGyoCost;
     public final ModConfigSpec.DoubleValue mindChance, mindCutHit, mindAnswerHit, mindArcher, mindSpill, mindFleeAt, mindFleeTo, reflexMost, headFrom, headHit;
 
-    // --- Mau (触, instinto innato del tipo de Nen) ---
-    public final ModConfigSpec.DoubleValue mauAuraCost;     // coste base (común); menor que cualquier Hatsu
-    public final ModConfigSpec.IntValue mauCooldownTicks;   // cooldown base (común)
-    // Balance por rareza: cuanto más potente (rara/épica), más coste y MÁS cooldown.
-    public final ModConfigSpec.DoubleValue mauCooldownRareMult;
-    public final ModConfigSpec.DoubleValue mauCooldownEpicMult;
-    public final ModConfigSpec.DoubleValue mauAuraCostRareMult;
-    public final ModConfigSpec.DoubleValue mauAuraCostEpicMult;
-    // Efectos con enganche de combate (Puño certero / Manto elemental).
-    public final ModConfigSpec.DoubleValue mauPunoCritMult;
-    public final ModConfigSpec.DoubleValue mauPunoKnockback;
-    public final ModConfigSpec.DoubleValue mauMantoDamage;
+    // --- Mau (触): lo que cuestan por su papel y lo que mide cada una ---
+    public final ModConfigSpec.DoubleValue mauAuraOffense, mauAuraGap, mauAuraExplore;
+    public final ModConfigSpec.IntValue mauRestOffense, mauRestGap, mauRestExplore;
+    public final ModConfigSpec.IntValue mauFistTicks, mauBraceTicks, mauBraceOpen, mauLeapHush;
+    public final ModConfigSpec.DoubleValue mauFistCrit, mauFistPush, mauLeapReach, mauLeapUp, mauLeapPush, mauBraceShare, mauGreatRange, mauGreatUp;
+    public final ModConfigSpec.IntValue mauElementMark, mauMantleTicks, mauGroundTicks, mauStrideTicks;
+    public final ModConfigSpec.DoubleValue mauElementRange, mauElementReach, mauElementHit, mauMantleHit, mauGroundRange, mauGroundReach, mauGroundHit;
+    public final ModConfigSpec.IntValue mauRayTicks, mauBeaconMost, mauBeaconTicks;
+    public final ModConfigSpec.DoubleValue mauRayRange, mauRayHit, mauGrenadeReach, mauGrenadePush, mauGrenadeHit, mauCutRange, mauCutHit, mauBeaconReach;
+    public final ModConfigSpec.IntValue mauPistolTicks, mauBellTicks, mauSnareTicks, mauSnareHold, mauStepsMost, mauStepsTicks;
+    public final ModConfigSpec.DoubleValue mauPistolHit, mauPistolRange, mauBellRange, mauSnareRange;
+    public final ModConfigSpec.IntValue mauPuppetTicks, mauNeedleTicks, mauThreadTicks;
+    public final ModConfigSpec.DoubleValue mauPuppetRange, mauPuppetHit, mauPuppetThrow, mauNeedleRange, mauNeedleReach, mauThreadReach, mauHandRange;
+    public final ModConfigSpec.IntValue mauDominionTicks, mauDominionMost, mauEyeTicks, mauMarkTicks;
+    public final ModConfigSpec.DoubleValue mauDominionReach, mauDominionHeal, mauEyeRange, mauEyeReach, mauMarkRange;
 
     // --- Impacto destructivo de Hatsus (efectos ambientales, NO tocan el dano) ---
     public final ModConfigSpec.BooleanValue impactBlockDamage;       // interruptor maestro (anti-griefing)
@@ -456,12 +468,22 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue arenaNenFloor;
     public final ModConfigSpec.IntValue[] masteryUses;
     public final ModConfigSpec.DoubleValue masteryDamage, masteryCost, masteryCooldown, masteryReach;
+    public final ModConfigSpec.IntValue guardWindow, guardPing, guardRest, guardAgain, guardOpenTicks, guardOpenRest, guardKoFrom, guardKoTo, guardFeint, guardOpenGrade;
+    public final ModConfigSpec.DoubleValue guardShare, guardTenShare, guardAura, guardKoBack, guardPvpResistance, guardPvpCharge;
+    public final ModConfigSpec.IntValue[] craftUses, craftUsesRare;
+    public final ModConfigSpec.IntValue craftEach, craftWindow, craftKoTo, craftRest, craftTimely, craftGyo, craftInOpen;
+    public final ModConfigSpec.DoubleValue craftLess, craftSooner, craftRegen, craftReach, craftInCost, craftEnRegen;
+    public final ModConfigSpec.DoubleValue rivalKen, rivalMost, rivalPace, rivalStep, rivalAngry, rivalOwn;
+    public final ModConfigSpec.IntValue rivalFrom;
+    public final ModConfigSpec.IntValue rivalWindup, rivalKoRest;
     public final ModConfigSpec.IntValue masteryFree;
     public final ModConfigSpec.DoubleValue trialYield;
     public final ModConfigSpec.DoubleValue arenaHpBase, arenaDmgBase, arenaKnockback;
     public final ModConfigSpec.IntValue arenaPatience;
     public final ModConfigSpec.DoubleValue arenaHpPerFloor;
     public final ModConfigSpec.DoubleValue arenaDmgPerFloor;
+    public final ModConfigSpec.IntValue arenaLateFrom, arenaKenFloor, arenaKoFloor;
+    public final ModConfigSpec.DoubleValue arenaLate;
     public final ModConfigSpec.IntValue arenaJennyBase;
     public final ModConfigSpec.IntValue arenaJennyPerFloor;
     public final ModConfigSpec.IntValue arenaXpBase;
@@ -629,6 +651,21 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue rowGoldSeconds;
     public final ModConfigSpec.IntValue rowSilverSeconds;
 
+    // Lo que pesa cada cosa en un combate
+    public final ModConfigSpec.IntValue weightFrom;
+    public final ModConfigSpec.IntValue weightFull;
+    public final ModConfigSpec.DoubleValue weightArm;
+    public final ModConfigSpec.DoubleValue weightShu;
+    public final ModConfigSpec.DoubleValue weightFist;
+    public final ModConfigSpec.DoubleValue weightFistBase;
+    public final ModConfigSpec.DoubleValue weightFistLevel;
+    public final ModConfigSpec.DoubleValue weightAura;
+    public final ModConfigSpec.DoubleValue weightAuraRen;
+    public final ModConfigSpec.DoubleValue weightAuraArm;
+    public final ModConfigSpec.IntValue weightAuraTicks;
+    public final ModConfigSpec.DoubleValue weightCardFists;
+    public final ModConfigSpec.DoubleValue weightCardHatsu;
+
     // --- Tu clan ---
     public final ModConfigSpec.IntValue clanRebirths;
     public final ModConfigSpec.IntValue huntmasterDay;
@@ -668,6 +705,8 @@ public final class NenConfig {
 
     // --- Conocer a los instructores ---
     public final ModConfigSpec.IntValue meetFar, meetRing, meetHold, meetBite, meetRows, meetCopies, meetHour, meetHours, meetNotes;
+    public final ModConfigSpec.IntValue meetStitches, meetDoll, meetSong, meetCatches, meetTired, meetDrawing, meetDebt, meetScraps, meetSears, postWait;
+    public final ModConfigSpec.BooleanValue postOn;
 
     // --- XP de cazador ---
     public final ModConfigSpec.IntValue xpKillNoNen;
@@ -753,7 +792,10 @@ public final class NenConfig {
     // --- Razas ---
     public final ModConfigSpec.DoubleValue raceSip, raceSunAura, raceRepairIron, raceRepairCopper, racePotions, raceSwim, raceWetAura, raceDryAura, raceStride,
             raceSmell, raceWolfMeal, raceCannibalMeal, raceFleshChance, raceFleshMonster, raceFleshPerson, raceFleshNen;
-    public final ModConfigSpec.IntValue raceSipTicks, raceRepairTicks, raceWetSeconds, raceSickSeconds;
+    public final ModConfigSpec.IntValue raceSipTicks, raceRepairTicks, raceWetSeconds, raceSickSeconds, raceBetter, raceWorse;
+    // --- La ventaja de cada raza ---
+    public final ModConfigSpec.IntValue raceDebtTicks, raceDebtMost, racePuddleHold, racePuddleRest, raceMealWorst, raceMealBest;
+    public final ModConfigSpec.DoubleValue raceDebtThrough, racePuddleFar, racePuddleCost, raceMoonHurt, raceMoonStride, raceMoonSmell, raceMoonHush, raceMealAura, raceMealHunger, raceMealBlast, raceMealStride;
     /** Lo que vale con una D y con una SS cada cosa que cambia una pieza del cuerpo. */
     public final ModConfigSpec.DoubleValue[] racePieceWorst, racePieceBest;
     public final ModConfigSpec.IntValue racePieceCost, racePieceIron, racePieceCalm, racePieceMoonRest, raceWaterFar;
@@ -876,7 +918,7 @@ public final class NenConfig {
     // --- Las cuatro armas de Nen y los venenos ---
     public final ModConfigSpec.IntValue armBleedSeconds, armBleedStacks, armGuardWindow, armGuardWait, armCutLasts, armHookWait, armDisarmWait, armDisarmTicks, armFanTurns, armFanWait,
             venomHits, venomWait, venomSlow, venomBlind, venomHush;
-    public final ModConfigSpec.DoubleValue armBleedShare, armGuardBoss, armCutRange, armCutPower, armHookRange, armHookDamage, armHookPull, armDisarmWeak, armFanRange, armFanDamage, armFanPush, armFanFall,
+    public final ModConfigSpec.DoubleValue armBleedShare, armGuardBoss, armCutRange, armCutPower, armHookRange, armHookDamage, armHookPull, armDisarmWeak, armFanRange, armFanDamage, armFanPush, armFanFall, armDrillShu,
             venomLeech, venomLate, venomUsedTo;
 
     // --- Talismanes de Nen (bonus por tipo, escalado por afinidad) ---
@@ -935,13 +977,15 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue strikeEightDays;
 
     private NenConfig(ModConfigSpec.Builder b) {
-        b.comment("MyHunterXH - configuracion del sistema de Nen").push("regen");
+        b.comment("Nen Reborn - configuracion del sistema de Nen").push("regen");
         regenRefillSeconds = b.comment("Segundos que tarda el aura en llenarse desde cero, en Ten y peleando")
                 .defineInRange("refill_seconds", 240, 1, 100000);
         regenOutOfCombat = b.comment("Cuanto mas rapido vuelve el aura fuera de combate (10 s sin dar ni recibir)")
                 .defineInRange("out_of_combat", 3.0, 0.0, 100.0);
         regenZetsu = b.comment("Cuanto mas rapido vuelve el aura en Zetsu")
                 .defineInRange("zetsu", 2.0, 0.0, 100.0);
+        zetsuNotice = b.comment("En Zetsu, a cuantos bloques te sigue notando un enemigo corriente de los que van sueltos, si te tiene a la vista")
+                .defineInRange("zetsu_notice", 4.0, 0.0, 64.0);
         regenAuraOff = b.comment("Parte de la regeneracion que conservas con el aura apagada")
                 .defineInRange("aura_off", 0.5, 0.0, 10.0);
         b.pop();
@@ -1272,6 +1316,62 @@ public final class NenConfig {
         groundBeastPart = b.comment("Bosque de bestias: vida y golpe de las corrientes, en partes de los de una presa enorme").defineInRange("beast_part", 0.35, 0.01, 10.0);
         b.pop();
 
+        b.comment("Los cazadores furtivos: lo que solo sabe hacer cada papel, cuando acampan ellos y la presa enjaulada").push("poachers");
+        poachZetsu = b.comment("Con el aura apagada, a cuantos bloques dejan de verte los que andan sueltos").defineInRange("zetsu_blocks", 6.0, 0.0, 64.0);
+        poachLose = b.comment("Ticks asi para que se olviden de ti").defineInRange("lose_ticks", 60, 1, 1200);
+        b.comment("El ojeador: silba y te senala").push("whistle");
+        poachWhistleTicks = b.comment("Ticks que tarda, parado. Pegandole se corta").defineInRange("ticks", 32, 1, 1200);
+        poachWhistleRest = b.comment("Ticks hasta que lo intenta otra vez").defineInRange("rest_ticks", 300, 1, 72000);
+        poachMarkTicks = b.comment("Ticks que pasas senalado: el Zetsu no te esconde de ellos").defineInRange("mark_ticks", 200, 1, 72000);
+        poachCallRange = b.comment("Bloques a los que lo oyen los suyos, y a los que te ve").defineInRange("range", 24.0, 1.0, 64.0);
+        b.pop();
+        b.comment("El trampero: cepos").push("snares");
+        poachSnareMost = b.comment("Cuantos tiene puestos a la vez, como mucho").defineInRange("most", 2, 0, 16);
+        poachSnareArm = b.comment("Ticks que tarda en abrirse: hasta entonces no muerde").defineInRange("arm_ticks", 24, 0, 1200);
+        poachSnareTicks = b.comment("Ticks que dura abierto").defineInRange("ticks", 240, 1, 72000);
+        poachSnareHold = b.comment("Ticks que te deja clavado").defineInRange("hold_ticks", 30, 0, 1200);
+        poachSnareHit = b.comment("Lo que quita, en partes de su golpe").defineInRange("damage", 0.5, 0.0, 10.0);
+        b.pop();
+        b.comment("El rastreador: pisadas").push("tracks");
+        poachTrackRange = b.comment("Bloques a los que te sigue las pisadas").defineInRange("range", 14.0, 1.0, 64.0);
+        poachTrackTicks = b.comment("Ticks andando sin cuidado para que tenga claro por donde vas").defineInRange("ticks", 15, 0, 1200);
+        b.pop();
+        b.comment("La tiradora: el tiro apuntado").push("shot");
+        poachShotAim = b.comment("Ticks que apunta, parada").defineInRange("aim_ticks", 36, 1, 1200);
+        poachShotLock = b.comment("De esos, los ultimos en los que la linea ya no te sigue: los que hay para apartarse").defineInRange("lock_ticks", 14, 0, 1200);
+        poachShotRest = b.comment("Ticks hasta el siguiente").defineInRange("rest_ticks", 140, 1, 72000);
+        poachShotRange = b.comment("Bloques a los que llega").defineInRange("range", 24.0, 4.0, 64.0);
+        poachShotHit = b.comment("Lo que quita, en veces su golpe").defineInRange("damage", 1.5, 0.0, 10.0);
+        b.pop();
+        b.comment("El medico: una cura por pelea").push("mend");
+        poachMendTicks = b.comment("Ticks que tarda, parado. Pegandole se corta").defineInRange("ticks", 60, 1, 1200);
+        poachMendRest = b.comment("Si se la cortan, ticks hasta que lo intenta otra vez").defineInRange("rest_ticks", 160, 1, 72000);
+        poachMendBelow = b.comment("Cura a quien tenga menos vida que esto (0.5 = la mitad)").defineInRange("below", 0.5, 0.0, 1.0);
+        poachMendHeals = b.comment("La vida que le devuelve, en partes de la suya").defineInRange("heals", 0.35, 0.0, 1.0);
+        poachMendRange = b.comment("Bloques a los que llega").defineInRange("range", 12.0, 1.0, 64.0);
+        b.pop();
+        b.comment("El duelista: la guardia").push("riposte");
+        poachGuardTicks = b.comment("Ticks que aguanta en guardia").defineInRange("guard_ticks", 30, 1, 1200);
+        poachAnswerTicks = b.comment("Si le pegas, ticks que tarda en devolvertela").defineInRange("answer_ticks", 14, 1, 1200);
+        poachAnswerHit = b.comment("Lo que quita al devolverla, en veces su golpe").defineInRange("damage", 1.2, 0.0, 10.0);
+        poachGuardOpen = b.comment("Ticks que se queda al descubierto si no caes, o si se la rompes con un Ko").defineInRange("open_ticks", 50, 0, 1200);
+        b.pop();
+        b.comment("Quien manda: la red").push("net");
+        poachNetTicks = b.comment("Ticks que tarda en caer").defineInRange("ticks", 26, 1, 1200);
+        poachNetRadius = b.comment("Radio del circulo, en bloques").defineInRange("radius", 3.0, 0.5, 16.0);
+        poachNetHold = b.comment("Ticks que te deja casi sin andar").defineInRange("hold_ticks", 50, 0, 1200);
+        b.pop();
+        b.comment("Donde estan y quien los manda").push("camps");
+        poachShare = b.comment("En bosques, taigas, sabanas y selvas, cuantos campamentos son suyos").defineInRange("share", 0.5, 0.0, 1.0);
+        poachSecondLevel = b.comment("Nivel de Cazador desde el que manda un lugarteniente en vez de un capitan").defineInRange("lieutenant_level", 50, 0, 1000);
+        poachBossLevel = b.comment("Nivel de Cazador desde el que en una compania puede estar la jefa").defineInRange("boss_level", 70, 0, 1000);
+        poachBossHealth = b.comment("Vida de la jefa, en veces la de otro que mande").defineInRange("boss_health", 1.25, 0.01, 100.0);
+        poachFame = b.comment("Reputacion con la Asociacion al echarlos de un campamento").defineInRange("win_reputation", 5, 0, 1000);
+        poachPreyFame = b.comment("Reputacion con la Asociacion al soltarles una presa").defineInRange("free_reputation", 2, 0, 1000);
+        poachGoal = b.comment("Campamentos y presas que pide la mision").defineInRange("mission_goal", 5, 1, 1000);
+        b.pop();
+        b.pop();
+
         b.comment("Las aldeas escondidas de cada raza").push("village");
         taleOn = b.comment("De donde vengo: si la mision empieza sola despues de renacer. Apagada, se puede poner con /hxh origen").define("tale", true);
         taleRest = b.comment("De donde vengo: segundos entre una parte y la llamada de la siguiente").defineInRange("tale_rest_seconds", 60, 0, 3600);
@@ -1309,6 +1409,16 @@ public final class NenConfig {
         calderaDrain = b.comment("La tomada: parte del aura maxima que quita por segundo cada maquina del sotano que siga en marcha").defineInRange("machine_drain", 0.0125, 0.0, 1.0);
         calderaCoal = b.comment("La apagada: carbon que pide cada uno de los cuatro hornos").defineInRange("furnace_coal", 16, 1, 512);
         calderaBurst = b.comment("La apagada: parte de la vida maxima que quita el vapor si se abre la llave de la Prensa antes de tiempo").defineInRange("steam_burst", 0.25, 0.0, 0.9);
+        furnadoomHealth = b.comment("Furnadoom, la maquina de la apagada: vida, antes de contar tu nivel").defineInRange("watch_health", 600.0, 1.0, 1000000.0);
+        furnadoomHealthLevel = b.comment("Furnadoom: vida de mas por cada nivel tuyo").defineInRange("watch_health_per_level", 18.0, 0.0, 100000.0);
+        furnadoomShut = b.comment("Furnadoom: parte que le entra de cada golpe con el horno cerrado, o por detras").defineInRange("watch_shut", 0.45, 0.01, 10.0);
+        furnadoomWide = b.comment("Furnadoom: lo mismo, por delante y con el horno abierto").defineInRange("watch_open", 1.5, 0.01, 10.0);
+        furnadoomMost = b.comment("Furnadoom: parte de su vida que como mucho pierde cada vez que lo abre. Al llegar, lo cierra de golpe").defineInRange("watch_open_most", 0.22, 0.01, 1.0);
+        furnadoomOpen = b.comment("Furnadoom: ticks que se queda con el horno abierto tras cada llamarada").defineInRange("watch_open_ticks", 60, 10, 400);
+        furnadoomShovel = b.comment("Furnadoom: parte de la vida maxima que quita su pala, antes de tu defensa").defineInRange("watch_shovel", 0.22, 0.0, 1.0);
+        furnadoomBlaze = b.comment("Furnadoom: lo mismo, su llamarada").defineInRange("watch_blaze", 0.34, 0.0, 1.0);
+        furnadoomLevel = b.comment("Furnadoom: para que nivel dice la Tarjeta que es").defineInRange("watch_level", 40, 1, 200);
+        furnadoomXp = b.comment("Furnadoom: XP de Cazador al ganarle, a cada uno de los que pelean. Solo se le gana una vez por mundo").defineInRange("watch_xp", 300, 0, 1_000_000);
         b.pop();
 
         b.comment("Un mundo que se mueve: sucesos cerca de ti, lo que se dice de ti y la gente que huye de las peleas").push("happenings");
@@ -1328,6 +1438,15 @@ public final class NenConfig {
         happenCaravanStay = b.comment("Caravana: segundos que se queda despues de salvarla").defineInRange("caravan_stay_seconds", 180, 1, 7200);
         happenCaravanPrice = b.comment("Caravana: a cuanto te vende si la salvas (0.5 = a mitad de precio)").defineInRange("caravan_price", 0.5, 0.0, 1.0);
         happenRockOre = b.comment("Roca del cielo: bloques de mena").defineInRange("rock_ore", 10, 1, 60);
+        happenWandererLevel = b.comment("Alguien errante: nivel desde el que sale").defineInRange("wanderer_level", 40, 1, 100);
+        happenWandererHealth = b.comment("Alguien errante: vida, por la de alguien de un cartel de peligro 3").defineInRange("wanderer_health", 2.6, 0.1, 100.0);
+        happenWandererLunge = b.comment("Alguien errante: parte de la vida maxima que quita la espada cuando se lanza").defineInRange("wanderer_lunge", 0.22, 0.0, 1.0);
+        happenWandererSweep = b.comment("Alguien errante: lo mismo, cuando barre de cerca").defineInRange("wanderer_sweep", 0.15, 0.0, 1.0);
+        happenWandererGuard = b.comment("Alguien errante: lo que le llega de un golpe mientras la espada lo para (0-1)").defineInRange("wanderer_guard", 0.4, 0.0, 1.0);
+        happenWandererOpen = b.comment("Alguien errante: por cuanto cuenta un golpe con la espada clavada").defineInRange("wanderer_open", 1.6, 1.0, 10.0);
+        happenWandererOpenTicks = b.comment("Alguien errante: ticks que tarda en sacar la espada del suelo").defineInRange("wanderer_open_ticks", 70, 10, 1200);
+        happenWandererPay = b.comment("Alguien errante: lo que paga, en encargos de caza, ademas de la espada").defineInRange("wanderer_pay", 1.0, 0.0, 100.0);
+        happenWandererLost = b.comment("Dias de Minecraft sin llevar encima el Arma con voluntad para que pueda volver a salir en otra mano").defineInRange("wanderer_lost_days", 10.0, 0.0, 10000.0);
         talkDays = b.comment("Dias de Minecraft que se habla de lo que has hecho").defineInRange("talk_days", 3.0, 0.0, 1000.0);
         talkGood = b.comment("Rebaja en las tiendas si se habla bien de ti (0.1 = 10%)").defineInRange("good_discount", 0.10, 0.0, 1.0);
         talkBad = b.comment("Lo que suben los precios si se habla mal").defineInRange("bad_surcharge", 0.25, 0.0, 10.0);
@@ -1355,6 +1474,25 @@ public final class NenConfig {
         raceFleshMonster = b.comment("Canibales: parte de la vida que devuelve la carne de monstruo").defineInRange("cannibal_heal_monster", 0.04, 0.0, 1.0);
         raceFleshPerson = b.comment("Canibales: parte de la vida que devuelve la carne de persona").defineInRange("cannibal_heal_person", 0.07, 0.0, 1.0);
         raceFleshNen = b.comment("Canibales: parte de la vida que devuelve la carne de quien lleva Nen").defineInRange("cannibal_heal_nen", 0.10, 0.0, 1.0);
+        raceBetter = b.comment("Puntos de 100 que suben los dos atributos que se le dan mejor a cada raza. Lo que sube no cuenta para pegar").defineInRange("attribute_better", 10, 0, 100);
+        raceWorse = b.comment("Puntos de 100 que baja el que se le da peor").defineInRange("attribute_worse", 10, 0, 100);
+        raceDebtTicks = b.comment("Deuda de sangre, de los vampiros: ticks que se le sabe el sitio a quien hieren (24000 = un dia)").defineInRange("debt_ticks", 24000, 20, 1_000_000);
+        raceDebtMost = b.comment("Deuda de sangre: cuantos deudores caben a la vez. Con uno mas, se olvida el mas viejo").defineInRange("debt_most", 5, 1, 20);
+        raceDebtThrough = b.comment("Deuda de sangre: bloques a los que se les ve la marca a traves de las paredes, agachado").defineInRange("debt_through", 48.0, 0.0, 256.0);
+        racePuddleFar = b.comment("De charco en charco, de la gente del agua: bloques que puede haber como mucho entre los dos").defineInRange("puddle_far", 160.0, 8.0, 1000.0);
+        racePuddleHold = b.comment("De charco en charco: ticks agachado dentro de uno para salir por el otro").defineInRange("puddle_hold_ticks", 20, 1, 200);
+        racePuddleRest = b.comment("De charco en charco: ticks entre un viaje y otro").defineInRange("puddle_rest_ticks", 400, 0, 72000);
+        racePuddleCost = b.comment("De charco en charco: parte del aura maxima que cuesta un viaje, con el Nen abierto").defineInRange("puddle_cost", 0.10, 0.0, 1.0);
+        raceMoonHurt = b.comment("La luna manda, de los hombres lobo. Luna llena: parte que quitan de menos los golpes").defineInRange("moon_hurt", 0.15, 0.0, 0.9);
+        raceMoonStride = b.comment("Luna casi llena: lo que corren de mas, ademas de su zancada").defineInRange("moon_stride", 0.08, 0.0, 10.0);
+        raceMoonSmell = b.comment("Media luna: por cuanto se multiplica lo lejos que huelen").defineInRange("moon_smell", 2.0, 1.0, 10.0);
+        raceMoonHush = b.comment("Luna fina y luna nueva: parte de mas cerca desde la que los notan").defineInRange("moon_hush", 0.30, 0.0, 0.9);
+        raceMealWorst = b.comment("Eres lo que comes, de los canibales: segundos que dura lo prestado con una carne D").defineInRange("meal_worst_seconds", 120, 1, 7200);
+        raceMealBest = b.comment("Eres lo que comes: segundos que dura con una SS").defineInRange("meal_best_seconds", 300, 1, 7200);
+        raceMealAura = b.comment("Carne de quien lleva Nen: por cuanto se multiplica el aura que vuelve").defineInRange("meal_aura", 1.25, 1.0, 10.0);
+        raceMealHunger = b.comment("Carne de muerto: parte del hambre que se pasa").defineInRange("meal_hunger", 0.5, 0.0, 1.0);
+        raceMealBlast = b.comment("Carne de creeper: parte que quita una explosion").defineInRange("meal_blast", 0.5, 0.0, 1.0);
+        raceMealStride = b.comment("Carne de gente corriente: lo que corren de mas").defineInRange("meal_stride", 0.10, 0.0, 10.0);
         b.comment("Las piezas del cuerpo. Cada cosa que cambian tiene dos numeros: lo que vale con una D y lo que vale con una SS").push("pieces");
         racePieceCost = b.comment("Cuantas partes, viales, aguas o trozos hacen falta para una pieza").defineInRange("cost", 2, 1, 64);
         racePieceIron = b.comment("Lingotes de hierro que pide ademas un componente de automata").defineInRange("iron", 4, 0, 64);
@@ -1593,6 +1731,7 @@ public final class NenConfig {
         armFanRange = b.comment("Abanico: bloques a los que llega la rafaga").defineInRange("fan_range", 6.0, 1.0, 64.0);
         armFanDamage = b.comment("Abanico: dano de una rafaga entera").defineInRange("fan_damage", 3.0, 0.0, 1000.0);
         armFanPush = b.comment("Abanico: lo que empuja una rafaga entera").defineInRange("fan_push", 1.5, 0.0, 10.0);
+        armDrillShu = b.comment("Con lo que ensena Nobunaga: cuanto dura el Shu en una de las cuatro, en veces lo normal").defineInRange("drill_shu", 2.0, 1.0, 100.0);
         b.pop();
 
         b.comment("Los venenos con los que se impregna un arma. Ninguno quita vida").push("venoms");
@@ -1623,24 +1762,75 @@ public final class NenConfig {
         b.pop();
 
         b.push("mau");
-        mauAuraCost = b.comment("Coste de aura base (común) de una Mau (debe ser menor que cualquier Hatsu)")
-                .defineInRange("aura_cost", 4.0, 0.0, 1000.0);
-        mauCooldownTicks = b.comment("Cooldown base (común) de Mau en ticks (6s = 120)")
-                .defineInRange("cooldown_ticks", 120, 0, 72000);
-        mauCooldownRareMult = b.comment("Multiplicador de cooldown para Maus RARAS (más cheto -> más cooldown)")
-                .defineInRange("cooldown_rare_mult", 1.6, 1.0, 20.0);
-        mauCooldownEpicMult = b.comment("Multiplicador de cooldown para Maus ÉPICAS")
-                .defineInRange("cooldown_epic_mult", 2.6, 1.0, 40.0);
-        mauAuraCostRareMult = b.comment("Multiplicador de coste de aura para Maus RARAS")
-                .defineInRange("aura_cost_rare_mult", 1.4, 1.0, 10.0);
-        mauAuraCostEpicMult = b.comment("Multiplicador de coste de aura para Maus ÉPICAS")
-                .defineInRange("aura_cost_epic_mult", 2.0, 1.0, 10.0);
-        mauPunoCritMult = b.comment("Puño certero: multiplicador de daño de tus golpes a puño durante la ventana")
-                .defineInRange("puno_crit_mult", 1.5, 1.0, 5.0);
-        mauPunoKnockback = b.comment("Puño certero: empuje horizontal extra de tus golpes")
-                .defineInRange("puno_knockback", 0.6, 0.0, 5.0);
-        mauMantoDamage = b.comment("Manto elemental: daño de represalia al atacante al ser golpeado")
-                .defineInRange("manto_damage", 3.0, 0.0, 100.0);
+        mauAuraOffense = b.comment("Aura que gasta la ofensiva de cada tipo").defineInRange("aura_offense", 6.0, 0.0, 1000.0);
+        mauAuraGap = b.comment("Aura que gasta una de las que abren hueco").defineInRange("aura_gap", 5.0, 0.0, 1000.0);
+        mauAuraExplore = b.comment("Aura que gasta la de explorar").defineInRange("aura_explore", 4.0, 0.0, 1000.0);
+        mauRestOffense = b.comment("Recarga que deja la ofensiva, en ticks. Es una sola para todas las Maus").defineInRange("rest_offense_ticks", 240, 0, 72000);
+        mauRestGap = b.comment("Recarga que deja una de las que abren hueco").defineInRange("rest_gap_ticks", 160, 0, 72000);
+        mauRestExplore = b.comment("Recarga que deja la de explorar").defineInRange("rest_explore_ticks", 120, 0, 72000);
+        mauFistTicks = b.comment("Puno certero: ticks que dura").defineInRange("fist_ticks", 60, 0, 72000);
+        mauFistCrit = b.comment("Puno certero: por cuanto se multiplica cada punetazo").defineInRange("fist_crit", 1.3, 1.0, 5.0);
+        mauFistPush = b.comment("Puno certero: lo que empuja de mas").defineInRange("fist_push", 0.6, 0.0, 5.0);
+        mauLeapReach = b.comment("Salto sismico: radio al caer").defineInRange("leap_reach", 5.0, 0.0, 32.0);
+        mauLeapUp = b.comment("Salto sismico: impulso hacia arriba").defineInRange("leap_up", 0.85, 0.0, 3.0);
+        mauLeapPush = b.comment("Salto sismico: lo que aparta").defineInRange("leap_push", 1.1, 0.0, 5.0);
+        mauLeapHush = b.comment("Ticks que un jefe se queda con la guardia baja cuando una Mau le corta. Le dura la parte de hatsu.boss_control").defineInRange("leap_hush_ticks", 30, 0, 72000);
+        mauBraceTicks = b.comment("Encajar: ticks que espera el golpe").defineInRange("brace_ticks", 30, 0, 72000);
+        mauBraceShare = b.comment("Encajar: parte del golpe que entra").defineInRange("brace_share", 0.5, 0.0, 1.0);
+        mauBraceOpen = b.comment("Encajar: ticks que quien ha pegado no puede cubrirse ni apartarse").defineInRange("brace_open_ticks", 30, 0, 72000);
+        mauGreatRange = b.comment("Gran salto: bloques que se llega, en llano").defineInRange("great_range", 14.0, 1.0, 40.0);
+        mauGreatUp = b.comment("Gran salto: impulso hacia arriba, mirando al frente").defineInRange("great_up", 0.62, 0.0, 3.0);
+        mauElementRange = b.comment("Tu elemento: alcance").defineInRange("element_range", 24.0, 1.0, 64.0);
+        mauElementReach = b.comment("Tu elemento: radio del estallido").defineInRange("element_reach", 4.0, 0.0, 32.0);
+        mauElementHit = b.comment("Tu elemento: dano base").defineInRange("element_hit", 3.5, 0.0, 1000.0);
+        mauElementMark = b.comment("Lo que pesan la tierra y el agua de una Mau, en ticks. El rayo ata la mitad").defineInRange("element_mark_ticks", 60, 0, 72000);
+        mauMantleTicks = b.comment("Manto elemental: ticks que dura").defineInRange("mantle_ticks", 140, 0, 72000);
+        mauMantleHit = b.comment("Manto elemental: dano base a quien te pega de cerca").defineInRange("mantle_hit", 0.5, 0.0, 1000.0);
+        mauGroundRange = b.comment("Terreno elemental: alcance").defineInRange("ground_range", 18.0, 1.0, 64.0);
+        mauGroundReach = b.comment("Terreno elemental: radio").defineInRange("ground_reach", 3.5, 0.0, 32.0);
+        mauGroundTicks = b.comment("Terreno elemental: ticks que dura").defineInRange("ground_ticks", 120, 0, 72000);
+        mauGroundHit = b.comment("Terreno elemental: dano base cada segundo").defineInRange("ground_hit", 0.25, 0.0, 1000.0);
+        mauStrideTicks = b.comment("Paso elemental: ticks que dura").defineInRange("stride_ticks", 200, 0, 72000);
+        mauRayRange = b.comment("Rayo: alcance").defineInRange("ray_range", 24.0, 1.0, 64.0);
+        mauRayTicks = b.comment("Rayo: ticks que dura").defineInRange("ray_ticks", 40, 0, 72000);
+        mauRayHit = b.comment("Rayo: dano base de cada toque, cuatro por segundo").defineInRange("ray_hit", 0.45, 0.0, 1000.0);
+        mauGrenadeReach = b.comment("Granada: radio").defineInRange("grenade_reach", 5.0, 0.0, 32.0);
+        mauGrenadePush = b.comment("Granada: lo que aparta").defineInRange("grenade_push", 1.3, 0.0, 5.0);
+        mauGrenadeHit = b.comment("Granada: dano base").defineInRange("grenade_hit", 0.5, 0.0, 1000.0);
+        mauCutRange = b.comment("Disparo de corte: alcance").defineInRange("cut_range", 32.0, 1.0, 64.0);
+        mauCutHit = b.comment("Disparo de corte: dano base").defineInRange("cut_hit", 0.5, 0.0, 1000.0);
+        mauBeaconMost = b.comment("Baliza: cuantas a la vez").defineInRange("beacon_most", 3, 1, 16);
+        mauBeaconTicks = b.comment("Baliza: ticks que dura cada una").defineInRange("beacon_ticks", 1200, 0, 72000);
+        mauBeaconReach = b.comment("Baliza: a cuantos bloques ve").defineInRange("beacon_reach", 10.0, 1.0, 64.0);
+        mauPistolHit = b.comment("Pistola de Nen: dano base de cada bala").defineInRange("pistol_hit", 0.75, 0.0, 1000.0);
+        mauPistolRange = b.comment("Pistola de Nen: alcance").defineInRange("pistol_range", 32.0, 1.0, 64.0);
+        mauPistolTicks = b.comment("Pistola de Nen: ticks que se sostiene").defineInRange("pistol_ticks", 240, 1, 72000);
+        mauBellRange = b.comment("Campana: alcance").defineInRange("bell_range", 16.0, 1.0, 64.0);
+        mauBellTicks = b.comment("Campana: ticks que encierra").defineInRange("bell_ticks", 30, 0, 72000);
+        mauSnareRange = b.comment("Cepo: hasta donde se deja").defineInRange("snare_range", 4.0, 1.0, 64.0);
+        mauSnareTicks = b.comment("Cepo: ticks que se queda puesto").defineInRange("snare_ticks", 1200, 0, 72000);
+        mauSnareHold = b.comment("Cepo: ticks que clava").defineInRange("snare_hold_ticks", 40, 0, 72000);
+        mauStepsMost = b.comment("Peldanos: cuantos").defineInRange("steps_most", 5, 1, 64);
+        mauStepsTicks = b.comment("Peldanos: ticks para gastarlos").defineInRange("steps_ticks", 200, 0, 72000);
+        mauPuppetRange = b.comment("Marioneta: alcance").defineInRange("puppet_range", 12.0, 1.0, 64.0);
+        mauPuppetTicks = b.comment("Marioneta: ticks que lo tiene en alto").defineInRange("puppet_ticks", 40, 0, 72000);
+        mauPuppetHit = b.comment("Marioneta: dano base del latigazo").defineInRange("puppet_hit", 3.5, 0.0, 1000.0);
+        mauPuppetThrow = b.comment("Marioneta: con que fuerza lo lanza").defineInRange("puppet_throw", 1.6, 0.0, 5.0);
+        mauNeedleRange = b.comment("Aguja: alcance").defineInRange("needle_range", 12.0, 1.0, 64.0);
+        mauNeedleTicks = b.comment("Aguja: ticks que espera su golpe").defineInRange("needle_ticks", 80, 0, 72000);
+        mauNeedleReach = b.comment("Aguja: a que distancia busca a otro").defineInRange("needle_reach", 4.0, 0.0, 16.0);
+        mauThreadTicks = b.comment("Hilos: ticks que paran lo que te lancen").defineInRange("threads_ticks", 30, 0, 72000);
+        mauThreadReach = b.comment("Hilos: a que distancia lo cogen").defineInRange("threads_reach", 3.0, 0.5, 16.0);
+        mauHandRange = b.comment("Mano larga: alcance").defineInRange("hand_range", 16.0, 1.0, 64.0);
+        mauDominionReach = b.comment("Dominio: radio").defineInRange("dominion_reach", 6.0, 0.0, 32.0);
+        mauDominionTicks = b.comment("Dominio: ticks que dura").defineInRange("dominion_ticks", 120, 0, 72000);
+        mauDominionHeal = b.comment("Dominio: vida que te da cada uno, cada segundo").defineInRange("dominion_heal", 0.5, 0.0, 100.0);
+        mauDominionMost = b.comment("Dominio: por cuantos te cura, como mucho").defineInRange("dominion_most", 5, 0, 64);
+        mauEyeRange = b.comment("Ojo suelto: hasta donde llega").defineInRange("eye_range", 24.0, 1.0, 64.0);
+        mauEyeTicks = b.comment("Ojo suelto: ticks que miras desde el").defineInRange("eye_ticks", 120, 0, 72000);
+        mauEyeReach = b.comment("Ojo suelto: a que distancia del ojo se ve a la gente a traves de la pared").defineInRange("eye_reach", 16.0, 1.0, 64.0);
+        mauMarkTicks = b.comment("Marca de vuelta: ticks para volver").defineInRange("mark_ticks", 1200, 0, 72000);
+        mauMarkRange = b.comment("Marca de vuelta: desde donde se puede volver").defineInRange("mark_range", 64.0, 1.0, 512.0);
         b.pop();
 
         b.push("impact");
@@ -1804,6 +1994,55 @@ public final class NenConfig {
         masteryFree = b.comment("A nivel 5: segundos entre una vez que sale sin gastar aura y la siguiente. 0 = nunca").defineInRange("free_seconds", 60, 0, 3600);
         b.pop();
 
+        b.comment("Abrir y parar guardias (nen/guard/Guard): cambiar de postura justo antes del golpe").push("guard");
+        guardWindow = b.comment("Parada: ticks de antes del golpe en los que vale haber cambiado a una postura que cubra mas").defineInRange("window_ticks", 6, 0, 100);
+        guardPing = b.comment("Ticks de margen de mas, como mucho, segun lo que tarde la conexion (1 por cada 50 ms)").defineInRange("ping_ticks", 3, 0, 20);
+        guardShare = b.comment("Parte del golpe que entra al pararlo con Ken o Ryu").defineInRange("share", 0.5, 0.0, 1.0);
+        guardTenShare = b.comment("Y al pararlo con Ten, que no abre a nadie").defineInRange("ten_share", 0.75, 0.0, 1.0);
+        guardAura = b.comment("Aura que vuelve al parar, en partes de la maxima").defineInRange("aura", 0.05, 0.0, 1.0);
+        guardRest = b.comment("Ticks que pasan hasta poder volver a parar si has cambiado a destiempo").defineInRange("rest_ticks", 20, 0, 1200);
+        guardAgain = b.comment("Lo mismo si la has parado").defineInRange("again_ticks", 10, 0, 1200);
+        guardOpenTicks = b.comment("Quien se queda abierto: ticks que dura").defineInRange("open_ticks", 30, 0, 1200);
+        guardOpenRest = b.comment("Ticks de despues en los que no se le puede volver a abrir").defineInRange("open_rest_ticks", 60, 0, 1200);
+        guardOpenGrade = b.comment("Niveles de Al descubierto mientras lo esta: cada uno es un 15% de dano de mas").defineInRange("open", 2, 1, 3);
+        guardKoFrom = b.comment("Ko que parte un Ken: desde que tick, contando desde que lo cargas").defineInRange("ko_from", 8, 0, 1200);
+        guardKoTo = b.comment("Y hasta cual").defineInRange("ko_to", 40, 0, 1200);
+        guardKoBack = b.comment("Parte de lo que costo el Ko que vuelve al partir un Ken").defineInRange("ko_back", 0.5, 0.0, 1.0);
+        guardPvpResistance = b.comment("Entre personas: lo que cuenta la Resistencia que pase de 50, o que no llegue (0.33 = un tercio)").defineInRange("pvp_resistance", 0.33, 0.0, 1.0);
+        guardPvpCharge = b.comment("Entre personas: parte de lo que suma cargar un Hatsu").defineInRange("pvp_charge", 0.5, 0.0, 1.0);
+        guardFeint = b.comment("Un rival que para y no para nada se queda vendido estos ticks").defineInRange("feint_ticks", 30, 0, 1200);
+        b.pop();
+
+        b.comment("La maestria de cada postura y tecnica de aura (nen/technique/Mastery): suelta, firme y dominada. Se pierde al renacer").push("stance_mastery");
+        craftUses = ints(b, "uses", "Usos buenos para cada grado de Ten, Ren, Ken y Ryu", 1, 1000000, 20, 60, 150);
+        craftUsesRare = ints(b, "uses_rare", "Lo mismo de Ko, Zetsu, Gyo, En e In, que salen menos", 1, 1000000, 8, 25, 60);
+        craftEach = b.comment("Veces que cuenta cada rival, por tecnica y por pelea").defineInRange("per_rival", 3, 1, 1000);
+        craftLess = b.comment("Suelta: aura de menos que gasta (Ren, Ken, Ryu, En, Ko)").defineInRange("less", 0.10, 0.0, 1.0);
+        craftRegen = b.comment("Suelta en Ten y en Zetsu: aura de mas que recuperas").defineInRange("regen", 0.10, 0.0, 10.0);
+        craftSooner = b.comment("Firme: recarga de menos (Ren, Ko, In)").defineInRange("sooner", 0.15, 0.0, 1.0);
+        craftRest = b.comment("Firme en Ten, Ken y Ryu: ticks hasta poder volver a parar si fue a destiempo").defineInRange("rest_ticks", 15, 0, 1200);
+        craftWindow = b.comment("Dominada en Ten, Ken, Ryu y Zetsu: ticks de margen para parar").defineInRange("window_ticks", 8, 0, 100);
+        craftKoTo = b.comment("Dominado el Ko: hasta que tick parte un Ken").defineInRange("ko_to", 50, 0, 1200);
+        craftGyo = b.comment("Gyo suelto y firme: ticks de recarga que se quitan con cada grado").defineInRange("gyo_ticks", 20, 0, 1200);
+        craftTimely = b.comment("Gyo dominado: ticks de margen tras la punzada").defineInRange("timely_ticks", 24, 0, 1200);
+        craftEnRegen = b.comment("En firme: parte del aura que recuperas mientras percibes").defineInRange("en_regen", 0.5, 0.0, 1.0);
+        craftReach = b.comment("En dominado: radio de mas").defineInRange("en_reach", 0.10, 0.0, 10.0);
+        craftInCost = b.comment("In suelto: aura de mas que cuesta esconder un Hatsu").defineInRange("in_cost", 0.25, 0.0, 10.0);
+        craftInOpen = b.comment("In dominado: ticks que quedas abierto si te descubren").defineInRange("in_open_ticks", 20, 0, 1200);
+        b.pop();
+
+        b.comment("Como pelean los instructores y los rivales del Coliseo que saben pelear (foe/Schools)").push("rivals");
+        rivalKen = b.comment("Parte del dano que paran mientras se cubren en Ken").defineInRange("ken", 0.6, 0.0, 1.0);
+        rivalMost = b.comment("Lo que quita como mucho uno de sus golpes o Hatsus, en partes de tu vida maxima").defineInRange("most", 0.2, 0.01, 1.0);
+        rivalPace = b.comment("Cada cuanto lanzan un Hatsu, respecto a mentor.hatsu_interval: avisan de todos, y mientras tanto no pegan").defineInRange("hatsu_pace", 2.0, 0.1, 100.0);
+        rivalFrom = b.comment("Un duelo con un instructor pide lo que el Coliseo a tu nivel: su vida y su golpe son los de un piso, y a este nivel es el primero").defineInRange("from_level", 12, 0, 1000);
+        rivalStep = b.comment("Y a partir de ahi, cuantos de los primeros pisos cuenta cada nivel").defineInRange("per_level", 0.7, 0.0, 100.0);
+        rivalAngry = b.comment("Vida de un instructor enfadado, respecto a la que tendria en un duelo").defineInRange("angry_health", 0.7, 0.01, 100.0);
+        rivalOwn = b.comment("Enfadado, cuanto cuenta lo que tiene cada uno de especial en vida y en golpe: 0 nada, 1 todo").defineInRange("own", 0.4, 0.0, 1.0);
+        rivalWindup = b.comment("Ticks que avisan antes de soltar un Hatsu de los corrientes").defineInRange("windup_ticks", 24, 1, 1200);
+        rivalKoRest = b.comment("Ticks entre un Ko y otro de un luchador que no usa Hatsus").defineInRange("ko_rest_ticks", 240, 1, 72000);
+        b.pop();
+
         b.comment("Coliseo del Cielo: combates por pisos contra retadores. Ganar sube de piso y paga Jenny")
                 .push("arena");
         arenaMaxFloor = b.comment("Piso maximo del Coliseo (canon: 251)")
@@ -1814,7 +2053,7 @@ public final class NenConfig {
                 + "Hatsu y se exige ser Cazador para competir (canon: 200)")
                 .defineInRange("nen_floor", 200, 1, 1000);
         arenaHpBase = b.comment("Vida de un rival del Coliseo respecto a la de un duelo de entrenamiento")
-                .defineInRange("hp_base", 2.0, 0.1, 100.0);
+                .defineInRange("hp_base", 3.4, 0.1, 100.0);
         arenaDmgBase = b.comment("Golpe de un rival del Coliseo respecto al de un duelo de entrenamiento")
                 .defineInRange("dmg_base", 0.3, 0.0, 100.0);
         arenaKnockback = b.comment("Cuanto aguanta los empujones un rival del Coliseo (0-1). Sin esto, con la espada no llega ni a acercarse")
@@ -1822,8 +2061,12 @@ public final class NenConfig {
         arenaPatience = b.comment("Ticks sin acertar un golpe tras los que un rival del Coliseo aguanta los empujones y entra").defineInRange("patience_ticks", 50, 1, 72000);
         arenaHpPerFloor = b.comment("Multiplicador extra de vida del retador por piso (0.04 = +4%/piso)")
                 .defineInRange("hp_per_floor", 0.04, 0.0, 1.0);
-        arenaDmgPerFloor = b.comment("Multiplicador extra de dano del retador por piso (0.03 = +3%/piso)")
-                .defineInRange("dmg_per_floor", 0.03, 0.0, 1.0);
+        arenaDmgPerFloor = b.comment("Multiplicador extra de dano del retador por piso (0.02 = +2%/piso)")
+                .defineInRange("dmg_per_floor", 0.02, 0.0, 1.0);
+        arenaLateFrom = b.comment("Piso desde el que cada piso suma menos: hasta ahi sube deprisa y despues, despacio").defineInRange("late_from", 20, 1, 1000);
+        arenaLate = b.comment("Lo que suma cada piso a partir de ese, en partes de lo que suma uno de los primeros").defineInRange("late", 0.15, 0.0, 1.0);
+        arenaKenFloor = b.comment("Piso desde el que los rivales se cubren").defineInRange("ken_floor", 30, 1, 1000);
+        arenaKoFloor = b.comment("Piso desde el que dan un Ko").defineInRange("ko_floor", 100, 1, 1000);
         arenaJennyBase = b.comment("Jenny base por ganar un combate de arena")
                 .defineInRange("jenny_base", 50, 0, 1000000);
         arenaJennyPerFloor = b.comment("Jenny adicional por piso alcanzado")
@@ -1844,7 +2087,7 @@ public final class NenConfig {
                 .defineInRange("loser_health", 0.5, 0.0, 1.0);
         b.pop();
 
-        b.comment("A que ritmo se juega (tambien: Mods > MyHunterXH > Configuracion, o /hxh ritmo)").push("pace");
+        b.comment("A que ritmo se juega (tambien: Mods > Hunter x Hunter – Nen Reborn > Configuracion, o /hxh ritmo)").push("pace");
         pace = b.comment("LENTO: 0,7 de experiencia y pruebas mas largas. NORMAL. RAPIDO: 1,6 de experiencia y pruebas a la mitad")
                 .defineEnum("speed", Pace.NORMAL);
         b.pop();
@@ -2430,6 +2673,17 @@ public final class NenConfig {
         meetHour = b.comment("Morel: segundos que dura cada hora de la noche.").defineInRange("hour_seconds", 30, 5, 600);
         meetHours = b.comment("Morel: horas que tiene que aguantar la luz.").defineInRange("light_hours", 10, 1, 24);
         meetNotes = b.comment("Ging: bloques que hay de una nota a la siguiente.").defineInRange("note_blocks", 80, 20, 400);
+        meetStitches = b.comment("Machi: puntadas que da mientras se sujeta a quien esta en la cama.").defineInRange("stitches", 12, 1, 60);
+        meetDoll = b.comment("Kalluto: segundos que hay que llevar encima el muneco de papel. Un dia de Minecraft son 1200, y dormir tambien cuenta.").defineInRange("doll_seconds", 1200, 30, 24000);
+        meetSong = b.comment("Melody: segundos que dura la cancion.").defineInRange("song_seconds", 56, 10, 600);
+        meetCatches = b.comment("Kuin Lila: veces que hay que alcanzarle.").defineInRange("catches", 3, 1, 20);
+        meetTired = b.comment("Komonrra: personas cansadas que hay que llevarle.").defineInRange("tired_people", 3, 1, 3);
+        meetDrawing = b.comment("Porporoncho Sharp: veces que se escapa el dibujo antes de dejarse acompanar.").defineInRange("drawing_escapes", 3, 1, 10);
+        meetDebt = b.comment("Quilate: Jenny que debe a quien le busca.").defineInRange("gold_debt", 600, 0, 100000);
+        meetScraps = b.comment("Ronoban: virutas que se han ido detras de otra persona.").defineInRange("iron_scraps", 8, 1, 24);
+        meetSears = b.comment("Infernal: segundos que aguanta encendida cada boca del horno, cuando no es el de la Caldera.").defineInRange("furnace_seconds", 20, 5, 600);
+        postOn = b.comment("Los instructores escriben al Telefono, uno al dia como mucho, y piden recados para otros.").define("messages", true);
+        postWait = b.comment("Segundos tranquilos que tarda en llegar el mensaje del dia, mas o menos.").defineInRange("message_seconds", 150, 1, 6000);
         b.pop();
 
         b.comment("Atributos del Cazador: Fuerza, Resistencia, Agilidad, Aura, Control y Percepcion.")
@@ -2857,6 +3111,7 @@ public final class NenConfig {
         alphaRest = b.comment("Ticks entre dos golpes (dos tercios por debajo de media vida)").defineInRange("rest_ticks", 26, 4, 400);
         alphaBackMinutes = b.comment("Minutos de juego hasta que vuelve una alfa vencida").defineInRange("back_minutes", 20, 0, 10000);
         alphaXpPerLevel = b.comment("XP de Cazador al vencer a una, por nivel suyo").defineInRange("xp_per_level", 1.5, 0.0, 1000.0);
+        alphaHatsuMost = b.comment("Parte de su vida que le quitan como mucho entre todos los Hatsus en un segundo (1: sin tope)").defineInRange("hatsu_per_second", 0.08, 0.01, 1.0);
         b.pop();
         b.comment("Lo que da cada armadura de caza entera, con las cuatro piezas en SS").push("gear");
         huntBeastDamage = b.comment("Fiera: dano de los golpes").defineInRange("beast_damage", 0.16, 0.0, 5.0);
@@ -2974,7 +3229,7 @@ public final class NenConfig {
         formWolfJump = b.comment("Lobo: bloques que salta.").defineInRange("wolf_jump", 3.0, 0.0, 32.0);
         formWolfFall = b.comment("Lobo: bloques desde los que cae sin hacerse dano.").defineInRange("wolf_fall", 12.0, 0.0, 256.0);
         formWolfSmell = b.comment("Lobo: por cuanto se multiplica la distancia a la que huele.").defineInRange("wolf_smell", 2.0, 1.0, 16.0);
-        formDamage = b.comment("Pelea: por cuanto se multiplica todo lo que pegan, antes de contar el aura y el nivel como en un Hatsu.").defineInRange("damage", 1.35, 0.0, 100.0);
+        formDamage = b.comment("Pelea: por cuanto se multiplica todo lo que pegan, antes de contar el aura y el nivel como en un Hatsu.").defineInRange("damage", 1.55, 0.0, 100.0);
         formFrameDamage = doubles(b, "frame_damage", "Armazon, lo que pega: el punetazo, el puno suelto a la ida y a la vuelta, la caida de los propulsores y cada toque del rayo (son diez)", 2.1, 4.0, 2.0, 5.0, 1.5);
         formFrameRest = doubles(b, "frame_rest", "Armazon, segundos de espera: puno suelto, propulsores, cerrarse y abrir el pecho", 7.0, 9.0, 12.0, 15.0);
         formFrameReach = b.comment("Armazon: bloques a los que llegan sus punetazos.").defineInRange("frame_reach", 5.0, 1.0, 32.0);
@@ -3042,6 +3297,23 @@ public final class NenConfig {
         rowGoldSeconds = b.comment("Segundos para el oro.").defineInRange("gold_seconds", 480, 1, 100000);
         rowSilverSeconds = b.comment("Segundos para la plata.").defineInRange("silver_seconds", 720, 1, 100000);
         b.pop();
+        b.pop();
+
+        b.comment("Lo que pesa cada cosa contra quien domina el Nen: primero los Hatsus, despues el puno con aura y al final las armas. Contra quien no lo usa no cambia nada")
+                .push("weight");
+        weightFrom = b.comment("Nivel de Nen hasta el que las armas y los punos hacen lo de siempre.").defineInRange("from_level", 12, 0, 100);
+        weightFull = b.comment("Nivel desde el que se nota entero.").defineInRange("full_level", 22, 1, 100);
+        weightArm = b.comment("Parte del dano que le hace un arma sin Shu.").defineInRange("arm", 0.28, 0.0, 10.0);
+        weightShu = b.comment("Parte del dano que le hace un arma con Shu.").defineInRange("arm_shu", 0.33, 0.0, 10.0);
+        weightFist = b.comment("Parte del dano que le hace un puno con aura.").defineInRange("fist", 0.42, 0.0, 10.0);
+        weightFistBase = b.comment("Dano que suma el aura a un punetazo en Ten, Ryu o Ren, con la mano vacia.").defineInRange("fist_base", 3.75, 0.0, 1000.0);
+        weightFistLevel = b.comment("Y lo que suma ademas por cada nivel.").defineInRange("fist_per_level", 0.025, 0.0, 100.0);
+        weightAura = b.comment("Aura que devuelve un punetazo entero que llega, en Ten o en Ryu.").defineInRange("aura_back", 4.0, 0.0, 1000.0);
+        weightAuraRen = b.comment("Parte de eso que devuelve en Ren: con 0.5 compensa lo que gasta, y no mas.").defineInRange("aura_back_ren", 0.5, 0.0, 10.0);
+        weightAuraArm = b.comment("Parte de eso que devuelve con un arma en la mano, o en Ken.").defineInRange("aura_back_arm", 0.33, 0.0, 10.0);
+        weightAuraTicks = b.comment("Ticks entre dos golpes que devuelven aura.").defineInRange("aura_back_ticks", 10, 1, 1200);
+        weightCardFists = b.comment("Punetazos por segundo que supone la comparacion de la Tarjeta.").defineInRange("card_fists_per_second", 1.9, 0.0, 20.0);
+        weightCardHatsu = b.comment("Dano que supone la comparacion por cada punto de aura gastado en Hatsus.").defineInRange("card_damage_per_aura", 0.5, 0.0, 100.0);
         b.pop();
 
         b.comment("Efectos 3D (GeckoLib) — opcionales. Con false solo se ven las particulas vanilla (modo purista).")
