@@ -17,6 +17,7 @@ import com.myhunterxh.party.Parties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -363,5 +364,5 @@ public final class Garrison extends Band implements Ground {
 
     @Override public void clean() { dismiss(); }
 
-    static Component tr(String key, Object... args) { return Component.translatable("ground.myhunterxh." + key, args); }
+    static MutableComponent tr(String key, Object... args) { return Component.translatable("ground.myhunterxh." + key, args); }
 }
