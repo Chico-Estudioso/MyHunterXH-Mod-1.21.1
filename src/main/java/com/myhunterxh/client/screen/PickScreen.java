@@ -109,7 +109,7 @@ public abstract class PickScreen extends NenScreen {
     }
 
     protected Component switchText() { return Component.translatable("quick.myhunterxh." + (isSwitchOff() ? "off" : "on")); }
-    protected Component switchTip() { return Component.translatable("quick.myhunterxh." + quick().id + ".what"); }
+    protected Component switchTip() { return quick().about(ClientNenData.localPlayer()); }
     protected void flipSwitch() { NenClientGameEvents.flip(quick()); }
 
     private int pillX() { return left() + W - 8 - PILL; }

@@ -23,6 +23,7 @@ public enum Trait {
     SOL(Race.VAMPIRO, false, Items.SUNFLOWER),
     MUSTIA(Race.VAMPIRO, false, Items.WITHER_ROSE),
 
+    NUEVE(Race.AUTOMATA, true, Items.COMPARATOR),
     MAQUINA(Race.AUTOMATA, true, Items.CLOCK),
     SIN_PULMONES(Race.AUTOMATA, true, Items.TURTLE_HELMET),
     REPARARSE(Race.AUTOMATA, false, Items.IRON_INGOT),

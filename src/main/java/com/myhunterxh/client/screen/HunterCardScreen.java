@@ -523,7 +523,7 @@ public class HunterCardScreen extends NenScreen {
             if (born != 0) s(g, born > 0 ? "▲" : "▼", l + 66, y + 4, born > 0 ? GOOD : BAD);
             for (int tier = 1; tier <= 3; tier++) {
                 int need = HunterAttributes.tierValue(tier);
-                g.fill(bx + need * 2 - 1, by - 2, bx + need * 2, by + 8, value >= need ? GOLD : 0xFF5A566E);
+                g.fill(bx + need * 2 - 1, by - 2, bx + need * 2, by + 8, HunterAttributes.has(cap, a, tier) ? GOLD : 0xFF5A566E);
             }
             right(g, String.valueOf(value), l + 298, y + 4, GOLD);
             if (canSpend(cap, a)) {
@@ -547,7 +547,10 @@ public class HunterCardScreen extends NenScreen {
             boolean has = HunterAttributes.has(cap, a, tier);
             int y = t + 162 + tier * 11;
             s(g, String.valueOf(HunterAttributes.tierValue(tier)), l + 11, y, has ? GOLD : DIM);
-            s(g, Component.translatable(a.bonusKey(tier)).getString(), l + 27, y, has ? TEXT : DIM);
+            // Con la raza llega, pero ese se gana con lo suyo.
+            boolean lent = !has && HunterAttributes.value(cap, a) >= HunterAttributes.tierValue(tier);
+            Component what = Component.translatable(a.bonusKey(tier));
+            NenUI.fitText(g, this.font, lent ? what.copy().append(" ").append(tr("without_race")) : what, l + 27, y, W - 38, has ? TEXT : DIM);
         }
         int free = HunterAttributes.pointsFree(cap), given = HunterAttributes.race(cap, a);
         s(g, tr("points_free", free), l + 6, t + 212, free > 0 ? GOLD : DIM);

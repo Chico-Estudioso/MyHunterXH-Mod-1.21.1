@@ -30,24 +30,11 @@ Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres 
 
 | | Pregunta | Lo que haría |
 |---|---|---|
-| **[AU1](#los-autómatas-y-la-novena-ranura-au1)** | **Los autómatas:** su noveno hueco choca con el de las Maus. ¿Cómo lo arreglamos? | La **A**: la 9 para el Hatsu, y la Mau con el gesto |
 | **IN8** | Lo que dicen los instructores: al pedirte lo suyo, en los mensajes y en los ocho asuntos. El [guion](GUION-INSTRUCTORES.md#qué-está-construido) trae algunas frases, y esas van tal cual. El resto es mío | Dejar las de relleno, que no cuentan historia nueva, hasta que las cambies |
 | **ME11** | [La maestría](DISENO-MAESTRIA.md#entre-personas-1): con nivel 30 no se le gana a un 100 ni parándolo casi todo. Sí de 45 contra 60, y de 60 contra 100 | Dejarlo así. Es lo que sale de que los Hatsus manden |
 | **ME12** | La lección de posturas iba a acabar parando tres golpes de tu instructor, y dijiste que lo suyo no se toca | No hacerlo. Lo enseña un consejo la primera vez que paras |
 | **ME13** | El duelo que pide Ging en su encargo ahora es de verdad: a nivel 60, unos 28 segundos y casi toda tu vida si solo pegas. Son cuentas | Dejarlo. Perder no cuesta nada |
 | **DF4** | La historia de Sargento Escarlata, Krust Goldon, Denkonito y Pirs Sitto. Y si **Lía Sergon** también es de la familia de Yango y de Sergon | Una frase de cada uno basta para lo que dicen |
-
-### Los autómatas y la novena ranura (AU1)
-
-Su ventaja eran **nueve Hatsus en la barra en vez de ocho**. Pero la novena ranura, con su tecla 9, es ahora de [las Maus](DISENO-MAU.md#cómo-se-llevan). Lo demás de las razas [ya está hecho](DISENO-RAZAS.md#la-ventaja-de-cada-raza). ¿Cómo lo arreglamos?
-
-| | Qué | Lo que se pierde |
-|---|---|---|
-| **A** ⭐ | **La 9 es del Hatsu, y la Mau sale solo con el gesto** (agachado y clic derecho). La rueda sigue eligiendo cuál | Con algo en la mano no hay Mau |
-| **B** | **Comparten la ranura.** El noveno Hatsu es una parada más de la rueda, y la 9 lanza lo que esté elegido | O la Mau o el Hatsu, nunca los dos a mano |
-| **C** | **Otra ventaja, sin tocar la barra:** cambiar de pieza en mitad de una pelea, sin los diez segundos de calma | Los nueve Hatsus |
-
-**Haría la A.** Es lo que pediste, no pide ninguna tecla nueva y solo cambia la barra de los autómatas. Nueve Hatsus no pegan más fuerte cada uno, pero sí dan para más en una pelea larga: habría que medirlo antes de darlo por bueno.
 
 ## 3. La tercera opción al acabar una trama ✅
 
@@ -68,7 +55,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **D24–D27** | Sergon renació antes que el Primero, el cuarto renacer pide acabar el acto, el Primero se llama **Iven**, y contestar a Sergon solo cambia un título | [Segunda Muralla](archivados/DISENO-SEGUNDA-MURALLA.md) |
 | **N1** | El Hatsu de nacimiento se duerme durante el reto del tercer acto, como todos los que no elegiste al renacer | [Las razas](DISENO-RAZAS.md#los-seis-de-nacimiento-en-el-juego) |
 | **I1–I4** | El In es para todos, el Gyo dura 8 s y tarda 10, los enemigos corrientes también esconden, y el doble es de dos tipos | [In y Gyo](archivados/DISENO-IN-GYO.md) |
-| **La ventaja de cada raza** | Diez puntos de atributo arriba o abajo, que lo que sube no cuente para pegar, los números de cada ventaja, qué da cada luna y qué presta cada carne | [Las razas](DISENO-RAZAS.md#la-ventaja-de-cada-raza) |
+| **La ventaja de cada raza** | Diez puntos de atributo arriba o abajo, que lo que sube no cuente para pegar, los números de cada ventaja, qué da cada luna y qué presta cada carne. Que el Hatsu a mitad de precio y el crítico tras esquivar se abran solo con tus puntos, sin los de la raza | [Las razas](DISENO-RAZAS.md#la-ventaja-de-cada-raza) |
 | **Los Hatsus nuevos** | El octavo nodo cuesta tres días sin Nen, y la deuda espera en la historia, el Examen y los duelos. La niebla ciega también a tu grupo. La recarga de Mar abierto empieza cuando se acaba. Un corazón te levanta al morir cada cinco minutos. El Ritual vale con cualquier espada o hacha. Los tipos y rangos de los tres que eran natas | [Los veintiséis](HATSUS-NUEVOS.md) |
 | **Cómo pelea cada instructor y cada rival del Coliseo** | Qué sabe cada uno, las costumbres de los doce nuevos, quién para, que ningún golpe suyo quite más del 20 %, que avisen de todos sus Hatsus y que el Coliseo suba más despacio desde el piso 20 | [La maestría](DISENO-MAESTRIA.md#3-los-instructores) |
 | **Furnadoom** | Está en mitad de la nave de la Caldera apagada, se despierta al tocarla y solo le duele de verdad el horno, por delante y abierto. Al ganarle da 300 de XP de Cazador y nada más. Dice «Enhorabuena. Pronto tendrás noticias mías.» y, si le vuelves a hablar, «Aquí sigo. Pronto tendrás noticias mías.» | [La Caldera](DISENO-LA-CALDERA.md#furnadoom) |
@@ -133,6 +120,7 @@ El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que queda
 - ✅ **BG6, el Arma con voluntad** (2027-01-02): la lleva alguien que vaga por los caminos y ya no puede soltarla. Sale de vez en cuando desde el nivel 40 y, si ganas, te elige a ti. Hecho: [`HATSUS-NUEVOS.md`](HATSUS-NUEVOS.md#quién-la-lleva).
 - ✅ **Quién pregunta por Kurapika,** de la IN8 (2027-01-02): compran ojos para quien colecciona los de los Kurta. Sirve luego para la trama de ese linaje. Hecho: [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md#quién-pregunta-por-kurapika).
 - ✅ **Yango Sergon,** de la DF4 (2027-01-02): es familia de Sergon, y nadie lo dice claro. Él cree que Sergon murió allí. Una frase cada uno, sobre la misma silla: [`GUION-HISTORIA.md`](GUION-HISTORIA.md#arco-10--las-caras-mar-colgante).
+- ✅ **AU1, los autómatas** (2027-01-02): la A. Llevan nueve Hatsus, la tecla 9 es del noveno y su Mau sale solo con el gesto, agachado y clic derecho. La rueda sigue eligiendo cuál. Hecho, sin jugar: [`DISENO-RAZAS.md`](DISENO-RAZAS.md#nueve-hatsus).
 - ✅ **Las Maus** (2027-01-01): 24, cuatro por tipo; se llevan todas, se eligen con la rueda y se lanzan con la 9; una recarga para todas; un material por tipo; y se quitan las dos que podía llevar cualquiera. Los números son propuesta mía y se afinan jugando: [`DISENO-MAU.md`](DISENO-MAU.md). Hechas, sin jugar.
 - ✅ **FU1 a FU3** (2027-01-02): la gente los llama cazadores furtivos y, al vencer a la jefa, descubres que son el **Cártel Ámbar**. Van por su cuenta: cazan bestias y Cazadores por dinero, y no le deben nada a nadie. Ella es solo «la jefa», y los suyos se quedan con su papel hasta que les pongas nombre. Hecho: [`DISENO-FURTIVOS.md`](DISENO-FURTIVOS.md#quiénes-son).
 - ✅ **La pista de Luna Fall** (2027-01-02): «Aprobó, y nadie recuerda su cara.» Hecho.

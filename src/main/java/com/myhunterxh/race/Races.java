@@ -3,6 +3,7 @@ package com.myhunterxh.race;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -75,7 +76,10 @@ public final class Races {
             Births.forget(p, cap);
             Taste.clear(p);
         }
+        List<String> bar = List.copyOf(cap.getEquippedHatsus());
         cap.race().setRace(race);
+        // Un autómata lleva nueve. Quien deja de serlo pierde la novena ranura, no el Hatsu: lo sigue sabiendo.
+        cap.setEquippedHatsus(bar.subList(0, Math.min(bar.size(), Loadout.slots(cap))));
         cap.setHunterClan(race == Race.HUMANA ? clan : HunterClan.NONE);
         ClanAttributes.apply(p, cap.getHunterClan());
         // A cada raza se le dan mejor y peor unos atributos.

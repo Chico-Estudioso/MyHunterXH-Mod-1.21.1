@@ -583,6 +583,11 @@ Cómo va: [`DISENO-RAZAS.md`](DISENO-RAZAS.md#la-ventaja-de-cada-raza). Las `raz
 | `raza-agua-charco` | Por sus ojos, dentro del agua, con el aro del charco marcado | ⬜ |
 | `gui-personaje-raza-*` | La línea con lo que sube y lo que baja, y los rasgos enteros, sin tapar el cuerpo ni los botones | ⬜ |
 | `gui-carnet-vampiro`, `-agua`, `-lobo`, `-canibal` | Quién te debe sangre, los charcos con su botón, lo que da la luna de hoy y lo prestado con su cuenta atrás. Nada se sale | ⬜ |
+| `raza-automata-barra` | Nueve Hatsus, del 1 al 9, y a la derecha la Mau más pequeña, con su nombre encima y el dibujo del gesto. Nada se sale ni tapa a nada | ⬜ |
+| `raza-automata-gesto` | La Mau ha salido: los segundos que faltan se leen y el gesto está apagado | ⬜ |
+| `raza-automata-gesto-apagado` | El ratón, tachado. La Mau, en gris | ⬜ |
+| `gui-hatsus-automata` | Nueve ranuras a lo ancho, sin que ninguna pise a otra, y los números del 1 al 9 | ⬜ |
+| `gui-mau-automata`, `gui-guia-automata` | Ningún texto habla de la 9 como tecla de la Mau. Los avisos caben enteros | ⬜ |
 | `gui-tarjeta-raza` | Con un hombre lobo, flecha arriba en Agilidad y Percepción y abajo en Control | ⬜ |
 
 ## Quien habla, sin tapar nada

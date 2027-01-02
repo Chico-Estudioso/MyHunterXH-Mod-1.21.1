@@ -112,9 +112,19 @@ public final class HunterAttributes {
         };
     }
 
+    /** Las que dan más golpe o más Hatsus: el crítico tras esquivar y el Hatsu a mitad de precio. Esas se ganan con lo suyo, y lo que da la raza no las adelanta. */
+    private static boolean isEarned(HunterAttribute a, int tier) { return a == HunterAttribute.AGILIDAD && tier == 3 || a == HunterAttribute.CONTROL && tier == 2; }
+
     /** True si tiene la mini bonificación de ese tramo. */
     public static boolean has(INenCapability cap, HunterAttribute a, int tier) {
-        return cap != null && value(cap, a) >= tierValue(tier);
+        return cap != null && (isEarned(a, tier) ? blow(cap, a) : value(cap, a)) >= tierValue(tier);
+    }
+
+    /** Los tramos que tiene abiertos, un bit por cada uno. */
+    private static int open(INenCapability cap, HunterAttribute a) {
+        int out = 0;
+        for (int tier = 1; tier <= 3; tier++) if (has(cap, a, tier)) out |= 1 << tier;
+        return out;
     }
 
     // ── Puntos para repartir ──────────────────────────────────────────────────
@@ -143,7 +153,7 @@ public final class HunterAttributes {
         if (!cap.isNenUnlocked() || pointsFree(cap) <= 0 || cap.getAttributePoints(a) >= cfg().attrPointsMax.get()) {
             return false;
         }
-        int before = value(cap, a);
+        int before = open(cap, a);
         cap.setAttributePoints(a, cap.getAttributePoints(a) + 1);
         announceTiers(player, cap, a, before);
         NenProgression.recalculate(cap);
@@ -174,12 +184,12 @@ public final class HunterAttributes {
             for (HunterAttribute each : HunterAttribute.values()) cap.setAttributeEffortToday(each, 0);
         }
         int before = trained(cap, a);
-        int valueBefore = value(cap, a);
+        int open = open(cap, a);
         if (addEffort(cap, a, com.myhunterxh.quimera.Preps.effort(cap, effort)) <= 0) return;
         if (trained(cap, a) > before) {
             player.displayClientMessage(Component.translatable("attribute.myhunterxh.up",
                     Component.translatable(a.key()), value(cap, a)), true);
-            announceTiers(player, cap, a, valueBefore);
+            announceTiers(player, cap, a, open);
             refreshPoints(player, cap);
             NenProgression.recalculate(cap);
             apply(player, cap);
@@ -199,7 +209,7 @@ public final class HunterAttributes {
 
     /** Esfuerzo que se gana de una vez (entrenamientos de la isla). No cuenta para el tope diario. */
     public static void award(ServerPlayer player, INenCapability cap, HunterAttribute a, int effort) {
-        int before = value(cap, a);
+        int before = open(cap, a);
         cap.setAttributeEffort(a, Math.max(cap.getAttributeEffort(a),
                 Math.min(effortFor(cfg().attrTrainedMax.get()), cap.getAttributeEffort(a) + effort)));
         announceTiers(player, cap, a, before);
@@ -208,13 +218,12 @@ public final class HunterAttributes {
         apply(player, cap);
     }
 
+    /** {@code before}: los que ya tenía ({@link #open}). */
     private static void announceTiers(ServerPlayer player, INenCapability cap, HunterAttribute a, int before) {
-        int now = value(cap, a);
         for (int tier = 1; tier <= 3; tier++) {
-            int need = tierValue(tier);
-            if (before >= need || now < need) continue;
+            if ((before >> tier & 1) != 0 || !has(cap, a, tier)) continue;
             player.displayClientMessage(Component.translatable("attribute.myhunterxh.bonus_unlocked",
-                    Component.translatable(a.key()), need, Component.translatable(a.bonusKey(tier))), false);
+                    Component.translatable(a.key()), tierValue(tier), Component.translatable(a.bonusKey(tier))), false);
             player.level().playSound(null, player.blockPosition(),
                     ModSounds.vanilla("entity.player.levelup"), SoundSource.PLAYERS, 0.7F, 1.2F);
         }

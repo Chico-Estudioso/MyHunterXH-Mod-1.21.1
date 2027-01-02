@@ -7,6 +7,7 @@
     python3 art_templates/balance/curva.py enemigo <id>            uno solo, de nivel 1 a 100
     python3 art_templates/balance/curva.py tramos                  las tablas de ese documento
     python3 art_templates/balance/curva.py hatsus                  lo mismo según cuántos Hatsus lleves: la barra entera, dos, uno, solo puños o solo espada
+    python3 art_templates/balance/curva.py ranuras                 un autómata con nueve Hatsus contra una persona con ocho, peleando igual (BALANCE.md, 52)
     python3 art_templates/balance/curva.py franja                  de dónde sale la franja de «medio difícil»
 
 Los números salen del código (NenConfig, ModWorldNpcs y las apariciones de data/); las fórmulas están copiadas de CombatNenEvents, FoeGrowth,
@@ -123,15 +124,15 @@ def techniques():
     return out
 
 
-def bar(level, kind="ENHANCER"):
-    """Los ocho mejores que puede llevar alguien de ese tipo a ese nivel: (lo que cuesta, lo que quita, cada cuántos ticks), de mejor a peor por lo que cuesta."""
+def bar(level, kind="ENHANCER", slots=8):
+    """Los mejores que puede llevar alguien de ese tipo a ese nivel: (lo que cuesta, lo que quita, cada cuántos ticks), de mejor a peor por lo que cuesta."""
     out = []
     for id, type, rank, cost, wait, worth in techniques():
         far = abs(HEX.index(type) - HEX.index(kind))
         far = min(far, 6 - far)
         if far > 1 or xp_for(level) < STAR_XP[STARS[LEARNS[rank]]]: continue
         out.append((cost * APART[far], cost * worth * aura_scale(level), wait))
-    return sorted(out, key=lambda h: -h[1] / h[0])[:8]
+    return sorted(out, key=lambda h: -h[1] / h[0])[:slots]
 
 
 def max_aura(level): return 100 + 4.3 * (level - 1)  # NenProgression
@@ -514,6 +515,41 @@ def stages():
     print("\nNiveles del 5 al 62 que caen dentro de la franja:", ", ".join(f"{q} {sum(BAND[0] <= normal(l, r)['lost'] <= BAND[1] for l in range(5, 63))}" for q, r in CURVES.items()), "de 58")
 
 
+def spend(level, kind, slots, own, race, secs, fists=True, mastered=False):
+    """Lo que quita en {secs} segundos alguien que lanza lo mejor que tenga listo, sin repetir, como gametest/Hand. {own}: su Control; {race}: el que le da la raza."""
+    hatsus, full, aura = bar(level, kind, slots), max_aura(level), max_aura(level)
+    control = min(100, own + race)
+    cost = (1 - c("attrControlCost") * control / 100) * (0.8 if mastered else 1)
+    back = (1 + c("attrControlRegen") * control / 100) * full / (20 * c("regenRefillSeconds"))
+    p, foe = Player(level), Foe("", 1, 1, level)
+    foe.awake, foe.nen = True, "ENHANCER"
+    punch, ready, cast, swing, casts, last, total = p.punches(foe), {}, 0, 0, 0, None, 0
+    for t in range(secs * 20):
+        aura = min(full, aura + back)
+        if fists and t >= swing:
+            total, swing, aura = total + punch, t + FISTS, min(full, aura + c("weightAura"))
+        if t < cast: continue
+        half = own >= c("attrTier2") and casts % int(c("attrCheapEvery")) == int(c("attrCheapEvery")) - 1  # el premio de 60 se gana con lo suyo (HunterAttributes.has)
+        now = cost * (c("attrCheapFactor") if half else 1)
+        can = [h for h in hatsus if ready.get(h, 0) <= t and aura >= h[0] * now + SPARE]
+        if not can: continue
+        last = next((h for h in can if h != last), can[0])
+        aura -= last[0] * now
+        ready[last], cast, casts = t + last[2] * (0.7 if mastered else 1), t + CAST, casts + 1
+        total += p.lands(last[1], foe)
+    return total
+
+
+def ninth():
+    """Lo que cambia la novena ranura: sola, y con los diez de Control de la raza."""
+    who = [(l, kind, own) for l in (40, 50, 60, 70, 80, 90, 100) for kind in HEX for own in (30, 45, 50, 55, 59, 60, 70, 85, 100)]
+    for what, race in (("solo la ranura", 0), ("la raza entera", int(c("raceBetter")))):
+        for how, kw in (("con puños", {}), ("con puños, Hatsus dominados", {"mastered": True}), ("sin puños", {"fists": False})):
+            for secs in (15, 60, 180):
+                r = sorted((spend(l, kind, 9, own, race, secs, **kw) / spend(l, kind, 8, own, 0, secs, **kw), l, kind, own) for l, kind, own in who)
+                print(f"  {what}, {how}, {secs:>3} s: de media x{sum(x[0] for x in r) / len(r):.3f}; como mucho x{r[-1][0]:.3f}, nivel {r[-1][1]}, {r[-1][2]}, {r[-1][3]} de Control; por encima de 1,10, {sum(x[0] > 1.10 for x in r)} de {len(r)}")
+
+
 def one(id):
     """Uno solo a cada nivel, con las cuentas de cada curva."""
     for k, r in CURVES.items():
@@ -532,6 +568,7 @@ if __name__ == "__main__":
     elif what == "franja": strip()
     elif what == "tramos": stages()
     elif what == "hatsus": by_bar()
+    elif what == "ranuras": ninth()
     elif what == "enemigo": one(sys.argv[2])
     elif what == "dibujar":
         import dibujar

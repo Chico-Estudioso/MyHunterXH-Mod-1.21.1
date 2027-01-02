@@ -4,6 +4,7 @@ import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.client.mau.MauWheel;
 import com.myhunterxh.client.ui.MauIcons;
 import com.myhunterxh.client.ui.NenUI;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.nen.QuickUse;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.mau.MauRegistry;
@@ -18,7 +19,7 @@ import java.util.List;
 
 /**
  * Tus Maus (触): las cuatro de tu tipo, para qué sirve cada una, cuáles tienes y de dónde sale la que falta. Se llevan todas; aquí se puede elegir la de la
- * novena ranura, que es lo mismo que hace la rueda con la barra de Nen abierta.
+ * novena ranura, que es lo mismo que hace la rueda con la barra de Nen abierta. Un autómata lleva ahí un Hatsu: la elegida le sale con el gesto.
  */
 public class MauSelectScreen extends PickScreen {
 
@@ -35,6 +36,9 @@ public class MauSelectScreen extends PickScreen {
     }
 
     private static Component tr(String key, Object... args) { return Component.translatable("screen.myhunterxh.mau_select" + (key.equals("title") ? "" : "." + key), args); }
+
+    /** Con la 9 o, quien no la tiene para esto, con el gesto. */
+    private static Component how(INenCapability cap, String key) { return tr(Loadout.mauKey(cap, key)); }
 
     private static List<MauTechnique> maus(INenCapability cap) { return cap == null ? List.of() : MauRegistry.of(cap.getNenType()); }
 
@@ -71,7 +75,7 @@ public class MauSelectScreen extends PickScreen {
         int tx = x + ICON + 16, room = w - ICON - 20;
         NenUI.fitText(g, this.font, mau.title(), tx, y + 7, room, mine ? TEXT : OFF);
         NenUI.fitText(g, this.font, mau.role().title(), tx, y + 19, room, mine ? color : OFF);
-        Component how = !mine ? tr("missing") : mau == MauUnlocks.chosen(cap) ? tr("with_key") : mau == MauUnlocks.quick(cap) ? tr("with_gesture") : null;
+        Component how = !mine ? tr("missing") : mau == MauUnlocks.chosen(cap) ? how(cap, "with_key") : mau == MauUnlocks.quick(cap) ? how(cap, "with_gesture") : null;
         if (how != null) NenUI.fitText(g, this.font, how, tx, y + 31, room, !mine ? DIM : mau == MauUnlocks.chosen(cap) ? GOLD : GOOD);
     }
 
@@ -92,8 +96,8 @@ public class MauSelectScreen extends PickScreen {
         ty = lines(g, mau.text(), x, ty + 13, w, 4, TEXT) + 3;
         ty = lines(g, tr("cost", Math.round(mau.role().aura()), mau.role().rest() / 20), x, ty, w, 1, GOLD) + 2;
         if (!mine) lines(g, tr("from." + MauUnlocks.sourceOf(mau).id), x, ty, w, 2, BAD);
-        else if (mau == MauUnlocks.quick(cap) && off) lines(g, Component.translatable("quick.myhunterxh.is_off"), x, ty, w, 2, BAD);
-        else lines(g, tr(mau == MauUnlocks.quick(cap) ? "use_both" : "use"), x, ty, w, 2, DIM);
+        else if ((mau == MauUnlocks.quick(cap) || Loadout.hasNinth(cap)) && off) lines(g, Component.translatable("quick.myhunterxh.is_off"), x, ty, w, 2, BAD);
+        else lines(g, how(cap, mau == MauUnlocks.quick(cap) ? "use_both" : "use"), x, ty, w, 2, DIM);
     }
 
     @Override
@@ -103,7 +107,7 @@ public class MauSelectScreen extends PickScreen {
         if (all.isEmpty()) return List.of();
         MauTechnique mau = all.get(Math.min(sel, all.size() - 1));
         boolean mine = MauUnlocks.has(cap, mau), worn = mau == MauUnlocks.chosen(cap);
-        return List.of(new Act(tr(worn ? "chosen" : mine ? "choose" : "locked"), detailX(), listY() + bodyH() - 18, detailW(), 18, mine && !worn,
+        return List.of(new Act(mine ? how(cap, worn ? "chosen" : "choose") : tr("locked"), detailX(), listY() + bodyH() - 18, detailW(), 18, mine && !worn,
                 () -> MauWheel.choose(cap, mau)));
     }
 

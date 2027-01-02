@@ -261,8 +261,8 @@ public interface INenCapability {
     void setCastProgress(int ticks);
 
     /**
-     * Hatsus equipados en la barra de combate (lista ordenada de tamano fijo; "" = ranura
-     * vacia). El indice 0..n-1 corresponde a las teclas 1..n de la barra de combate.
+     * Hatsus equipados en la barra de combate: una entrada por ranura suya ("" = vacia), ocho o,
+     * en un automata, nueve (Loadout.slots). El indice 0..n-1 corresponde a las teclas 1..n.
      */
     java.util.List<String> getEquippedHatsus();
     void setEquippedHatsus(java.util.List<String> ids);

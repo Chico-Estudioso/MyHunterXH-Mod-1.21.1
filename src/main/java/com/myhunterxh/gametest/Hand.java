@@ -3,6 +3,7 @@ package com.myhunterxh.gametest;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.items.NenImbuedItem;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -119,20 +120,20 @@ final class Hand {
 
     private INenCapability cap() { return NenCapabilityProvider.get(p); }
 
-    /** Ocho como mucho: los de su tipo y los vecinos que pueda aprender a su nivel, los que más quitan por lo que le cuestan. */
+    /** Uno por ranura como mucho: los de su tipo y los vecinos que pueda aprender a su nivel, los que más quitan por lo que le cuestan. */
     private void fill(Use most) {
         INenCapability cap = cap();
         KNOWN.stream().filter(e -> e.use.compareTo(most) <= 0).filter(e -> {
             HatsuTechnique t = tech(e);
             return cap.getNenType().hexDistance(t.type()) <= 1 && cap.getHunterXP() >= t.rank().getMinHunterRank().getXpThreshold();
-        }).sorted(Comparator.comparingDouble(e -> -e.worth / cap.getNenType().costMultiplier(tech(e).type()))).limit(8).forEach(bar::add);
+        }).sorted(Comparator.comparingDouble(e -> -e.worth / cap.getNenType().costMultiplier(tech(e).type()))).limit(Loadout.slots(cap)).forEach(bar::add);
         List<String> on = new ArrayList<>();
         for (Entry e : bar) {
             cap.learnHatsu(e.id);
             cap.setHatsuCooldown(e.id, 0);
             on.add(e.id);
         }
-        on.addAll(Collections.nCopies(8 - on.size(), ""));
+        on.addAll(Collections.nCopies(Loadout.slots(cap) - on.size(), ""));
         cap.setEquippedHatsus(on);
     }
 

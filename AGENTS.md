@@ -170,7 +170,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 56. **Razas** (`race/`, `docs/DISENO-RAZAS.md`): lo que hace cada una lo dice solo `Races`; quien lo aplica pregunta ahí. Una ventaja o una pega nueva es una entrada en `Trait` con sus dos textos (`race.myhunterxh.trait.<nombre>` y `.desc`). **Ninguna raza pega más
     fuerte** (`RaceTests.noRaceHitsHarder`) ni puede quedarse sin comer o sin curarse. Una criatura nueva de la que un caníbal saque carne se apunta en `Flesh`; nadie de la historia. El aspecto sale de `art_templates/races/generar.py`, y mirar las fotos `raza-*` y `carnet-*`. Para probar: `/hxh raza <cuál>`.
     **Su ventaja propia** va en `race/gift/`, una clase por raza, con lo que recuerda en `RaceState` (solo se le manda a su dueño y se borra al cambiar de raza) y cuánto falta por conocerla en `Gifts`, que es su misión. Los atributos que se le dan mejor y peor están en `Race`: **quien
-    calcule un daño pregunta por `HunterAttributes.blow` o `blowAura`, nunca por `value`**, o la raza pegaría más fuerte. Lo que presta una carne es una entrada en `Taste`, con su icono. Lo juega `GiftTests`: mirar las líneas `RAZA`. Para probar: `/hxh raza ventaja`.
+    calcule un daño pregunta por `HunterAttributes.blow` o `blowAura`, nunca por `value`**, o la raza pegaría más fuerte. Un premio de atributo que dé más golpe o más Hatsus se apunta en `isEarned`: la raza no lo adelanta. Cuántos Hatsus caben en la barra lo dice solo `hatsu/Loadout.slots`
+    (ocho; un autómata, nueve, y su Mau sale solo con el gesto): **nadie cuenta ocho ni da por hecho que la 9 es la Mau**, y un texto que hable de la 9 lleva su pareja `.hand` (`Loadout.mauKey`). Qué cambia en una pelea larga: `curva.py ranuras`. Lo que presta una carne es una entrada en `Taste`, con su icono. Lo juega `GiftTests`: mirar las líneas `RAZA`. Para probar: `/hxh raza ventaja`.
 57. **Piezas del cuerpo** (`race/piece/`, `docs/DISENO-RAZAS.md`): una pieza es una línea en `Piece` con lo bueno, su pega y de qué se hace (`Need`), su dibujo en `art_templates/race_pieces/generar.py` y sus textos. Lo que cambia es un `Change`: un solo número, que va de lo
     que vale con una D a lo que vale con una SS. Si toca el cuerpo, va en `Pieces.BODY`; si toca algo que pasa, en `PieceEvents`, y siempre se pregunta con `RaceState.worth`. **Ninguna pega más fuerte** (`PieceTests.noPieceHitsHarder`) y ninguna pega deja sin jugar. La nota la da lo que se
     usa: carne y sangre, `Blood.gradeOf`; agua, `Water.grade`. Los modelos de las mesas salen de `art_templates/race_tables/generar.py`. Mirar las fotos `piezas-*` y `raza-*-piezas-*`. Para probar: `/hxh raza piezas <nota>`.
@@ -683,9 +684,9 @@ técnicas de tu tipo (+ adyacentes). Lo que pide cada rama lo dice solo `mentor/
 
 ### Técnicas Mau (触, instinto innato del tipo)
 Cuatro por tipo de Nen: una ofensiva, las que abren hueco y una para explorar. Se llevan todas las que se
-tengan. Con la barra de Nen abierta ocupan la **novena ranura**: la rueda elige y la **9** lanza. Con la barra
-cerrada, **Shift + clic derecho con las manos vacías** lanza la de explorar. Una sola recarga para todas (la clave
-"mau" de `hatsuCooldowns`), según el papel: `MauRole`. Las reglas, en el punto 95. El **Transmutador** tiene una
+tengan. Con la barra de Nen abierta ocupan la **novena ranura**: la rueda elige y la **9** lanza (un autómata lleva
+ahí su noveno Hatsu, y la Mau le sale con el gesto). Con la barra cerrada, **Shift + clic derecho con las manos
+vacías** lanza la de explorar. Una sola recarga para todas (la clave "mau" de `hatsuCooldowns`), según el papel: `MauRole`. Las reglas, en el punto 95. El **Transmutador** tiene una
 `ElementAffinity` aleatoria (capability + sync, asignada al revelar el tipo en la Copa), y sus cuatro Maus salen
 de ella. Se muestra en el HUD (anillo+nombre en el orbe), la Tarjeta y el Libro.
 

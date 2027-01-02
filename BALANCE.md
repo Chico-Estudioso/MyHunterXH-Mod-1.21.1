@@ -1637,10 +1637,25 @@ Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md#la-ventaja-de-cada-raza).
 | Control (gente del agua, autómatas) | Un 2 % más barato y +3 % de aura que vuelve | Lo mismo, al revés (lobos, caníbales) |
 | Fuerza | — | Un 3 % menos de daño a puño y de Ko (gente del agua) |
 
-**Por qué nadie pega más fuerte.** El daño se calcula con `HunterAttributes.blow`, que es lo entrenado o, si la raza lo baja, lo que quede. Lo que la raza sube no entra ahí. Vale para los puños, el Ko, la velocidad de golpe, el golpe tras esquivar y el aura máxima que escala un Hatsu.
+**Por qué nadie pega más fuerte.** El daño se calcula con `HunterAttributes.blow`, que es lo entrenado o, si la raza lo baja, lo que quede. Lo que la raza sube no entra ahí. Vale para los puños, el Ko, la velocidad de golpe y el aura máxima que escala un Hatsu. Y para dos premios de los atributos, que se ganan con lo propio: el crítico tras esquivar (Agilidad 90) y uno de cada cinco Hatsus a mitad de precio (Control 60). Los demás premios sí se adelantan.
 
-**Lo que sí cambia, y hay que vigilar:** con más Aura y Control se lanzan **más** Hatsus. En un minuto de pelea, contando el aura llena y la que vuelve, a la gente del agua le caben un **6 % más** que a una persona igual de entrenada. Entre 50 y 59 de Control, un **17 %**: con los
-diez de la raza llegan antes al premio de 60, que pone uno de cada cinco a mitad de precio. Con todo a 100, nada. Con el cuerpo mojado se suma lo que ya daba el agua (§33). La prueba falla si pasa del 20 %.
+**Lo que sí cambia, y hay que vigilar:** con más Aura y Control se lanzan **más** Hatsus. En un minuto de pelea, contando el aura llena y la que vuelve, a la gente del agua le caben un **6 % más** que a una persona igual de entrenada. Con todo a 100, nada. Con el cuerpo mojado se suma lo que ya daba el agua (§33). La prueba falla si pasa del 10 %. Antes era un **17 %** entre 50 y 59 de Control, porque los diez de la raza les
+adelantaban el premio de 60: por eso ahora se gana con lo propio.
+
+**Nueve Hatsus (autómatas).** La novena ranura no sube lo que pega ninguno (`hatsu/Loadout.slots`). La cuenta juega la misma pelea con ocho y con nueve, lanzando siempre lo mejor que esté listo, a niveles de 40 a 100, con los seis tipos y nueve valores de Control: 378 parejas. Se repite con
+`python3 art_templates/balance/curva.py ranuras`.
+
+| Cuánto más quita que una persona igual | 15 segundos | Un minuto | Tres minutos |
+|---|---|---|---|
+| Solo la novena ranura, a puños y Hatsus | De media, igual. Como mucho, 5 % | De media, igual. Como mucho, 1 % | De media, igual. Como mucho, menos de un 1 % |
+| La raza entera, a puños y Hatsus | 1 %. Como mucho, 13 % | **1 %. Como mucho, 6 %** | 1 %. Como mucho, 7 % |
+| La raza entera, sin dar un puñetazo | 1 %. Como mucho, 13 % | 2 %. Como mucho, 10 % | 3 %. Como mucho, 11 % |
+
+**Lo que se acaba es el aura, no los Hatsus.** Con ocho en la barra ya casi siempre hay uno listo cuando se puede pagar, y el noveno es el peor de los nueve. Solo se nota al empezar, con el aura llena.
+
+**Lo que he bajado** 🟨. Con el premio de 60 adelantado por la raza, un autómata con 50 a 59 de Control quitaba hasta un **17 %** más en un minuto, y un 20 % sin puños. Pasaba del 10 %, y no por la ranura sino por el premio. Ahora se abre con el Control propio. La Tarjeta lo dice al lado: «sin lo que te da tu raza».
+
+**Lo que falta por medir:** `GiftTests.nineAgainstEight` lo juega de verdad a nivel 55 y a nivel 100, un minuto cada tipo. Falla si de media pasa de ×1,10, o uno solo de ×1,15: se deja ese margen porque hay Hatsus que no quitan siempre lo mismo.
 
 **Las ventajas:**
 
@@ -1653,7 +1668,7 @@ diez de la raza llegan antes al premio de 60, que pone uno de cada cinco a mitad
 
 Lo que más aguante da es la luna llena, uno de cada ocho días, y cae justo el que el lobo no puede usar ni Zetsu ni In. Ninguna ventaja toca lo que pegas.
 
-**Qué mirar en la CI:** las líneas `RAZA`. Con cada raza a 50, 85 y 100 puntos dicen lo que quita un golpe, lo que quita la Roca sin cargar, los golpes por segundo, la vida y el aura para un minuto. Y una por ventaja, con lo que se mide al usarla.
+**Qué mirar en la CI:** las líneas `RAZA`. Con cada raza a 50, 85 y 100 puntos dicen lo que quita un golpe, lo que quita la Roca sin cargar, los golpes por segundo, la vida y el aura para un minuto. Y una por ventaja, con lo que se mide al usarla. Las de nueve contra ocho son `RAZA automata a nivel 55` y `a nivel 100`.
 
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).

@@ -1046,7 +1046,7 @@ public final class NenCommand {
         return 1;
     }
 
-    /** Lo que hace falta para probar la ventaja de su raza: la luna siguiente, un trozo de cada carne, o sin esperar entre charcos. */
+    /** Lo que hace falta para probar la ventaja de su raza: la luna siguiente, un trozo de cada carne, la barra con nueve Hatsus, o sin esperar entre charcos. */
     private static int gift(CommandSourceStack source) {
         ServerPlayer player = source.getPlayer();
         if (player == null) {
@@ -1065,6 +1065,17 @@ public final class NenCommand {
             case LOBO -> player.serverLevel().setDayTime(player.serverLevel().getDayTime() + 24000);
             case CANIBAL -> {
                 for (com.myhunterxh.race.gift.Taste t : com.myhunterxh.race.gift.Taste.values()) player.getInventory().placeItemBackInInventory(t.sample(com.myhunterxh.hunt.Grade.S));
+            }
+            case AUTOMATA -> {
+                java.util.List<String> bar = new java.util.ArrayList<>(cap.getEquippedHatsus());
+                for (HatsuTechnique t : HatsuRegistry.all()) {
+                    int free = bar.indexOf("");
+                    if (free < 0) break;
+                    if (t instanceof com.myhunterxh.race.birth.BirthHatsu || bar.contains(t.id())) continue;
+                    cap.learnHatsu(t.id());
+                    bar.set(free, t.id());
+                }
+                cap.setEquippedHatsus(bar);
             }
             default -> {}
         }

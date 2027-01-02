@@ -30,6 +30,7 @@ Una Mau es el instinto de tu tipo de Nen: rápida, barata y distinta de un Hatsu
 - 🟨 Mientras no tengas la de explorar, el gesto lanza la ofensiva. El Especialista tiene dos de explorar: sale la última que eligiera.
 - 🟨 La 9 funciona con algo en la mano, igual que los Hatsus. El gesto sigue pidiendo las manos vacías.
 - El interruptor para apagar el gesto se queda. La 9 no se apaga: nadie la pulsa sin querer con la barra abierta.
+- 🟦 **Los autómatas no tienen la 9 para esto:** es de [su noveno Hatsu](DISENO-RAZAS.md#nueve-hatsus). Sus Maus salen solo con el gesto, también con la barra abierta, así que con algo en la mano no hay Mau. En su barra, la elegida va más pequeña, con el dibujo del gesto.
 
 ## De dónde salen
 

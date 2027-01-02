@@ -48,10 +48,10 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **Gente del agua: de charco en charco.** Marca dos sitios con agua, agáchate dentro de uno y sales por el otro. Y andas por encima del agua: si te agachas, te hundes.
 - **Hombres lobo: la luna manda.** Cada luna te da una cosa: aguante, velocidad, olfato o sigilo.
 - **Caníbales: eres lo que comes.** La carne te presta unos minutos algo de quien era, como no quemarte, respirar bajo el agua o trepar. Cada trozo dice qué da.
-- **Cada raza tiene dos atributos mejores y uno peor,** diez puntos arriba o abajo. Lo que sube no hace pegar más fuerte. Se ve al crear el personaje, en el carnet y en la Tarjeta.
+- **Autómatas: nueve Hatsus.** Llevan uno más en la barra, y la tecla 9 lanza el noveno. Sus Maus salen agachado y con clic derecho, con las manos vacías, y la elegida se ve más pequeña al lado.
+- **Cada raza tiene dos atributos mejores y uno peor,** diez puntos arriba o abajo. Lo que sube no hace pegar más fuerte, ni adelanta el crítico tras esquivar ni el Hatsu a mitad de precio. Se ve al crear el personaje, en el carnet y en la Tarjeta.
 - **Una misión** te dice cómo se usa la ventaja de tu raza.
-- **Al cambiar de raza**, con la orden de operador, se pierde lo de la anterior: deudas, charcos y lo prestado.
-- **Los autómatas** tienen ya sus atributos. Su ventaja espera [una decisión](docs/DECISIONES.md#los-autómatas-y-la-novena-ranura-au1).
+- **Al cambiar de raza**, con la orden de operador, se pierde lo de la anterior: deudas, charcos, lo prestado y la novena ranura. El Hatsu que hubiera ahí lo sigues sabiendo.
 
 ## [0.174.0] — 2027-01-02 — Alguien que no puede soltar su espada (#NUEVO)
 

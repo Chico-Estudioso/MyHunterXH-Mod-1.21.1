@@ -11,6 +11,7 @@ import com.myhunterxh.hunt.Grade;
 import com.myhunterxh.hunt.HuntForge;
 import com.myhunterxh.hunt.alpha.AlphaEntity;
 import com.myhunterxh.hunt.alpha.AlphaKind;
+import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -19,6 +20,8 @@ import com.myhunterxh.nen.system.NenAttributes;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.system.Weight;
 import com.myhunterxh.nen.technique.Stances;
+import com.myhunterxh.race.Race;
+import com.myhunterxh.race.Races;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -58,13 +61,15 @@ public final class WeightTests {
 
     private WeightTests() {}
 
-    /** Una manera de pelear. {@code stance}: si no lanza nada, en Ten y en Ren. {@code type}: quien no es del tipo de siempre. */
-    private record Run(Plan plan, NenTechnique stance, NenType type, boolean nen) {
-        String key() { return plan + "/" + stance + "/" + type + "/" + nen; }
+    /** Una manera de pelear. {@code stance}: si no lanza nada, en Ten y en Ren. {@code type}: quien no es del tipo de siempre. {@code race}: ni de la raza de siempre. */
+    record Run(Plan plan, NenTechnique stance, NenType type, boolean nen, Race race) {
+        Run(Plan plan, NenTechnique stance, NenType type, boolean nen) { this(plan, stance, type, nen, Race.HUMANA); }
+
+        String key() { return plan + "/" + stance + "/" + type + "/" + nen + "/" + race; }
     }
 
     /** Lo que quita por segundo: los Hatsus y los golpes, en la corta y en la larga. */
-    private record Out(double hatsuShort, double handShort, double hatsuLong, double handLong, int casts, int blows, float aura, String bar) {
+    record Out(double hatsuShort, double handShort, double hatsuLong, double handLong, int casts, int blows, float aura, String bar) {
         double whole(boolean isLong) { return isLong ? hatsuLong + handLong : hatsuShort + handShort; }
         double share(boolean isLong) { return (isLong ? hatsuLong : hatsuShort) / Math.max(0.001, whole(isLong)); }
     }
@@ -73,12 +78,12 @@ public final class WeightTests {
 
     // ── La medida ─────────────────────────────────────────────────────────────
 
-    private static final class Bench {
+    static final class Bench {
         final GameTestHelper helper;
         final ServerLevel level;
         final int hunter;
         final Vec3 spot;
-        final List<Run> runs = new ArrayList<>();
+        final List<Run> runs;
         final Map<String, Out> out = new HashMap<>();
         ServerPlayer p;
         Mob foe;
@@ -87,11 +92,16 @@ public final class WeightTests {
         double[] early = new double[2];
         int now, t;
 
-        Bench(GameTestHelper helper, int hunter) {
+        Bench(GameTestHelper helper, int hunter, List<Run> runs) {
             this.helper = helper;
             this.hunter = hunter;
+            this.runs = runs;
             level = helper.getLevel();
             spot = helper.absoluteVec(new Vec3(3.5, 2, 1.5));
+        }
+
+        Bench(GameTestHelper helper, int hunter) {
+            this(helper, hunter, new ArrayList<>());
             for (boolean nen : new boolean[] {true, false}) for (Plan plan : Plan.values()) runs.add(new Run(plan, NenTechnique.TEN, NenType.EMITTER, nen));
             for (NenType type : NenType.hexagon()) if (type != NenType.EMITTER) runs.add(new Run(Plan.ALL, NenTechnique.TEN, type, true));
             runs.add(new Run(Plan.FIST, NenTechnique.REN, NenType.EMITTER, true));
@@ -104,6 +114,7 @@ public final class WeightTests {
         private void begin(Run run) {
             p = HappeningTests.join(helper, hunter);
             cap().setNenType(run.type);
+            if (run.race != Race.HUMANA) Races.become(p, run.race, HunterClan.NONE);
             cap().setCurrentAura(cap().getMaxAura());
             Stances.enter(p, cap(), run.stance);
             p.setPos(spot);
