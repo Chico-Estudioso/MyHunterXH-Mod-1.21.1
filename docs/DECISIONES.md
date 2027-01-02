@@ -65,7 +65,6 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
 | **Las nueve bestias** | Están en el juego y nadie las ha jugado. Al probarlas, decir si se pueden elegir ya al renacer. Hasta entonces, no |
 | **Komonrra, ¿de rosa?** | Ya lleva la skin que mandaste, y va de rosa. Su ficha dice «siempre una túnica verde y negra». Yo dejaría tu imagen y cambiaría la ficha. Si sigue siendo verde y negra, es repintar la túnica |
-| **«Nadie le vio la cara»** | En las fichas de la foto del Examen, una pista de Luna Fall dice «Aprobó sin que nadie le viera la cara», y en su skin definitiva se le ve. La pista la señala a ella, así que no la he tocado. Yo pondría «Aprobó, y nadie recuerda su cara.» |
 | **El libro de Milo Lucifer** | Lleva el libro de los Yevia y en su imagen no hay ninguno. Yo se lo pondría, atado a la muñeca. Y ha llegado otra skin, `yevia_libro`, que sí lo lleva, dibujado en la espalda: túnica gris lila cerrada y diadema, mientras que él va con abrigo negro abierto y pelo. ¿Es él con otra ropa, o es otra persona? Está guardada: si es él, hay que rehacerle el cuerpo |
 | **Próximo ejecutable** | Espera a que lo digas |
 | **Sonidos** | Dime cuáles no te gustan al oírlos |
@@ -96,18 +95,6 @@ Las 102 están [guardadas y miradas](blockbench/SKINS.md). Veinticinco ya salen 
 | **SK5** | La ficha llama «Mercadera de telas» a quien en el juego es «Mercader Temático». Vende talismanes, sedas y estatuas. ¿Le cambio el nombre? | «Mercadera Temática» |
 | **SK7** | Ninguna de las nuevas trae nombre propio. ¿Quién lo lleva? | Al menos quien manda en cada aldea, su Huésped y las cabezas de familia. Se apuntan en [`PERSONAJES-PENDIENTES.md`](PERSONAJES-PENDIENTES.md) |
 
-## 9. Los cazadores furtivos
-
-[Ya pelean](DISENO-FURTIVOS.md), con tus veinte skins y sin contar nada de ellos. De su historia me falta esto:
-
-| | Pregunta | Lo que haría |
-|---|---|---|
-| **FU1** | ¿En pantalla se llaman **Cártel Ámbar** o **cazadores furtivos**? | «Cazadores furtivos», que se entiende solo. Cártel Ámbar, si quieres que sean una banda con nombre |
-| **FU2** | ¿Tienen algo que ver con el Cartel Yevia o con alguna familia? | Nada: van por su cuenta |
-| **FU3** | ¿Quién es la jefa? ¿Tiene nombre, y lo tienen sus lugartenientes? | Se quedan con su papel, y la jefa no es nadie de la historia. Si los nombras, [aquí](PERSONAJES-PENDIENTES.md#7-las-familias-y-el-cártel-ámbar) |
-
-Lo demás lo he decidido yo y [está apuntado](DISENO-FURTIVOS.md#lo-que-he-puesto-yo-). No hace falta contestar.
-
 ## 10. Lo que pesa cada cosa en una pelea
 
 ✅ **Decidido el 2027-01-01, y es regla fija del mod: primero los Hatsus, después los puños con una postura, y lo último las armas.** Está hecho, sin jugar: [`BALANCE.md`](../BALANCE.md) §46. De hacerlo salen tres preguntas:
@@ -123,6 +110,8 @@ Lo demás lo he decidido yo y [está apuntado](DISENO-FURTIVOS.md#lo-que-he-pues
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
 
 - ✅ **Las Maus** (2027-01-01): 24, cuatro por tipo; se llevan todas, se eligen con la rueda y se lanzan con la 9; una recarga para todas; un material por tipo; y se quitan las dos que podía llevar cualquiera. Los números son propuesta mía y se afinan jugando: [`DISENO-MAU.md`](DISENO-MAU.md). Sin hacer.
+- ✅ **FU1 a FU3** (2027-01-02): la gente los llama cazadores furtivos y, al vencer a la jefa, descubres que son el **Cártel Ámbar**. Van por su cuenta: cazan bestias y Cazadores por dinero, y no le deben nada a nadie. Ella es solo «la jefa», y los suyos se quedan con su papel hasta que les pongas nombre. Hecho: [`DISENO-FURTIVOS.md`](DISENO-FURTIVOS.md#quiénes-son).
+- ✅ **La pista de Luna Fall** (2027-01-02): «Aprobó, y nadie recuerda su cara.» Hecho.
 - ✅ **SP1 a SP4** (2027-01-01): [saber pelear](DISENO-RIVALES.md#saber-pelear) es para todos los enemigos corrientes, según su nivel. Los instructores y el Coliseo lo tendrán con el bloque del Coliseo; la historia de los instructores y sus misiones se quedan pase lo que pase. Su técnica sigue saliendo cada 8 a 14 segundos, y lo corregido es el texto. Y lo que sabe cada uno se ve en la Tarjeta y con el Gyo. Hecho.
 - ✅ **V1** (2027-01-01): La Vena se para mientras avisa su carrera, y se le puede pegar. Hecho.
 - ✅ **GL1 y LE1 a LE3** (2027-01-01): los nombres de los golpes letales, desde cuándo se escriben letras, quién puede lanzar un Hatsu escrito y las seis letras se quedan como están.
@@ -132,7 +121,7 @@ El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que queda
 - ✅ **Porporoncho Sharp y Komonrra** (2027-01-01): no estaban cambiados. Cada uno lleva ya su skin.
 - ✅ **Vispen, Mateo, Estrada, Luna Fall y Lance** (2027-01-01): las skins que mandó el autor son las definitivas, y [sus otras versiones](blockbench/GENTE.md#la-misma-persona-en-otra-versión) salen de ellas. Hecho.
 - ✅ **SK6 y SK8** (2027-01-01): han llegado los vecinos, los oficios y los ocho Yevia, en [el segundo lote](blockbench/SKINS.md#el-segundo-lote).
-- ✅ **SK4** (2027-01-01): los del Cártel Ámbar son **cazadores furtivos**, una facción enemiga más para subir la dificultad. Hecho: [`DISENO-FURTIVOS.md`](DISENO-FURTIVOS.md). De su historia quedan FU1 a FU3.
+- ✅ **SK4** (2027-01-01): los del Cártel Ámbar son **cazadores furtivos**, una facción enemiga más para subir la dificultad. Hecho: [`DISENO-FURTIVOS.md`](DISENO-FURTIVOS.md). Su historia, en FU1 a FU3, aquí arriba.
 - ✅ **Renacer** (2027-01-01): se acaban las habilidades natas. En cada renacer eliges entre **recordar** un Hatsu, con lo que lo tenías dominado, o **abrirte** a un tipo de Nen vecino. Las siete de antes se reparten: [`DISENO-RENACER.md`](DISENO-RENACER.md).
 - ✅ **BG1, BG3 y BG4** (2027-01-01): los instructores nuevos, con sus nombres. Las Manos de asesino y la hoja de la mano se quedan como estaban pensadas.
 - ✅ **Sin subidones de poder** (2027-01-01): el reparto de fuerza de Hunter × Hunter ya está bien, y tocarlo sería un error. No habrá potenciadores ni transformaciones sueltas, y el Ojo de Aura se queda como está.

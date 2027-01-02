@@ -4,6 +4,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.network.HuntSyncPacket;
 import com.myhunterxh.story.Tutorial;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -106,6 +107,7 @@ final class Cage {
         cap.hunt().freedPrey();
         cap.addReputationAssociation(NenConfig.COMMON.poachPreyFame.get());
         NenCapabilityProvider.sync(p);
+        HuntSyncPacket.send(p); // la cuenta de la misión
         p.displayClientMessage(Band.tr("freed", prey.getType().getDescription()), true);
         Tutorial.once(p, "poacher_cage", "tutorial.myhunterxh.poacher_cage");
     }

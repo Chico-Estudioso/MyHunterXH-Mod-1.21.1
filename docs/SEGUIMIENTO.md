@@ -605,7 +605,7 @@ El autor la dejó a mi criterio (2027-01-01): un mod medio difícil, donde saber
 | DF-1 | A los jefes se llega progresando: la carta pide ★3 o la isla ganada, y cada jefe tiene un nivel del que no baja | 🔀 | #366 |
 | DF-2 | Los enemigos que salen sueltos, más duros (la curva D), y cinco nuevos. **Pendiente: sus nombres y su lore**, que los pone el autor | 🔀 | #366 |
 | DF-3 | Los jefes finales cuestan de verdad: un golpe letal cada uno, y un tercio más de daño en las guaridas y los gigantes. [Cuáles](DISENO-GOLPES-LETALES.md) | 🔀 | #371 |
-| DF-5 | [Los cazadores furtivos](DISENO-FURTIVOS.md): siete papeles, sus campamentos, el puente y la presa enjaulada. Nada de historia hasta que la cuente el autor (FU1 a FU3) | 🔀 | #371 |
+| DF-5 | [Los cazadores furtivos](DISENO-FURTIVOS.md): siete papeles, sus campamentos, el puente y la presa enjaulada. Al vencer a la jefa se descubre que son el Cártel Ámbar (FU1 a FU3) | 🔀 | #371 |
 
 ### Bloque 44 — Renacer de otra manera
 
@@ -1381,6 +1381,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T737 | La Burbuja, con arqueros | #NUEVO | 🔀 | Que te disparen dentro. ¿Tiembla donde da la flecha? |
 | T738 | El Cañón del núcleo | #NUEVO | 🔀 | Mata a alguien con él. ¿Sigue echando vapor los seis segundos? |
 | T739 | Las tres skins | #NUEVO | 🔀 | Un Matón Callejero, un Delincuente con Nen y un Cazador de Élite, por detrás y de lado. ¿Queda algún trozo sin pintar? |
+| T740 | La jefa de los furtivos | #NUEVO | 🔀 | `/hxh furtivos jefa` y gánale. ¿Se entiende que son el Cártel Ámbar? ¿Cambia el nombre de la misión? ¿Te gusta la frase de la lista de encargos? |
 
 ---
 
@@ -1469,7 +1470,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Pedido por el autor:** otra facción enemiga para subir la dificultad, con las veinte skins del Cártel Ámbar que ya había mandado.
 - **Siete papeles, no veinte enemigos:** la cara va por rango y el papel dice cómo pelea. Cada uno hace una sola cosa, avisa antes y tiene su manera de ganarle. Ninguno pega más que el de siempre de su nivel. [Quién es quién](DISENO-FURTIVOS.md#quién-es-quién).
 - **Salen** sueltos por bosques, taigas, sabanas y selvas, acampados y, a veces, en el puente. Sus campamentos tienen un animal enjaulado que se puede soltar o no.
-- **Sin historia:** solo van con el nombre de su papel. Lo que falta por saber, en [FU1 a FU3](DECISIONES.md#9-los-cazadores-furtivos). Lo que he decidido yo, 🟨, en su documento.
+- **Sin historia:** solo van con el nombre de su papel. Lo que faltaba por saber lo contestó el autor el 2027-01-02: [quiénes son](DISENO-FURTIVOS.md#quiénes-son). Lo que he decidido yo, 🟨, en su documento.
 - **Visto de paso:** el Zetsu no esconde de casi ningún enemigo corriente del mod que ande suelto: quien lo lleva mira solo a los monstruos de Minecraft. Los furtivos sí te pierden. Con los demás no he tocado nada.
 - **Falta:** mirar las líneas `FURTIVO`, `ENEMIGO`, `SUELTO`, `ESCUADRON` y `LUGAR` y las fotos `gente-furtivos*`, `campamento-furtivos-*` y `furtivo-*` de la CI, y jugarlo (T667 a T670). Las costumbres de [los rivales que piensan](DISENO-RIVALES.md) se las pone quien lleva esa parte.
 

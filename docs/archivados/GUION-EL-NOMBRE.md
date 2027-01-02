@@ -16,7 +16,7 @@ La trama de **Forajido**, escena por escena. El argumento lo confirmó el autor 
 
 **La regla del nombre.** Es un voto de Nen: *quien lleva el nombre puede entrar en cualquier sitio, porque nadie recuerda su cara.* Nadie. Tampoco quien lo quiere.
 
-**Luna sale en la foto.** Es la de la luna. En su ficha pone que aprobó sin que nadie le viera la cara. Aquí se cuenta por qué.
+**Luna sale en la foto.** Es la de la luna. En su ficha pone que aprobó y que nadie recuerda su cara. Aquí se cuenta por qué.
 
 ![La hoguera, el cartel que te hacen, la casa de empeños, el cuarto de las cuatro ventanas, la pantalla del golpe y quien viene a por ti](../img/trama-nombre.jpg)
 

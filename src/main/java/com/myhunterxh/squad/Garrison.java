@@ -11,6 +11,7 @@ import com.myhunterxh.heist.Heists;
 import com.myhunterxh.mission.Missions;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.network.HuntSyncPacket;
 import com.myhunterxh.network.OpenGroundPacket;
 import com.myhunterxh.party.Parties;
 import net.minecraft.core.BlockPos;
@@ -350,7 +351,10 @@ public final class Garrison extends Band implements Ground {
             p.playNotifySound(ModSounds.vanilla("ui.toast.challenge_complete"), SoundSource.PLAYERS, 0.6F, 1.0F);
             if (own(p) != Stance.FOE) continue;
             memory.holder.beaten(NenCapabilityProvider.get(p), NenConfig.COMMON.groundFame.get());
-            if (memory.holder == Faction.POACHERS) NenCapabilityProvider.get(p).hunt().drovePoachers();
+            if (memory.holder == Faction.POACHERS) {
+                NenCapabilityProvider.get(p).hunt().drovePoachers();
+                HuntSyncPacket.send(p);
+            }
             Happenings.say(p, memory.holder.isUnwanted() ? Talk.Word.GOOD : Talk.Word.BAD);
             NenCapabilityProvider.sync(p);
         }
