@@ -4,7 +4,7 @@
     python hacer.py ver todos             la hoja rápida, en build/objetos/ver.jpg: suelto por delante y por detrás, en tu mano, en la de otro y en un marco
     python hacer.py lamina                la lámina para enseñar, en build/objetos/lamina.jpg, y el vídeo de lo que se mueve, en vivos.webp
     python hacer.py lamina nen_cuffs      lo mismo, pero solo de ese: es lo que se enseña al añadir uno. Salen lamina_<id>.jpg y lamina_<id>.webp
-    python hacer.py poner                 después de Blockbench: engancha en el juego lo que ha exportado
+    python hacer.py poner [id]            después de Blockbench: engancha en el juego lo que ha exportado. Con un id, no toca los demás
     python hacer.py brillo                lo que brilla cada pieza, como lo dice objetos.py, en los que ya están en el juego. No toca nada más
     python hacer.py comprobar             que a cada uno no le falte nada, y que brille lo que dice objetos.py
 """
@@ -72,6 +72,10 @@ def names():
 
 def ver(*who):
     who = NAMES if not who or "todos" in who else list(who)
+    if len(who) == 1:  # uno solo, en grande
+        sheet = vistas(who[0], (640, 430), False)
+        sheet.save(BUILD / "ver.jpg", quality=90)
+        return print(BUILD / "ver.jpg", sheet.size)
     views, size = ["-32", "148", "ojos", "otro", "marco"], (352, 198)
     shots = shoot([(k, v, 0.0 if v != "148" else 0.5) for k in who for v in views], size)
     both, sheet = 2 if len(who) > 4 else 1, None
@@ -92,14 +96,22 @@ def icon(k, size):
     return im.crop((0, 0, im.width, im.width)).resize((size, size), Image.NEAREST)
 
 
+def vistas(k, size, final, top=0):
+    """Por delante, de lado (o de cerca, si es largo), por detrás, en tu mano, en la de otro y en un marco."""
+    ys = [y for b in getattr(objetos, k)().boxes for y in (b["at"][1] - b["size"][1] / 2, b["at"][1] + b["size"][1] / 2)]
+    side = "-25@1x2.1" if max(ys) - min(ys) > 30 else "20"
+    w, h = size
+    sheet = Image.new("RGB", (3 * w + 24, top + 2 * (h + 6)), "#14151a")
+    for i, im in enumerate(shoot([(k, v, t) for v, t in (("-32", 0.1), (side, 0.4), ("148", 0.7), ("ojos", 0.3), ("otro", 0.3), ("marco", 0.3))], size, final)):
+        sheet.paste(im, (6 + i % 3 * (w + 6), top + i // 3 * (h + 6)))
+    return sheet
+
+
 def uno(k, many=48):
     """La lámina de un objeto solo: por delante, por detrás, de lado, en tu mano, en la de otro y en un marco. Y un vídeo dando la vuelta."""
-    (w, h), top = (500, 330), 62
-    sheet = Image.new("RGB", (3 * w + 24, top + 2 * (h + 6)), "#14151a")
+    sheet = vistas(k, (500, 330), True, 62)
     sheet.paste(icon(k, 48), (10, 7), icon(k, 48))
     ImageDraw.Draw(sheet).text((72, 10), names()[k], "#f4e6b0", font(30))
-    for i, im in enumerate(shoot([(k, v, t) for v, t in (("-32", 0.1), ("20", 0.4), ("148", 0.7), ("ojos", 0.3), ("otro", 0.3), ("marco", 0.3))], (w, h), True)):
-        sheet.paste(im, (6 + i % 3 * (w + 6), top + i // 3 * (h + 6)))
     sheet.save(BUILD / f"lamina_{k}.jpg", quality=90)
     w, h, films = 420, 300, []
     shots = shoot([s for n in range(many) for s in ((k, str(round(-32 + 360 * n / many)), 2 * n / many % 1), (k, "ojos", 2 * n / many % 1))], (w, h), True)
@@ -153,9 +165,9 @@ def flat(name):
     return old["perspectives"]["gui"] if old.get("loader") else {k: old[k] for k in ("parent", "textures")}
 
 
-def poner():
-    """Lo que exporta Blockbench, listo para 1.21.1: lo que brilla, con el nombre que entiende NeoForge, y el objeto de siempre apuntando a su modelo. El inventario no cambia."""
-    for name in NAMES:
+def poner(*who):
+    """Lo que exporta Blockbench, listo para 1.21.1: lo que brilla, con el nombre que entiende NeoForge, y el objeto de siempre apuntando a su modelo. El inventario no cambia. Con un id, solo ese."""
+    for name in who or NAMES:
         file = HELD / f"{name}.json"
         model = json.loads(file.read_text(encoding="utf-8"))
         for e in model["elements"]:
@@ -232,7 +244,7 @@ def comprobar():
                 bad.append(f"{name}/{e['name']}: «light_emission» no existe en 1.21.1")
             if e.get("rotation", {}).get("angle", 0) not in ANGLES or not all(-16 <= v <= 32 for v in e["from"] + e["to"]):
                 bad.append(f"{name}/{e['name']}: giro o sitio que Minecraft no admite")
-            glass = e["name"].startswith(("cristal", "aura")) and name in ("silver_cup_leaf", "nen_knife")
+            glass = e["name"].startswith(("cristal", "aura")) and name in ("silver_cup_leaf", "nen_knife", "willful_blade")
             if clear and not glass:
                 bad.append(f"{name}/{e['name']}: va después de lo transparente y no se vería")
             clear |= glass

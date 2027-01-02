@@ -104,7 +104,7 @@ public final class Mano {
 
     private static double[] view(Escena s) { return axes(s.right(), s.up(), s.ahead(), s.eye()); }
 
-    /** Uso: repositorio, carpeta de los modelos, la de sus texturas, salida, ancho, alto, y después tandas de tres: id vista tiempo. Vistas: ojos, noche, otro, marco, y un número (los grados a los que se ve suelto). */
+    /** Uso: repositorio, carpeta de los modelos, la de sus texturas, salida, ancho, alto, y después tandas de tres: id vista tiempo. Vistas: ojos, noche, otro, marco, y un número: los grados a los que se ve suelto. Con «@alto x veces» detrás, de cerca. */
     public static void main(String[] a) throws Exception {
         File repo = new File(a[0]), from = new File(a[1]), art = new File(a[2]), out = new File(a[3]);
         int w = Integer.parseInt(a[4]) * 2, h = Integer.parseInt(a[5]) * 2;
@@ -130,7 +130,9 @@ public final class Mano {
                         }
                     }
                     case "otro" -> {
-                        s.camera(new double[] {-1.75, 1.75, 1.9}, new double[] {-0.28, 1.02, 0.22}, 34);
+                        double[][] size = it.bounds();
+                        double back = Math.max(1, (size[1][1] - size[0][1]) / 20), ahead = 0.35 * (back - 1); // lo grande, desde más lejos
+                        s.camera(new double[] {-0.28 - 1.47 * back, 1.02 + 0.73 * back, 0.22 + 1.68 * back + ahead}, new double[] {-0.28, 1.02, 0.22 + ahead}, 34);
                         s.ground(flat, 0, 0, 10);
                         s.shadow(flat, 0, 0, 0.5);
                         float[][] parts = Escena.stand();
@@ -148,11 +150,18 @@ public final class Mano {
                         it.draw(s, mul(mul(move(0, 1.5, 0.0625), y(Math.PI)), scale(0.5)), "fixed", t);
                     }
                     default -> {
-                        double turn = Math.toRadians(Double.parseDouble(how)), tilt = Math.toRadians(18), far = 2.85;
+                        String[] near = how.split("@"); // «20@4x3»: a 20 grados, de cerca: lo que está a 4 unidades de alto, tres veces más grande
+                        double turn = Math.toRadians(Double.parseDouble(near[0])), tilt = Math.toRadians(18), far = 2.85;
                         s.camera(new double[] {far * Math.sin(turn) * Math.cos(tilt), far * Math.sin(tilt), far * Math.cos(turn) * Math.cos(tilt)}, new double[] {0, 0, 0}, 27);
                         double[][] box = it.bounds();
                         double over = Math.max(1, Math.max(box[1][1] - box[0][1], Math.hypot(box[1][0] - box[0][0], box[1][2] - box[0][2])) / 17); // lo que no cabe en un bloque se ve entero: centrado y más lejos
-                        it.draw(s, over == 1 ? scale(1) : mul(scale(1 / over), move(0.5 - (box[0][0] + box[1][0]) / 32, 0.5 - (box[0][1] + box[1][1]) / 32, 0.5 - (box[0][2] + box[1][2]) / 32)), null, t);
+                        if (near.length > 1) {
+                            String[] v = near[1].split("x");
+                            it.draw(s, mul(scale(Double.parseDouble(v[1]) / over), move(0.5 - (box[0][0] + box[1][0]) / 32, -Double.parseDouble(v[0]) / 16, 0.5 - (box[0][2] + box[1][2]) / 32)), null, t);
+                        } else if (over > 1.6) { // lo largo, tumbado: si no, se queda en un palito
+                            double[] mid = {(box[0][0] + box[1][0]) / 32 - 0.5, (box[0][1] + box[1][1]) / 32 - 0.5, (box[0][2] + box[1][2]) / 32 - 0.5};
+                            it.draw(s, mul(mul(mul(mul(y(turn), z(Math.toRadians(-52))), y(-turn)), scale(1.62 / over)), move(-mid[0], -mid[1], -mid[2])), null, t);
+                        } else it.draw(s, over == 1 ? scale(1) : mul(scale(1 / over), move(0.5 - (box[0][0] + box[1][0]) / 32, 0.5 - (box[0][1] + box[1][1]) / 32, 0.5 - (box[0][2] + box[1][2]) / 32)), null, t);
                     }
                 }
                 ImageIO.write(s.done(), "png", new File(out, "%s_%s_%03d.png".formatted(id, how, i)));

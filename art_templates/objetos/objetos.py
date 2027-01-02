@@ -513,7 +513,129 @@ def bone_spike():
     return o
 
 
-ALL = [hunter_phone, hunter_card, silver_cup_leaf, hunter_computer, nen_book, card_book, hunter_profile, nameless_compass, continent_map, knotted_cord, porpora_key, ojo_de_aura, gacha_token, hunter_robe, hunting_knife, nen_knife, nen_cuffs, bone_spike]
+
+def willful_blade():
+    """El Arma con voluntad: una hoja casi negra que es carne por dentro. El filo es una encía con dientes de tiburón, las venas le laten hacia el ojo de la guarda, y la cola le cuelga del pomo."""
+    o = held(Cosa("willful_blade", frames=40, ticks=2, blend=True), "empuñar", first=((-14, -62, 14), (1.4, 4.0, -0.4), 0.56), third=((14, -90, 0), (0, 8.6, 0.8), 0.92), fixed=((0, 180, 45), (-3.6, -3.6, 0), 0.66), ground=((0, 0, 0), (0, 2, 0), 0.5))
+    beat = lambda t: max(math.exp(-((t % 0.5 - 0.06) / 0.035) ** 2), 0.75 * math.exp(-((t % 0.5 - 0.16) / 0.04) ** 2))  # dos latidos y un descanso
+
+    def flow(top, tall, low=0.9):  # el aura que se ha comido baja de la punta al ojo
+        def fn(px, t):
+            h = px.shape[0]
+            for y in range(h):
+                up = (top - tall * (y + 0.5) / h + 10) / 32
+                px[y, :, :3] = np.clip(px[y, :, :3] * (low + 0.8 * beat((t + up * 0.8) % 1)) + 60 * beat((t + up * 0.8) % 1), 0, 255)
+        return fn
+
+    def vein(name, x, y, long, turn, wide, d, glow=10, tone=0.9):  # una caja que asoma por los dos lados de la hoja
+        o.box(name, (x, y, 0), (wide, long, d), "amethyst", rot=("z", turn) if turn else None, glow=glow, tone=tone, hide="up down")
+        for f in ("south", "north", "east", "west"):
+            o.live(name, f, flow(y + long / 2, long))
+
+    # ── La hoja: se ensancha hacia arriba y acaba en gancho, del lado del filo
+    body = ((0.3, 3.4, 4.4, 5.6, 1.6), (0.45, 8.7, 4.8, 5.4, 1.5), (0.5, 13.9, 5.2, 5.4, 1.4), (0.25, 18.1, 4.6, 3.6, 1.25))
+    for n, (x, y, w, h, d) in enumerate(body):
+        o.box(f"hoja_{n}", (x, y, 0), (w, h, d), "night", tone=0.1 * n)
+        o.box(f"lomo_{n}", (x + w / 2 + 0.1, y - 0.2, 0), (0.9, h - 0.3, d + 0.5), "night", tone=0.7)
+    for n, (x, y, size, d) in enumerate(((0.1, 19.75, 3.35, 1.15), (-0.95, 21.15, 2.3, 1.0), (-1.95, 22.2, 1.45, 0.85))):  # el gancho: cada trozo más pequeño y más a un lado
+        o.box(f"punta_{n}", (x, y, 0), (size, size, d), "night", rot=("z", 45), tone=0.2 + 0.2 * n)
+    o.box("punta_lomo", (1.3, 21.0, 0), (0.95, 3.5, 1.65), "night", rot=("z", 45), tone=0.9)
+    o.box("punta_filo", (-2.7, 23.0, 0), (1.0, 1.0, 0.7), "bone", rot=("z", 45), tone=0.8)
+    o.box("punta_aguja", (-3.2, 23.5, 0), (0.55, 0.9, 0.5), "bone", rot=("z", 45), tone=1.4)
+    for n, (x, y) in enumerate(((3.45, 7.0), (3.75, 12.2), (3.6, 16.6))):  # los nudos del lomo, donde se juntan los tendones
+        o.box(f"tendon_{n}", (x, y, 0), (1.1, 1.9, 1.5), "night", rot=("z", -22.5), tone=1.2)
+
+    # ── La boca: una encía a lo largo del filo, y cada diente, tres piezas que se tuercen hacia la guarda
+    for n, (x, y, w, h, d) in enumerate(body):
+        o.box(f"encia_{n}", (x - w / 2 - 0.15, y, 0), (1.0, h - 0.15, d + 0.35), "gum", tone=0.2)
+    for n, (x, y, k) in enumerate(((-2.35, 2.5, 0.85), (-2.45, 4.9, 1.2), (-2.45, 7.2, 0.8), (-2.5, 9.5, 1.3), (-2.6, 12.0, 0.95), (-2.65, 14.5, 1.4), (-2.5, 17.1, 1.05), (-2.35, 19.5, 0.8))):
+        for m, (dx, dy, s, d) in enumerate(((-0.1, 0, 1.55, 1.15), (-0.95, -0.35, 1.0, 0.85), (-1.6, -0.85, 0.6, 0.55))):
+            o.box(f"diente_{n}{'abc'[m]}", (x + dx * k, y + dy * k, 0), (s * k, s * k, d), "bone", rot=("z", 45), tone=-0.8 + 1.0 * m)
+
+    # ── Las venas: un tronco que da tumbos y una rama hacia casi cada diente
+    for n, (x, y, long, turn) in enumerate(((0.3, 2.9, 3.0, 0), (-0.05, 5.5, 2.9, 22.5), (-0.05, 8.1, 2.9, -22.5), (0.5, 10.6, 2.6, 0), (0.1, 13.0, 2.9, 22.5), (-0.1, 15.6, 2.9, -22.5), (0.0, 18.2, 2.9, 22.5))):
+        vein(f"vena_{n}", x, y, long, turn, 0.75, 1.9 - 0.07 * n)
+    for n, (x, y, long, s) in enumerate(((0.45, 4.2, 2.3, 1), (-0.55, 6.8, 2.5, -1), (0.35, 9.9, 3.2, -1), (0.6, 11.7, 2.4, 1), (-0.55, 14.3, 2.5, -1), (0.45, 16.9, 2.0, 1))):  # salen de un codo del tronco, hacia arriba
+        k = 0.3536 * long
+        vein(f"rama_{n}", x + s * k, y + k, long, -45 * s, 0.5, 1.8 - 0.07 * n, glow=8, tone=0.5)
+        if s > 0:
+            vein(f"rama_{n}b", x + 2 * k - 0.1, y + 2 * k + 0.55, 1.3, 0, 0.5, 1.76 - 0.07 * n, glow=7, tone=0.3)
+
+    # ── La guarda: un párpado a cada lado del ojo, una garra que sube y otra que baja hacia la mano
+    o.box("cabeza", (0, -0.9, 0), (6.9, 3.2, 2.8), "night", tone=0.3)
+    o.box("cabeza_b", (0, -0.9, 0), (5.2, 4.8, 2.5), "night", tone=0.0)
+    for n, x in enumerate((-1.85, -0.8, 0.25, 1.3)):  # muerde la raíz de la hoja
+        o.box(f"colmillo_{n}", (x, 1.5, 0), (1.2, 1.2, 2.2), "bone", rot=("z", 45), tone=0.3)
+    for k, (s, up) in {"a": (-1, 1), "b": (1, -1)}.items():
+        o.box(f"garra_{k}0", (s * 4.2, -0.6 + 0.45 * up, 0), (2.9, 1.9, 2.0), "night", rot=("z", 22.5 * s * up), tone=0.6)
+        o.box(f"garra_{k}1", (s * 5.8, -0.6 + 1.7 * up, 0), (1.5, 2.9, 1.5), "night", rot=("z", -22.5 * s * up), tone=0.9)
+        o.box(f"garra_{k}2", (s * 6.0, -0.6 + 3.5 * up, 0), (0.95, 2.0, 0.95), "bone", rot=("z", 22.5 * s * up), tone=-0.2)
+        o.box(f"garra_{k}3", (s * 5.3, -0.6 + 4.7 * up, 0), (0.55, 1.7, 0.55), "bone", rot=("z", 45 * s * up), tone=1.0)
+    for n, z in enumerate((1, -1)):
+        f, back = ("south", "north") if z > 0 else ("north", "south")
+        o.box(f"ojo_{n}", (0, -0.9, z * 1.45), (5.3, 1.7, 0.5), "bone", glow=5, hide=back)
+        o.box(f"ojo_{n}b", (0, -0.9, z * 1.44), (3.9, 3.5, 0.5), "bone", glow=5, hide=back)
+        o.box(f"iris_{n}", (0, -0.9, z * 1.72), (5.5, 3.5, 0.1), "white", glow=10, hide=f"{back} east west up down")
+        for m, s in enumerate((1, -1)):
+            o.box(f"parpado_{n}{m}", (0, -0.9 + s * 1.85, z * 1.5), (3.9, 0.85, 1.1), "gum", tone=0.5 - 0.7 * m)
+            for c in (-1, 1):
+                o.box(f"parpado_{n}{m}{'ab'[c > 0]}", (c * 2.45, -0.9 + s * 1.1, z * 1.45), (2.2, 0.8, 1.05), "gum", rot=("z", -c * s * 45), tone=0.3 - 0.7 * m)
+
+    def stare(flip):
+        def fn(px, t):  # mira a la presa, a quien la lleva, y parpadea
+            h, w = px.shape[:2]
+            px[..., 3] = 0
+            cx, cy, wide = (w - 1) / 2 + flip * (0 if t < 0.12 else -2 if t < 0.36 else -1 if t < 0.42 else 2 if t < 0.66 else 1 if t < 0.72 else 0), (h - 1) / 2, 0.35 + 1.0 * beat(t)
+            for y in range(h):
+                for x in range(w):
+                    dx, dy = abs(x - cx), abs(y - cy)
+                    r = math.hypot(dx, dy)
+                    if r < 3.4:
+                        slit = dx <= wide * (1 - dy / 4.5) or dx < 0.1  # la pupila, rajada: con cada latido se abre por el medio
+                        px[y, x] = rgb("0a0410" if slit else "3b0f63" if r > 2.9 else "f3d2ff" if dx < 1.6 and 0.4 < dy < 1.6 and y < cy else "b45cff" if (x + y) % 2 or r < 1.6 else "8a35d6")
+                    elif rnd("sangre", x, y) > 0.66:
+                        px[y, x] = rgb("c77f8c")
+            shut = {0: 0.5, 1: 1.0, 2: 1.0, 3: 0.5}.get(int((t - 0.84) * 40), 0) if t >= 0.84 else 0
+            for y in range(h):
+                if shut and (y < h * shut * 0.5 or y >= h - h * shut * 0.5):
+                    px[y, :] = rgb("541b40" if y % 2 else "34112c")
+            for y in range(h):
+                for x in range(w):
+                    if abs(x - (w - 1) / 2) + abs(y - (h - 1) / 2) > 6.5:  # las esquinas quedan fuera de los párpados
+                        px[y, x, 3] = 0
+        return fn
+    o.live("iris_0", "south", stare(1)).live("iris_1", "north", stare(-1))
+
+    # ── El puño, vendado, con la vena que también bebe de quien la lleva; el pomo y la cola
+    o.box("puño", (0, -5.9, 0), (1.7, 7.0, 1.6), "leather", tone=-0.3)
+    for n in range(4):
+        o.box(f"venda_{n}", (0, -3.7 - 1.45 * n, 0), (2.0, 0.7, 1.9), "gum", tone=0.1, rot=("z", 22.5 if n % 2 else -22.5))
+    for n, s in enumerate((-1, 1)):
+        o.box(f"sangria_{n}", (s * 0.92, -5.9, 0.35 * s), (0.3, 6.6, 0.5), "amethyst", glow=6, hide="up down")
+        for f in ("east", "west", "south", "north"):
+            o.live(f"sangria_{n}", f, flow(-2.6, 6.6, 0.5))
+    o.box("pomo", (0, -9.9, 0), (2.5, 1.9, 2.5), "night", rot=("y", 45), tone=0.7)
+    o.box("pomo_b", (0, -9.9, 0), (2.1, 2.5, 2.1), "night", tone=0.2)
+    for n, (x, y, w, h, turn) in enumerate(((0.25, -11.8, 1.5, 2.3, 22.5), (1.15, -13.3, 1.1, 2.1, 45), (2.35, -14.0, 0.7, 1.9, 45))):
+        o.box(f"cola_{n}", (x, y, 0), (w, h, w), "night", rot=("z", turn), tone=0.4 + 0.3 * n)
+    o.box("aguijon", (3.35, -13.9, 0), (0.55, 1.5, 0.55), "bone", rot=("z", -45), tone=0.6)
+
+    def sip(px, t):  # hilos de aura que los dientes se van tragando
+        h, w = px.shape[:2]
+        px[..., 3] = 0
+        for k in range(7):
+            y0, at = int((k + 0.5) / 7 * h + 2 * rnd("hilo", k)), (t * (1 + k % 2) + rnd("sale", k)) % 1
+            for x in range(w):
+                far = at * (w + 6) - 3 - x
+                if 0 <= far < 5:
+                    y = y0 + round(1.3 * math.sin(x * 0.9 + k))
+                    if 0 <= y < h:
+                        px[y, x] = rgb("f0c8ff" if far < 1.2 else "b45cff", round(190 * (1 - far / 5)))
+    o.box("aura", (-5.3, 10.6, 0), (4.0, 19, 0.1), "amethyst", glow=12, hide="east west up down")
+    return o.live("aura", "south", sip).live("aura", "north", lambda px, t: (sip(px, t), px.__setitem__(slice(None), px[:, ::-1].copy())) and None)
+
+
+ALL = [hunter_phone, hunter_card, silver_cup_leaf, hunter_computer, nen_book, card_book, hunter_profile, nameless_compass, continent_map, knotted_cord, porpora_key, ojo_de_aura, gacha_token, hunter_robe, hunting_knife, nen_knife, nen_cuffs, bone_spike, willful_blade]
 
 # El dibujo del inventario de los que todavía no existen como objeto, a mano y de 16 × 16.
 DIBUJOS = {"bone_spike": ("""

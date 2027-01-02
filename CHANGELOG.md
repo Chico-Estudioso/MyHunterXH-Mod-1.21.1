@@ -11,6 +11,10 @@ implementación definido en el mega-prompt del Sistema de Nen.
 | **0.7.0** | 1.21.1 | El mod pasa a la 1.21.1. Desde el apartado 0.88.0 |
 | **0.7.1** | 1.21.1 | El In y el Gyo. Desde el apartado 0.90.0 |
 
+## [Blockbench] — 2027-01-02 — El Arma con voluntad, en la mano
+
+- Una espada grande y casi negra, con venas moradas que laten, un ojo en la guarda que mira y parpadea, y dientes a lo largo del filo. En el inventario sigue su dibujo de siempre.
+
 ## [Blockbench] — 2027-01-02 — Criaturas y rituales, en el juego
 
 - **La Tinta viva:** un trazo de pincel que se vuelve tigre, pájaro o tres ratones, y que mancha por donde pisa.

@@ -12,6 +12,7 @@
 | **Siguiente** | Por orden del autor (2027-01-01): **[el bloque grande](DISENO-BLOQUE-GRANDE.md)**, con la ficha única, los rivales que piensan, los 24 Hatsus y [el nuevo renacer](DISENO-RENACER.md) ya hechos: también [los instructores](GUION-INSTRUCTORES.md), viejos y nuevos, y [el Coliseo y cómo pelean](DISENO-MAESTRIA.md). **[Las Maus](DISENO-MAU.md) ya están en el código**, a falta de su dibujo. **Ahora, [las nueve familias](DISENO-LINAJES.md)** · en Blockbench, por orden del autor (2026-12-31), [los siete jefes](blockbench/JEFES.md): Uvogin, Meruem, Neferpitou, Pouf, Razor, Hisoka e Illumi ya tienen cuerpo (#354) y pelean con él (#371). En [los encargos](blockbench/ENCARGOS.md) esperan los seis Hatsus de la aldea. [Las seis alfas](blockbench/ALFAS.md) ya tienen cuerpo (#357) y pelean con él en su caza (#362) |
 | **Después** | **Hatsus de *My Hero Academia***: hay que hacerlos, pero apartados por orden del autor (2026-12-31), que tiene otro sitio de donde sacar más · [los tres últimos renaceres](GUION-LOS-TRES-ULTIMOS.md), con [las tres familias](PROPUESTA-FAMILIAS.md) dentro: es la siguiente fase del mod · las fases 8 a 11, después de tu origen. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2 y el giro del primer renacer, con la flor en el sitio del Primero ([borrador](GUION-PRIMER-RENACER.md)) · otra túnica, otro dibujo · conectar la transformación al vínculo cuando se retome |
 | **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** No queda ninguna que frene el trabajo. Cuando quiera, **[la tabla de nombres](NOMBRES-POR-REPASAR.md)** (SK7): 78 propuestas para cambiar o dejar · **[los personajes que esperan nombre o skin](PERSONAJES-PENDIENTES.md)**, que va rellenando él · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **probar la colección y el vínculo** (TB1–TB3) · **aguantar a las ocho Calamidades** (T425–T433) · probar T11, T13–T296, T300–T494, T500–T558, T570–T606, T611–T652, T654–T678, T690–T742, T746–T772 y T780–T809 |
+- 🎨 **El Arma con voluntad ya tiene modelo para la mano**, pendiente del visto bueno del autor (2027-01-02), en la rama `claude/blockbench-arma`: [cómo es](img/objeto-willful-blade.jpg).
 - 🔀 **Lote 11 de Hatsus (criaturas y rituales), el último de los nuevos, aprobado por el autor y en el juego** (2027-01-02, #375): Tinta viva, Papel,
   la Flauta con [sus](img/modelo-flute-drum.png) [tres](img/modelo-flute-horn.png) [bestias](img/modelo-flute-harp.png), Dos en uno, Ritual de sangre y Cinco corazones.
   Ensayos, no fotos del juego: [Tinta](img/hatsu-lote11-1.jpg), [Papel](img/hatsu-lote11-2.jpg), [Flauta y Dos en uno](img/hatsu-lote11-3.jpg), y [Ritual y Corazones](img/hatsu-lote11-4.jpg).
@@ -1650,6 +1651,14 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 
 - La ficha de Mods y el paquete de recursos llevan el nombre completo y el icono que eligió el autor. Los menús usan Nen Reborn en ambos idiomas.
 - El archivo distribuido se llama `NenReborn-<minecraft>-<versión>.jar`. Las partidas y la configuración siguen usando `myhunterxh`.
+
+### 2027-01-02 — El Arma con voluntad, para la mano
+
+- **Hecho:** su modelo (`willful_blade`): hoja casi negra, venas que laten hacia el ojo de la guarda, dientes por todo el filo, una garra que sube y otra que baja hacia la mano, y una cola corta en el pomo.
+  El ojo mira a los lados y parpadea, y los dientes se van tragando hilos de aura. El dibujo del inventario no cambia. No hay código nuevo: la ven igual quien la lleva y Alguien errante.
+- **Hecho:** el taller de objetos saca primeros planos, enseña tumbado lo que es muy largo y engancha uno sin tocar los demás.
+- **Comprobado fuera del juego:** los 19 objetos tienen todo lo suyo. Nadie la ha visto jugando.
+- **Sigue:** el visto bueno del autor. Después, la Campana, la primera Mau.
 
 ### 2027-01-02 — El lote 11, en el juego (#375)
 
