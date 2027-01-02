@@ -1,11 +1,11 @@
 package com.myhunterxh.client.mau;
 
 import com.myhunterxh.MyHunterXH;
-import com.myhunterxh.client.ClientForm;
-import com.myhunterxh.client.ClientFusion;
 import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.client.MauInput;
 import com.myhunterxh.client.NenCombatBar;
+import com.myhunterxh.client.fusion.ClientFusion;
+import com.myhunterxh.client.race.form.ClientForm;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.mau.MauTechnique;
 import com.myhunterxh.nen.mau.MauUnlocks;

@@ -299,7 +299,7 @@ public final class CombatNenEvents {
             xp = (int) Math.round(xp * mult);
             killer.displayClientMessage(net.minecraft.network.chat.Component.translatable(
                     "combat.myhunterxh.mentor_xp", xp, boss.getDisplayName()), true);
-            // Gacha: soltar una Ficha de Gacha (fuente de los Maus extra).
+            // Gacha: soltar una Ficha de Gacha (de ahí salen dos de las Maus de cada tipo).
             net.minecraft.world.item.ItemStack token =
                     new net.minecraft.world.item.ItemStack(com.myhunterxh.common.registry.ModItems.GACHA_TOKEN.get());
             if (!killer.getInventory().add(token)) killer.drop(token, false);

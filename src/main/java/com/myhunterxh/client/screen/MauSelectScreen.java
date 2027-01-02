@@ -1,67 +1,54 @@
 package com.myhunterxh.client.screen;
 
 import com.myhunterxh.client.ClientNenData;
+import com.myhunterxh.client.mau.MauWheel;
+import com.myhunterxh.client.ui.MauIcons;
 import com.myhunterxh.client.ui.NenUI;
-import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.QuickUse;
 import com.myhunterxh.nen.capability.INenCapability;
-import com.myhunterxh.nen.mau.MauRarity;
 import com.myhunterxh.nen.mau.MauRegistry;
-import com.myhunterxh.network.ActivateMauPacket;
-import com.myhunterxh.network.SelectMauPacket;
-import net.minecraft.Util;
+import com.myhunterxh.nen.mau.MauTechnique;
+import com.myhunterxh.nen.mau.MauUnlocks;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Elegir el Mau (触): los de tu tipo y los universales, los tengas o no, para que se vea qué te falta y dónde se consigue. A la
- * derecha, tú con su aura alrededor, qué hace y lo que cuesta.
+ * Tus Maus (触): las cuatro de tu tipo, para qué sirve cada una, cuáles tienes y de dónde sale la que falta. Se llevan todas; aquí se puede elegir la de la
+ * novena ranura, que es lo mismo que hace la rueda con la barra de Nen abierta.
  */
 public class MauSelectScreen extends PickScreen {
 
-    private final List<String> maus = new ArrayList<>();
+    private static final int ICON = 32, TALL = 92;
 
-    public MauSelectScreen() {
-        super(Component.translatable("screen.myhunterxh.mau_select"));
+    private final @Nullable Screen from;
+
+    public MauSelectScreen() { this(null); }
+
+    /** Al volver, a la pantalla de la que se venía. */
+    public MauSelectScreen(@Nullable Screen from) {
+        super(tr("title"));
+        this.from = from;
     }
 
-    private static NenType type() {
-        INenCapability cap = ClientNenData.localPlayer();
-        return cap == null ? NenType.ENHANCER : cap.getNenType();
-    }
+    private static Component tr(String key, Object... args) { return Component.translatable("screen.myhunterxh.mau_select" + (key.equals("title") ? "" : "." + key), args); }
 
-    private static boolean unlocked(String id) {
-        INenCapability cap = ClientNenData.localPlayer();
-        return id.equals(type().getSerialName()) || cap != null && cap.getUnlockedMaus().contains(id);
-    }
-
-    private static String equipped() {
-        INenCapability cap = ClientNenData.localPlayer();
-        String id = cap == null ? null : cap.getEquippedMau();
-        return id == null || id.isEmpty() ? type().getSerialName() : id;
-    }
+    private static List<MauTechnique> maus(INenCapability cap) { return cap == null ? List.of() : MauRegistry.of(cap.getNenType()); }
 
     @Override
     protected void init() {
-        if (!maus.isEmpty()) return;
-        NenType type = type();
-        maus.add(type.getSerialName());
-        for (String id : MauRegistry.allIds()) {
-            NenType needs = MauRegistry.requiredType(id);
-            if (!maus.contains(id) && (needs == null || needs == type)) maus.add(id);
-        }
-        select(maus.indexOf(equipped()));
+        INenCapability cap = ClientNenData.localPlayer();
+        if (cap != null) select(Math.max(0, maus(cap).indexOf(MauUnlocks.chosen(cap))));
     }
 
     @Override
-    protected int count() { return maus.size(); }
+    protected int count() { return maus(ClientNenData.localPlayer()).size(); }
 
     @Override
-    protected int rowH() { return 24; }
+    protected int rowH() { return 50; }
 
     @Override
     protected QuickUse quick() { return QuickUse.MAU; }
@@ -70,73 +57,59 @@ public class MauSelectScreen extends PickScreen {
     protected String backLabel() { return Component.translatable("screen.myhunterxh.back").getString(); }
 
     @Override
-    protected void back() { this.minecraft.setScreen(new HatsuLoadoutScreen()); }
+    protected void back() { this.minecraft.setScreen(from == null ? new HatsuLoadoutScreen() : from); }
 
     @Override
     protected void row(GuiGraphics g, int i, int x, int y, int w, int h, boolean on, boolean hover) {
-        String id = maus.get(i);
-        MauRarity rarity = MauRegistry.rarityOf(id);
-        boolean mine = unlocked(id), worn = id.equals(equipped());
-        cell(g, x, y, w, h, on, hover, rarity.color());
-        NenUI.disc(g, x + 13, y + h / 2, 6, mine ? NenUI.withAlpha(rarity.color(), 0x60) : 0xFF24242E);
-        NenUI.disc(g, x + 13, y + h / 2, 3, mine ? rarity.color() : 0xFF44444E);
-        int room = w - 30 - (worn ? 12 : 0);
-        NenUI.fitText(g, this.font, Component.translatable("mau.myhunterxh." + id), x + 25, y + h / 2 - 4, room, mine ? TEXT : OFF);
-        if (worn) g.drawString(this.font, "✔", x + w - 12, y + h / 2 - 4, GOOD, false);
+        INenCapability cap = ClientNenData.localPlayer();
+        MauTechnique mau = maus(cap).get(i);
+        boolean mine = MauUnlocks.has(cap, mau);
+        int color = 0xFF000000 | mau.role().color;
+        cell(g, x, y, w, h, on, hover, color);
+        g.fill(x + 7, y + 6, x + 7 + ICON + 2, y + 6 + ICON + 2, 0xFF0B0B12);
+        MauIcons.draw(g, mau, x + 8, y + 7, ICON, mine ? 0xFFFFFFFF : 0xFF3C3C48);
+        int tx = x + ICON + 16, room = w - ICON - 20;
+        NenUI.fitText(g, this.font, mau.title(), tx, y + 7, room, mine ? TEXT : OFF);
+        NenUI.fitText(g, this.font, mau.role().title(), tx, y + 19, room, mine ? color : OFF);
+        Component how = !mine ? tr("missing") : mau == MauUnlocks.chosen(cap) ? tr("with_key") : mau == MauUnlocks.quick(cap) ? tr("with_gesture") : null;
+        if (how != null) NenUI.fitText(g, this.font, how, tx, y + 31, room, !mine ? DIM : mau == MauUnlocks.chosen(cap) ? GOLD : GOOD);
     }
 
     @Override
     protected void detail(GuiGraphics g, int i, int x, int y, int w, int h, int mouseX, int mouseY) {
-        String id = maus.get(i);
-        MauRarity rarity = MauRegistry.rarityOf(id);
-        NenType type = type();
-        int tall = 100, cx = x + w / 2;
-        stage(g, x, y, w, tall, rarity.color());
-        NenUI.glow(g, cx, y + tall / 2, 40, rarity.color(), 60, 6);
-        orbs(g, cx, y + tall / 2, type.getColor(), rarity.color(), false);
-        NenUI.playerIn(g, x + 60, y + 6, x + w - 60, y + tall - 4, 42, mouseX, mouseY);
-        orbs(g, cx, y + tall / 2, type.getColor(), rarity.color(), true);
+        INenCapability cap = ClientNenData.localPlayer();
+        MauTechnique mau = maus(cap).get(i);
+        boolean mine = MauUnlocks.has(cap, mau), off = QuickUse.MAU.isOff(cap);
+        int color = 0xFF000000 | mau.role().color, type = 0xFF000000 | mau.type().getColor();
+        stage(g, x, y, w, TALL, type);
+        NenUI.glow(g, x + w / 4, y + TALL / 2, 38, mau.type().getColor(), 60, 6);
+        MauIcons.draw(g, mau, x + w / 4 - 32, y + TALL / 2 - 32, 64, mine ? 0xFFFFFFFF : 0xFF50505C);
+        NenUI.playerIn(g, x + w / 2, y + 6, x + w - 10, y + TALL - 4, 38, mouseX, mouseY);
 
-        int ty = y + tall + 7;
-        g.drawString(this.font, Component.translatable("mau.myhunterxh." + id), x, ty, rarity.color(), false);
-        g.drawString(this.font, rarity.display(), x + w - this.font.width(rarity.display()), ty, DIM, false);
-        ty = lines(g, Component.translatable("mau.myhunterxh." + id + ".desc"), x, ty + 13, w, 4, TEXT);
-        int seconds = ActivateMauPacket.cooldown(id) / 20;
-        g.drawString(this.font, Component.translatable("screen.myhunterxh.mau_select.cost", Math.round(ActivateMauPacket.cost(id)), seconds),
-                x, Math.max(ty + 4, y + h - 42), GOLD, false);
-        boolean off = ClientNenData.localPlayer() != null && QuickUse.MAU.isOff(ClientNenData.localPlayer());
-        g.drawString(this.font, !unlocked(id) ? source(id) : Component.translatable(off ? "quick.myhunterxh.is_off" : "screen.myhunterxh.mau_select.use"),
-                x, Math.max(ty + 4, y + h - 42) + 11, off && unlocked(id) ? BAD : DIM, false);
-    }
-
-    /** Dos esferas dando vueltas: por detrás del personaje o por delante, según les toque. */
-    private static void orbs(GuiGraphics g, int cx, int cy, int inner, int outer, boolean front) {
-        double a = Util.getMillis() % 4000 / 4000.0 * Math.PI * 2;
-        for (int k = 0; k < 2; k++) {
-            double at = a + k * Math.PI;
-            if (Math.sin(at) > 0 != front) continue;
-            int x = cx + (int) Math.round(Math.cos(at) * 46), y = cy + (int) Math.round(Math.sin(at) * 13);
-            g.pose().pushPose();
-            g.pose().translate(0, 0, front ? 250 : 0);
-            NenUI.glow(g, x, y, 11, outer, 80, 4);
-            NenUI.disc(g, x, y, 6, 0xFF000000 | inner);
-            NenUI.disc(g, x - 1, y - 2, 2, 0xFFFFFFFF);
-            g.pose().popPose();
-        }
-    }
-
-    /** Dónde se consigue. */
-    private static Component source(String id) {
-        String from = id.endsWith("_quimera") ? "alchemy" : MauRegistry.requiredType(id) == null ? "tree" : "gacha";
-        return Component.translatable("screen.myhunterxh.mau_select.from_" + from);
+        int ty = y + TALL + 7;
+        g.drawString(this.font, mau.title(), x, ty, type, false);
+        g.drawString(this.font, mau.role().title(), x + w - this.font.width(mau.role().title()), ty, color, false);
+        ty = lines(g, mau.text(), x, ty + 13, w, 4, TEXT) + 3;
+        ty = lines(g, tr("cost", Math.round(mau.role().aura()), mau.role().rest() / 20), x, ty, w, 1, GOLD) + 2;
+        if (!mine) lines(g, tr("from." + MauUnlocks.sourceOf(mau).id), x, ty, w, 2, BAD);
+        else if (mau == MauUnlocks.quick(cap) && off) lines(g, Component.translatable("quick.myhunterxh.is_off"), x, ty, w, 2, BAD);
+        else lines(g, tr(mau == MauUnlocks.quick(cap) ? "use_both" : "use"), x, ty, w, 2, DIM);
     }
 
     @Override
     protected List<Act> acts() {
-        String id = maus.isEmpty() ? "" : maus.get(sel);
-        boolean worn = id.equals(equipped()), mine = unlocked(id);
-        String key = worn ? "worn" : mine ? "wear" : "locked";
-        return List.of(new Act(Component.translatable("screen.myhunterxh.mau_select." + key), detailX(), listY() + bodyH() - 18,
-                detailW(), 18, mine && !worn, () -> PacketDistributor.sendToServer(new SelectMauPacket(id))));
+        INenCapability cap = ClientNenData.localPlayer();
+        List<MauTechnique> all = maus(cap);
+        if (all.isEmpty()) return List.of();
+        MauTechnique mau = all.get(Math.min(sel, all.size() - 1));
+        boolean mine = MauUnlocks.has(cap, mau), worn = mau == MauUnlocks.chosen(cap);
+        return List.of(new Act(tr(worn ? "chosen" : mine ? "choose" : "locked"), detailX(), listY() + bodyH() - 18, detailW(), 18, mine && !worn,
+                () -> MauWheel.choose(cap, mau)));
+    }
+
+    @Override
+    public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
+        super.render(g, mouseX, mouseY, partial);
+        if (count() == 0) g.drawCenteredString(this.font, Component.translatable("mau.myhunterxh.no_type"), this.width / 2, this.height / 2, DIM);
     }
 }

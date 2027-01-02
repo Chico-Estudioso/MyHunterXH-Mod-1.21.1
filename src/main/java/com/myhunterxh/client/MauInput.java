@@ -30,6 +30,8 @@ public final class MauInput {
     /** La recarga que dijo el servidor por última vez, y cuándo se cumple contando desde entonces: solo la manda cada segundo. */
     private static int told;
     private static long readyAt;
+    /** Cuánto era entera, para pintar lo que queda. */
+    private static int whole = 1;
 
     private MauInput() {}
 
@@ -41,12 +43,19 @@ public final class MauInput {
         if (!mc.options.keyUse.isDown()) held = false;
         int left = ClientNenData.localPlayer() == null ? 0 : ClientNenData.localPlayer().getHatsuCooldown(ActivateMauPacket.MAU_COOLDOWN_KEY);
         if (left == told) return;
+        whole = Math.max(1, left > told ? left : Math.max(whole, left));
         told = left;
         readyAt = ticks + left;
     }
 
     /** ¿Se ha cumplido ya la recarga, que es una para todas? */
     public static boolean isReady() { return ticks >= readyAt; }
+
+    /** Lo que queda, en ticks. */
+    public static int left() { return (int) Math.max(0, readyAt - ticks); }
+
+    /** Y de 1, recién lanzada, a 0. */
+    public static float share() { return Math.min(1, left() / (float) whole); }
 
     /** Va antes que nada: lo que se corta aquí no sale hacia el servidor. */
     @SubscribeEvent

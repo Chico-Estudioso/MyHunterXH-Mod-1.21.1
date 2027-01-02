@@ -15,8 +15,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.List;
 
 /**
- * Ficha de Gacha: moneda del Gacha de Nen. Clic derecho abre la GUI del Gacha (donde se tira,
- * gastando fichas, para desbloquear Maus extra de tu tipo). La sueltan mentores/jefes.
+ * Ficha de Gacha: moneda del Gacha de Nen. Clic derecho abre la GUI del Gacha, donde se tira gastando
+ * fichas: de ahí salen, entre otras cosas, dos de las Maus de tu tipo. La sueltan mentores/jefes.
  */
 public class GachaTokenItem extends Item {
 

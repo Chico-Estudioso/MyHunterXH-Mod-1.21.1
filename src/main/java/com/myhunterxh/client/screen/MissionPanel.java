@@ -301,6 +301,7 @@ final class MissionPanel {
         else if (e.kind() == Kind.CONSULT || e.kind() == Kind.CONSULTS) out.add(open(mc, "open.clinic", x, y, w, new ClinicScreen(in, ClinicScreen.NOBODY)));
         else if (e.kind() == Kind.PLOT && e.state() == State.OPEN && Plots.canPoint(ClientNenData.localPlayer())) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, true, () -> send("plot:point")));
         else if (e.kind() == Kind.ORIGIN || e.kind() == Kind.PEOPLE) origin(x, y, w, out);
+        else if (e.kind() == Kind.MAUS) out.add(open(mc, "open.maus", x, y, w, new MauSelectScreen(in)));
         else if (e.kind() == Kind.BEASTS) out.add(open(mc, "open.beasts", x, y, w, new BeastScreen(in)));
         else if (e.kind() == Kind.CALDERA || e.kind() == Kind.FURNADOOM) out.add(new NenScreen.Act(tr("mark"), x, y, w, 18, signal, () -> send("gps:" + e.kind().id())));
         if (doors == null || !out.isEmpty()) return;
