@@ -79,7 +79,7 @@ jobs:
       # compilación no mira, y ejecuta las pruebas de com.myhunterxh.gametest.
       # Gradle da por bueno un servidor que no llega a arrancar, así que se exige ver el resultado.
       - name: Pruebas en servidor
-        timeout-minutes: 12
+        timeout-minutes: 20 # suele tardar 10; con una máquina lenta pasa de 12
         run: |
           set -o pipefail
           ./gradlew runGameTestServer --no-daemon --stacktrace 2>&1 | tee servidor.log

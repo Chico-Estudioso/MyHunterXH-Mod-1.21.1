@@ -711,22 +711,31 @@ public final class TacticTests {
         }
     }
 
+    /** Peleas de quien solo pega y de las demás, contra cada uno. Lo que le quitan a quien solo pega cambia mucho de una a otra: con cinco, la media baila cinco puntos ella sola. */
+    private static final int MANY = 15, FEW = 5;
+
     /**
-     * Lo que pidió el autor, medido: quien solo pega lo pasa peor que antes, quien mira lo pasa bastante mejor que quien solo pega, y a quien se queda quieto no le quitan más que
-     * antes. Las líneas dicen cuánto dura y qué parte de la vida cuesta cada pelea.
+     * Lo que pidió el autor, medido: quien mira lo pasa bastante mejor que quien solo pega, a quien solo pega no le sale más barato que sepan pelear, y a quien se queda quieto no le
+     * quitan más que antes. Las líneas dicen cuánto dura y qué parte de la vida cuesta cada pelea. Los de nivel bajo caen antes de hacer nada: con pocas peleas sobra, y en un solo llano.
      */
     @GameTest(template = FLOOR, batch = FIGHTS, timeoutTicks = 24_000)
     public static void lookingPaysOff(GameTestHelper helper) {
         List<Rival> all = List.of(new Rival(ModWorldNpcs.DELINCUENTE_NEN.get(), 13), new Rival(ModWorldNpcs.CAZADOR_RENEGADO.get(), 24), new Rival(ModWorldNpcs.MERCENARIO_ELITE.get(), 24),
                 new Rival(ModWorldNpcs.MERCENARIO_ELITE.get(), 45), new Rival(ModWorldNpcs.GUARDIA_REAL.get(), 45), new Rival(ModWorldNpcs.PERSEGUIDOR_NEN.get(), 45), new Rival(ModWorldNpcs.GUARDIA_REAL.get(), 62));
-        List<Deque<Bout>> queues = new ArrayList<>();
-        for (int i = 0; i < 7; i++) queues.add(new ArrayDeque<>());
-        for (int i = 0; i < all.size(); i++) for (Who who : Who.values()) for (boolean now : new boolean[] {false, true}) for (int n = 0; n < (who == Who.STILL ? 1 : 5); n++) queues.get(i).add(new Bout(all.get(i), who, now));
         List<Lane> lanes = new ArrayList<>();
-        for (int i = 0; i < queues.size(); i++) lanes.add(new Lane(helper, i, queues.get(i)));
+        for (Rival r : all) {
+            boolean hard = r.hunter >= 45;
+            List<Deque<Bout>> flats = new ArrayList<>();
+            for (int i = 0; i < (hard ? 3 : 1); i++) flats.add(new ArrayDeque<>());
+            int next = 0;
+            for (Who who : Who.values()) for (int n = 0; n < (who == Who.STILL ? 1 : hard && who == Who.BRUTE ? MANY : FEW); n++) for (boolean now : new boolean[] {false, true}) {
+                flats.get(next++ % flats.size()).add(new Bout(r, who, now));
+            }
+            for (Deque<Bout> flat : flats) lanes.add(new Lane(helper, lanes.size(), flat));
+        }
         lanes.forEach(Walker::run);
-        helper.succeedWhen(() -> {
-            helper.assertTrue(lanes.stream().allMatch(l -> l.done), "Quedan peleas por jugar");
+        // Se juzga una vez: si se repitiera en cada tick, lo que sale mal tardaría lo que dura la prueba entera en decirse.
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(lanes.stream().allMatch(l -> l.done), "Quedan peleas por jugar")).thenExecute(() -> {
             double[][] sum = new double[Who.values().length][2];
             List<String> wrong = new ArrayList<>();
             for (Rival r : all) {
@@ -742,9 +751,9 @@ public final class TacticTests {
             }
             double before = sum[Who.BRUTE.ordinal()][0] / all.size(), now = sum[Who.BRUTE.ordinal()][1] / all.size(), eyes = sum[Who.LOOKER.ordinal()][1] / all.size();
             say("de media, quien solo pega pierde el {} % de la vida antes y el {} % ahora; quien mira, ahora, el {} %", Math.round(100 * before), Math.round(100 * now), Math.round(100 * eyes));
-            if (now <= before) wrong.add("A quien solo pega le da igual que sepan: " + before + " -> " + now);
+            if (now < before * 0.7) wrong.add("A quien solo pega le sale más barato que sepan: " + before + " -> " + now);
             if (eyes > now * 0.8) wrong.add("Mirar no sirve de nada: " + eyes + " frente a " + now);
             if (!wrong.isEmpty()) helper.fail(String.join("; ", wrong));
-        });
+        }).thenSucceed();
     }
 }

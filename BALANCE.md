@@ -1131,7 +1131,7 @@ Al escapar va a unos 3 bloques por segundo, y quien esprinta, a 5,6: siempre se 
 | Dorian Pell | I | 2 | El mismo golpe dos veces seguidas no le hace nada. Lo olvida en 2 s o con otro distinto |
 | Mirta Oscos | I | 2 | A oscuras le llega el 40 % de cada golpe. Cada 8 s apaga una antorcha que tenga cerca |
 | Corvin Geits | II | 3 | Seis marcas, y sale por otra cada 5 s. Sin ninguna, le entra ×1,6 |
-| Los Blue | II | 2 | A más de 5 bloques, el golpe lo sufre otro, y le llega la mitad |
+| Los Blue | II | 2 | A más de 6 bloques y medio, el golpe lo sufre otro, y le llega la mitad |
 | Iris Bronze | III | 4 | Dentro del círculo le llega el 40 % de cada golpe. Fuera, ×1,6 durante 3,5 s. Solo la saca un golpe a la carrera. Su golpe quita el 22 % de la vida |
 | Lucio Merk | III | 4 | Le llega el 60 % de cada golpe. El suyo quita el 12 %, y otro 12 % por cada fallo guardado, hasta cinco. Al cobrar, ×1,6 durante 3,5 s |
 | Bi Dueto | V, y la trama | 5 | Tu golpe vuelve en 0,9 s adonde estabas: quita el 14 %, y ella recupera tres cuartos de lo que le quitó ese golpe, sea un puñetazo o un Hatsu. Ningún empujón la mueve |
@@ -1324,7 +1324,7 @@ Quien solo pega, sin mirar nada, y quien se aparta cuando avisan. Entre «antes�
 | Guardia Real, 62 | 40 → 34 % | 39 → 13 % | 7,9 → 9,1 s |
 | **De media** | **32 → 31 %** | **25 → 10 %** | |
 
-- **A quien no mira le cuesta lo mismo que antes. A quien mira, menos de la mitad.** Es lo que se buscaba.
+- **A quien no mira le cuesta lo mismo que antes. A quien mira, menos de la mitad.** Repetido a puño, con la escala puesta, en tres pasadas de la CI: a quien solo pega, 31 → 35 %, 25 → 27 % y 30 → 24 %; a quien mira, 16, 12 y 10 %. O sea, lo mismo, y lo que baila es la suerte: cinco peleas por enemigo no dan para más. `TacticTests` pedía que siempre saliera más, que era un cara o cruz. Ahora juega quince contra cada uno de los fuertes y falla si a quien solo pega le sale un 30 % más barato.
 - **Sube sobre todo quien te persigue,** que antes casi no quitaba nada. De nivel 24 para abajo, menos el Delincuente, baja: saltan atrás y pegan menos veces.
 - **Después de esta prueba se arregló el salto.** A veces saltaban justo cuando les tocaba pegar y perdían el turno: por eso la media de quien solo pega no llegaba a la de antes, y `TacticTests` lo daba por malo. Ahora saltan a tiempo (`Tactics.leaves`), así que pegarán algo más que aquí.
 
@@ -1481,7 +1481,7 @@ Dos cosas que no salen como se pedía:
 **Contra quien no usa el Nen**, el arma hace lo de siempre y los puños con aura la igualan o la pasan un poco. Medido, por segundo y a niveles 20, 40, 60 y 100: a puño, 59,7 · 93,0 · 128,5 · 207,6; con un arma, 54,6 · 94,3 · 127,3 · 203,8; con todo, 76,6 · 122,6 · 196,8 · 363,2.
 
 **Las alfas: un tope para los Hatsus** (`hunt.alphas.hatsu_per_second`). Su vida se cuenta en golpes (§13), y con la barra entera caían en **2 a 5 segundos** desde el nivel 60 (líneas `ALFA JUGADA`), sin tiempo para pelear. Más vida las haría eternas a puño y con un arma de caza.
-Entre todos los Hatsus le quitan ahora, como mucho, **un 8 % de su vida por segundo**. Los puños, el Ko y las armas de caza entran como siempre. Cuentas: de **6,5 a 8,5 segundos** desde el 60, y a nivel 30 casi igual que antes (de 12 a 26 medidos). Con un arma de caza, 9 a 16, medido. La Tarjeta ya lo cuenta.
+Entre todos los Hatsus le quitan ahora, como mucho, **un 10 % de su vida por segundo**. Los puños, el Ko y las armas de caza entran como siempre. Con un 8 %, medido: de 9 a 11 segundos desde el 60, y de 13 a 26 a nivel 30. Con un arma de caza, 9 a 16, así que a nivel 100 el arma empataba con la barra entera o le ganaba por un pelo, que es al revés de la escala. Con el 10 %, en cuentas: de **7,5 a 9**. La Tarjeta ya lo cuenta.
 
 **Los expedientes, con puños y Hatsus.** Medido en la CI, a los niveles de §37, y lo que falló:
 
@@ -1490,9 +1490,9 @@ Entre todos los Hatsus le quitan ahora, como mucho, **un 8 % de su vida por segu
 | Dorian Pell | 21 s, 143 de vida | 19 s, 191 | Bien |
 | Mirta Oscos | 36 s, 151 | 24 s, 191 | Bien |
 | Corvin Geits | 58 s, 198 | 33 s, 263 | Bien |
-| Los Blue | 143 s, 187 | 87 s, 236 | Bien |
-| Iris Bronze | 33 s, 271 | 36 s, 350 | **Fallaba.** Con Fuerza 30, cada puñetazo empuja, y la sacaba del círculo a pie. Ya no la mueve nada que no sea un golpe a la carrera. Cuentas: unos 80 s sin saberla |
-| Lucio Merk | 78 s, 271 | 100 s, 350 | **Fallaba la prueba:** quien sabía la regla iba tras él, se salía del golpe y ya no le dejaba cobrar nunca. Ahora le espera quieto. Cuentas: 45 a 60 s sabiéndola |
+| Los Blue | 130 s, 187 | 159 s, 236 | **Fallaba.** Encerrados en un cuarto de cinco por cinco, de esquina a esquina hay casi seis bloques, y a más de cinco ya contaban como separados: saber la regla servía según dónde cayera cada uno. Ahora son seis y medio. Y con menos vida (de 0,5 a 0,4 de la de quien viene solo), que con la escala se hacía eterno |
+| Iris Bronze | 33 s, 271 | 36 s, 350 | **Fallaba.** Con Fuerza 30, cada puñetazo empuja, y la sacaba del círculo a pie. Ya no la mueve nada que no sea un golpe a la carrera. Medido después: 156 s sin saberla y 42 sabiéndola. Es la más larga de todas, y casi no quita vida: a quien va a lo bruto lo cansa. Mirar jugando si se hace pesada |
+| Lucio Merk | 78 s, 271 | 100 s, 350 | **Fallaba la prueba:** quien sabía la regla iba tras él, se salía del golpe y ya no le dejaba cobrar nunca. Ahora le espera quieto. Medido después: 73 s sin saberla y 37 sabiéndola |
 | Bi Dueto | 44 s, 356 | 37 s, 359 | **Fallaba.** Solo recuperaba lo del último golpe, aunque lo que volvía fuera un Hatsu, y cada puñetazo la apartaba del sitio. Ahora cada eco devuelve lo que quitó el suyo, y nada la empuja. Cuentas: unos 80 s sin saberla y 42 sabiéndola |
 
 **Lo que cuesta un encuentro suelto** en tu vida, quieto y sin curarte (`curva.py hatsus`, 🔀 en cuentas, con la escala entera desde el 22):

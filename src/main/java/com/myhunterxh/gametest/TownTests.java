@@ -128,6 +128,9 @@ public final class TownTests {
             if (it != null && it.teacher == who && it.host() != null && !StoryDialogue.isPlaying(p) && p.distanceTo(it.host()) < 4) p.interactOn(it.host(), InteractionHand.MAIN_HAND);
         }
 
+        /** Le habla hasta que le pide lo suyo, y ni una vez más: al acabar de hablar le contestaría otra cosa, y luego otra, sin dejar nunca de hablar. */
+        void asks(Teacher who) { if (!cap().meet().isAsked()) talks(who); }
+
         void hold(boolean on) {
             for (int x = -WIDE; x <= WIDE; x++) for (int z = -WIDE; z <= WIDE; z++) level.setChunkForced((spot.center().getX() >> 4) + x, (spot.center().getZ() >> 4) + z, on);
         }
@@ -162,7 +165,7 @@ public final class TownTests {
             v.stand(-21, 1, 22);
             v.goes(Teacher.VIRSICAL, -21, 1, 19);
         }).thenWaitUntil(() -> {
-            v.talks(Teacher.VIRSICAL);
+            v.asks(Teacher.VIRSICAL);
             helper.assertTrue(v.cap().meet().isAsked() && !StoryDialogue.isPlaying(v.p), "Con Virsical no se habla" + v.refusal(Teacher.VIRSICAL));
         }).thenWaitUntil(() -> {
             if (Meetings.of(v.p) instanceof VirsicalErrand dig && !StoryDialogue.isPlaying(v.p)) {
@@ -175,7 +178,7 @@ public final class TownTests {
             v.stand(-3, 1, 21);
             v.goes(Teacher.RONOBAN, -3, 1, 18);
         }).thenWaitUntil(() -> {
-            if (!v.cap().meet().isAsked()) v.talks(Teacher.RONOBAN);
+            v.asks(Teacher.RONOBAN);
             helper.assertTrue(v.cap().meet().isAsked() && !StoryDialogue.isPlaying(v.p), "Con Ronoban no se habla" + v.refusal(Teacher.RONOBAN));
         }).thenWaitUntil(() -> {
             if (Meetings.of(v.p) instanceof RonobanErrand sweep && !StoryDialogue.isPlaying(v.p)) {
@@ -221,7 +224,7 @@ public final class TownTests {
             v.stand(10, -9, -4); // delante de la reja
             v.goes(Teacher.SOSTA, CalderaPlans.CELL);
         }).thenWaitUntil(() -> {
-            v.talks(Teacher.SOSTA);
+            v.asks(Teacher.SOSTA);
             helper.assertTrue(v.cap().meet().isAsked() && !StoryDialogue.isPlaying(v.p), "Por el hueco de la reja no se habla con Sosta" + v.refusal(Teacher.SOSTA));
         }).thenExecute(() -> {
             check(helper, Towns.isHeld(v.level), "Con la Caldera ocupada, las cartas de Sosta salen");
@@ -293,7 +296,7 @@ public final class TownTests {
             v.goes(Teacher.INFERNAL, CalderaPlans.FREE);
         }).thenWaitUntil(() -> {
             v.stand(12, 1, -8); // en la boca del horno
-            v.talks(Teacher.INFERNAL);
+            v.asks(Teacher.INFERNAL);
             helper.assertTrue(v.cap().meet().isAsked() && !StoryDialogue.isPlaying(v.p), "Con Ínfernal no se habla dentro del horno" + v.refusal(Teacher.INFERNAL));
         }).thenExecute(() -> {
             Pouch.give(v.p, new ItemStack(Items.COAL, 64));
