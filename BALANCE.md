@@ -1487,7 +1487,7 @@ Entre todos los Hatsus le quitan ahora, como mucho, **un 10 % de su vida por seg
 
 | Quién | Sin saber la regla | Sabiéndola | |
 |---|---|---|---|
-| Dorian Pell | 30 s, 175 de vida | 30 s, 221 | **Fallaba una de cada tres veces.** Los Hatsus nunca se repiten, así que con la escala la regla solo tocaba a los puños, y a los dos segundos ya se le había olvidado. Ahora tarda cuatro. Cuentas: unos 40 s sin saberla, y sabiéndola igual que antes |
+| Dorian Pell | 27 s, 143 de vida | 22 s, 181 | Bien. **Antes fallaba una de cada tres veces:** los Hatsus nunca se repiten, así que con la escala la regla solo tocaba a los puños, y a los dos segundos ya se le había olvidado. Ahora tarda cuatro |
 | Mirta Oscos | 36 s, 151 | 24 s, 191 | Bien |
 | Corvin Geits | 58 s, 198 | 33 s, 263 | Bien |
 | Los Blue | 91 s, 150 | 32 s, 189 | **Fallaba:** 130 s contra 159. Encerrados en un cuarto de cinco por cinco, de esquina a esquina hay casi seis bloques, y a más de cinco ya contaban como separados: saber la regla servía según dónde cayera cada uno. Ahora son seis y medio. Y con menos vida (de 0,5 a 0,4 de la de quien viene solo), que con la escala se hacía eterno |
