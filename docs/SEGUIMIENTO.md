@@ -589,7 +589,7 @@ Lo que pidió el autor el 2027-01-01, pasado al Nen: [`DISENO-BLOQUE-GRANDE.md`]
 | BG-0 | La ficha única de cada técnica | 🔀 | #366 |
 | BG-1 | [Rivales que piensan](DISENO-RIVALES.md), también los jefes de mafia, los instructores y los siete grandes | 🔀 | #366 |
 | BG-1b | [Saber pelear](DISENO-RIVALES.md#saber-pelear): posturas, distancia y aura para cualquier enemigo corriente, según su nivel | 🔀 | #371 |
-| BG-2 | [Veinticuatro Hatsus](HATSUS-NUEVOS.md) y sus tutores, también en las Calderas | 🔀 Los Hatsus, y quien enseña dieciocho de ellos. Los otros ocho esperan: cinco a su aldea y tres al autor (IN9) | #366 y #NUEVO |
+| BG-2 | [Veinticuatro Hatsus](HATSUS-NUEVOS.md) y sus tutores, también en las Calderas | 🔀 Los Hatsus, y quien enseña veinte de ellos. Los otros seis esperan: cinco a su aldea y tres al autor (IN9) | #366 y #NUEVO |
 | BG-3 | [Clones](DISENO-BLOQUE-GRANDE.md#4--los-clones), [armas y venenos](DISENO-BLOQUE-GRANDE.md#cómo-han-quedado-las-armas-y-los-venenos) y [Letras de Nen](DISENO-LETRAS.md) | 🔀 | #371 |
 | BG-4 | Emperor Time, los linajes y las otras cinco razas | 🎨 Faltan la BG3, la BG4 y los guiones | |
 | BG-5 | Tu vida de Cazador | 🎨 | |
@@ -614,7 +614,7 @@ Pedido por el autor (2027-01-01): las habilidades natas no convencen. Diseño: [
 | Código | Qué | Estado | PR |
 |---|---|---|---|
 | RE-1 | Recordar un Hatsu o abrirse a un tipo vecino, en cada renacer | 🔀 | #366 |
-| RE-2 | Señor del elemento, Pulso perfecto e Hilo de vida, [como Hatsus que se aprenden](HATSUS-NUEVOS.md) | 🔀 Sin instructor todavía | #366 |
+| RE-2 | Señor del elemento, Pulso perfecto e Hilo de vida, [como Hatsus que se aprenden](HATSUS-NUEVOS.md) | 🔀 Hilo de vida, con Sosta; Pulso perfecto, con Ínfernal. Señor del elemento espera a los linajes | #366 |
 | RE-3 | [La historia de los instructores](GUION-INSTRUCTORES.md): quién es cada cual, cómo se cruzan y cómo se les conoce. Confirmada | 🔀 Los encargos de veintitrés, los mensajes y los ocho asuntos. Siete conservan su prueba de antes, como dice el guion | #NUEVO |
 | RE-4 | Siempre hay una misión: al acabar el Examen se sabe a quién ver y cómo, y todo lo que se pueda hacer sale en la lista | 🔀 | #371 |
 
@@ -1383,6 +1383,8 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T738 | El Cañón del núcleo | #NUEVO | 🔀 | Mata a alguien con él. ¿Sigue echando vapor los seis segundos? |
 | T739 | Las tres skins | #NUEVO | 🔀 | Un Matón Callejero, un Delincuente con Nen y un Cazador de Élite, por detrás y de lado. ¿Queda algún trozo sin pintar? |
 | T740 | La jefa de los furtivos | #NUEVO | 🔀 | `/hxh furtivos jefa` y gánale. ¿Se entiende que son el Cártel Ámbar? ¿Cambia el nombre de la misión? ¿Te gusta la frase de la lista de encargos? |
+| T741 | Komonrra y Porporoncho Sharp | #NUEVO | 🔀 | `/hxh instructor komonrra` y `/hxh instructor porporoncho_sharp`. Ahora cada skin va con su nombre: ¿pegan con su casa y con lo que dicen? |
+| T742 | Hilo de vida y Pulso perfecto | #NUEVO | 🔀 | Con Sosta y con Ínfernal, su segunda técnica. ¿Pega que la enseñe cada cual? |
 | T746 | Los ocho con cara nueva | #NUEVO | 🔀 | Con sus huevos, en creativo. ¿Se distinguen de lejos? ¿Se ve a la primera quién es enemigo? |
 | T747 | El carretero y el subastador | #NUEVO | 🔀 | `/hxh capitulo 5` y `/hxh capitulo 8`. ¿Se nota que no son un mercader más? En una casa de subastas que ya hubieras visto, ¿cambia? |
 | T748 | Los de las tramas | #NUEVO | 🔀 | Con la [lámina](blockbench/SKINS.md#el-tercer-lote) delante, ¿le va a cada uno la que le he puesto? ¿Alguno pierde algo que te gustaba? |

@@ -1512,7 +1512,7 @@ manda el tope: cuatro o cinco llamaradas, **de 45 a 60 segundos**. Lo dirán las
 
 Lo que pide la prueba: que quieto se pierda; que por detrás se gane, tarde lo que tarde hasta cinco minutos; y que por delante se gane en 20 a 150 segundos, con dos golpes como mucho. Y que por detrás cueste al menos 1,25 veces más.
 
-**No lleva golpe letal:** no es un jefe final (§44). **No da nada que pegue más fuerte:** ni objetos ni experiencia.
+**No lleva golpe letal:** no es un jefe final (§44). **No da nada que pegue más fuerte:** 300 de XP de Cazador, una vez por mundo. Hisoka, que es de ese nivel, da lo mismo.
 
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).

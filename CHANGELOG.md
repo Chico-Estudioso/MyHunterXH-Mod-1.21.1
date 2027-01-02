@@ -57,6 +57,9 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **El Cazador de Élite, el Delincuente con Nen y el Matón Callejero** ya no tienen trozos del cuerpo sin pintar. [Antes y después](docs/blockbench/SKINS.md#si-no-está-hecha-para-este-cuerpo).
 - **Los cazadores furtivos son el Cártel Ámbar,** y se descubre al vencer a la jefa. Desde el nivel 70 la misión dice que alguien los manda y dónde buscarla.
 - **Su misión ya cuenta en el momento** los campamentos y las presas. Antes, el número no cambiaba hasta volver a entrar en la partida.
+- **Komonrra y Porporoncho Sharp tenían las skins cambiadas.** Komonrra lleva ya su túnica verde y negra, con cuerpo propio. Porporoncho Sharp va de rosa.
+- **Dos Hatsus más se pueden aprender:** Hilo de vida, con Sosta, y Pulso perfecto, con Ínfernal.
+- **Ganar a Furnadoom da experiencia:** 300 de XP de Cazador, una vez por mundo.
 - **La pista de Luna Fall** en la foto del Examen dice ahora «Aprobó, y nadie recuerda su cara.»
 - **La Burbuja tiembla donde le da cada flecha,** y el vapor del Cañón del núcleo dura lo que dura el calor.
 

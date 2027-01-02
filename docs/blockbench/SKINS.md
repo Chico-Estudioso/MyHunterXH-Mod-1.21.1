@@ -121,7 +121,7 @@ Setenta de todo un poco y, aparte, las quince de La Caldera. **Valen las 85.**
 | `jefe_mafioso` | **Jefe Mafioso** |
 | `cazador_experimentado` | **Cazador Experimentado** |
 | `hombre_naipes` | **Naipe**, en la isla de Pórpora y en su mapa |
-| `komonra` | **Komonrra.** 🟨 Viene de rosa, y en su ficha es «siempre una túnica verde y negra»: falta que el autor diga si es así |
+| `komonra` | **Porporoncho Sharp.** Llegó con el nombre de Komonrra: estaban cambiados, y el autor lo confirmó el 2027-01-02. Aquí se guarda como `porporoncho_sharp` |
 | `yevia_agente` | **Quien llama del Cartel Yevia,** en las llamadas y en el Teléfono |
 
 ### El Coliseo

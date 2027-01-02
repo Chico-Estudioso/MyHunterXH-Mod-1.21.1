@@ -130,8 +130,8 @@ Hoy los jefes y los expedientes leen lo que haces. Los enemigos corrientes, no: 
 | **Quilate** | Debe dinero a todo el mundo y va lleno de oro. Ninguna pieza dura hasta mañana. Es el hermano de Machi. *«Te lo pago ahora mismo. Cóbralo deprisa.»* | Cada semana, en un pueblo distinto, huyendo | Que cobres a alguien con oro de pega, o que no lo hagas | Oro de araña, y solo eso |
 | **Virsical** | Cava. Sale del suelo donde menos te lo esperas y se lleva un susto siempre | Caldera encendida, en un puesto con más agujeros que mostrador | Buscar su casa: la ha enterrado y no se acuerda de dónde | Topo, Ramas |
 | **Ronoban** | Barre las virutas de la fábrica, y las virutas le siguen | Caldera encendida, a la puerta de la fábrica | Recoger el hierro que se ha ido detrás de otra persona | Polvo de hierro |
-| **Sosta** | Curaba a los heridos de los dos lados, y a nadie le gustó | Caldera tomada, en una celda | Que liberes la Caldera | Bisturí de aura |
-| **Ínfernal** | Cuando se apagó la fábrica se quedó calentándola a puñetazos. No ha dado bastante | Caldera apagada, dentro del horno | Que la enciendas | Puños de brasa |
+| **Sosta** | Curaba a los heridos de los dos lados, y a nadie le gustó | Caldera tomada, en una celda | Que liberes la Caldera | Bisturí de aura, Hilo de vida |
+| **Ínfernal** | Cuando se apagó la fábrica se quedó calentándola a puñetazos. No ha dado bastante | Caldera apagada, dentro del horno | Que la enciendas | Puños de brasa, Pulso perfecto |
 
 Estos cuatro son los únicos de la Caldera con nombre propio. El resto de su gente sigue sin él.
 

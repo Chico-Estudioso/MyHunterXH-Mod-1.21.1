@@ -229,7 +229,7 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
   vienen en mitad de una pelea. Rehecho en #309, **sin confirmar en juego**.
 - **Instructores** 🟡 (`mentor/`): rehechos en #309 y repasados en #361, **sin confirmar en juego**. Diseño en `archivados/DISENO-INSTRUCTORES.md`; lo que se encontró, en `archivados/REVISION-INSTRUCTORES.md`.
   - `Teacher`: los treinta, con su rango, dónde viven, su prueba y cuándo empiezan a enseñar. Lo que enseña cada uno, solo en `hatsu/HatsuSheets`: los dieciocho primeros, tres o cuatro técnicas; los doce nuevos, de una a tres, menos Nobunaga, que entrena las armas y el Shu
-    (`weapon/Drill`). Sin instructor quedan ocho: cinco esperan a su aldea y tres, al autor (IN9).
+    (`weapon/Drill`). Sin instructor quedan seis: cinco esperan a su aldea y Señor del elemento, a los linajes.
   - `Learning`: lo que falta para aprender una técnica, se mire desde donde se mire; una rama cerrada también se lee. `NextTechnique`: cuál es la próxima y de quién, para la misión «Tu próxima técnica». `Bonds`: el vínculo (0 a 100) y lo que da. `BondState`, lo que se guarda.
   - `meet/` (#371): cómo se conoce a uno. `Tells`, quién habla de quién; `Places`, dónde está; `Meetings`, a quién se va a ver y el encuentro en marcha, uno por persona; `Errand`, lo que pide, una clase por instructor. `MeetState` guarda con quién vas, por qué paso y la deuda con
     Illumi. Están veintitrés; Hisoka, Silva y los cinco de Greed Island conservan su prueba de antes. Quien tiene casa hereda de `HomeErrand`, y quien vive en una Caldera, de `TownErrand`. Cómo se añade uno, en `AMPLIAR-EL-MOD.md`. Líneas `ENCARGO` de la CI.

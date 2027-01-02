@@ -56,14 +56,14 @@ Siete tienen casa nueva en el mundo, cuatro viven en las Calderas y Quilate no t
 | **Quilate** | Una aldea corriente, distinta cada semana | Ir a pagar a quien le busca | Le das oro que no dura, le dices la verdad o pones tú 600 Jenny. **Las tres valen** | Oro de araña |
 | **Virsical** | La Caldera encendida, en su puesto | Buscar la casa que enterró | Agachándote se oye si el suelo suena a hueco. Está bajo la puerta de la fábrica | Topo, Ramas |
 | **Ronoban** | La Caldera encendida, a la puerta de la fábrica | Recoger el hierro que se ha ido | Ocho virutas, detrás de alguien que pasea. Andando se vienen contigo; si corres, se asustan | Polvo de hierro |
-| **Sosta** | La Caldera tomada, en una celda del sótano | Liberar la Caldera | Se le habla por el hueco de la reja, también con la Caldera ocupada. Si ya está libre, basta con ir | Bisturí de aura |
-| **Ínfernal** | La Caldera apagada, dentro del último horno | Encenderla | Lo de siempre: agua, carbón y vapor. Si ya está encendida, basta con ir | Puños de brasa |
+| **Sosta** | La Caldera tomada, en una celda del sótano | Liberar la Caldera | Se le habla por el hueco de la reja, también con la Caldera ocupada. Si ya está libre, basta con ir | Bisturí de aura, Hilo de vida |
+| **Ínfernal** | La Caldera apagada, dentro del último horno | Encenderla | Lo de siempre: agua, carbón y vapor. Si ya está encendida, basta con ir | Puños de brasa, Pulso perfecto |
 
 - **Rango:** Melody, Quilate e Ínfernal son Maestros. Los otros nueve, Avanzados.
 - **Salir mal no cuesta nada.** Y si en tu mundo no hay esa casa, esa aldea o esa Caldera, espera en otro sitio y pide algo parecido: a Sosta se le abre una jaula con el aura, y a Ínfernal se le encienden tres bocas de horno.
 - **En las Calderas** no se cuenta nada fuera de sus [cuatro hechos](DISENO-LA-CALDERA.md#quiénes-son).
-- **No los enseña nadie todavía:** Señor del elemento, Pulso perfecto e Hilo de vida, porque las fichas no dicen quién ([IN9](DECISIONES.md#2-el-bloque-grande)). Los cinco de las familias esperan a su aldea.
-- **Komonrra** lleva la skin del autor y el cuerpo de todos. 🟨 Viene de rosa, y su ficha dice «siempre una túnica verde y negra»: está preguntado.
+- **No los enseña nadie todavía:** Señor del elemento, que espera a alguien de los linajes, y los cinco de las familias, que esperan a su aldea. Hilo de vida lo enseña Sosta, y Pulso perfecto, Ínfernal: lo decidió el autor el 2027-01-02.
+- **Komonrra** lleva la túnica verde y negra, con su cuerpo. **Porporoncho Sharp**, la skin rosa y el cuerpo de todos hasta que tenga el suyo. Sus dos skins llegaron con el nombre cambiado.
 
 ### Cómo han quedado los mensajes y los asuntos
 

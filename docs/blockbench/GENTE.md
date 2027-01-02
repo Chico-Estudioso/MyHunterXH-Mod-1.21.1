@@ -62,7 +62,7 @@ Veintinueve, de los dibujos y las skins que mandó el autor el 2027-01-01. **Hec
 | Quién | Cómo se le reconoce | Cuerpo | Tamaño | Archivo |
 |---|---|---|---|---|
 | **Kuin Lila** | Ochenta años y la espalda rectísima. Moño lila con su glicina, kimono hasta los pies y kunais por todas partes | Normal | 0,95 | `kuin_lila` |
-| **Porporoncho Sharp** | Túnica negra y verde con capucha. Dentro solo se ve un ojo encendido | Normal | 1,04 | `porporoncho_sharp` |
+| **Komonrra** | Túnica negra y verde con capucha. Dentro solo se ve un ojo encendido. En el dibujo pone «Porporoncho Sharp»: llegaron con el nombre cambiado | Normal | 1,04 | `komonrra` |
 | **Quilate** | Traje de oro y dientes de oro. La cara, de la familia de Machi | Normal | 1,02 | `quilate` |
 | **Virsical** | La pala en la mano, el mandil de cuero y tierra hasta en el pelo | Normal | 1 | `virsical` |
 | **Ronoban** | Media cara negra con dientes y un ojo de cada color | Normal | 1,02 | `ronoban` |
@@ -79,7 +79,7 @@ Veintinueve, de los dibujos y las skins que mandó el autor el 2027-01-01. **Hec
 | **Nobunaga** | El moño, el kimono morado, la katana en la mano y la vaina en la cadera | Normal | 1 | `nobunaga` |
 | **Pirs Sitto (el tirador)** | Gafas de tiro con una lente enorme, la cinta azul y amarilla y la capa granate | Normal | 1 | `tirador_nen` |
 
-**Komonrra** tiene skin del autor, pero no cuerpo: llegó después, y sale con el cuerpo de todos. Viene de rosa en vez de verde y negro, y está sin confirmar.
+**Porporoncho Sharp** tiene skin del autor, la rosa, pero no cuerpo: sale con el cuerpo de todos. [Su encargo](ENCARGOS.md#porporoncho-sharp-otra-vez).
 
 ### Enemigos con Nen
 
@@ -150,7 +150,6 @@ Manda la imagen. Lo que el autor tiene que saber:
 
 | Quién | Qué pasa |
 |---|---|
-| Porporoncho Sharp | Su imagen es una túnica verde y negra con capucha, y así se describe a **Komonrra**. Si estaban cambiadas, es solo cambiar el nombre del archivo |
 | Sargento Escarlata | La lista dice «con traje». En la imagen va sin camisa, con boina |
 | Krust Goldon | La lista dice «aura verde». En la imagen es un guerrero antiguo, con una mano de colores pintada en el escudo |
 | Denkonito | La lista dice «botas». En la imagen va descalzo: el polvo está en los pies |
@@ -185,7 +184,7 @@ Fotos: los seis en la avenida, `palacio-avenida`; y juntos, de rodillas, andando
 | Vispen, Mateo, Estrada, Luna Fall, Lance, Lázaro, Pablo y Ruxiona | 🔀 |
 | El Primero: sentado y hablando | 🔀. Levantarse y pegar (`alzarse` y `palma`), con su combate |
 | Los once instructores | 🔀 |
-| Komonrra | 🔀 Con su skin y el cuerpo de todos |
+| Porporoncho Sharp | 🔀 Con su skin y el cuerpo de todos |
 | Los cuatro maestros de las aldeas | ⬜ Con su aldea, y cada aldea pide antes su guion |
 
 Para los que faltan, dos pasos:

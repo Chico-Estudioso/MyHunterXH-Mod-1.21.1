@@ -229,7 +229,7 @@ public final class FurnadoomTests {
 
         void end(FurnadoomEntity it) {
             boolean won = fight.isWon();
-            int blowsGiven = hand == null ? 0 : hand.blows, casts = hand == null ? 0 : hand.casts;
+            int paid = fight.paid(), blowsGiven = hand == null ? 0 : hand.blows, casts = hand == null ? 0 : hand.casts;
             if (hand != null) hand.end();
             hand = null;
             spent[play.ordinal()] = ticks;
@@ -247,6 +247,7 @@ public final class FurnadoomTests {
                 case BEHIND -> {
                     check(helper, won, "No se le gana por detrás aunque se esquive (le queda un " + Math.round(life * 100) + " %)");
                     check(helper, Towns.isFriend(v.level) && it.mood() == Mood.BEATEN, "Vencida no hinca la rodilla, o no se guarda");
+                    check(helper, paid > 0, "Ganarle no da experiencia");
                     Towns.watch(v.level, false);
                     play = Play.AHEAD;
                 }

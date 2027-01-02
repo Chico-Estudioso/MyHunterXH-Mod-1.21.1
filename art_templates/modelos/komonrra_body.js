@@ -1,6 +1,6 @@
-// Porporoncho Sharp: la túnica negra y verde de arriba abajo, y dentro de la capucha, un solo ojo encendido. Ver docs/blockbench/GENTE.md.
+// Komonrra: la túnica negra y verde de arriba abajo, y dentro de la capucha, un solo ojo encendido. Ver docs/blockbench/GENTE.md.
 'use strict';
-const K = require('./sencillo')('porporoncho_sharp_body', { detail: 2, tex: [128, 128], speed: 0.25, scale: 1.04, lean: 3, swing: 20, stride: 28, toe: 4.4, heel: 2.9,
+const K = require('./sencillo')('komonrra_body', { detail: 2, tex: [128, 128], speed: 0.25, scale: 1.04, lean: 3, swing: 20, stride: 28, toe: 4.4, heel: 2.9,
     stance: { body: [0, 0, 0], head: [-5, 0, 0], right_arm: [5, 0, 13], left_arm: [5, 0, -13], right_leg: [-3, 0, 2], left_leg: [3, 0, -2] } }), { m, pair, cloth, save } = K, D = require('./detalles')(K);
 D.capucha({ pico: 3, baja: 2 });
 m.box('head', 'ascua', [-3.6, 28.4, -4.7], [2, 1, 1], 'piel', { i: -0.2 });

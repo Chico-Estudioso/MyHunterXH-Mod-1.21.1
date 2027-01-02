@@ -140,13 +140,15 @@ public final class HatsuSheets {
         teaches("ronoban", "ronoban_iron", "Hierro de Ronoban", NenType.MANIPULATOR, MentorRank.AVANZADO,
                 is("iron_dust", STRINGS).wound(Wound.BLUNT).noClash().undrawn());
         teaches("sosta", "sosta_scalpel", "Bisturí de Sosta", NenType.EMITTER, MentorRank.AVANZADO,
-                is("aura_scalpel", DRAW).unwritten().wound(Wound.BLADE).undrawn());
+                is("aura_scalpel", DRAW).unwritten().wound(Wound.BLADE).undrawn(),
+                is("life_thread", STRINGS).alone().undrawn());
         teaches("melody", "melody_flute", "Flauta de Melody", NenType.MANIPULATOR, MentorRank.MAESTRO,
                 is("three_beast_flute", CLASP).wound(Wound.POINT).undrawn());
         teaches("quilate", "quilate_gold", "Oro de Quilate", NenType.CONJURER, MentorRank.MAESTRO,
                 is("spider_gold", CLASP).unwritten().noClash().alone().undrawn());
         teaches("infernal", "infernal_fists", "Puños de Ínfernal", NenType.ENHANCER, MentorRank.MAESTRO,
-                is("ember_fists", FIST).unwritten().element(Element.FUEGO).undrawn());
+                is("ember_fists", FIST).unwritten().element(Element.FUEGO).undrawn(),
+                is("perfect_pulse", MIND).unwritten().alone().undrawn());
 
         // ── Los del cuerpo: no los enseña ningún instructor
         birth(is("rayo_vital", PALM),
@@ -170,10 +172,7 @@ public final class HatsuSheets {
                 is("two_in_one", BODY).alone().undrawn(),
                 is("blood_rite", GROUND).undrawn(),
                 is("five_hearts", PALM).wound(Wound.POINT).noClash().undrawn());
-        waiting( // dentro: los de InnerHatsu, que antes eran habilidades natas
-                is("perfect_pulse", MIND).unwritten().alone().undrawn(),
-                is("life_thread", STRINGS).alone().undrawn(),
-                is("element_lord", BODY).unwritten().ownElement().undrawn()); // el que elija: hatsu/inner/Lord
+        waiting(is("element_lord", BODY).unwritten().ownElement().undrawn()); // espera a alguien de los linajes. El que elija: hatsu/inner/Lord
     }
 
     private static void teaches(String mentor, String id, String display, NenType type, MentorRank rank, Sheet... sheets) {
