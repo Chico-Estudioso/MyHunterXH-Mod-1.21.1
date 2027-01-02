@@ -1,4 +1,4 @@
-# Seguimiento — MyHunterXH
+# Seguimiento — Hunter x Hunter – Nen Reborn
 
 **La página para saber en qué punto está todo.** Se actualiza en **cada PR**, sin excepción.
 
@@ -40,6 +40,7 @@ El detalle de cada código está en [`PLAN-NUEVA-ERA.md`](PLAN-NUEVA-ERA.md).
 | G1 | [Guion de la historia](GUION-HISTORIA.md) | 🎨 Por revisar |
 | G2 | [Plan y listado de trabajo](PLAN-NUEVA-ERA.md) | 🎨 Por revisar |
 | G3 | [Ficha, atributos y comparación](archivados/DISENO-ATRIBUTOS-FICHA.md) + boceto | 🎨 Por revisar |
+| G4 | Nombre e icono de Nen Reborn (#374) | 🔀 |
 
 ### Bloque 0 — Arreglos
 
@@ -880,7 +881,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T189 | Pelear dentro | #319 | 🔀 | Subir en el ascensor, los pisos 5 y 15, y perder a propósito: sales con media vida |
 | T190 | El viaje rápido | #319 | 🔀 | Ir, volver al mismo sitio y la espera. Con cuatro victorias seguidas no hay espera |
 | T191 | La túnica de Gon | #319 | 🔀 | Al llegar a ★1. Las tres pegatinas nuevas |
-| T192 | Los tres ritmos | #319 | 🔀 | Mods → MyHunterXH → Configuración, o `/hxh ritmo` |
+| T192 | Los tres ritmos | #319 | 🔀 | Mods → Hunter x Hunter – Nen Reborn → Configuración, o `/hxh ritmo` |
 | T193 | Dominar un Hatsu | #320 | 🔀 | En el loadout (H), lo que da y lo que falta. A nivel 5, el coste de la barra en verde y a 0. Morir no baja nada |
 | T194 | La prueba que cede | #320 | 🔀 | En Hazañas, con más experiencia de la que pide la estrella: qué se perdona y con cuánta la siguiente |
 | T195 | El buscador del Libro | #320 | 🔀 | Escribir «talisman», «cadena» o «coliseo». Las teclas y la cruz de borrar |
@@ -1418,6 +1419,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 | T747 | El carretero y el subastador | #NUEVO | 🔀 | `/hxh capitulo 5` y `/hxh capitulo 8`. ¿Se nota que no son un mercader más? En una casa de subastas que ya hubieras visto, ¿cambia? |
 | T748 | Los de las tramas | #NUEVO | 🔀 | Con la [lámina](blockbench/SKINS.md#el-tercer-lote) delante, ¿le va a cada uno la que le he puesto? ¿Alguno pierde algo que te gustaba? |
 | T749 | Los hermanos Blue | #NUEVO | 🔀 | Su expediente. ¿Parecen hermanos? ¿Se sabe quién es quién en mitad de la pelea? |
+| T745 | Nombre e icono de Nen Reborn | #374 | 🔀 | Abrir Mods y comprobar el icono NR. Revisar la configuración, los controles y las dos pestañas del creativo en español e inglés. |
 
 ---
 
@@ -1528,6 +1530,12 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Sin historia:** solo van con el nombre de su papel. Lo que faltaba por saber lo contestó el autor el 2027-01-02: [quiénes son](DISENO-FURTIVOS.md#quiénes-son). Lo que he decidido yo, 🟨, en su documento.
 - **Visto de paso:** el Zetsu no esconde de casi ningún enemigo corriente del mod que ande suelto: quien lo lleva mira solo a los monstruos de Minecraft. Los furtivos sí te pierden. Con los demás no he tocado nada.
 - **Falta:** mirar las líneas `FURTIVO`, `ENEMIGO`, `SUELTO`, `ESCUADRON` y `LUGAR` y las fotos `gente-furtivos*`, `campamento-furtivos-*` y `furtivo-*` de la CI, y jugarlo (T667 a T670). Las costumbres de [los rivales que piensan](DISENO-RIVALES.md) se las pone quien lleva esa parte.
+
+### 2027-01-02 — Hunter x Hunter – Nen Reborn (#374)
+
+- La ficha de Mods y el paquete de recursos llevan el nombre completo y el icono que eligió el autor. Los menús usan Nen Reborn en ambos idiomas.
+- El archivo distribuido se llama `NenReborn-<minecraft>-<versión>.jar`. Las partidas y la configuración siguen usando `myhunterxh`.
+
 
 ### 2027-01-01 — Saber pelear (#371)
 

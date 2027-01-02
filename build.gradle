@@ -10,7 +10,7 @@ version = mod_version
 group = mod_group_id
 
 base {
-    archivesName = mod_id
+    archivesName = "${mod_archive}-${minecraft_version}"
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -121,6 +121,7 @@ tasks.named('processResources', ProcessResources).configure {
         mod_authors            : mod_authors,
         mod_description        : mod_description
     ]
+    filteringCharset = 'UTF-8'
     inputs.properties replaceProperties
 
     filesMatching(['META-INF/neoforge.mods.toml']) {
@@ -136,6 +137,8 @@ tasks.withType(JavaCompile).configureEach {
 publishing {
     publications {
         register('mavenJava', MavenPublication) {
+            // Conservar las coordenadas Maven que ya usan otros proyectos.
+            artifactId = 'MyHunterXH'
             from components.java
         }
     }

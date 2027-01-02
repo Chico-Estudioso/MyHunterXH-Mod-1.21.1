@@ -1,4 +1,8 @@
-# MyHunterXH — Mod de Hunter × Hunter para Minecraft (NeoForge 1.21.1)
+# Hunter x Hunter – Nen Reborn
+
+<img src="src/main/resources/pack.png" alt="Logotipo de Nen Reborn" width="128" height="128">
+
+*El mundo te olvida, pero tú no.*
 
 Un mod de Minecraft (**NeoForge 1.21.1**) que recrea el sistema de **Nen** de *Hunter × Hunter*:
 conviértete en Cazador, despierta tu aura, sube de rango y domina técnicas propias. El mod apuesta por
