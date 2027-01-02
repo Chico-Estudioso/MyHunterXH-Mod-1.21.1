@@ -66,12 +66,17 @@ def sueltos(ref=None):
     for archivo in sin_registrar(ref):
         dicho.pop(archivo, None)
     todo = set().union(*dicho.values()) if dicho else set()
+    # Una Mau y su criatura se llaman igual (el Ojo suelto): que la Mau exista no quiere decir que la criatura esté puesta.
+    maus = set().union(*(d for a, d in dicho.items() if a.endswith("/MauRegistry.java")))
+    cuerpos = set().union(*(d for a, d in dicho.items() if "/entity/" in a or "/registry/" in a or "/client/render/" in a))
     # Los de los Hatsus y las Maus se llaman como su técnica: solo cuenta lo que piden sus dibujos.
     dibujos = set().union(*(d for a, d in dicho.items() if "/client/hatsu/" in a))
 
     def usado(carpeta, nombre):
         if carpeta == "hatsu":
             return nombre in dibujos
+        if nombre in maus:
+            return nombre in cuerpos
         if nombre in todo or f"geo/{carpeta}/{nombre}.geo.json" in todo:
             return True
         # Los que se llaman por partes: "cerbero" y "_fusion". Los cuerpos de la gente, solo si los dice el archivo que los engancha.

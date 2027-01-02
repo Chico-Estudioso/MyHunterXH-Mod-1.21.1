@@ -82,6 +82,8 @@ public final class Ensayo {
         double lleva = -1e9;
         /** En vez de alguien, delante hay un bloque. */
         boolean bloque;
+        /** El dibujo de otro tipo que sale a la vez, ribeteado de velo (la Mano ajena), con su color. */
+        String ajena, ajenaColor = "FFFFFF";
         /** Lo que lleva guardado, por su color, y cuál tiene delante. */
         String[] guarda = {};
         int elige;
@@ -355,11 +357,20 @@ public final class Ensayo {
         return ago <= 0 ? body : Arrays.stream(body).map(b -> mul(m, b)).toArray(double[][]::new);
     }
 
+    private HatsuFx other() {
+        try { return (HatsuFx) Class.forName("com.myhunterxh.client.hatsu." + papel.ajena).getDeclaredConstructor().newInstance(); } catch (ReflectiveOperationException e) { throw new IllegalStateException(e); }
+    }
+
     private Escena finish(Escena s, Cast c, double t, boolean mine) {
         HatsuFx.Look look = mine || t >= papel.desaparece ? null : fx.aura(c);
         if (look != null) s.aura(look.feet()[0], look.feet()[1], look.feet()[2], 0, look.shape(), rgb, c.seed, c.beat, look.bulk(), look.focus());
         fx.carries(s, c);
         fx.draw(s, c);
+        if (papel.ajena != null) {
+            Cast own = c.dyed(Integer.parseInt(papel.ajenaColor, 16));
+            own.mode = 0;
+            other().draw(new VeilEdge(s), own);
+        }
         for (double[] b : papel.sueltos) {
             Cast own = c.dyed(c.rgb);
             own.t = own.since = t - b[0];

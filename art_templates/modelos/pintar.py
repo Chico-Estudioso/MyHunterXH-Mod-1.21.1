@@ -660,6 +660,14 @@ def tone(cube, face, p, s, t):
         v = 0.86 + opt.get("shade", 0.0) + LIGHT[face] * 0.6 - 0.34 * out * out - (0.12 if edge(p, size, axis) < 0.6 and wide > 1.5 else 0.0)
         step = (p[k] + noise(name) * 5) % 5
         v -= 0.20 if step < 0.8 and long > 5 else 0.0
+    elif mat == "gauze":  # velo de aura, de las Maus del Especialista: trama fina que se ve de lejos como un solo color, pliegues anchos hacia abajo y el dobladillo claro. fall: hacia dónde caen los pliegues
+        fall = opt.get("fall", 1)
+        if axis == fall: fall = max([k for k in range(3) if k != axis], key=lambda k: size[k])
+        side = next(k for k in range(3) if k not in (axis, fall))
+        fold = math.sin((p[side] + noise(name) * 6) * 1.15)
+        v = 0.66 + opt.get("shade", 0.0) + LIGHT[face] * 0.9 + 0.09 * fold + (0.05 if (int(p[side]) + int(p[fall])) % 2 else -0.03)
+        if size[fall] > 3 and min(p[fall], size[fall] - p[fall]) < 1: v += 0.20
+        elif size[fall] > 5 and 1 <= min(p[fall], size[fall] - p[fall]) < 2: v -= 0.13
     elif mat == "gilt":  # placa de aura maciza: lisa, encendida por dentro, con el canto casi blanco y comido a muescas, y un reflejo ancho en diagonal
         q = [(p[i], size[i]) for i in range(3) if i != axis]
         near, along = edge(p, size, axis), q[0][0] + q[1][0]

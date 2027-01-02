@@ -33,6 +33,11 @@ implementación definido en el mega-prompt del Sistema de Nen.
   - **Granada:** una piña de seis gajos. Bota una vez, se abre como una flor y barre a ras de suelo.
   - **Disparo de corte:** no se ve salir. Un aro de guiones queda partido en dos, y las mitades resbalan.
   - **Baliza:** un farol de tres patas que se agarra donde le des, gira despacio y parpadea si pasa alguien.
+- **Especialista, velo rosa, una tela de aura que no pesa:** nada cae, todo se va hacia arriba.
+  - **Mano ajena:** dos cintas se cierran en un guante, en la palma se abre un aro con lo del otro, y su golpe sale con el borde rosa.
+  - **Dominio:** una cama con dosel de doce bloques. Los paños caen uno a uno, respiran y se levantan a la vez.
+  - **Ojo suelto:** un capullo que se abre en un ojo de pie sobre tres pestañas. Mientras está fuera, llevas los ojos vendados.
+  - **Marca de vuelta:** tu huella, con un lazo y una cinta que te sigue. Al volver, la cinta se recoge contigo dentro.
 
 ## [Blockbench] — 2027-01-02 — El Arma con voluntad, en la mano
 

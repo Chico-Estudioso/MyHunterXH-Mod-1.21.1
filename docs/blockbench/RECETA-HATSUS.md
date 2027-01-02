@@ -439,6 +439,16 @@ La del Emisor es `Gleam`: luz en guiones sueltos, que no llegan a tocarse.
 
 ![las cuatro del Emisor, en ensayo](../img/maus-emisor.jpg)
 
+La del Especialista es `Gauze`: una tela que no pesa. Se ve a través, y al acabar no cae, se va hacia arriba.
+- `Gauze.cloth(puntos, cuánto)` pinta un paño a partir de una rejilla de puntos, más espeso donde se ve de canto; `Gauze.hem(camino, gordo, luz)`, el dobladillo macizo; `Gauze.ribbon`, una cinta con los dos; `Gauze.lint`, las hilachas que suben.
+- Sin el dobladillo la tela no se entiende: es lo que le da la forma. En los modelos, el material `gauze`: `fall` dice hacia dónde cae.
+
+**Un borde de otro color a un dibujo que ya existe:** se dibuja en un `VeilEdge`, que envuelve el escenario, y cada pieza sale con su silueta rosa por detrás. Vale para cualquiera sin tocarlo. En el ensayo, `ajena` dice qué otro dibujo sale a la vez así, y `ajenaColor`, su color.
+
+**Una criatura que se queda** (el Ojo suelto) va aparte, con su tipo en `tipos.json` y sus gestos. El dibujo solo la lleva hasta allí, y en el ensayo entra con `criaturas`.
+
+![las cuatro del Especialista, en ensayo](../img/maus-especialista.jpg)
+
 ## Los que hay, por parecido
 
 Cien, todos dibujados y enganchados al juego.
