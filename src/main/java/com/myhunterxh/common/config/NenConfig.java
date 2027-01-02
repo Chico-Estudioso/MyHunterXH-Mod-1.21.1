@@ -2371,7 +2371,7 @@ public final class NenConfig {
         dossierPayDanger = b.comment("Lo que se suma por cada punto de peligro.").defineInRange("pay_per_danger", 0.75, 0.0, 100.0);
         dossierHealth = b.comment("Vida, por la de alguien de un cartel igual de peligroso.").defineInRange("health", 2.6, 0.1, 100.0);
         dossierDamage = b.comment("Golpe, por el de alguien de un cartel igual de peligroso.").defineInRange("damage", 1.0, 0.1, 100.0);
-        dossierForget = b.comment("Dos Veces: ticks que tarda en olvidar un golpe, si no recibe otro distinto antes.").defineInRange("forget_ticks", 40, 1, 1200);
+        dossierForget = b.comment("Dos Veces: ticks que tarda en olvidar un golpe, si no recibe otro distinto antes.").defineInRange("forget_ticks", 80, 1, 1200);
         dossierLost = b.comment("A cuantos bloques del cebo se da por perdida la pelea.").defineInRange("lost_blocks", 56.0, 24.0, 256.0);
         dossierOpen = b.comment("Lo que se multiplica el golpe a quien se ha quedado sin defensa.").defineInRange("open", 1.6, 1.0, 10.0);
         dossierOpenTicks = b.comment("Ticks que tarda en recomponerse.").defineInRange("open_ticks", 70, 10, 1200);
