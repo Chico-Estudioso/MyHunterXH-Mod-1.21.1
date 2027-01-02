@@ -788,7 +788,10 @@ public final class NenConfig {
     // --- Razas ---
     public final ModConfigSpec.DoubleValue raceSip, raceSunAura, raceRepairIron, raceRepairCopper, racePotions, raceSwim, raceWetAura, raceDryAura, raceStride,
             raceSmell, raceWolfMeal, raceCannibalMeal, raceFleshChance, raceFleshMonster, raceFleshPerson, raceFleshNen;
-    public final ModConfigSpec.IntValue raceSipTicks, raceRepairTicks, raceWetSeconds, raceSickSeconds;
+    public final ModConfigSpec.IntValue raceSipTicks, raceRepairTicks, raceWetSeconds, raceSickSeconds, raceBetter, raceWorse;
+    // --- La ventaja de cada raza ---
+    public final ModConfigSpec.IntValue raceDebtTicks, raceDebtMost, racePuddleHold, racePuddleRest, raceMealWorst, raceMealBest;
+    public final ModConfigSpec.DoubleValue raceDebtThrough, racePuddleFar, racePuddleCost, raceMoonHurt, raceMoonStride, raceMoonSmell, raceMoonHush, raceMealAura, raceMealHunger, raceMealBlast, raceMealStride;
     /** Lo que vale con una D y con una SS cada cosa que cambia una pieza del cuerpo. */
     public final ModConfigSpec.DoubleValue[] racePieceWorst, racePieceBest;
     public final ModConfigSpec.IntValue racePieceCost, racePieceIron, racePieceCalm, racePieceMoonRest, raceWaterFar;
@@ -1458,6 +1461,25 @@ public final class NenConfig {
         raceFleshMonster = b.comment("Canibales: parte de la vida que devuelve la carne de monstruo").defineInRange("cannibal_heal_monster", 0.04, 0.0, 1.0);
         raceFleshPerson = b.comment("Canibales: parte de la vida que devuelve la carne de persona").defineInRange("cannibal_heal_person", 0.07, 0.0, 1.0);
         raceFleshNen = b.comment("Canibales: parte de la vida que devuelve la carne de quien lleva Nen").defineInRange("cannibal_heal_nen", 0.10, 0.0, 1.0);
+        raceBetter = b.comment("Puntos de 100 que suben los dos atributos que se le dan mejor a cada raza. Lo que sube no cuenta para pegar").defineInRange("attribute_better", 10, 0, 100);
+        raceWorse = b.comment("Puntos de 100 que baja el que se le da peor").defineInRange("attribute_worse", 10, 0, 100);
+        raceDebtTicks = b.comment("Deuda de sangre, de los vampiros: ticks que se le sabe el sitio a quien hieren (24000 = un dia)").defineInRange("debt_ticks", 24000, 20, 1_000_000);
+        raceDebtMost = b.comment("Deuda de sangre: cuantos deudores caben a la vez. Con uno mas, se olvida el mas viejo").defineInRange("debt_most", 5, 1, 20);
+        raceDebtThrough = b.comment("Deuda de sangre: bloques a los que se les ve la marca a traves de las paredes, agachado").defineInRange("debt_through", 48.0, 0.0, 256.0);
+        racePuddleFar = b.comment("De charco en charco, de la gente del agua: bloques que puede haber como mucho entre los dos").defineInRange("puddle_far", 160.0, 8.0, 1000.0);
+        racePuddleHold = b.comment("De charco en charco: ticks agachado dentro de uno para salir por el otro").defineInRange("puddle_hold_ticks", 20, 1, 200);
+        racePuddleRest = b.comment("De charco en charco: ticks entre un viaje y otro").defineInRange("puddle_rest_ticks", 400, 0, 72000);
+        racePuddleCost = b.comment("De charco en charco: parte del aura maxima que cuesta un viaje, con el Nen abierto").defineInRange("puddle_cost", 0.10, 0.0, 1.0);
+        raceMoonHurt = b.comment("La luna manda, de los hombres lobo. Luna llena: parte que quitan de menos los golpes").defineInRange("moon_hurt", 0.15, 0.0, 0.9);
+        raceMoonStride = b.comment("Luna casi llena: lo que corren de mas, ademas de su zancada").defineInRange("moon_stride", 0.08, 0.0, 10.0);
+        raceMoonSmell = b.comment("Media luna: por cuanto se multiplica lo lejos que huelen").defineInRange("moon_smell", 2.0, 1.0, 10.0);
+        raceMoonHush = b.comment("Luna fina y luna nueva: parte de mas cerca desde la que los notan").defineInRange("moon_hush", 0.30, 0.0, 0.9);
+        raceMealWorst = b.comment("Eres lo que comes, de los canibales: segundos que dura lo prestado con una carne D").defineInRange("meal_worst_seconds", 120, 1, 7200);
+        raceMealBest = b.comment("Eres lo que comes: segundos que dura con una SS").defineInRange("meal_best_seconds", 300, 1, 7200);
+        raceMealAura = b.comment("Carne de quien lleva Nen: por cuanto se multiplica el aura que vuelve").defineInRange("meal_aura", 1.25, 1.0, 10.0);
+        raceMealHunger = b.comment("Carne de muerto: parte del hambre que se pasa").defineInRange("meal_hunger", 0.5, 0.0, 1.0);
+        raceMealBlast = b.comment("Carne de creeper: parte que quita una explosion").defineInRange("meal_blast", 0.5, 0.0, 1.0);
+        raceMealStride = b.comment("Carne de gente corriente: lo que corren de mas").defineInRange("meal_stride", 0.10, 0.0, 10.0);
         b.comment("Las piezas del cuerpo. Cada cosa que cambian tiene dos numeros: lo que vale con una D y lo que vale con una SS").push("pieces");
         racePieceCost = b.comment("Cuantas partes, viales, aguas o trozos hacen falta para una pieza").defineInRange("cost", 2, 1, 64);
         racePieceIron = b.comment("Lingotes de hierro que pide ademas un componente de automata").defineInRange("iron", 4, 0, 64);

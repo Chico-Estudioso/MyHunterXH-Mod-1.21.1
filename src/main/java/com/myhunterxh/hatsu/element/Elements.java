@@ -190,7 +190,7 @@ public final class Elements {
     /** Como un Hatsu que pegara {@code base}: cuentan el aura, la postura, la armadura y la guardia de un jefe. */
     private static void hurt(ServerPlayer p, INenCapability cap, LivingEntity e, double base) {
         if (base <= 0) return;
-        float amount = (float) (base * NenConfig.COMMON.hatsuDamageMultiplier.get() * HatsuTechnique.auraScale(cap.getMaxAura()));
+        float amount = (float) (base * NenConfig.COMMON.hatsuDamageMultiplier.get() * HatsuTechnique.auraScale(cap));
         HatsuTechnique.asHatsu(SOURCE, () -> {
             e.invulnerableTime = 0;
             e.hurt(p.damageSources().playerAttack(p), amount);

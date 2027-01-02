@@ -264,7 +264,7 @@ public final class RivalSheets {
         double ko = Math.max(hit, NenTier.fromLevel(cap.getHunterLevel()).koMultiplier() * channel) * melee;
         double withKo = (foe.health - (opens ? ko : 0)) / Math.max(0.01, blows + ko / Math.max(1.0, cfg.koCooldownTicks.get() / 20.0));
         // Con Hatsus: el aura que se trae y la que va entrando.
-        double perAura = aura * cfg.weightCardHatsu.get() * HatsuTechnique.auraScale(cap.getMaxAura()) * Math.min(1.0, (double) me.hatsus / FULL_BAR);
+        double perAura = aura * cfg.weightCardHatsu.get() * HatsuTechnique.auraScale(cap) * Math.min(1.0, (double) me.hatsus / FULL_BAR);
         double pool = opens ? cap.getMaxAura() * perAura : 0, steady = blows + perAura * (cfg.weightAura.get() * back * pace + cap.getMaxAura() / cfg.regenRefillSeconds.get());
         double quick = foe.health / Math.max(0.01, steady + pool / SPENDING);
         return Math.min(withKo, quick <= SPENDING ? quick : (foe.health - pool) / Math.max(0.01, steady));

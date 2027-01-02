@@ -6,6 +6,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.nen.HunterAttribute;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.race.Race;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -24,7 +25,7 @@ import java.util.List;
 /**
  * Atributos del Cazador: cuánto vale cada uno, cómo se entrenan y qué dan. Único sitio con estas reglas.
  *
- * <p>Valor (0-100) = entrenado (hasta 60, sale del esfuerzo acumulado) + puntos repartidos (hasta 40). Los puntos
+ * <p>Valor (0-100) = entrenado (hasta 60, sale del esfuerzo acumulado) + puntos repartidos (hasta 40) + lo de su raza ({@link #race}). Los puntos
  * ganados no se guardan sumando: se <b>calculan</b> de nivel, entrenamiento, logros y jefes, así no hay forma de
  * cobrarlos dos veces. Los enemigos no tienen atributos: todos los efectos con valor 0 son neutros.</p>
  */
@@ -65,9 +66,25 @@ public final class HunterAttributes {
         return Math.min(cfg().attrPointsMax.get(), cap.getAttributePoints(a));
     }
 
-    public static int value(INenCapability cap, HunterAttribute a) {
+    /** Lo suyo: lo entrenado y los puntos, sin contar la raza. */
+    public static int own(INenCapability cap, HunterAttribute a) {
         return Math.min(100, trained(cap, a) + points(cap, a));
     }
+
+    /** Lo que le da o le quita su raza. A la humana, nada. */
+    public static int race(INenCapability cap, HunterAttribute a) {
+        Race race = cap.race().race();
+        return race.better.contains(a) ? cfg().raceBetter.get() : race.worse == a ? -cfg().raceWorse.get() : 0;
+    }
+
+    public static int value(INenCapability cap, HunterAttribute a) {
+        return Math.max(0, Math.min(100, own(cap, a) + race(cap, a)));
+    }
+
+    /** Lo que cuenta para pegar. <b>Ninguna raza pega más fuerte que otra</b>: lo que quita la raza cuenta aquí, y lo que da, no. */
+    public static int blow(INenCapability cap, HunterAttribute a) { return Math.min(own(cap, a), value(cap, a)); }
+
+    private static float blowFrac(INenCapability cap, HunterAttribute a) { return blow(cap, a) / 100.0F; }
 
     public static int[] values(INenCapability cap) {
         int[] out = new int[HunterAttribute.COUNT];
@@ -214,7 +231,7 @@ public final class HunterAttributes {
 
     /** Fuerza: multiplicador de daño cuerpo a cuerpo y Ko. */
     public static float meleeMult(INenCapability cap) {
-        return 1.0F + cfg().attrStrengthDamage.get().floatValue() * frac(cap, HunterAttribute.FUERZA);
+        return 1.0F + cfg().attrStrengthDamage.get().floatValue() * blowFrac(cap, HunterAttribute.FUERZA);
     }
 
     /**
@@ -238,6 +255,11 @@ public final class HunterAttributes {
     /** Aura: multiplicador del aura máxima. */
     public static float maxAuraMult(INenCapability cap) {
         return 1.0F + cfg().attrAuraMax.get().floatValue() * frac(cap, HunterAttribute.AURA);
+    }
+
+    /** El aura máxima que cuenta para lo que pega un Hatsu: la que dé la raza le dura más, pero no hace más daño. */
+    public static float blowAura(INenCapability cap) {
+        return cap.getMaxAura() * (1.0F + cfg().attrAuraMax.get().floatValue() * blowFrac(cap, HunterAttribute.AURA)) / maxAuraMult(cap);
     }
 
     /** Multiplicador del coste de cualquier técnica: Control y, con los nodos abiertos, el Ojo de Aura. */
@@ -280,7 +302,7 @@ public final class HunterAttributes {
         for (ResourceLocation id : GONE) set(e, Attributes.MAX_HEALTH, id, 0.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         set(e, Attributes.MOVEMENT_SPEED, SPEED_ID, cfg().attrAgilitySpeed.get() * agi,
                 AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-        set(e, Attributes.ATTACK_SPEED, ATTACK_SPEED_ID, cfg().attrAgilityAttackSpeed.get() * agi,
+        set(e, Attributes.ATTACK_SPEED, ATTACK_SPEED_ID, on ? cfg().attrAgilityAttackSpeed.get() * blowFrac(cap, HunterAttribute.AGILIDAD) : 0.0,
                 AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         set(e, Attributes.KNOCKBACK_RESISTANCE, STEADY_ID,
                 on && has(cap, HunterAttribute.RESISTENCIA, 1) ? cfg().attrSteady.get() : 0.0,
