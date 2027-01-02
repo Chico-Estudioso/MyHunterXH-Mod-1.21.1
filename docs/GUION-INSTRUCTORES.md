@@ -26,6 +26,19 @@
 
 **Casi todo lo que dicen es de relleno.** Este guion cuenta qué pide cada uno y cómo acaba cada asunto, y solo trae algunas frases: esas están tal cual. Las demás, en los encargos, los recados y los mensajes, dicen qué hacer o hablan de lo que ya cuenta el guion, sin añadir historia. Se cambian cuando el autor quiera ([IN8](DECISIONES.md#2-el-bloque-grande)).
 
+### Quién pregunta por Kurapika
+
+🟦 **Compran ojos.** Trabajan para quien colecciona los ojos escarlata de los Kurta. Lo decidió el autor el 2027-01-02, y sirve luego para la trama de ese linaje. Nadie dice quién los colecciona, y aquí no se cuenta nada más de los Kurta.
+
+Se va notando de una en una. En negrita, lo nuevo; son frases mías 🟨, y lo demás de cada una ya estaba.
+
+| Quién | Lo que dice |
+|---|---|
+| **Alguien que pasaba** | Perdona, ¿has visto a Kurapika por aquí? **Se le reconoce por los ojos.** |
+| **Alguien con prisa** | Te doy 500 Jenny si me dices dónde está Kurapika. Ahora mismo. **A mí me pagan mucho más por encontrarlo.** |
+| **Alguien muy amable** | Vengo de parte de Kurapika. Me ha dicho que tú sabes dónde está. **No te preocupes: a quien me paga solo le interesan sus ojos.** |
+| **Kurapika,** al acabar | Te han preguntado tres veces y no has dicho nada. **Ya sabes qué compran.** Entonces puedo enseñarte. |
+
 ### Cómo han quedado los cinco últimos
 
 Se hacen en su casa: el dojo, la pirámide, el faro o la torre. Los detalles que el guion no decía son míos 🟨.
@@ -221,7 +234,7 @@ Gon busca a su padre. Tú ya sabes dónde está.
 | **Gon** | En la orilla más cercana a un Puesto, pescando | Sacar juntos el pez grande: él tira y tú no le sueltas | Killua, Ging |
 | **Killua** | En lo alto de un Puesto, con los pies colgando | Quitarle la chocolatina de la mano | Gon, Kalluto |
 | **Leorio** | En una tienda con cola, junto a un Puesto | Atender a quien lleva más rato esperando | Kurapika, Sosta |
-| **Kurapika** | En el archivo de la Sede de la Asociación | Guardarle un secreto. Ese día, tres personas te preguntan por él | Leorio, Pairo, Melody |
+| **Kurapika** | En el archivo de la Sede de la Asociación | Guardarle un secreto. Ese día, tres personas te preguntan por él: [compran ojos](#quién-pregunta-por-kurapika) | Leorio, Pairo, Melody |
 | **Illumi** | No tiene sitio. Una noche está detrás de ti | 2.000 Jenny, como ahora | Hisoka, Killua |
 | **Pairo** | En un jardín lleno de campanillas colgadas | Cruzarlo con los ojos cerrados sin que suene ninguna | Kurapika, Komonrra |
 | **Biscuit** | En el dojo del bosque. Alguien barre y alguien muy serio da órdenes | Adivinar quién manda | Kuin Lila |
