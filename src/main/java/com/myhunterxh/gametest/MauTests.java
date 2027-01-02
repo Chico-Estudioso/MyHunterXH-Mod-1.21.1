@@ -628,6 +628,7 @@ public final class MauTests {
             r.check(foe.getDeltaMovement().horizontalDistance() < 0.05, "Aparta antes de caer");
             creeper.setSwellDir(1);
             r.p.setPos(r.home);
+            r.p.setDeltaMovement(Vec3.ZERO); // si le queda impulso de subir, y su tick va después de esto, vuelve a despegar
             r.p.setOnGround(true);
             r.check(!r.p.causeFallDamage(12, 1, r.p.damageSources().fall()), "La caída duele");
         });

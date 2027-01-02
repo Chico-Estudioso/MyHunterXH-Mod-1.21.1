@@ -119,6 +119,9 @@ public final class TownTests {
             check(helper, cap().meet().is(who) && seat.equals(cap().meet().spot()), "No sabe que " + who + " vive ahí: le espera en " + cap().meet().spot());
         }
 
+        /** ¿Le ha enseñado ya lo suyo? */
+        boolean knows(Teacher who) { return cap().hasLearnedHatsu(who.umbrella().rootTechniqueId()); }
+
         /** Por qué no le quiere enseñar, si es por algo. */
         String refusal(Teacher who) { return Bonds.refusal(p, cap(), who) instanceof Component why ? ": " + why.getString() : ""; }
 
@@ -172,7 +175,7 @@ public final class TownTests {
                 check(helper, dig.house().equals(Vec3.atBottomCenterOf(v.at(CalderaPlans.BURIED))), "La casa no está debajo de la puerta");
                 HomeErrandTests.listen(v.p, dig);
             }
-            helper.assertTrue(v.cap().hasLearnedHatsu(Teacher.VIRSICAL.umbrella().rootTechniqueId()), "Virsical no le enseña lo suyo");
+            helper.assertTrue(v.knows(Teacher.VIRSICAL), "Virsical no le enseña lo suyo");
         }).thenExecute(() -> {
             v.p.setShiftKeyDown(false);
             v.stand(-3, 1, 21);
@@ -187,7 +190,7 @@ public final class TownTests {
                     v.talks(Teacher.RONOBAN);
                 } else HomeErrandTests.gather(v.p, sweep, v.cap().meet(), true);
             }
-            helper.assertTrue(v.cap().hasLearnedHatsu(Teacher.RONOBAN.umbrella().rootTechniqueId()), "Ronoban no le enseña lo suyo: va por " + v.cap().meet().goal() + ", " + v.cap().meet().have());
+            helper.assertTrue(v.knows(Teacher.RONOBAN), "Ronoban no le enseña lo suyo: va por " + v.cap().meet().goal() + ", " + v.cap().meet().have());
         }).thenExecute(() -> {
             MyHunterXH.LOGGER.info("ENCARGO virsical y ronoban, en la Caldera: hechos");
             v.bye();
@@ -256,10 +259,11 @@ public final class TownTests {
             int[] here = Towns.headcount(Calderas.Kind.TAKEN);
             helper.assertTrue(here[0] == here[1], "Han vuelto " + here[0] + " de " + here[1]);
         }).thenWaitUntil(() -> {
+            if (v.knows(Teacher.SOSTA)) return; // al enseñarle lo suyo se acaba el encargo, y ya no va por ninguna parte
             v.stand(10, -9, -4);
             helper.assertTrue(v.cap().meet().goal().equals("tell"), "Liberada la Caldera, el encargo de Sosta va por " + v.cap().meet().goal());
             v.talks(Teacher.SOSTA);
-            helper.assertTrue(v.cap().hasLearnedHatsu(Teacher.SOSTA.umbrella().rootTechniqueId()), "Sosta no le enseña lo suyo");
+            helper.assertTrue(v.knows(Teacher.SOSTA), "Sosta no le enseña lo suyo");
         }).thenWaitUntil(() -> helper.assertTrue(!Speech.isListening(v.p), "Le siguen hablando, y a quien escucha no le cuentan otra cosa")).thenExecute(() -> {
             MyHunterXH.LOGGER.info("ENCARGO sosta, en la Caldera: liberada y aprendido");
             check(helper, !Towns.isHeld(v.level), "Con la Caldera libre, las cartas de Sosta no salen");
@@ -320,12 +324,13 @@ public final class TownTests {
             for (int[] valve : CalderaPlans.VALVES) v.click(valve);
             check(helper, v.state().equals("arreglada"), "Con las tres llaves abiertas no arranca: " + v.state());
         }).thenWaitUntil(() -> {
+            if (v.knows(Teacher.INFERNAL)) return;
             helper.assertTrue(v.cap().meet().goal().equals("tell"), "Encendida, el encargo de Ínfernal va por " + v.cap().meet().goal() + ", " + v.cap().meet().have() + " de " + v.cap().meet().need());
             BlockPos out = v.at(CalderaPlans.FREE);
             check(helper, Meetings.of(v.p).host().blockPosition().distManhattan(out) <= 1, "Ínfernal se queda dentro del horno encendido: " + v.spot.plan(Meetings.of(v.p).host().blockPosition()).toShortString());
             v.stand(12, 1, -4);
             v.talks(Teacher.INFERNAL);
-            helper.assertTrue(v.cap().hasLearnedHatsu(Teacher.INFERNAL.umbrella().rootTechniqueId()), "Ínfernal no le enseña lo suyo");
+            helper.assertTrue(v.knows(Teacher.INFERNAL), "Ínfernal no le enseña lo suyo");
         }).thenExecute(() -> MyHunterXH.LOGGER.info("ENCARGO infernal, en la Caldera: encendida y aprendido")).thenWaitUntil(() -> helper.assertTrue(Towns.isSettled(v.level, Calderas.Kind.DARK), "No acaba de encenderse")).thenExecute(() -> {
             v.likeTheLit();
             v.click(0, -9, 3);
