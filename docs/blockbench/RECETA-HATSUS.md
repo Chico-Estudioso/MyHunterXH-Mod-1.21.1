@@ -227,7 +227,8 @@ Cuando el autor diga que sí a uno:
 | `"pierde"` `[[segundo, cuál], …]` | Cuándo se le va uno, y cuál de `otros`: para los que llevan `loses()` |
 | `"pega"` `[segundo, …]` | Cuándo le pegan a él. Llega en `c.hurt` |
 | `"punto"` `[x, y, z]` | El sitio al que da, cuando no es a alguien |
-| `"paredes"` `[[x, y, z, ancho, alto, fondo], …]` | Ladrillo alrededor |
+| `"paredes"` `[[x, y, z, ancho, alto, fondo], …]` | Ladrillo alrededor, que para lo que se lanza |
+| `"clava"` `[x, y, z]` · `"apunta"` grados | Dónde se queda pegado lo lanzado, y cuánto mira hacia abajo quien lanza |
 | `"criaturas"` `[{…}, …]` | Las que saca: `modelo`, `va` `[[segundo, x, y, z], …]`, `hace` `["segundo animación", …]`, `tam`, `pecho`, `mira`, `tinte`, `cae` (cuándo deja de ser de los suyos) y `hasta` (cuándo deja de verse). Las mueve `Bicho.java` |
 | `"cabeza"` y `"ojos"`, en una criatura | Su hueso de la cabeza y dónde tiene los ojos, en píxeles. Llegan en `c.eyes` (Dos en uno) |
 | `"llega"` `[x, y, z]` | El sitio del segundo aviso, si no es el del primero |
@@ -428,6 +429,15 @@ La del Potenciador es `Gilt`: placas de aura maciza que pesan, encajan con un ch
 ![las cuatro del Manipulador, en ensayo](../img/maus-manipulador.jpg)
 
 ![las cuatro del Potenciador, en ensayo](../img/maus-potenciador.jpg)
+
+La del Emisor es `Gleam`: luz en guiones sueltos, que no llegan a tocarse.
+- `Gleam.dash(sitio, hacia, largo, ancho, luz)` es el guión suelto, con su punto blanco y su resplandor; `Gleam.hoop`, un aro de guiones; `Gleam.bits`, los trozos que caen.
+- `Gleam.fly` sigue el mismo vuelo que lleva el servidor (`MauBolt`): caída, bote y hasta dónde llega. Así lo lanzado se dibuja seguido, sin un aviso por tick.
+- En los modelos, el material `gleam`, y lo blanco con `rim_`. Rojo entero con el punto en medio de cada cara: con dos tapas rojas parecía un bastón de caramelo.
+
+**Lo que choca con una pared**, en el ensayo: `paredes` ya para lo que vuela, `clava` dice dónde se queda pegado y `apunta`, cuántos grados mira hacia abajo al lanzar.
+
+![las cuatro del Emisor, en ensayo](../img/maus-emisor.jpg)
 
 ## Los que hay, por parecido
 

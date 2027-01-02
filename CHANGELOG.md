@@ -28,6 +28,11 @@ implementación definido en el mega-prompt del Sistema de Nen.
   - **Salto sísmico:** al caer, las placas de alrededor botan de dentro afuera.
   - **Encajar:** una equis de dos placas que se abolla y le devuelve el rebote a quien pega.
   - **Gran salto:** un muelle que te lanza y se queda botando solo.
+- **Emisor, luz roja con un punto blanco dentro, en guiones y gajos sueltos.**
+  - **Rayo:** una fila de guiones que corre a empujones y se amontona donde da.
+  - **Granada:** una piña de seis gajos. Bota una vez, se abre como una flor y barre a ras de suelo.
+  - **Disparo de corte:** no se ve salir. Un aro de guiones queda partido en dos, y las mitades resbalan.
+  - **Baliza:** un farol de tres patas que se agarra donde le des, gira despacio y parpadea si pasa alguien.
 
 ## [Blockbench] — 2027-01-02 — El Arma con voluntad, en la mano
 

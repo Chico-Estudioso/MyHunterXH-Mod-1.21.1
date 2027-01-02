@@ -91,6 +91,10 @@ public final class Ensayo {
         double[][] camina = {};
         /** Hacia dónde mira en cada golpe de los suyos: cuándo, giro e inclinación, en radianes. Para los que siguen la mirada. */
         double[][] mira = {};
+        /** Lo que mira hacia abajo al lanzarlo, en grados. */
+        double apunta;
+        /** Dónde se clava lo que lanza, si no es en quien lo recibe. */
+        double[] clava;
         /** El agua que pone el juego: cuándo, hasta qué radio llega y a qué altura. Y a qué altura nadan en ella los demás. */
         double[][] agua = {};
         double flota;
@@ -214,7 +218,9 @@ public final class Ensayo {
         if (papel.otra && last >= 0) c.since = c.t = t - papel.avisos[last][0];
         if (last >= 0) c.mode = (int) papel.avisos[last][1];
         c.clock = t;
-        c.bites = java.util.stream.Stream.concat(Arrays.stream(papel.rebotes), Arrays.stream(papel.pinchazos)).filter(b -> t >= b[0]).map(b -> new double[] {b[1], b[2], b[3], b[0]}).toArray(double[][]::new);
+        c.bites = java.util.stream.Stream.concat(Arrays.stream(papel.rebotes), Arrays.stream(papel.pinchazos)).filter(b -> t >= b[0]).map(b -> new double[] {b[1], b[2], b[3], b[0] - (t - c.t)}).toArray(double[][]::new);
+        if (papel.apunta != 0) c.aim = new double[] {0, -Math.sin(Math.toRadians(papel.apunta)), Math.cos(Math.toRadians(papel.apunta))};
+        s.walls = Arrays.stream(papel.paredes).filter(b -> b.length < 8 || t >= b[6] && t < b[7]).map(b -> new double[] {b[0], b[1], b[2], b[3] / 2, b[4] / 2, b[5] / 2}).toList();
         c.lasts = papel.dura;
         c.kept = Arrays.stream(papel.guarda).mapToInt(x -> Integer.parseInt(x, 16)).toArray();
         c.front = papel.elige;
@@ -226,6 +232,7 @@ public final class Ensayo {
         c.stance = c.since < 0 ? AuraPainter.Shape.REN : t < 0 ? AuraPainter.Shape.REN : AuraPainter.Shape.TEN;
         c.struck = empty ? null : papel.punto != null ? papel.punto : new double[] {0, 0, papel.distancia};
         s.golden = fx.makes() != null;
+        if (papel.clava != null) c.struck = papel.clava;
         if (papel.camina.length > 0) c.grid = move(0, papel.camina[0][2], 0);
         c.again = papel.pulso > 0 ? t < 0 || t > papel.dura ? -1 : t % papel.pulso : papel.segundo < 0 || t < papel.segundo ? -1 : t - papel.segundo;
         if (last >= 0 && !papel.otra) c.again = t - papel.avisos[last][0];

@@ -653,6 +653,13 @@ def tone(cube, face, p, s, t):
         side, up = (p[2] if axis == 0 else p[0]), p[1] if axis != 1 else p[2]
         flow = (side + 1.4 * math.sin(up * 0.55 + noise(name) * 6)) * 0.62
         v = 0.50 + opt.get("shade", 0.0) + LIGHT[face] * 0.9 + 0.10 * (p[1] / h - 0.5) + (0.26 if flow % 2 < 0.34 else 0.10 if flow % 2 < 0.62 else -0.07 if 1.2 < flow % 2 < 1.6 else 0.0)
+    elif mat == "gleam":  # luz maciza, de las Maus del Emisor: el corazón de cada cara casi blanco, el canto hondo, y cortada a guiones a lo largo
+        q = sorted(((size[i], i) for i in range(3) if i != axis), reverse=True)
+        (long, k), (wide, j) = q
+        out = abs(p[j] / size[j] - 0.5) * 2
+        v = 0.86 + opt.get("shade", 0.0) + LIGHT[face] * 0.6 - 0.34 * out * out - (0.12 if edge(p, size, axis) < 0.6 and wide > 1.5 else 0.0)
+        step = (p[k] + noise(name) * 5) % 5
+        v -= 0.20 if step < 0.8 and long > 5 else 0.0
     elif mat == "gilt":  # placa de aura maciza: lisa, encendida por dentro, con el canto casi blanco y comido a muescas, y un reflejo ancho en diagonal
         q = [(p[i], size[i]) for i in range(3) if i != axis]
         near, along = edge(p, size, axis), q[0][0] + q[1][0]

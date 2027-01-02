@@ -93,6 +93,22 @@ final class Escena implements Stage {
     @Override public double floor(double x, double z) { return ground.high((int) Math.floor(x), (int) Math.floor(z)); }
     @Override public double light() { return ambient(); }
 
+    /** Los ladrillos que hay puestos: el centro y la mitad de lo que miden. */
+    List<double[]> walls = List.of();
+    @Override public double[] stop(double[] from, double[] to) {
+        double near = 1;
+        for (double[] w : walls) {
+            double in = 0, out = 1;
+            for (int k = 0; k < 3 && in <= out; k++) {
+                double way = to[k] - from[k], a = w[k] - w[k + 3] - from[k], b = w[k] + w[k + 3] - from[k];
+                if (Math.abs(way) < 1e-9) { if (a > 0 || b < 0) in = 2; }
+                else { in = Math.max(in, Math.min(a / way, b / way)); out = Math.min(out, Math.max(a / way, b / way)); }
+            }
+            if (in <= out && in > 0) near = Math.min(near, in);
+        }
+        return near < 1 ? Space.lerp(from, to, near) : to;
+    }
+
     /** Dónde hay agua, si el ensayo la pone. */
     java.util.function.Predicate<double[]> wet = at -> false;
     @Override public boolean isWet(double[] at) { return wet.test(at); }

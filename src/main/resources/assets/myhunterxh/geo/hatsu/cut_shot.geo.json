@@ -1,0 +1,55 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.cut_shot",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "pellet",
+					"parent": "root",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [-2.5, 13.5, -2.5], "size": [5, 5, 5], "uv": [8, 0]},
+						{"origin": [-3.5, 14.5, -1.5], "size": [7, 3, 3], "uv": [8, 10]},
+						{"origin": [-1.5, 14.5, -3.5], "size": [3, 3, 7], "uv": [28, 0]}
+					]
+				},
+				{
+					"name": "blade",
+					"parent": "root",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [-0.5, 11.5, -1], "size": [1, 9, 3], "uv": [0, 0]},
+						{"origin": [-0.5, 20.5, 0], "size": [1, 3, 2], "uv": [52, 0]},
+						{"origin": [-0.5, 8.5, 0], "size": [1, 3, 2], "uv": [58, 0]},
+						{"origin": [-0.5, 23.5, 1], "size": [1, 3, 1], "uv": [52, 5]},
+						{"origin": [-0.5, 5.5, 1], "size": [1, 3, 1], "uv": [56, 5]}
+					]
+				},
+				{
+					"name": "rim_blade",
+					"parent": "root",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [-0.5, 11.5, -2], "size": [1, 9, 1], "uv": [48, 0]},
+						{"origin": [-0.5, 20.5, -1], "size": [1, 3, 1], "uv": [60, 5]},
+						{"origin": [-0.5, 8.5, -1], "size": [1, 3, 1], "uv": [52, 9]},
+						{"origin": [-0.5, 23.5, 0], "size": [1, 3, 1], "uv": [56, 9]},
+						{"origin": [-0.5, 5.5, 0], "size": [1, 3, 1], "uv": [60, 9]}
+					]
+				}
+			]
+		}
+	]
+}
