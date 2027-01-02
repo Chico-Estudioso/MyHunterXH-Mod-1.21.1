@@ -92,7 +92,6 @@ Los tres lotes están [guardados y mirados](blockbench/SKINS.md): ahí dice qui�
 |---|---|---|
 | **SK5** | La ficha llama «Mercadera de telas» a quien en el juego es «Mercader Temático». Vende talismanes, sedas y estatuas. ¿Le cambio el nombre? | «Mercadera Temática» |
 | **SK7** | Ninguna de las nuevas trae nombre propio. ¿Quién lo lleva? | Al menos quien manda en cada aldea, su Huésped y las cabezas de familia. Se apuntan en [`PERSONAJES-PENDIENTES.md`](PERSONAJES-PENDIENTES.md) |
-| **SK9** | De las 59 de secundarios he puesto 24. A los otros 35 no les va ninguna: el juego dice algo que se ve de ellos (el cubo de Nico, las tres llaves de Kams, la pluma negra de Cruelo) y la skin no lo lleva. [Quiénes son y qué se perdería](blockbench/SKINS.md#quién-se-queda-como-estaba). ¿Los cambio igual? | Dejarlos, y usar las que sobran para que los matones, los ladrones y los de la Imprenta no salgan todos con la misma cara |
 
 ## 10. Lo que pesa cada cosa en una pelea
 
@@ -122,6 +121,7 @@ El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que queda
 - ✅ **Porporoncho Sharp y Komonrra** (2027-01-02): sí estaban cambiados. Komonrra lleva la túnica verde y negra con su cuerpo, y Porporoncho Sharp, la rosa. Hecho. [El cuerpo que falta](blockbench/ENCARGOS.md#porporoncho-sharp-otra-vez).
 - ✅ **IN9** (2027-01-02): Hilo de vida lo enseña Sosta, y Pulso perfecto, Ínfernal. Hecho. Señor del elemento espera a alguien de los linajes.
 - ✅ **Furnadoom** (2027-01-02): sus dos frases se quedan y ganarle da experiencia de Cazador. Hecho. Para qué sirve de aliada, más adelante.
+- ✅ **SK9** (2027-01-02): los treinta y cinco que llevan algo que nombra el juego se quedan como están. Las skins que sobraban dan variedad a quien sale varias veces a la vez con la misma cara. Hecho, sin que sobre ninguna: [quién lleva cada una](blockbench/SKINS.md#más-caras-para-quien-sale-varias-veces).
 - ✅ **SK1, SK2, SK3 y el libro de los Yevia** (2027-01-02): los «Maestros» nuevos son más gente de su familia, y siguen Rebeka Blue, Lepre BrisaDurmiente y Ardion. La Cabeza de familia y la Mano derecha del Corazón Carmesí mandan en su aldea del Continente. La «Familia Carmín» es el Corazón Carmesí y se queda con ese nombre. `yevia_libro` es otra persona, que guarda el libro en la aldea; Milo Lucifer se queda como está.
 - ✅ **Vispen, Mateo, Estrada, Luna Fall y Lance** (2027-01-01): las skins que mandó el autor son las definitivas, y [sus otras versiones](blockbench/GENTE.md#la-misma-persona-en-otra-versión) salen de ellas. Hecho.
 - ✅ **SK6 y SK8** (2027-01-01): han llegado los vecinos, los oficios y los ocho Yevia, en [el segundo lote](blockbench/SKINS.md#el-segundo-lote).

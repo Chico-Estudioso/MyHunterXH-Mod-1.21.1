@@ -10,6 +10,7 @@ import com.myhunterxh.company.Job;
 import com.myhunterxh.company.Look;
 import com.myhunterxh.company.Nature;
 import com.myhunterxh.entity.AbstractNenNpc;
+import com.myhunterxh.entity.CastEntity;
 import com.myhunterxh.entity.Citizen;
 import com.myhunterxh.entity.ClanMemberEntity;
 import com.myhunterxh.entity.NpcBody;
@@ -18,6 +19,7 @@ import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.island.IslandFolk;
 import com.myhunterxh.nen.system.HeavensArena;
 import com.myhunterxh.plot.Cast;
+import com.myhunterxh.plot.Stage;
 import com.myhunterxh.squad.Poachers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -25,6 +27,8 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
@@ -43,6 +47,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.stream.Stream;
 
 /** Quién lleva qué skin: que no le falte a nadie, que nadie lleve la de otro sin querer y que la gente corriente tenga siempre la misma. */
 @GameTestHolder(MyHunterXH.MOD_ID)
@@ -129,10 +134,9 @@ public final class SkinTests {
         List<String> wrong = new ArrayList<>();
         Set<Integer> seen = new HashSet<>();
         for (int i = 0; i < 40; i++) {
-            WorldNpcEntity one = appear(helper, ModWorldNpcs.ALDEANO_CAZADOR.get()), thug = appear(helper, ModWorldNpcs.MATON.get());
+            WorldNpcEntity one = appear(helper, ModWorldNpcs.ALDEANO_CAZADOR.get());
             seen.add(one.face());
             if (!(Citizen.byFace(one.face()) instanceof Citizen who) || !who.isNeighbour()) wrong.add("Un aldeano sale con la cara " + one.face());
-            if (Citizen.byFace(thug.face()) instanceof Citizen who && (who.isNeighbour() || who.isSteam())) wrong.add("Un matón sale de " + who.id());
             CompoundTag saved = one.saveWithoutId(new CompoundTag());
             if (back(helper, saved).face() != one.face()) wrong.add("Al volver cambia de cara");
             saved.remove("Face");
@@ -171,6 +175,66 @@ public final class SkinTests {
         finish(helper, wrong);
     }
 
+    /** Los que salen varios a la vez no van todos iguales: cada uno, una de las de su tipo, y con ella se queda. Quien ya estaba en la partida no cambia. */
+    @GameTest(template = FLOOR)
+    public static void aGangIsNotOnePerson(GameTestHelper helper) {
+        List<String> wrong = new ArrayList<>();
+        for (EntityType<WorldNpcEntity> type : List.of(ModWorldNpcs.MATON.get(), ModWorldNpcs.MAFIOSO_ARMADO.get(), ModWorldNpcs.DELINCUENTE_NEN.get())) {
+            String kind = BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath();
+            List<Citizen> own = Citizen.faces(kind);
+            Set<Integer> seen = new HashSet<>();
+            for (int i = 0; i < 80; i++) {
+                WorldNpcEntity one = appear(helper, type);
+                seen.add(one.face());
+                if (one.face() != 0 && !own.contains(Citizen.byFace(one.face()))) wrong.add(kind + " sale con la cara " + one.face());
+                CompoundTag saved = one.saveWithoutId(new CompoundTag());
+                if (back(type, helper, saved).face() != one.face()) wrong.add(kind + " cambia de cara al volver");
+                saved.remove("Face");
+                if (back(type, helper, saved).face() != 0) wrong.add(kind + ", de una partida de antes, cambia de cara");
+            }
+            MyHunterXH.LOGGER.info("CARAS {}: {} de {} en 80", kind, seen.size(), own.size() + 1);
+            if (seen.size() < Math.min(8, own.size())) wrong.add("En 80, " + kind + " solo sale con " + seen.size() + " caras");
+        }
+        finish(helper, wrong);
+    }
+
+    /** En una trama, el primero lleva la cara con la que se le ve hablar y los demás, otra cada uno. Al volver a entrar son los mismos. */
+    @GameTest(template = FLOOR)
+    public static void aSceneIsNotOnePerson(GameTestHelper helper) {
+        List<String> wrong = new ArrayList<>();
+        ServerPlayer p = MockPlayers.connect(helper.getLevel());
+        BlockPos at = helper.absolutePos(new BlockPos(3, 2, 3));
+        for (Cast cast : Cast.values()) {
+            int many = Citizen.others(cast).size() + 1;
+            if (many == 1) continue;
+            List<ResourceLocation> first = new Room(p, helper.getLevel(), at).skins(cast, many);
+            if (!first.getFirst().equals(cast.texture())) wrong.add("El primero de " + cast.id() + " sale con " + first.getFirst());
+            if (new HashSet<>(first).size() != many) wrong.add("De " + many + " como " + cast.id() + " solo hay " + new HashSet<>(first).size() + " caras");
+            if (!new Room(p, helper.getLevel(), at).skins(cast, many).equals(first)) wrong.add("Al volver a entrar, los de " + cast.id() + " son otros");
+        }
+        if (Citizen.others(Cast.MATON).isEmpty() || Citizen.others(Cast.LADRON).isEmpty() || Citizen.others(Cast.IMPRESOR).isEmpty() || Citizen.others(Cast.CAPO).isEmpty() || Citizen.others(Cast.GUARDIA).isEmpty())
+            wrong.add("Alguno de los que salen varios a la vez se ha quedado con una sola cara");
+        for (Citizen who : Citizen.values()) if (who.isMore() && Arrays.stream(Cast.values()).noneMatch(c -> Citizen.others(c).contains(who))
+                && Stream.of("maton_callejero", "mafioso_armado", "delincuente_nen").noneMatch(k -> Citizen.faces(k).contains(who))) wrong.add(who.id() + " no la lleva nadie");
+        p.server.getPlayerList().remove(p);
+        finish(helper, wrong);
+    }
+
+    /** Una escena vacía, para mirar con qué cara sale cada uno. */
+    private static final class Room extends Stage {
+        Room(ServerPlayer p, ServerLevel level, BlockPos at) { super(p, level, at); }
+
+        @Override
+        protected void spoken(ServerPlayer p, CastEntity who) {}
+
+        List<ResourceLocation> skins(Cast cast, int many) {
+            for (int i = 0; i < many; i++) place(cast, mid, mid.add(0, 0, 1));
+            List<ResourceLocation> seen = people().stream().map(CastEntity::getTextureLocation).toList();
+            clean();
+            return seen;
+        }
+    }
+
     private static WorldNpcEntity appear(GameTestHelper helper, EntityType<WorldNpcEntity> type) {
         WorldNpcEntity one = Objects.requireNonNull(type.create(helper.getLevel()));
         BlockPos at = helper.absolutePos(new BlockPos(3, 2, 3));
@@ -179,8 +243,10 @@ public final class SkinTests {
         return one;
     }
 
-    private static WorldNpcEntity back(GameTestHelper helper, CompoundTag saved) {
-        WorldNpcEntity one = Objects.requireNonNull(ModWorldNpcs.ALDEANO_CAZADOR.get().create(helper.getLevel()));
+    private static WorldNpcEntity back(GameTestHelper helper, CompoundTag saved) { return back(ModWorldNpcs.ALDEANO_CAZADOR.get(), helper, saved); }
+
+    private static WorldNpcEntity back(EntityType<WorldNpcEntity> type, GameTestHelper helper, CompoundTag saved) {
+        WorldNpcEntity one = Objects.requireNonNull(type.create(helper.getLevel()));
         one.load(saved);
         return one;
     }
