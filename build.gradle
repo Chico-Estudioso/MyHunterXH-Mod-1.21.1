@@ -108,6 +108,10 @@ dependencies {
 }
 
 tasks.named('processResources', ProcessResources).configure {
+    from('src/main/resources/pack.png') {
+        into 'assets/myhunterxh/textures/gui/title'
+        rename { 'nr.png' }
+    }
     var replaceProperties = [
         minecraft_version      : minecraft_version,
         minecraft_version_range: minecraft_version_range,
