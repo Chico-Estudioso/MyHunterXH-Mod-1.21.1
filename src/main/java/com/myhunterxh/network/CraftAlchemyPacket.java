@@ -30,37 +30,39 @@ public record CraftAlchemyPacket(String recipeId) implements CustomPacketPayload
 
     public static void handleServer(CraftAlchemyPacket payload, IPayloadContext context) {
         context.enqueueWork(() -> {
-            if (!(context.player() instanceof ServerPlayer player)) return;
-            AlchemyRecipe recipe = AlchemyRecipes.byId(payload.recipeId);
-            if (recipe == null) return;
-            if (!AlchemyRecipes.isKnown(NenCapabilityProvider.get(player), recipe)) return;
-
-            if (!AlchemyRecipes.hasIngredients(player, recipe)) {
-                player.displayClientMessage(Component.translatable("quimera.myhunterxh.missing_ingredients"), true);
-                return;
-            }
-
-            // La de la Mau no da un objeto: abre la de explorar de tu tipo.
-            if (recipe.id().equals("quimera_mau")) {
-                INenCapability cap = NenCapabilityProvider.get(player);
-                MauTechnique mau = MauUnlocks.fromTable(cap.getNenType());
-                if (mau == null || MauUnlocks.has(cap, mau)) {
-                    player.displayClientMessage(Component.translatable("quimera.myhunterxh.mau_" + (mau == null ? "none" : "known")), true);
-                    return;
-                }
-                AlchemyRecipes.consume(player, recipe);
-                cap.unlockMau(mau.id());
-                NenCapabilityProvider.sync(player);
-                player.displayClientMessage(Component.translatable("mau.myhunterxh.unlocked", mau.title()), true);
-                return;
-            }
-
-            AlchemyRecipes.consume(player, recipe);
-            ItemStack output = recipe.outputStack();
-            if (!player.getInventory().add(output)) player.drop(output, false);
-            player.displayClientMessage(
-                    Component.translatable("quimera.myhunterxh.crafted", output.getHoverName()), true);
+            if (context.player() instanceof ServerPlayer player) craft(player, payload.recipeId);
         });
+    }
+
+    /** Lo hace, si se sabe la receta y lleva con qué. True si lo ha hecho. */
+    public static boolean craft(ServerPlayer player, String recipeId) {
+        AlchemyRecipe recipe = AlchemyRecipes.byId(recipeId);
+        INenCapability cap = NenCapabilityProvider.get(player);
+        if (recipe == null || !AlchemyRecipes.isKnown(cap, recipe)) return false;
+        if (!AlchemyRecipes.hasIngredients(player, recipe)) {
+            player.displayClientMessage(Component.translatable("quimera.myhunterxh.missing_ingredients"), true);
+            return false;
+        }
+
+        // La de la Mau no da un objeto: abre la de explorar de tu tipo.
+        if (recipe.id().equals("quimera_mau")) {
+            MauTechnique mau = MauUnlocks.fromTable(cap.getNenType());
+            if (mau == null || MauUnlocks.has(cap, mau)) {
+                player.displayClientMessage(Component.translatable("quimera.myhunterxh.mau_" + (mau == null ? "none" : "known")), true);
+                return false;
+            }
+            AlchemyRecipes.consume(player, recipe);
+            cap.unlockMau(mau.id());
+            NenCapabilityProvider.sync(player);
+            player.displayClientMessage(Component.translatable("mau.myhunterxh.unlocked", mau.title()), true);
+            return true;
+        }
+
+        AlchemyRecipes.consume(player, recipe);
+        ItemStack output = recipe.outputStack();
+        if (!player.getInventory().add(output)) player.drop(output, false);
+        player.displayClientMessage(Component.translatable("quimera.myhunterxh.crafted", output.getHoverName()), true);
+        return true;
     }
 
     @Override

@@ -50,6 +50,8 @@ public final class ConjurerMaus {
     private static final int LINGERS = 200;
 
     private static final Map<UUID, Snare> SNARES = new HashMap<>();
+    /** Los peldaños duran más que la recarga: los que se lanzan encima sustituyen a los de antes, que solo aguantan el que se esté pisando. */
+    private static final Map<UUID, Steps> STEPS = new HashMap<>();
 
     private ConjurerMaus() {}
 
@@ -193,7 +195,9 @@ public final class ConjurerMaus {
             p.displayClientMessage(Component.translatable("mau.myhunterxh.not_here"), true);
             return Result.NO;
         }
-        MauEffects.add(new Steps(p));
+        Steps now = new Steps(p);
+        STEPS.put(p.getUUID(), now);
+        MauEffects.add(now);
         MauSparks.sound(p.serverLevel(), p.position(), "block.anvil.place", 0.4F, 1.8F);
         return Result.DONE;
     }
@@ -223,7 +227,7 @@ public final class ConjurerMaus {
 
         @Override
         public boolean tick() {
-            boolean over = ++age > ticks || used >= most;
+            boolean over = ++age > ticks || used >= most || STEPS.get(p.getUUID()) != this;
             if (!p.isAlive() || p.hasDisconnected() || p.level() != level || over && !waiting && laid.isEmpty() || age > ticks + LINGERS) {
                 close();
                 return false;
@@ -282,6 +286,7 @@ public final class ConjurerMaus {
 
         @Override
         public void close() {
+            STEPS.remove(p.getUUID(), this);
             laid.values().forEach(Loan::giveBack);
             laid.clear();
         }

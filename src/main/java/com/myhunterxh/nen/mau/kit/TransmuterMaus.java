@@ -33,6 +33,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
 /** Las del Transmutador: todas son su elemento. */
 public final class TransmuterMaus {
 
@@ -40,6 +44,9 @@ public final class TransmuterMaus {
     private static final int WORK = 10, BITES = 2;
     /** Hasta dónde se hiela el agua alrededor, y cuánto se busca hacia abajo. */
     private static final int ICE = 2, DEEP = 4;
+
+    /** El paso de cada cual. Dura más que la recarga: el que se lanza encima sustituye al de antes. */
+    private static final Map<UUID, Stride> STRIDES = new HashMap<>();
 
     private TransmuterMaus() {}
 
@@ -208,7 +215,9 @@ public final class TransmuterMaus {
             default -> { }
         }
         MauElements.sound(p.serverLevel(), p.position(), element, 0.7F);
-        MauEffects.add(new Stride(p, element));
+        Stride now = new Stride(p, element);
+        STRIDES.put(p.getUUID(), now);
+        MauEffects.add(now);
         p.displayClientMessage(Component.translatable("mau.myhunterxh.stride." + element.getSerialName()), true);
         return Result.DONE;
     }
@@ -233,7 +242,7 @@ public final class TransmuterMaus {
 
         @Override
         public boolean tick() {
-            if (!p.isAlive() || p.hasDisconnected() || p.level() != level || !MauMarks.has(p, Mark.STRIDE)) {
+            if (STRIDES.get(p.getUUID()) != this || !p.isAlive() || p.hasDisconnected() || p.level() != level || !MauMarks.has(p, Mark.STRIDE)) {
                 close();
                 return false;
             }
@@ -274,6 +283,7 @@ public final class TransmuterMaus {
 
         @Override
         public void close() {
+            STRIDES.remove(p.getUUID(), this);
             ice.giveBack();
             if (light != null) light.giveBack();
             light = null;
