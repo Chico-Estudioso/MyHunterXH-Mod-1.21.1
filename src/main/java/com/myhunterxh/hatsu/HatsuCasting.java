@@ -42,7 +42,7 @@ public final class HatsuCasting {
         switch (tech.castMode()) {
             case CHANNELED -> {
                 boolean hidden = InHandler.hidesHeld(player, cap, tech, elapsed);
-                float cost = channelCost(cap, tech) * (hidden ? InHandler.costMult() : 1.0F);
+                float cost = channelCost(cap, tech) * (hidden ? InHandler.costMult(cap) : 1.0F);
                 if (cap.getCurrentAura() < cost) { endChannel(player, cap, tech, elapsed); return; }
                 if (cost > 0.0F) cap.consumeAura(cost, false);
                 if (elapsed == 0) Minds.launching(player, tech.id(), hidden);

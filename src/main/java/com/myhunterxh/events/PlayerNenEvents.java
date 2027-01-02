@@ -47,6 +47,9 @@ public final class PlayerNenEvents {
         // Cooldown de Ko.
         changed |= KoHandler.tick(serverPlayer, cap);
 
+        // Guardias: el destello del Ko, y el aura que recupera escondido en plena pelea.
+        com.myhunterxh.nen.guard.Guard.tick(serverPlayer, cap);
+
         // Duracion/cooldown de Gyo.
         changed |= GyoHandler.tick(cap);
 

@@ -161,7 +161,7 @@ public final class Letters {
             if (no != null) return no;
         }
         if (papers(p) < paper(g)) return "no_paper";
-        return cap.getCurrentAura() < aura(cap, g, tech) * (hidden && where == Surface.GROUND ? InHandler.costMult() : 1) ? "no_aura" : null;
+        return cap.getCurrentAura() < aura(cap, g, tech) * (hidden && where == Surface.GROUND ? InHandler.costMult(cap) : 1) ? "no_aura" : null;
     }
 
     private static boolean holdsBrush(Player p) { return p.getMainHandItem().is(ModItems.NEN_BRUSH.get()) || p.getOffhandItem().is(ModItems.NEN_BRUSH.get()); }

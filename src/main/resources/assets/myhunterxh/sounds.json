@@ -110,6 +110,13 @@
       "myhunterxh:nen/veil_break"
     ]
   },
+  "nen.parry": {
+    "category": "player",
+    "subtitle": "subtitles.myhunterxh.nen.parry",
+    "sounds": [
+      "myhunterxh:nen/parry"
+    ]
+  },
   "nen.en": {
     "category": "player",
     "subtitle": "subtitles.myhunterxh.nen.en",

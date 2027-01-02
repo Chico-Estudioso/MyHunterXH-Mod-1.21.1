@@ -222,15 +222,17 @@ public final class HunterAttributes {
      * enemigos la aprovechan entera: su aguante ya sale de su nivel.
      */
     public static float auraDefense(LivingEntity target, INenCapability cap) {
-        return auraDefense(target, cap, 0.0F);
+        return auraDefense(target, cap, 0.0F, false);
     }
 
-    /** {@code guard}: 0 en Ten, 1 en Ken, que aprovecha mucho más incluso sin entrenar. */
-    public static float auraDefense(LivingEntity target, INenCapability cap, float guard) {
+    /** {@code guard}: 0 en Ten, 1 en Ken, que aprovecha mucho más incluso sin entrenar. {@code people}: entre personas, lo que pase de la mitad o no llegue a ella cuenta un tercio. */
+    public static float auraDefense(LivingEntity target, INenCapability cap, float guard, boolean people) {
         if (!(target instanceof Player)) return 1.0F;
         float ten = cfg().attrEnduranceFloor.get().floatValue(), ken = cfg().attrEnduranceFloorKen.get().floatValue();
         float floor = ten + (ken - ten) * guard;
-        return floor + (1.0F - floor) * frac(cap, HunterAttribute.RESISTENCIA);
+        float trained = frac(cap, HunterAttribute.RESISTENCIA);
+        if (people) trained = 0.5F + (trained - 0.5F) * cfg().guardPvpResistance.get().floatValue();
+        return floor + (1.0F - floor) * trained;
     }
 
     /** Aura: multiplicador del aura máxima. */

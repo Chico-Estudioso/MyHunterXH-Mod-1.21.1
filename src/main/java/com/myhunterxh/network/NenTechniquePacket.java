@@ -64,6 +64,7 @@ public record NenTechniquePacket(Action action) implements CustomPacketPayload {
                 return;
             }
 
+            com.myhunterxh.nen.NenTechnique before = cap.getActiveTechnique();
             boolean changed = switch (payload.action) {
                 case TOGGLE_AURA -> AuraActivation.toggle(player, cap);
                 case TEN -> TenHandler.toggle(player, cap);
@@ -90,7 +91,9 @@ public record NenTechniquePacket(Action action) implements CustomPacketPayload {
             };
 
             if (changed) {
+                com.myhunterxh.nen.guard.Guard.changed(player, cap, before); // justo antes de un golpe, lo para
                 NenCapabilityProvider.sync(player);
+                com.myhunterxh.nen.system.AuraLook.now(player); // que quien pelea contigo la vea al momento
             } else {
                 sendFailureFeedback(player, payload.action, cap);
             }

@@ -6,6 +6,7 @@ import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.entity.MentorEntity;
 import com.myhunterxh.entity.NenMentor;
+import com.myhunterxh.foe.Schools;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -85,6 +86,16 @@ public final class HeavensArena {
     public static int jenny(int floor) { return NenConfig.COMMON.arenaJennyBase.get() + floor * NenConfig.COMMON.arenaJennyPerFloor.get(); }
     public static int xp(int floor) { return NenConfig.COMMON.arenaXpBase.get() + floor * NenConfig.COMMON.arenaXpPerFloor.get(); }
 
+    /** Lo que cuenta un piso: hasta {@code late_from} uno cada uno, y a partir de ahí, una parte. Si subiera siempre igual, arriba no habría quien aguantara un golpe. */
+    private static double climb(int floor) {
+        int from = NenConfig.COMMON.arenaLateFrom.get();
+        return Math.min(floor, from) + Math.max(0, floor - from) * NenConfig.COMMON.arenaLate.get();
+    }
+
+    /** Por cuánto se multiplican la vida y el golpe de quien espera en ese piso. */
+    public static double health(int floor) { return NenConfig.COMMON.arenaHpBase.get() * (1.0 + climb(floor) * NenConfig.COMMON.arenaHpPerFloor.get()); }
+    public static double blow(int floor) { return NenConfig.COMMON.arenaDmgBase.get() * (1.0 + climb(floor) * NenConfig.COMMON.arenaDmgPerFloor.get()); }
+
     /** Piso que el jugador disputaria en el proximo combate (el siguiente al superado). */
     public static int nextFloor(INenCapability cap) {
         return Math.max(1, cap.getArenaFloor() + 1);
@@ -140,9 +151,8 @@ public final class HeavensArena {
             player.displayClientMessage(Component.translatable("arena.myhunterxh.no_space"), true);
             return;
         }
-        double hpMult = cfg.arenaHpBase.get() * (1.0 + floor * cfg.arenaHpPerFloor.get());
-        double dmgMult = cfg.arenaDmgBase.get() * (1.0 + floor * cfg.arenaDmgPerFloor.get());
-        if (!opp.startArenaBout(player, hpMult, dmgMult, useNen)) {
+        opp.school(Schools.floor(floor, fighter == null ? null : fighter.id()), fighter == null ? null : Schools.habits(fighter.id()));
+        if (!opp.startArenaBout(player, health(floor), blow(floor), useNen)) {
             opp.discard();
             return;
         }

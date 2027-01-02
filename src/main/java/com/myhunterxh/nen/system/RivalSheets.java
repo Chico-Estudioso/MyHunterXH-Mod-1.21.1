@@ -11,6 +11,7 @@ import com.myhunterxh.entity.ai.NenCombatGoal;
 import com.myhunterxh.foe.Awakening;
 import com.myhunterxh.foe.Habit;
 import com.myhunterxh.foe.Habits;
+import com.myhunterxh.foe.Schools;
 import com.myhunterxh.foe.Tactic;
 import com.myhunterxh.foe.Reflex;
 import com.myhunterxh.giant.GiantEntity;
@@ -462,7 +463,7 @@ public final class RivalSheets {
                 player ? HunterAttributes.auraDefense(foe, foeCap) : foe instanceof NenMentor m && m.isBoss()
                         ? m.getAuraGuard() / NenTier.fromLevel(stats.level).tenResistance() : 1.0F, List.of(),
                 foe instanceof AbstractNenNpc npc ? Habits.shown(npc.habits(), foe instanceof NenMentor || stats.level > 0) : Set.of(),
-                foe instanceof WorldNpcEntity npc && npc.mind().tactics() != null ? npc.mind().tactics().known() : Set.of());
+                foe instanceof NenMentor m ? m.isBoss() ? Set.of() : m.mind().fightsBack() ? m.mind().tactics().known() : Schools.of(m) : foe instanceof WorldNpcEntity npc ? npc.mind().tactics().known() : Set.of());
     }
 
     /** Ficha de un rival del Bestiario. */
@@ -483,6 +484,7 @@ public final class RivalSheets {
 
     /** Lo que sabrá de pelear uno de esos si te lo encuentras suelto: solo los corrientes, y según el nivel al que te sale. */
     private static Set<Tactic> tactics(String id, Stats stats) {
+        if (ModEntities.mentorDef(id) != null) return Schools.of(id);
         ModWorldNpcs.NpcDef def = ModWorldNpcs.npcDef(id);
         if (def == null || stats.common < 0 || !NenConfig.COMMON.tacticsOn.get()) return Set.of();
         return Tactic.of(BuiltInRegistries.ENTITY_TYPE.get(MyHunterXH.id(id)), stats.common, stats.aura, def.ranged());

@@ -198,14 +198,16 @@ public final class Minds {
     @SubscribeEvent
     public static void onHurt(final LivingDamageEvent.Post event) {
         if (event.getEntity() instanceof AbstractNenNpc foe && !foe.level().isClientSide()) foe.mind().hurt(event.getSource(), event.getNewDamage() / foe.getMaxHealth());
-        if (event.getEntity() instanceof ServerPlayer && event.getSource().getDirectEntity() instanceof WorldNpcEntity foe && event.getNewDamage() > 0) foe.mind().landed();
+        if (event.getEntity() instanceof ServerPlayer && event.getSource().getDirectEntity() instanceof AbstractNenNpc foe && event.getNewDamage() > 0) foe.mind().landed();
     }
 
-    /** Por fuerte que pegue, su Ko no quita más de una parte de la vida. */
+    /** Por fuerte que pegue, su Ko no quita más de una parte de la vida. Y nada de un instructor ni de un rival del Coliseo tampoco. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onLanding(final LivingDamageEvent.Pre event) {
         if (event.getEntity() instanceof ServerPlayer p && event.getSource().getEntity() instanceof WorldNpcEntity foe && foe.mind().isSmashing())
             event.setNewDamage(Math.min(event.getNewDamage(), p.getMaxHealth() * NenConfig.COMMON.tacticKoMost.get().floatValue()));
+        if (event.getEntity() instanceof ServerPlayer p && event.getSource().getEntity() instanceof NenMentor mentor && mentor.mind().fightsBack())
+            event.setNewDamage(Math.min(event.getNewDamage(), p.getMaxHealth() * NenConfig.COMMON.rivalMost.get().floatValue()));
     }
 
     @SubscribeEvent

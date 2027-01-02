@@ -12,6 +12,7 @@ import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.skills.SkillTree;
 import com.myhunterxh.nen.system.NenCombat;
+import com.myhunterxh.nen.technique.Mastery;
 import com.myhunterxh.network.WatchersPacket;
 import com.myhunterxh.race.Races;
 import com.myhunterxh.story.Tutorial;
@@ -91,10 +92,10 @@ public final class InHandler {
     // ── Al lanzar ─────────────────────────────────────────────────────────────
 
     /** Lo que se suma al coste por esconderlo. */
-    private static float extra(INenCapability cap, HatsuTechnique tech) { return tech.usualCost(cap) * NenConfig.COMMON.inCost.get().floatValue(); }
+    private static float extra(INenCapability cap, HatsuTechnique tech) { return tech.usualCost(cap) * Mastery.inCost(cap); }
 
     /** Lo mismo para lo que se mantiene, que se paga a cada tick. */
-    public static float costMult() { return 1.0F + NenConfig.COMMON.inCost.get().floatValue(); }
+    public static float costMult(INenCapability cap) { return 1.0F + Mastery.inCost(cap); }
 
     /**
      * ¿Sale escondido este Hatsu? Si no fuera a servir de nada lo dice, y el In sigue preparado. En los de dos toques se gasta con el
@@ -130,13 +131,13 @@ public final class InHandler {
 
     /** Lo escondido no es un Hatsu, sino una letra en el suelo: lo mismo, sobre lo que cueste ella. */
     public static void spent(ServerPlayer p, INenCapability cap, float cost) {
-        cap.consumeAura(cost * NenConfig.COMMON.inCost.get().floatValue(), false);
+        cap.consumeAura(cost * Mastery.inCost(cap), false);
         rest(p, cap);
     }
 
     private static void rest(ServerPlayer p, INenCapability cap) {
         cap.setHatsuCooldown(WINDOW, 0);
-        cap.setHatsuCooldown(REST, NenConfig.COMMON.inRestTicks.get());
+        cap.setHatsuCooldown(REST, Math.round(NenConfig.COMMON.inRestTicks.get() * Mastery.IN.rest(cap)));
         watchers(p, false);
         Tutorial.once(p, "in", "tutorial.myhunterxh.in");
     }

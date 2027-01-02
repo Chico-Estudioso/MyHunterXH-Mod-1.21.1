@@ -461,12 +461,21 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue arenaNenFloor;
     public final ModConfigSpec.IntValue[] masteryUses;
     public final ModConfigSpec.DoubleValue masteryDamage, masteryCost, masteryCooldown, masteryReach;
+    public final ModConfigSpec.IntValue guardWindow, guardPing, guardRest, guardAgain, guardOpenTicks, guardOpenRest, guardKoFrom, guardKoTo, guardFeint, guardOpenGrade;
+    public final ModConfigSpec.DoubleValue guardShare, guardTenShare, guardAura, guardKoBack, guardPvpResistance, guardPvpCharge;
+    public final ModConfigSpec.IntValue[] craftUses, craftUsesRare;
+    public final ModConfigSpec.IntValue craftEach, craftWindow, craftKoTo, craftRest, craftTimely, craftGyo, craftInOpen;
+    public final ModConfigSpec.DoubleValue craftLess, craftSooner, craftRegen, craftReach, craftInCost, craftEnRegen;
+    public final ModConfigSpec.DoubleValue rivalKen, rivalMost;
+    public final ModConfigSpec.IntValue rivalWindup, rivalKoRest;
     public final ModConfigSpec.IntValue masteryFree;
     public final ModConfigSpec.DoubleValue trialYield;
     public final ModConfigSpec.DoubleValue arenaHpBase, arenaDmgBase, arenaKnockback;
     public final ModConfigSpec.IntValue arenaPatience;
     public final ModConfigSpec.DoubleValue arenaHpPerFloor;
     public final ModConfigSpec.DoubleValue arenaDmgPerFloor;
+    public final ModConfigSpec.IntValue arenaLateFrom, arenaKenFloor, arenaKoFloor;
+    public final ModConfigSpec.DoubleValue arenaLate;
     public final ModConfigSpec.IntValue arenaJennyBase;
     public final ModConfigSpec.IntValue arenaJennyPerFloor;
     public final ModConfigSpec.IntValue arenaXpBase;
@@ -1883,6 +1892,50 @@ public final class NenConfig {
         masteryFree = b.comment("A nivel 5: segundos entre una vez que sale sin gastar aura y la siguiente. 0 = nunca").defineInRange("free_seconds", 60, 0, 3600);
         b.pop();
 
+        b.comment("Abrir y parar guardias (nen/guard/Guard): cambiar de postura justo antes del golpe").push("guard");
+        guardWindow = b.comment("Parada: ticks de antes del golpe en los que vale haber cambiado a una postura que cubra mas").defineInRange("window_ticks", 6, 0, 100);
+        guardPing = b.comment("Ticks de margen de mas, como mucho, segun lo que tarde la conexion (1 por cada 50 ms)").defineInRange("ping_ticks", 3, 0, 20);
+        guardShare = b.comment("Parte del golpe que entra al pararlo con Ken o Ryu").defineInRange("share", 0.5, 0.0, 1.0);
+        guardTenShare = b.comment("Y al pararlo con Ten, que no abre a nadie").defineInRange("ten_share", 0.75, 0.0, 1.0);
+        guardAura = b.comment("Aura que vuelve al parar, en partes de la maxima").defineInRange("aura", 0.05, 0.0, 1.0);
+        guardRest = b.comment("Ticks que pasan hasta poder volver a parar si has cambiado a destiempo").defineInRange("rest_ticks", 20, 0, 1200);
+        guardAgain = b.comment("Lo mismo si la has parado").defineInRange("again_ticks", 10, 0, 1200);
+        guardOpenTicks = b.comment("Quien se queda abierto: ticks que dura").defineInRange("open_ticks", 30, 0, 1200);
+        guardOpenRest = b.comment("Ticks de despues en los que no se le puede volver a abrir").defineInRange("open_rest_ticks", 60, 0, 1200);
+        guardOpenGrade = b.comment("Niveles de Al descubierto mientras lo esta: cada uno es un 15% de dano de mas").defineInRange("open", 2, 1, 3);
+        guardKoFrom = b.comment("Ko que parte un Ken: desde que tick, contando desde que lo cargas").defineInRange("ko_from", 8, 0, 1200);
+        guardKoTo = b.comment("Y hasta cual").defineInRange("ko_to", 40, 0, 1200);
+        guardKoBack = b.comment("Parte de lo que costo el Ko que vuelve al partir un Ken").defineInRange("ko_back", 0.5, 0.0, 1.0);
+        guardPvpResistance = b.comment("Entre personas: lo que cuenta la Resistencia que pase de 50, o que no llegue (0.33 = un tercio)").defineInRange("pvp_resistance", 0.33, 0.0, 1.0);
+        guardPvpCharge = b.comment("Entre personas: parte de lo que suma cargar un Hatsu").defineInRange("pvp_charge", 0.5, 0.0, 1.0);
+        guardFeint = b.comment("Un rival que para y no para nada se queda vendido estos ticks").defineInRange("feint_ticks", 30, 0, 1200);
+        b.pop();
+
+        b.comment("La maestria de cada postura y tecnica de aura (nen/technique/Mastery): suelta, firme y dominada. Se pierde al renacer").push("stance_mastery");
+        craftUses = ints(b, "uses", "Usos buenos para cada grado de Ten, Ren, Ken y Ryu", 1, 1000000, 20, 60, 150);
+        craftUsesRare = ints(b, "uses_rare", "Lo mismo de Ko, Zetsu, Gyo, En e In, que salen menos", 1, 1000000, 8, 25, 60);
+        craftEach = b.comment("Veces que cuenta cada rival, por tecnica y por pelea").defineInRange("per_rival", 3, 1, 1000);
+        craftLess = b.comment("Suelta: aura de menos que gasta (Ren, Ken, Ryu, En, Ko)").defineInRange("less", 0.10, 0.0, 1.0);
+        craftRegen = b.comment("Suelta en Ten y en Zetsu: aura de mas que recuperas").defineInRange("regen", 0.10, 0.0, 10.0);
+        craftSooner = b.comment("Firme: recarga de menos (Ren, Ko, In)").defineInRange("sooner", 0.15, 0.0, 1.0);
+        craftRest = b.comment("Firme en Ten, Ken y Ryu: ticks hasta poder volver a parar si fue a destiempo").defineInRange("rest_ticks", 15, 0, 1200);
+        craftWindow = b.comment("Dominada en Ten, Ken, Ryu y Zetsu: ticks de margen para parar").defineInRange("window_ticks", 8, 0, 100);
+        craftKoTo = b.comment("Dominado el Ko: hasta que tick parte un Ken").defineInRange("ko_to", 50, 0, 1200);
+        craftGyo = b.comment("Gyo suelto y firme: ticks de recarga que se quitan con cada grado").defineInRange("gyo_ticks", 20, 0, 1200);
+        craftTimely = b.comment("Gyo dominado: ticks de margen tras la punzada").defineInRange("timely_ticks", 24, 0, 1200);
+        craftEnRegen = b.comment("En firme: parte del aura que recuperas mientras percibes").defineInRange("en_regen", 0.5, 0.0, 1.0);
+        craftReach = b.comment("En dominado: radio de mas").defineInRange("en_reach", 0.10, 0.0, 10.0);
+        craftInCost = b.comment("In suelto: aura de mas que cuesta esconder un Hatsu").defineInRange("in_cost", 0.25, 0.0, 10.0);
+        craftInOpen = b.comment("In dominado: ticks que quedas abierto si te descubren").defineInRange("in_open_ticks", 20, 0, 1200);
+        b.pop();
+
+        b.comment("Como pelean los instructores y los rivales del Coliseo que saben pelear (foe/Schools)").push("rivals");
+        rivalKen = b.comment("Parte del dano que paran mientras se cubren en Ken").defineInRange("ken", 0.6, 0.0, 1.0);
+        rivalMost = b.comment("Lo que quita como mucho uno de sus golpes o Hatsus, en partes de tu vida maxima").defineInRange("most", 0.35, 0.01, 1.0);
+        rivalWindup = b.comment("Ticks que avisan antes de soltar un Hatsu de los corrientes").defineInRange("windup_ticks", 24, 1, 1200);
+        rivalKoRest = b.comment("Ticks entre un Ko y otro de un luchador que no usa Hatsus").defineInRange("ko_rest_ticks", 240, 1, 72000);
+        b.pop();
+
         b.comment("Coliseo del Cielo: combates por pisos contra retadores. Ganar sube de piso y paga Jenny")
                 .push("arena");
         arenaMaxFloor = b.comment("Piso maximo del Coliseo (canon: 251)")
@@ -1903,6 +1956,10 @@ public final class NenConfig {
                 .defineInRange("hp_per_floor", 0.04, 0.0, 1.0);
         arenaDmgPerFloor = b.comment("Multiplicador extra de dano del retador por piso (0.03 = +3%/piso)")
                 .defineInRange("dmg_per_floor", 0.03, 0.0, 1.0);
+        arenaLateFrom = b.comment("Piso desde el que cada piso suma menos: hasta ahi sube deprisa y despues, despacio").defineInRange("late_from", 20, 1, 1000);
+        arenaLate = b.comment("Lo que suma cada piso a partir de ese, en partes de lo que suma uno de los primeros").defineInRange("late", 0.15, 0.0, 1.0);
+        arenaKenFloor = b.comment("Piso desde el que los rivales se cubren").defineInRange("ken_floor", 30, 1, 1000);
+        arenaKoFloor = b.comment("Piso desde el que dan un Ko").defineInRange("ko_floor", 100, 1, 1000);
         arenaJennyBase = b.comment("Jenny base por ganar un combate de arena")
                 .defineInRange("jenny_base", 50, 0, 1000000);
         arenaJennyPerFloor = b.comment("Jenny adicional por piso alcanzado")

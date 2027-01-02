@@ -23,6 +23,7 @@ import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.nen.system.NenAssignment;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.system.StarTrials;
+import com.myhunterxh.nen.technique.Mastery;
 import com.myhunterxh.story.underworld.UnderworldChapter;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -206,6 +207,15 @@ public final class NenCommand {
                         .then(Commands.argument("cual", StringArgumentType.word())
                                 .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.myhunterxh.foe.Tactic.values()).map(t -> t.id), b))
                                 .executes(ctx -> tactic(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
+                // /hxh maestria [técnica] [grado]  → todas dominadas, o esa postura en ese grado: 0 sin soltar, 1 suelta, 2 firme y 3 dominada
+                .then(Commands.literal("maestria")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> mastery(ctx.getSource(), "", Mastery.DOMINADA))
+                        .then(Commands.argument("tecnica", StringArgumentType.word())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(Mastery.values()).map(Mastery::id), b))
+                                .executes(ctx -> mastery(ctx.getSource(), StringArgumentType.getString(ctx, "tecnica"), Mastery.DOMINADA))
+                                .then(Commands.argument("grado", IntegerArgumentType.integer(0, Mastery.DOMINADA))
+                                        .executes(ctx -> mastery(ctx.getSource(), StringArgumentType.getString(ctx, "tecnica"), IntegerArgumentType.getInteger(ctx, "grado"))))))
                 // /hxh elemento <cuál>  → a quien miras le llega ese elemento, como si le hubieras dado con un Hatsu
                 .then(Commands.literal("elemento")
                         .requires(s -> s.hasPermission(2))
@@ -950,15 +960,28 @@ public final class NenCommand {
         ServerPlayer player = source.getPlayer();
         com.myhunterxh.foe.Tactic tactic = com.myhunterxh.foe.Tactic.byId(id);
         var target = player == null ? null : com.myhunterxh.hatsu.Aim.target(player, 32);
-        String wrong = player == null ? "players_only" : tactic == null ? "tactic_none" : !(target instanceof com.myhunterxh.entity.WorldNpcEntity npc) || npc.isCivilian() ? "habit_nobody" : "";
+        String wrong = player == null ? "players_only" : tactic == null ? "tactic_none" : !(target instanceof com.myhunterxh.entity.AbstractNenNpc npc) || npc instanceof com.myhunterxh.entity.WorldNpcEntity one && one.isCivilian() ? "habit_nobody" : "";
         if (wrong.isEmpty()) {
-            var foe = (com.myhunterxh.entity.WorldNpcEntity) target;
+            var foe = (com.myhunterxh.entity.AbstractNenNpc) target;
             foe.setTarget(player);
             if (foe.mind().show(tactic, player)) return 1;
             wrong = "habit_cannot";
         }
         source.sendFailure(Component.translatable("cmd.myhunterxh." + wrong, id));
         return 0;
+    }
+
+    private static int mastery(CommandSourceStack source, String id, int grade) {
+        ServerPlayer player = source.getPlayer();
+        Mastery only = Mastery.byId(id);
+        if (player == null || only == null && !id.isEmpty()) {
+            source.sendFailure(Component.translatable("cmd.myhunterxh." + (player == null ? "players_only" : "mastery_none"), id));
+            return 0;
+        }
+        INenCapability cap = NenCapabilityProvider.get(player);
+        for (Mastery m : Mastery.values()) if (only == null || m == only) cap.mastery().set(m, grade == 0 ? 0 : m.needs(grade));
+        NenCapabilityProvider.sync(player);
+        return 1;
     }
 
     private static int element(CommandSourceStack source, String id) {
