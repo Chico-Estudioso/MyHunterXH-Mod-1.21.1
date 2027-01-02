@@ -18,7 +18,7 @@ Sale de las ideas que tenía para un mod propio de Naruto. Aquí está lo que en
 | **1** | [Rivales que piensan](#1--rivales-que-piensan) | 🟦 Lo primero. Sin esto, cualquier técnica nueva gana siempre |
 | **2** | [Veinticuatro Hatsus](#2--veinticuatro-hatsus) con [sus tutores](#3--los-tutores) | 🟦 Lo que más le interesa al autor |
 | **3** | [Clones](#4--los-clones), [armas y letras](#5--armas-y-letras-de-nen) | Las armas son la puerta de Nobunaga, y la guadaña, la del Ritual de sangre |
-| **3b** | El [Coliseo](DISENO-MAESTRIA.md) con los instructores que pelean de verdad, **hecho**, y después [las Maus](DISENO-MAU.md) | 🟦 Orden del autor (2027-01-01) |
+| **3b** | El [Coliseo](DISENO-MAESTRIA.md) con los instructores que pelean de verdad, **hecho**, y [las Maus](DISENO-MAU.md), **hechas** a falta de su dibujo | 🟦 Orden del autor (2027-01-01) |
 | **4** | [Emperor Time](#6--emperor-time), [linajes](#7--los-linajes) y [razas](#8--las-otras-cinco-razas) | Van juntos, para que nadie salga perdiendo |
 | **5** | [Tu vida de Cazador](#9--tu-vida-de-cazador) | Son cosas pequeñas: entran donde quepan |
 | **6** | [Las tres familias](PROPUESTA-FAMILIAS.md), con los renaceres tercero a quinto | 🟦 Es la siguiente fase del mod |

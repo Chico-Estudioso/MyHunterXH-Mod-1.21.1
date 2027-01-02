@@ -154,7 +154,7 @@ public class ShuSelectScreen extends PickScreen {
             return List.of(slot(app, false, detailX(), y, half), slot(app, true, detailX() + half + 4, y, half));
         }
         boolean worn = app.id().equals(equipped());
-        String key = !app.isImplemented() ? "shu_select.soon" : worn ? "mau_select.worn" : "mau_select.wear";
+        String key = !app.isImplemented() ? "shu_select.soon" : worn ? "shu_select.worn" : "shu_select.wear";
         return List.of(new Act(Component.translatable("screen.myhunterxh." + key), detailX(), listY() + bodyH() - 18, detailW(), 18,
                 app.isImplemented() && !worn && waiting(false) == 0, () -> send(app, false)));
     }

@@ -51,6 +51,16 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **Matones, ladrones y la gente de la Imprenta ya no van todos iguales:** hay 34 caras nuevas del autor, también en campamentos y familias. En una partida empezada, quien ya estaba no cambia.
 - Para probar: `/hxh suceso wanderer`.
 
+## [0.173.0] — 2027-01-02 — Las Maus, otra vez (#NUEVO)
+
+- **Veinticuatro Maus, cuatro por tipo de Nen:** una ofensiva, las que abren hueco y una para explorar. Trece son nuevas y las otras once, rehechas. [Qué hace cada una](docs/DISENO-MAU.md#las-veinticuatro).
+- **Las llevas todas.** Con la barra de Nen abierta, la rueda del ratón pasa de una a otra y la tecla 9 la lanza. Con la barra cerrada, agachado y clic derecho sale la de explorar.
+- **Una recarga para todas:** doce segundos la ofensiva, ocho las de abrir hueco y seis la de explorar. Ninguna pega tanto como un Hatsu de Principiante.
+- **De dónde salen:** la ofensiva viene con tu tipo, la de explorar se hace en la Mesa de Alquimia y las otras salen en el Gacha. La pantalla de tus Maus dice cuál te falta y dónde está, y hay una misión que te lo recuerda.
+- **No pierdes ninguna.** Quien ya tuviera Maus entra con una nueva por cada una. Paso de Vacío y Nova, que podía llevar cualquiera, se cambian por una de tu tipo.
+- **Ya no les hacen nada** a la gente de los pueblos, a tu grupo ni a tu clan, un jefe las aguanta mejor y no dejan bloques puestos.
+- Para probar: `/hxh mau`, `/hxh mau <tipo>` y `/hxh mau <elemento>`.
+
 ## [0.172.0] — 2027-01-02 — Cada uno con su cara, hasta el carretero (#NUEVO)
 
 - **Ya nadie comparte cara sin querer.** El Cazador Renegado, el Delincuente con Nen, el Cazador de Élite, el Cazador Novel, el Guardia de Mafia y el Examinador llevan la que ha dibujado el autor para cada uno. [Cómo son](docs/blockbench/SKINS.md#el-tercer-lote).

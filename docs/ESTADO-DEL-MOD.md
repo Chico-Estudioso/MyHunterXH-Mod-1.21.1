@@ -126,15 +126,15 @@ Aura sobre ítems (`shu/`): categorías espada/hacha/pala/azada/arco/tridente/ma
 **Letras de Nen** 🔀 (`letter/`, `client/letter/`, `client/screen/LetterScreen`; #371): seis letras que se trazan con el Pincel de Nen y van en un arma (talismán de tres golpes), en el suelo (trampa, guardada con el mundo en `Traps`) o en un pergamino (`Sealing`, para mover cofres; `Written`, para un Hatsu ya pagado).
 La nota la pone el servidor repitiendo el trazo. Conviven con el Shu en la misma arma. Doc: `DISENO-LETRAS.md`.
 
-## 4. Mau (触) ✅ 1ª tanda
+## 4. Mau (触) 🔀 Rehechas enteras (#NUEVO)
 
-Técnicas de firma por tipo (Shift+clic derecho con la mano vacía): `MauRegistry`, `MauEffects`, `MauRarity`,
-`MauUnlocks`, `MauSelectScreen` (desde el Loadout, «Mau »»).
-- **26 Maus**: 6 base + 6 Quimera + 12 extra (2 por tipo) + 2 universales (`vacuum_step`, `aura_nova`).
-- **Rareza** (común / rara / épica) con coste y recarga según rareza. Solo se equipan los de tu tipo.
-- **Se consiguen** con Ciencia Quimera (los Quimera) y Gacha (los extra). Los 2 universales siguen con desbloqueo
-  provisional (`EXAMPLE_MAUS`).
-- **Falta**: probar y afinar números en juego. Doc: `DISENO-MAU.md`.
+Veinticuatro técnicas cortas, cuatro por tipo de Nen: una ofensiva, las que abren hueco y una para explorar (dos, el Especialista). Doc: `DISENO-MAU.md`; números: `BALANCE.md` §50.
+- **Cómo se llevan:** todas a la vez, en la novena ranura de la barra de Nen. La rueda elige (`client/mau/MauWheel`) y la 9 lanza. Con la barra cerrada, el gesto saca la de explorar (`client/MauInput`).
+- **Quién es cada una:** `nen/mau/MauRegistry`. Lo que hace, `nen/mau/kit/`, una clase por tipo. A quién puede y cuánto le quita, `MauHits`; lo que dura, `MauEffects`; lo que cambia un golpe, `MauMarks` y `MauEvents`.
+- **Quién la lanza:** `ActivateMauPacket.fire`, que mira si se puede, gasta el aura y pone la recarga, una para todas.
+- **De dónde salen:** `MauUnlocks`: la ofensiva, con el tipo; la de explorar, en la Mesa de Alquimia; las demás, en el Gacha. También pasa las de las partidas de antes.
+- **Ojo suelto:** el servidor dice dónde está (`kit/LooseEye`) y la pantalla mueve la cámara (`client/mau/EyeCamera`).
+- **Falta:** pasar la CI, jugarlas (T750 a T769) y su dibujo, que lo hace Blockbench. Hoy son partículas.
 
 ## 5. Entidades / Boss 🟡
 
@@ -173,7 +173,7 @@ Las sedas y las estatuas, en `Essences`. Devolver un Aliento, en `expedition/Off
 
 **Bestias de Nen** 🔨 · En el Gacha o con Ctrl + la tecla de bestia. `beast/BeastBook` guarda la colección, la invocación, las peticiones y el vínculo. `BeastBonds` valida las acciones de `BeastScreen` y `BeastEvents` reconoce el combate compartido. El afecto se lee de `FusionState`. La elección permanente queda separada de la transformación y de lo que se elige al renacer. [Reglas](DISENO-FORMA-HIBRIDA.md#cómo-se-consigue).
 
-`gacha/`: gastas una Ficha y sale un premio de `GachaPrize`. El gordo es un Mau extra de tu tipo; el resto, Jenny,
+`gacha/`: gastas una Ficha y sale un premio de `GachaPrize`. El gordo es una de las dos Maus de tu tipo que solo salen ahí; el resto, Jenny,
 fichas, viales, Manzana de Nen y cartas. Siempre da algo. Las fichas las sueltan los mentores y el arco del
 Inframundo. Doc: `archivados/DISENO-GACHA.md`.
 
@@ -325,7 +325,6 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
 - **Iconos** — ninguno en negro y rosa ni compartido por dos objetos. Los de los primeros meses se rehicieron en la 0.118.0 con `art_templates/items/`. Los provisionales, en `archivados/TEXTURAS-PENDIENTES.md`.
 - **Sonidos** — 29 propios: aura, posturas, voz de cada tipo, forma híbrida, examen y Copa (`ModSounds`, `art_templates/sounds/generar.py`). Lo demás usa sonidos de Minecraft: Hatsus sueltos, jefes, Maus y distritos.
 - **Criaturas 3D** — las 9 bestias (E3), sueltas y fundidas contigo. Las hizo Blockbench y las reparte `entity/BeastForm`. Se eligen desde la colección.
-- **Enganche** — `PlayerNenEvents.java:106` desbloqueo de Maus/entrega de mesa por afinar.
 
 ## Docs de seguimiento (índice)
 

@@ -1,5 +1,5 @@
 {
-  "_": "Las veinticuatro Maus (docs/DISENO-MAU.md). El mismo formato que hatsus.json, aparte porque no son Hatsus: ficha.py no las cuenta. Ya tienen gesto; 'hace' y 'medidas' dicen lo que hará el juego.",
+  "_": "Las veinticuatro Maus (docs/DISENO-MAU.md). El mismo formato que hatsus.json, aparte porque no son Hatsus: ficha.py no las cuenta. Ya tienen gesto; 'hace' y 'medidas' dicen lo que hace el juego: ya están programadas, en nen/mau/kit/.",
   "maus": {
     "sure_fist": {"nombre": "Puño certero", "tipo": "Potenciador", "papel": "Refuerzo", "plantilla": "cuerpo", "gesto": "fist", "silueta": "Cuatro placas de oro encima de los nudillos", "movimiento": "Se cierran de un chasquido. Cada puñetazo deja en el aire la marca de los cuatro nudillos", "hace": "Todos tus puñetazos son críticos y empujan más", "medidas": "3 s"},
     "seismic_leap": {"nombre": "Salto sísmico", "tipo": "Potenciador", "papel": "Hueco", "plantilla": "onda", "gesto": "leap", "silueta": "Un corro de placas que saltan del suelo", "movimiento": "Dos placas bajo los pies al subir. Al caer se clavan, y las de alrededor botan de dentro afuera", "hace": "Saltas, y al caer apartas a todos y cortas lo que estén haciendo", "medidas": "5 bloques"},

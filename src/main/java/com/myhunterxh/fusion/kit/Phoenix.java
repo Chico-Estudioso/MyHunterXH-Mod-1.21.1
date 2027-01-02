@@ -9,6 +9,7 @@ import com.myhunterxh.fusion.PairKit;
 import com.myhunterxh.fusion.Shot;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.NenControl;
+import com.myhunterxh.nen.mau.kit.LongHand;
 import com.myhunterxh.MyHunterXH;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -166,7 +167,7 @@ public final class Phoenix extends PairKit {
 
     /** Han roto un bloque: se apunta en cada Fénix que lo tenga cerca. */
     public static void broke(LevelAccessor where, BlockPos at, BlockState state) {
-        if (!(where instanceof ServerLevel level) || state.isAir()) return;
+        if (!(where instanceof ServerLevel level) || state.isAir() || LongHand.isMoving()) return;
         for (Phoenix k : Fusions.kits(Phoenix.class)) {
             if (k.level() != level || k.broken.size() >= MOST_BLOCKS || !at.closerToCenterThan(k.p.position(), REACH) || !isPlain(level, at, state)) continue;
             k.broken.putIfAbsent(at.immutable(), state);

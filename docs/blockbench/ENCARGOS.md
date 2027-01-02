@@ -156,10 +156,10 @@ Haz el modelo en la mano del Arma con voluntad (willful_blade), con docs/blockbe
 
 ## Las veinticuatro Maus
 
-Son cuatro por tipo. Qué hace cada una, con su silueta, en [`DISENO-MAU.md`](../DISENO-MAU.md). Aún no están programadas: se pueden ir dibujando fuera del juego, que las medidas ya están. **Van después del lote 11.**
+Son cuatro por tipo. Qué hace cada una, con su silueta, en [`DISENO-MAU.md`](../DISENO-MAU.md). Ya están programadas, con partículas en vez de dibujo: `/hxh mau <tipo>` te da las cuatro de ese tipo. **Van después del lote 11.**
 
 ```
-Te encargo el aspecto de las veinticuatro Maus del mod, cuatro por cada tipo de Nen. Una Mau es una técnica corta y barata, menos que un Hatsu. Hoy todas son partículas de Minecraft.
+Te encargo el aspecto de las veinticuatro Maus del mod, cuatro por cada tipo de Nen. Una Mau es una técnica corta y barata, menos que un Hatsu. Hoy todas son partículas.
 
 ANTES DE EMPEZAR
 - Lee docs/DISENO-MAU.md entero. Si no está en main, está en la rama claude/dreamy-fermi-vBH6i.
@@ -189,8 +189,8 @@ CÓMO TRABAJAR
 - Los gestos son los que ya hay. Si a alguna le va mejor uno nuevo, dímelo antes de hacerlo.
 
 LO QUE NO TIENES QUE HACER
-- No las metas en el juego: todavía no están programadas. Deja las clases en client/hatsu, los modelos en su sitio y los nombres apuntados en art_templates/modelos/esperan.json. La otra sesión las engancha.
-- No toques Maus.java ni ningún número.
+- No las metas en el juego. Deja las clases en client/hatsu, los modelos en su sitio y los nombres apuntados en art_templates/modelos/esperan.json. La otra sesión las engancha.
+- No toques nada de nen/mau ni ningún número.
 - Antes de cada commit, python dibujar.py iguales: nada de lo aprobado puede cambiar.
 - Lo que uses dos veces, como pieza o script, y apuntado en la receta. Un pull request por cada dos tipos, con el seguimiento y el changelog al día.
 ```

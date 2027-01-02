@@ -235,7 +235,7 @@ public final class AttributeTests {
             if (!CastFocus.isMapped(t.id())) helper.fail("Técnica sin postura en CastFocus: " + t.id());
         }
         for (String mau : com.myhunterxh.nen.mau.MauRegistry.allIds()) {
-            if (!CastFocus.isMauMapped(mau)) helper.fail("Mau sin gesto en CastFocus: " + mau);
+            if (com.myhunterxh.nen.mau.MauRegistry.byId(mau).gesture() == null) helper.fail("Mau sin gesto en MauRegistry: " + mau);
         }
         for (String file : new String[] {"nen_cast", "nen_cast_fp"}) {
             String path = "/assets/myhunterxh/player_animations/" + file + ".animation.json";

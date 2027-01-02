@@ -1,5 +1,8 @@
 package com.myhunterxh.client.dev;
 
+import com.myhunterxh.client.MauInput;
+import com.myhunterxh.client.mau.EyeCamera;
+import com.myhunterxh.client.mau.MauWheel;
 import com.myhunterxh.client.render.hatsu.Lookalikes;
 import com.myhunterxh.client.screen.PeopleScreen;
 import com.myhunterxh.client.hud.MissionOverlay;
@@ -42,7 +45,11 @@ import com.myhunterxh.dimension.continent.Hollow;
 import com.myhunterxh.hatsu.trick.Clones;
 import com.myhunterxh.mentor.post.Affair;
 import com.myhunterxh.nen.guard.Guard;
+import com.myhunterxh.nen.mau.MauRegistry;
+import com.myhunterxh.nen.mau.MauTechnique;
+import com.myhunterxh.nen.mau.MauUnlocks;
 import com.myhunterxh.nen.technique.Mastery;
+import com.myhunterxh.network.ActivateMauPacket;
 import com.myhunterxh.village.Passers;
 import com.myhunterxh.village.Round;
 import com.myhunterxh.village.Saying;
@@ -372,6 +379,8 @@ import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import java.lang.reflect.Field;
+import java.util.Arrays;
+import java.util.Locale;
 import java.util.Optional;
 import net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorSettings;
 import net.minecraft.world.level.levelgen.WorldDimensions;
@@ -2108,7 +2117,6 @@ public final class ClientCheck {
         screen(mc, "tienda", () -> new ShopScreen("mercado_negro"));
         screen(mc, "tienda-tematica", () -> new ShopScreen("tematico").at(ModItems.ESSENCE_STATUE_EMITTER_MASTER.get()));
         screen(mc, "tienda-cartas", () -> new ShopScreen("naipe"));
-        screen(mc, "mau", MauSelectScreen::new);
         screen(mc, "forma-oro", () -> new ShapeScreen(HatsuRegistry.get("spider_gold")));
         screen(mc, "forma-maqueta", () -> new ShapeScreen(HatsuRegistry.get("scale_model")));
         screen(mc, "forma-elemento", () -> new ShapeScreen(HatsuRegistry.get(Lord.ID)));
@@ -2142,6 +2150,7 @@ public final class ClientCheck {
         pieces(mc);
         caldera(mc);
         births(mc);
+        maus(mc);
         forms(mc);
         letters(mc);
         // Los siete jefes en su arena, cada uno con un ataque a punto de caer.
@@ -4206,6 +4215,87 @@ public final class ClientCheck {
         then(12, () -> {
             INenCapability cap = NenCapabilityProvider.get(mc.player);
             if (cap.hasLearnedHatsu("mollogones") || cap.hasLearnedHatsu("dentellada")) error("Al cambiar de raza se quedan los Hatsus de la otra");
+        });
+    }
+
+    /**
+     * La novena ranura de la barra y la pantalla de las cuatro con cada tipo, lo que se ve mientras recarga y lo que se ve cuando faltan. Y el Ojo suelto, que tiene
+     * que devolver la cámara.
+     */
+    private static void maus(Minecraft mc) {
+        CompoundTag had = new CompoundTag();
+        List<NenType> types = Arrays.stream(NenType.values()).filter(t -> t != NenType.UNKNOWN).toList();
+        then(1, () -> { inside(mc); server(p -> {
+            clearStage(p);
+            had.merge(((NenCapability) NenCapabilityProvider.get(p)).serializeNBT(p.registryAccess()));
+        }); });
+        for (NenType type : types) {
+            String name = type.name().toLowerCase(Locale.ROOT);
+            MauTechnique next = MauRegistry.of(type).get(1 + types.indexOf(type) % 3);
+            then(1, () -> server(p -> {
+                INenCapability cap = NenCapabilityProvider.get(p);
+                cap.setNenType(type);
+                cap.getUnlockedMaus().clear();
+                // Del primero le falta una: la barra enseña también la que no tiene.
+                MauRegistry.of(type).stream().filter(m -> type != types.getFirst() || m != MauUnlocks.fromTable(type)).forEach(m -> cap.unlockMau(m.id()));
+                MauUnlocks.choose(cap, MauRegistry.first(type));
+                cap.setEquippedHatsus(List.of("nen_ball", "", "", "", "", "", "", ""));
+                cap.getHatsuCooldowns().clear();
+                NenProgression.recalculate(cap);
+                cap.setCurrentAura(cap.getMaxAura());
+                NenCapabilityProvider.sync(p);
+            }));
+            then(12, () -> {
+                INenCapability cap = NenCapabilityProvider.get(mc.player);
+                if (MauUnlocks.chosen(cap) != MauRegistry.first(type)) error("El cliente no se entera de las Maus de " + name);
+                mc.getToasts().clear();
+                ClientSpeech.clear();
+                mc.player.setYRot(0);
+                mc.player.setXRot(6);
+                NenCombatBar.setActive(true);
+                MauWheel.choose(cap, next); // como girar la rueda: sale su nombre
+            });
+            then(8, () -> {
+                photo(mc, "mau-" + name + "-barra");
+                server(p -> { if (MauUnlocks.chosen(NenCapabilityProvider.get(p)) != next) error("El servidor no se entera de que se ha elegido " + next.id()); });
+            });
+            if (type == types.getFirst()) {
+                then(1, () -> MauWheel.fire(NenCapabilityProvider.get(mc.player)));
+                then(40, () -> {
+                    if (MauInput.isReady()) error("Lanzada una Mau, el cliente no ve la recarga");
+                    photo(mc, "mau-recarga");
+                });
+            }
+            then(1, () -> NenCombatBar.setActive(false));
+            screen(mc, "mau-" + name, MauSelectScreen::new);
+        }
+        then(1, () -> server(p -> {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            cap.setNenType(NenType.SPECIALIST);
+            MauRegistry.of(NenType.SPECIALIST).forEach(m -> cap.unlockMau(m.id()));
+            cap.getHatsuCooldowns().clear();
+            NenCapabilityProvider.sync(p);
+        }));
+        then(12, () -> {
+            inside(mc);
+            mc.player.setXRot(-8);
+            PacketDistributor.sendToServer(new ActivateMauPacket("loose_eye", false));
+        });
+        then(16, () -> {
+            if (!EyeCamera.isOut() || mc.getCameraEntity() == mc.player) error("El Ojo suelto no se lleva la cámara");
+            photo(mc, "mau-ojo");
+        });
+        then(1, () -> PacketDistributor.sendToServer(new ActivateMauPacket("loose_eye", false)));
+        then(12, () -> { if (EyeCamera.isOut() || mc.getCameraEntity() != mc.player) error("El Ojo suelto no devuelve la cámara"); });
+        then(1, () -> server(p -> {
+            INenCapability cap = NenCapabilityProvider.get(p);
+            ((NenCapability) cap).deserializeNBT(p.registryAccess(), had);
+            NenProgression.recalculate(cap);
+            NenCapabilityProvider.sync(p);
+        }));
+        then(12, () -> {
+            inside(mc);
+            mc.player.setXRot(0);
         });
     }
 

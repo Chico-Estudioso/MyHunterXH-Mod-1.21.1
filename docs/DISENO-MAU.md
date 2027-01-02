@@ -1,14 +1,14 @@
 # Las Maus (触)
 
-Una Mau es el instinto de tu tipo de Nen: rápida, barata y distinta de un Hatsu. Hasta ahora eran 26, todas con partículas y sonidos de Minecraft, y nadie las había vuelto a tocar desde julio. El autor ha decidido rehacerlas todas (2027-01-01).
+Una Mau es el instinto de tu tipo de Nen: rápida, barata y distinta de un Hatsu. Antes eran 26, todas con partículas y sonidos de Minecraft, y nadie las había vuelto a tocar desde julio. El autor decidió rehacerlas todas (2027-01-01).
 
-**Este documento es lo decidido. Todavía no hay código**: va después del [Coliseo](DISENO-MAESTRIA.md), que ya está. Lo que hace hoy el juego está [al final](#lo-que-hay-hoy).
+🔀 **Están hechas las veinticuatro, sin jugar y sin pasar por la CI** (#NUEVO). Lo que se ha afinado al programarlas está en [cómo han quedado](#cómo-han-quedado). Falta su dibujo, que es [un encargo para Blockbench](blockbench/ENCARGOS.md#las-veinticuatro-maus): mientras, son partículas del mod, con el material de cada tipo.
 
 ![Cómo se llevan: la barra de Nen con la novena ranura](img/mau-barra.png)
 
 *Boceto, no es una foto del juego.*
 
-🟦 Lo ha decidido el autor · 🟨 Propuesta mía, sin confirmar
+🟦 Lo ha decidido el autor · 🟨 Cosa nuestra, sin confirmar
 
 ## Para qué sirven
 
@@ -27,7 +27,7 @@ Una Mau es el instinto de tu tipo de Nen: rápida, barata y distinta de un Hatsu
 - **Con la barra de Nen abierta**, la Mau ocupa la novena ranura. La rueda del ratón pasa de una a otra y la tecla **9** la lanza. No para la cámara ni hace falta ninguna tecla nueva.
 - **Con la barra cerrada**, el gesto de siempre (agachado y clic derecho, con las manos vacías) lanza **la de explorar**. Con la barra abierta, ese mismo gesto lanza la que tengas elegida.
 - **Una recarga para todas**: eliges la que toca, no las sueltas seguidas.
-- 🟨 Mientras no tengas la de explorar, el gesto lanza la ofensiva, como hoy. El Especialista tiene dos de explorar: sale la última que eligiera.
+- 🟨 Mientras no tengas la de explorar, el gesto lanza la ofensiva. El Especialista tiene dos de explorar: sale la última que eligiera.
 - 🟨 La 9 funciona con algo en la mano, igual que los Hatsus. El gesto sigue pidiendo las manos vacías.
 - El interruptor para apagar el gesto se queda. La 9 no se apaga: nadie la pulsa sin querer con la barra abierta.
 
@@ -58,11 +58,11 @@ Una Mau es el instinto de tu tipo de Nen: rápida, barata y distinta de un Hatsu
 
 ### Transmutador
 
-🟦 La ofensiva usa el dibujo del Hatsu **Señor del elemento**, en pequeño. El Hatsu se queda donde está: con el Especialista y sin instructor todavía.
+🟦 La ofensiva usará el dibujo del Hatsu **Señor del elemento**, en pequeño. El Hatsu se queda donde está: con el Especialista y sin instructor todavía.
 
 | | Papel | Qué hace | Números |
 |---|---|---|---|
-| **Tu elemento** | Ofensiva | Lanzas tu elemento, y donde da estalla a su manera: cada uno de los siete hace lo suyo, como hoy | A 24 bloques, 4 de radio |
+| **Tu elemento** | Ofensiva | Lanzas tu elemento, y donde da estalla a su manera: cada uno de los siete hace lo suyo | A 24 bloques, 4 de radio |
 | **Manto elemental** | Hueco | Te cubres de tu elemento: quien te pega de cerca se lo lleva | 7 s |
 | **Terreno elemental** | Hueco | Un trozo de suelo de tu elemento. Quien lo cruza, lo paga | A 18 bloques, 3,5 de radio, 6 s |
 | **Paso elemental** | Explorar | Te mueves como tu elemento: el hielo hace suelo encima del agua, el viento planea, el rayo corre, la tierra te sube un escalón, el agua respira, el fuego alumbra y no te quema, y el veneno trepa | 10 s |
@@ -151,36 +151,72 @@ Una Mau es el instinto de tu tipo de Nen: rápida, barata y distinta de un Hatsu
 | **Ojo suelto** | Un ojo pequeño con tres pestañas largas que le sirven de patas | Vuela encogido, se posa de pie y mira adonde mires |
 | **Marca de vuelta** | La huella de tu pie, con una cinta que sale de ella | La cinta te sigue. Al volver, se recoge contigo dentro |
 
-## Lo que se arregla de paso
+## Cómo han quedado
 
-- **Hacían daño a todo el mundo**, también a la gente de los pueblos y a los tuyos. Pasan a preguntar a quién con `hatsu/Aim`, como los Hatsus.
+Lo 🟦 está como lo decidió el autor. Todo lo de aquí es 🟨: lo que hubo que concretar al programarlo.
+
+**Para todas**
+
+- La novena ranura va a la derecha de las ocho, con el color de su papel. Al girar la rueda sale su nombre, y los puntos del lado dicen cuántas tienes. Las flechas están en esa columna y no encima y debajo, como en el boceto: debajo no hay sitio.
+- Con la barra de Nen abierta, la rueda ya no cambia de objeto. Antes lo hacía a ciegas, porque con la barra abierta los objetos no se ven.
+- Si no sale (no hay a quién, no cabe, ahí no se puede), ni gasta aura ni deja recarga, y dice por qué.
+- Cuentan como un Hatsu en lo que pesan en una pelea: entran enteras y no gastan el Ko.
+- Quien aprende de lo que ve se acaba sabiendo las que van a por alguien, y se quita.
+- Un jefe, además del tercio, no se corta: se queda un momento con la guardia baja.
+- Los golpes letales y el vacío entran pase lo que pase.
+
+**Una por una**
+
+| | Qué se ha concretado |
+|---|---|
+| **Puño certero** | El crítico es ×1,5, el de Minecraft. No sube el Ko |
+| **Encajar** | Solo el primer golpe que llegue con alguien detrás. No para una caída ni el fuego |
+| **Gran salto** | Mirando arriba sube más y llega menos lejos. La caída se perdona hasta tocar suelo, diez segundos como mucho |
+| **Tu elemento** | El fuego, el agua, el hielo y el veneno dejan lo suyo, y se combinan como los de un Hatsu. El rayo para segundo y medio, la tierra levanta un muro tres segundos y el viento aparta |
+| **Terreno elemental** | El rayo solo para a quien esté dentro una vez cada dos segundos |
+| **Paso elemental** y **Peldaños** | Duran más que la recarga. Lanzarla otra vez la empieza de nuevo, y no se suman |
+| **Granada** | Bota una vez antes de reventar |
+| **Baliza** | Con tres puestas, la cuarta quita la más vieja |
+| **Pistola de Nen** | Se te pone en la mano y nadie la puede tirar ni guardar. Se deshace a las cinco balas o a los 12 segundos |
+| **Campana** | También corta lo que estuviera haciendo |
+| **Cepo** | Lo ves tú siempre. Los demás, con Gyo o con En |
+| **Peldaños** | El escalón va contigo mientras estás en el aire y se queda al pisarlo. Donde no se pueden tocar los bloques, no sale |
+| **Marioneta** | A quien no hay quien lo mueva lo trata como a un jefe: lo frena y le da el latigazo |
+| **Hilos** | No devuelven una perla ni un anzuelo. Una flecha devuelta sigue siendo de quien era |
+| **Mano larga** | Cambiar un bloque son dos toques: uno lo ata y otro dice dónde. Gasta con el segundo. Solo lo que empujaría un pistón: ni cofres, ni puertas, ni camas, ni nada de donde no se puede tocar |
+| **Mano ajena** | El golpe de otro Especialista no cuenta. Si es al azar y una no sale, prueba con otra |
+| **Dominio** | Se queda donde lo lanzas. Cura por cinco como mucho, y solo mientras estés dentro |
+| **Ojo suelto** | Lo trae de vuelta la 9, agacharse, un clic, un golpe o moverte más de dos bloques. No vale en guaridas, arenas ni salas de la historia, ni para meterlo en una |
+| **Marca de vuelta** | Dejarla y volver gastan cada una su aura y su recarga. A más de 64 bloques se rompe, y avisa |
+
+La silueta que enseñan la Baliza y el Ojo la ve cualquiera que esté cerca, no solo tú y tu grupo: es el contorno de Minecraft, el mismo que usa el En.
+
+**De dónde salen**
+
+- La receta de la Mesa de Alquimia se llama ahora «Mau de explorar». Si ya la tienes, no gasta nada.
+- El Especialista tiene dos de explorar: la Mesa da el Ojo suelto, y el Gacha, Dominio y la Marca de vuelta.
+- El premio del arco del Inframundo también es una del Gacha que te falte. Si tienes las dos, no sale entre las opciones.
+- Hay una misión nueva, «Las Maus de tu tipo», que dice cuál falta y de dónde sale.
+- Al renacer se pierden las de la Mesa y del Gacha, como pasaba con las viejas ([MU1](DECISIONES.md#9-las-maus)).
+- **Las partidas de antes** se pasan solas al entrar, y no se pierde ninguna. Paso de Vacío y Nova se cambian cada una por una del Gacha que te falte.
+
+Los números están en `NenConfig`, sección `mau`, y las cuentas, en [`BALANCE.md`](../BALANCE.md) §50. Cómo se añade una, en [`AMPLIAR-EL-MOD.md`](AMPLIAR-EL-MOD.md#11-una-mau).
+
+## Lo que se ha arreglado de paso
+
+- **Hacían daño a todo el mundo**, también a la gente de los pueblos y a los tuyos. Ahora preguntan a quién con `hatsu/Aim`, como los Hatsus.
 - **Levantaban a un jefe como a cualquiera.** Pasan por `NenControl` y por lo que aguanta un jefe (`hatsu.boss_control`).
-- **La tierra, el fuego y el hielo dejaban bloques para siempre.** Se ponen con `hatsu/matter/Loan`, que los recoge.
+- **La tierra, el fuego y el hielo dejaban bloques para siempre.** Se ponen con `hatsu/matter/Loan`, que los recoge aunque se corte la partida.
 - **Furia, Aguja y Campo de debilidad casi no hacían nada a partir de cierto nivel**, porque las pociones de Minecraft suman y restan siempre lo mismo. Ninguna de las nuevas depende de eso.
 
 ## Cómo se comprueba
 
-- Una prueba por Mau en el servidor, que dice lo que hace y lo que no: que corta, que devuelve, que no toca a un aldeano, que a un jefe le dura un tercio y que no deja ni un bloque.
-- Una línea `MAU` por cada ofensiva, con su daño por segundo al lado del de un Hatsu de Principiante. **Si lo pasa, la CI falla.**
-- Una prueba de las partidas de antes: quien tenía Maus sigue teniendo las mismas.
-- Una foto de la barra con cada tipo, y una por Mau cuando tengan su dibujo.
+- `gametest/MauTests`: una prueba por Mau, que dice lo que hace y lo que no: que corta, que devuelve, que no toca a un aldeano, que a un jefe le dura un tercio y que no deja ni un bloque.
+- Una línea `MAU` por cada una que hace daño, con su daño por segundo al lado del de un Hatsu de Principiante. **Si lo pasa, la CI falla.**
+- Las partidas de antes: quien tenía Maus sigue teniendo las mismas.
+- Las fotos `mau-<tipo>-barra`, `mau-<tipo>`, `mau-recarga` y `mau-ojo`. Una por Mau, cuando tengan su dibujo.
+- Para probarlas: `/hxh mau` te da las cuatro de tu tipo sin esperar recarga, y `/hxh mau <tipo>`, las de otro. Con un elemento (`/hxh mau hielo`) eres Transmutador y es el tuyo.
 
-## En qué orden
+## Lo que falta
 
-1. El [encargo para Blockbench](blockbench/ENCARGOS.md#las-veinticuatro-maus), que puede ir antes: los dibujos se hacen fuera del juego.
-2. El código, después del Coliseo: primero la barra y las que se arreglan, y luego las trece nuevas.
-3. Enganchar los dibujos según lleguen. Mientras, partículas.
-
-## Lo que hay hoy
-
-Lo que sigue en el juego hasta que se haga lo de arriba.
-
-![Elegir la Mau y elegir el Shu, hoy](img/mau-shu.jpg)
-
-*Fotos del juego, sacadas por la CI.*
-
-- **26 Maus** en `nen/mau/Maus.java`: una de base por tipo, una de la Mesa de Alquimia, dos del Gacha y dos para cualquiera. Lo que dura algo, en `MauEffects`; quién puede llevar cuál, en `MauRegistry`.
-- **Una puesta**, que se elige en el árbol (`MauSelectScreen`, `SelectMauPacket`) y se lanza agachado, con clic derecho y las manos vacías (`MauInput`, `ActivateMauPacket`).
-- **Cómo se consiguen**: la base, con el tipo; la de la Mesa, con la receta «Mau Quimera»; las demás, en el Gacha (`MauUnlocks`, `unlockMau`).
-- **Los números**, en `NenConfig`, sección `mau`: 4 de aura y 6 s de recarga, y las raras ×1,4 y ×1,6.
-- **Los gestos**, en `CastFocus.BY_MAU`.
+Enganchar los dibujos según lleguen de Blockbench. Cada clase de `nen/mau/kit/` pinta lo suyo con `MauSparks`: al llegar un dibujo, se cambia esa llamada por la suya.

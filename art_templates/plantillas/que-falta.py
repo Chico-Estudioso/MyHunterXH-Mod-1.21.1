@@ -1,6 +1,6 @@
 """Qué tiene y qué le falta a algo del mod, con el archivo donde va cada cosa. Solo lee: nunca escribe.
 
-    python3 art_templates/plantillas/que-falta.py hatsu nen_ball          uno a uno, los sitios que toca. También: shu, gesto, carta, sonido
+    python3 art_templates/plantillas/que-falta.py hatsu nen_ball          uno a uno, los sitios que toca. También: shu, gesto, carta, sonido, mau
     python3 art_templates/plantillas/que-falta.py todo                    todo lo que hay, y enseña solo lo que falta
     python3 art_templates/plantillas/que-falta.py nuevo hatsu mi_hatsu --tipo EMITTER --rango AVANZADO --como proyectil
                                                                           la plantilla con el nombre puesto y las líneas de cada lista, para copiar
@@ -122,7 +122,10 @@ def sheets():
 
 
 @lru_cache(None)
-def maus(): return {i: re.search(r"\((\w+)", args)[1] for ids, args in calls("hatsu/CastFocus.java", "mau") for i in ids}
+def maus():
+    """Cada Mau, con lo que dice su línea del registro."""
+    line = r'\b(?:add|aim)\("(\w+)", NenType\.(\w+), MauRole\.(\w+), CastFocus\.(\w+), (\w+)::(\w+)\)'
+    return {m[1]: dict(type=m[2], role=m[3], gesture=m[4], kit=m[5], cast=m[6]) for m in re.finditer(line, java("nen/mau/MauRegistry.java"))}
 
 
 def focuses(): return {i: x["gesture"] for i, x in sheets().items()}
@@ -342,9 +345,9 @@ def gesto(who):
     gen = read(ART / "player_animations/generar.py")
     own = re.search(r"^HATSUS=\(([^)]*)\)", gen, re.M)
     has(re.search(rf"\b(add|quick)\('{who}'", gen) or own and f"'{who}'" in own[1], "De dónde sale", "art_templates/player_animations/generar.py", "no está en art_templates/player_animations/generar.py: la próxima vez que se ejecute, se pierde")
-    users = [t for t, f in focuses().items() if f == NAME] + [m for m, f in maus().items() if f == NAME]
-    users += [f.stem for f in sorted(JAVA.rglob("*.java")) if f.stem != "CastFocus" and "/gametest/" not in f.as_posix() and "/client/" not in f.as_posix() and re.search(rf"CastFocus\.{NAME}\b", read(f))]
-    has(users, "Quién lo usa", ", ".join(users), 'nadie: una ficha de hatsu/HatsuSheets.java, mau en hatsu/CastFocus.java, o CastAnim.release(p, CastFocus.' + NAME + ")")
+    users = [t for t, f in focuses().items() if f == NAME] + [m for m, x in maus().items() if x["gesture"] == NAME]
+    users += [f.stem for f in sorted(JAVA.rglob("*.java")) if f.stem not in ("CastFocus", "MauRegistry") and "/gametest/" not in f.as_posix() and "/client/" not in f.as_posix() and re.search(rf"CastFocus\.{NAME}\b", read(f))]
+    has(users, "Quién lo usa", ", ".join(users), 'nadie: una ficha de hatsu/HatsuSheets.java, una línea de nen/mau/MauRegistry.java, o CastAnim.release(p, CastFocus.' + NAME + ")")
     named = lambda text: re.search(rf"case [A-Z, ]*\b{NAME}\b", text)
     poser = java("client/pose/PlayerPoser.java")
     add(OK, "Sigue la mirada", "no" if named(poser) else "no mientras se carga, sí al soltar" if re.search(rf"CastFocus\.{NAME}\b", poser) else "sí, por defecto (client/pose/PlayerPoser.java, aim)")
@@ -413,9 +416,27 @@ def sonido(who):
     return who, out
 
 
+def mau(who):
+    if who not in maus():
+        return None
+    it, out, test = maus()[who], [], "MauTests.everyOneHasItsPlace"
+    has = lambda ok, what, good, bad, guard=test: out.append((OK if ok else NO, what, good if ok else bad, guard))
+    has(True, "Entrada", spot(JAVA / "nen/mau/MauRegistry.java", f'"{who}"'), "", NOBODY)
+    kit = JAVA / f"nen/mau/kit/{it['kit']}.java"
+    has(f" {it['cast']}(ServerPlayer p, INenCapability cap)" in read(kit), "Lo que hace", spot(kit, f" {it['cast']}(ServerPlayer"), f"no está {it['cast']} en {it['kit']}", "la compilación")
+    lost = untold(f"mau.myhunterxh.{who}", f"mau.myhunterxh.{who}.desc")
+    has(not lost, "Textos", f"mau.myhunterxh.{who} y .desc", "faltan " + ", ".join(lost))
+    has((ASSETS / f"textures/gui/mau/{who}.png").is_file(), "Icono", f"textures/gui/mau/{who}.png", f"no está textures/gui/mau/{who}.png")
+    has(re.search(rf"\b{who}\b", read(ART / "maus/iconos.py")), "De dónde sale el icono", "art_templates/maus/iconos.py", "no está en art_templates/maus/iconos.py", NOBODY)
+    sheet = data(ART / "hatsus/maus.json")["maus"].get(who)
+    has(sheet and sheet["gesto"].upper() == it["gesture"], "Ficha de su dibujo", "art_templates/hatsus/maus.json", "no está en maus.json, o dice otro gesto", NOBODY)
+    has(f'"{who}"' in java("gametest/MauTests.java"), "Su prueba", "gametest/MauTests.java", "MauTests no la nombra", NOBODY)
+    return f"{lang('es_es').get('mau.myhunterxh.' + who, who)} ({who}) · {it['type']} · {it['role']}", out
+
+
 # ── Todo junto ───────────────────────────────────────────────────────────────
 
-KINDS = {"hatsu": (hatsu, techniques, "Hatsus"), "shu": (shu, shu_apps, "usos de Shu"), "gesto": (gesto, gestures, "gestos"), "carta": (carta, cards, "cartas"), "sonido": (sonido, sounds, "sonidos")}
+KINDS = {"hatsu": (hatsu, techniques, "Hatsus"), "shu": (shu, shu_apps, "usos de Shu"), "gesto": (gesto, gestures, "gestos"), "carta": (carta, cards, "cartas"), "sonido": (sonido, sounds, "sonidos"), "mau": (mau, maus, "Maus")}
 
 
 def lists():

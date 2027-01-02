@@ -58,6 +58,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **Los Hatsus nuevos** | El octavo nodo cuesta tres días sin Nen, y la deuda espera en la historia, el Examen y los duelos. La niebla ciega también a tu grupo. La recarga de Mar abierto empieza cuando se acaba. Un corazón te levanta al morir cada cinco minutos. El Ritual vale con cualquier espada o hacha. Los tipos y rangos de los tres que eran natas | [Los veintiséis](HATSUS-NUEVOS.md) |
 | **Cómo pelea cada instructor y cada rival del Coliseo** | Qué sabe cada uno, las costumbres de los doce nuevos, quién para, que ningún golpe suyo quite más del 20 %, que avisen de todos sus Hatsus y que el Coliseo suba más despacio desde el piso 20 | [La maestría](DISENO-MAESTRIA.md#3-los-instructores) |
 | **Furnadoom** | Está en mitad de la nave de la Caldera apagada, se despierta al tocarla y solo le duele de verdad el horno, por delante y abierto. Al ganarle da 300 de XP de Cazador y nada más. Dice «Enhorabuena. Pronto tendrás noticias mías.» y, si le vuelves a hablar, «Aquí sigo. Pronto tendrás noticias mías.» | [La Caldera](DISENO-LA-CALDERA.md#furnadoom) |
+| **Las Maus** | Los números de las veinticuatro, que con la barra de Nen abierta la rueda no cambie de objeto, que dejar la Marca de vuelta y volver gasten cada una su uso, y que el golpe de otro Especialista no cuente para la Mano ajena | [Cómo han quedado](DISENO-MAU.md#cómo-han-quedado) |
 
 ## 5. Sueltas
 
@@ -91,6 +92,15 @@ Los tres lotes están [guardados y mirados](blockbench/SKINS.md): ahí dice qui�
 | **SK5** | La ficha llama «Mercadera de telas» a quien en el juego es «Mercader Temático». Vende talismanes, sedas y estatuas. ¿Le cambio el nombre? | «Mercadera Temática» |
 | **SK7** | Ninguna de las nuevas trae nombre propio. ¿Quién lo lleva? | Al menos quien manda en cada aldea, su Huésped y las cabezas de familia. Se apuntan en [`PERSONAJES-PENDIENTES.md`](PERSONAJES-PENDIENTES.md) |
 
+## 9. Las Maus
+
+Están hechas, sin jugar: [`DISENO-MAU.md`](DISENO-MAU.md#cómo-han-quedado).
+
+| | Pregunta | Lo que haría |
+|---|---|---|
+| **MU1** | Al renacer se pierden las Maus de la Mesa y del Gacha, y hay que volver a sacarlas. Ya era así con las viejas, y no lo he tocado. ¿Se quedan? | Que se queden: son tu instinto, y las fichas del Gacha cuestan |
+| **MU2** | La silueta que enseñan la Baliza y el Ojo suelto la ve cualquiera que esté cerca, como la del En. ¿Solo tú y tu grupo? | Dejarlo hasta que se juegue con gente |
+
 ## 10. Lo que pesa cada cosa en una pelea
 
 ✅ **Decidido el 2027-01-01, y es regla fija del mod: primero los Hatsus, después los puños con una postura, y lo último las armas.** Está hecho, sin jugar: [`BALANCE.md`](../BALANCE.md) §46. De hacerlo queda una pregunta:
@@ -109,7 +119,7 @@ El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que queda
 - ✅ **BG6, el Arma con voluntad** (2027-01-02): la lleva alguien que vaga por los caminos y ya no puede soltarla. Sale de vez en cuando desde el nivel 40 y, si ganas, te elige a ti. Hecho: [`HATSUS-NUEVOS.md`](HATSUS-NUEVOS.md#quién-la-lleva).
 - ✅ **Quién pregunta por Kurapika,** de la IN8 (2027-01-02): compran ojos para quien colecciona los de los Kurta. Sirve luego para la trama de ese linaje. Hecho: [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md#quién-pregunta-por-kurapika).
 - ✅ **Yango Sergon,** de la DF4 (2027-01-02): es familia de Sergon, y nadie lo dice claro. Él cree que Sergon murió allí. Una frase cada uno, sobre la misma silla: [`GUION-HISTORIA.md`](GUION-HISTORIA.md#arco-10--las-caras-mar-colgante).
-- ✅ **Las Maus** (2027-01-01): 24, cuatro por tipo; se llevan todas, se eligen con la rueda y se lanzan con la 9; una recarga para todas; un material por tipo; y se quitan las dos que podía llevar cualquiera. Los números son propuesta mía y se afinan jugando: [`DISENO-MAU.md`](DISENO-MAU.md). Sin hacer.
+- ✅ **Las Maus** (2027-01-01): 24, cuatro por tipo; se llevan todas, se eligen con la rueda y se lanzan con la 9; una recarga para todas; un material por tipo; y se quitan las dos que podía llevar cualquiera. Los números son propuesta mía y se afinan jugando: [`DISENO-MAU.md`](DISENO-MAU.md). Hechas, sin jugar.
 - ✅ **FU1 a FU3** (2027-01-02): la gente los llama cazadores furtivos y, al vencer a la jefa, descubres que son el **Cártel Ámbar**. Van por su cuenta: cazan bestias y Cazadores por dinero, y no le deben nada a nadie. Ella es solo «la jefa», y los suyos se quedan con su papel hasta que les pongas nombre. Hecho: [`DISENO-FURTIVOS.md`](DISENO-FURTIVOS.md#quiénes-son).
 - ✅ **La pista de Luna Fall** (2027-01-02): «Aprobó, y nadie recuerda su cara.» Hecho.
 - ✅ **PE2 y PE3** (2027-01-02): las armas de caza entran enteras contra lo que se caza, aunque lleve aura, y contra personas y jefes pesan como las demás. Lo que te hace golpear más rápido, a puño te devuelve más aura por golpe. Hecho: [`BALANCE.md`](../BALANCE.md) §46.

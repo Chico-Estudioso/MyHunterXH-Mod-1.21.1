@@ -52,10 +52,13 @@ public interface INenCapability {
     String getEquippedRelic();
     void setEquippedRelic(String bossId);
 
-    /** Id de la Mau (触) equipada. "" = la Mau por defecto de tu tipo de Nen. */
+    /** Id de la Mau (触) elegida en la barra. "" = la que viene con su tipo. Si vale o no, lo dice {@code MauUnlocks.chosen}. */
     String getEquippedMau();
     void setEquippedMau(String mauId);
-    /** Conjunto de Maus desbloqueadas (ids). La de tu tipo cuenta como desbloqueada siempre. */
+    /** La última de explorar que ha elegido, o "": es la que sale con el gesto. */
+    String getQuickMau();
+    void setQuickMau(String mauId);
+    /** Las que ha conseguido (ids). La que viene con el tipo no está: se tiene siempre. */
     java.util.Set<String> getUnlockedMaus();
     void unlockMau(String mauId);
 
@@ -227,13 +230,6 @@ public interface INenCapability {
     /** A quién se enganchó en el primer toque, o null si la técnica no depende de un objetivo. Transitorio. */
     java.util.UUID getPrimedTarget();
     void setPrimedTarget(java.util.UUID target);
-
-    /** Mau "Puño certero" (Enhancer): hasta este tick, tus golpes a puño son críticos. Transitorio. */
-    int getPunoCerteroUntilTick();
-    void setPunoCerteroUntilTick(int tick);
-    /** Mau "Manto elemental" (Transmuter): hasta este tick, represalias al ser golpeado. Transitorio. */
-    int getMantoUntilTick();
-    void setMantoUntilTick(int tick);
 
     /** Contactos de mentores del Teléfono (ids de mentor, p. ej. "gon"). Mutable. */
     Set<String> getMentorContacts();

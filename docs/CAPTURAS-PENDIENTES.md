@@ -561,6 +561,17 @@ Cómo va: [`DISENO-MAESTRIA.md`](DISENO-MAESTRIA.md). Las dos primeras, en el mi
 | `guardia-abierta` | El aura salta en trozos y se queda encogida. Se distingue de un vistazo de quien está en guardia | ⬜ |
 | `gui-tarjeta-maestria` | En Hazañas, tres puntos por cada una de las nueve, sin que nada se salga. La explicación del Ken se lee entera | ⬜ |
 
+## Las Maus
+
+Cómo van: [`DISENO-MAU.md`](DISENO-MAU.md). Se hacen solas, en `cliente (pantallas)`. `<tipo>` es `enhancer`, `transmuter`, `emitter`, `conjurer`, `manipulator` o `specialist`.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `mau-<tipo>-barra` | La novena ranura, a la derecha de las ocho, con su icono y el nombre de la Mau encima. Nada tapa a nada | ⬜ |
+| `mau-recarga` | La ranura, apagada y con los segundos que faltan. Los Hatsus, igual que siempre | ⬜ |
+| `mau-<tipo>` | Las cuatro, con su papel y de dónde salen. En la del Potenciador, la que falta se ve apagada y dice dónde está | ⬜ |
+| `mau-ojo` | Se mira desde el ojo, no desde los ojos del jugador. La barra sigue en su sitio | ⬜ |
+
 ## Quien habla, sin tapar nada
 
 Se hacen solas: la primera, en `cliente (guaridas)`; la del callejón, en `cliente (edificios)`; las demás, en `cliente (pantallas)`.

@@ -246,18 +246,21 @@ public final class NenConfig {
             tacticKoChance, tacticKoCost, tacticKoMiss, tacticKoHit, tacticKoFury, tacticKoMost, tacticKoSpill, tacticKoDodge, tacticRenCost, tacticRenBelow, tacticZetsuBelow, tacticZetsuBack, tacticGyoCost;
     public final ModConfigSpec.DoubleValue mindChance, mindCutHit, mindAnswerHit, mindArcher, mindSpill, mindFleeAt, mindFleeTo, reflexMost, headFrom, headHit;
 
-    // --- Mau (触, instinto innato del tipo de Nen) ---
-    public final ModConfigSpec.DoubleValue mauAuraCost;     // coste base (común); menor que cualquier Hatsu
-    public final ModConfigSpec.IntValue mauCooldownTicks;   // cooldown base (común)
-    // Balance por rareza: cuanto más potente (rara/épica), más coste y MÁS cooldown.
-    public final ModConfigSpec.DoubleValue mauCooldownRareMult;
-    public final ModConfigSpec.DoubleValue mauCooldownEpicMult;
-    public final ModConfigSpec.DoubleValue mauAuraCostRareMult;
-    public final ModConfigSpec.DoubleValue mauAuraCostEpicMult;
-    // Efectos con enganche de combate (Puño certero / Manto elemental).
-    public final ModConfigSpec.DoubleValue mauPunoCritMult;
-    public final ModConfigSpec.DoubleValue mauPunoKnockback;
-    public final ModConfigSpec.DoubleValue mauMantoDamage;
+    // --- Mau (触): lo que cuestan por su papel y lo que mide cada una ---
+    public final ModConfigSpec.DoubleValue mauAuraOffense, mauAuraGap, mauAuraExplore;
+    public final ModConfigSpec.IntValue mauRestOffense, mauRestGap, mauRestExplore;
+    public final ModConfigSpec.IntValue mauFistTicks, mauBraceTicks, mauBraceOpen, mauLeapHush;
+    public final ModConfigSpec.DoubleValue mauFistCrit, mauFistPush, mauLeapReach, mauLeapUp, mauLeapPush, mauBraceShare, mauGreatRange, mauGreatUp;
+    public final ModConfigSpec.IntValue mauElementMark, mauMantleTicks, mauGroundTicks, mauStrideTicks;
+    public final ModConfigSpec.DoubleValue mauElementRange, mauElementReach, mauElementHit, mauMantleHit, mauGroundRange, mauGroundReach, mauGroundHit;
+    public final ModConfigSpec.IntValue mauRayTicks, mauBeaconMost, mauBeaconTicks;
+    public final ModConfigSpec.DoubleValue mauRayRange, mauRayHit, mauGrenadeReach, mauGrenadePush, mauGrenadeHit, mauCutRange, mauCutHit, mauBeaconReach;
+    public final ModConfigSpec.IntValue mauPistolTicks, mauBellTicks, mauSnareTicks, mauSnareHold, mauStepsMost, mauStepsTicks;
+    public final ModConfigSpec.DoubleValue mauPistolHit, mauPistolRange, mauBellRange, mauSnareRange;
+    public final ModConfigSpec.IntValue mauPuppetTicks, mauNeedleTicks, mauThreadTicks;
+    public final ModConfigSpec.DoubleValue mauPuppetRange, mauPuppetHit, mauPuppetThrow, mauNeedleRange, mauNeedleReach, mauThreadReach, mauHandRange;
+    public final ModConfigSpec.IntValue mauDominionTicks, mauDominionMost, mauEyeTicks, mauMarkTicks;
+    public final ModConfigSpec.DoubleValue mauDominionReach, mauDominionHeal, mauEyeRange, mauEyeReach, mauMarkRange;
 
     // --- Impacto destructivo de Hatsus (efectos ambientales, NO tocan el dano) ---
     public final ModConfigSpec.BooleanValue impactBlockDamage;       // interruptor maestro (anti-griefing)
@@ -1736,24 +1739,75 @@ public final class NenConfig {
         b.pop();
 
         b.push("mau");
-        mauAuraCost = b.comment("Coste de aura base (común) de una Mau (debe ser menor que cualquier Hatsu)")
-                .defineInRange("aura_cost", 4.0, 0.0, 1000.0);
-        mauCooldownTicks = b.comment("Cooldown base (común) de Mau en ticks (6s = 120)")
-                .defineInRange("cooldown_ticks", 120, 0, 72000);
-        mauCooldownRareMult = b.comment("Multiplicador de cooldown para Maus RARAS (más cheto -> más cooldown)")
-                .defineInRange("cooldown_rare_mult", 1.6, 1.0, 20.0);
-        mauCooldownEpicMult = b.comment("Multiplicador de cooldown para Maus ÉPICAS")
-                .defineInRange("cooldown_epic_mult", 2.6, 1.0, 40.0);
-        mauAuraCostRareMult = b.comment("Multiplicador de coste de aura para Maus RARAS")
-                .defineInRange("aura_cost_rare_mult", 1.4, 1.0, 10.0);
-        mauAuraCostEpicMult = b.comment("Multiplicador de coste de aura para Maus ÉPICAS")
-                .defineInRange("aura_cost_epic_mult", 2.0, 1.0, 10.0);
-        mauPunoCritMult = b.comment("Puño certero: multiplicador de daño de tus golpes a puño durante la ventana")
-                .defineInRange("puno_crit_mult", 1.5, 1.0, 5.0);
-        mauPunoKnockback = b.comment("Puño certero: empuje horizontal extra de tus golpes")
-                .defineInRange("puno_knockback", 0.6, 0.0, 5.0);
-        mauMantoDamage = b.comment("Manto elemental: daño de represalia al atacante al ser golpeado")
-                .defineInRange("manto_damage", 3.0, 0.0, 100.0);
+        mauAuraOffense = b.comment("Aura que gasta la ofensiva de cada tipo").defineInRange("aura_offense", 6.0, 0.0, 1000.0);
+        mauAuraGap = b.comment("Aura que gasta una de las que abren hueco").defineInRange("aura_gap", 5.0, 0.0, 1000.0);
+        mauAuraExplore = b.comment("Aura que gasta la de explorar").defineInRange("aura_explore", 4.0, 0.0, 1000.0);
+        mauRestOffense = b.comment("Recarga que deja la ofensiva, en ticks. Es una sola para todas las Maus").defineInRange("rest_offense_ticks", 240, 0, 72000);
+        mauRestGap = b.comment("Recarga que deja una de las que abren hueco").defineInRange("rest_gap_ticks", 160, 0, 72000);
+        mauRestExplore = b.comment("Recarga que deja la de explorar").defineInRange("rest_explore_ticks", 120, 0, 72000);
+        mauFistTicks = b.comment("Puno certero: ticks que dura").defineInRange("fist_ticks", 60, 0, 72000);
+        mauFistCrit = b.comment("Puno certero: por cuanto se multiplica cada punetazo").defineInRange("fist_crit", 1.5, 1.0, 5.0);
+        mauFistPush = b.comment("Puno certero: lo que empuja de mas").defineInRange("fist_push", 0.6, 0.0, 5.0);
+        mauLeapReach = b.comment("Salto sismico: radio al caer").defineInRange("leap_reach", 5.0, 0.0, 32.0);
+        mauLeapUp = b.comment("Salto sismico: impulso hacia arriba").defineInRange("leap_up", 0.85, 0.0, 3.0);
+        mauLeapPush = b.comment("Salto sismico: lo que aparta").defineInRange("leap_push", 1.1, 0.0, 5.0);
+        mauLeapHush = b.comment("Ticks que un jefe se queda con la guardia baja cuando una Mau le corta. Le dura la parte de hatsu.boss_control").defineInRange("leap_hush_ticks", 30, 0, 72000);
+        mauBraceTicks = b.comment("Encajar: ticks que espera el golpe").defineInRange("brace_ticks", 30, 0, 72000);
+        mauBraceShare = b.comment("Encajar: parte del golpe que entra").defineInRange("brace_share", 0.5, 0.0, 1.0);
+        mauBraceOpen = b.comment("Encajar: ticks que quien ha pegado no puede cubrirse ni apartarse").defineInRange("brace_open_ticks", 30, 0, 72000);
+        mauGreatRange = b.comment("Gran salto: bloques que se llega, en llano").defineInRange("great_range", 14.0, 1.0, 40.0);
+        mauGreatUp = b.comment("Gran salto: impulso hacia arriba, mirando al frente").defineInRange("great_up", 0.62, 0.0, 3.0);
+        mauElementRange = b.comment("Tu elemento: alcance").defineInRange("element_range", 24.0, 1.0, 64.0);
+        mauElementReach = b.comment("Tu elemento: radio del estallido").defineInRange("element_reach", 4.0, 0.0, 32.0);
+        mauElementHit = b.comment("Tu elemento: dano base").defineInRange("element_hit", 3.5, 0.0, 1000.0);
+        mauElementMark = b.comment("Lo que pesan la tierra y el agua de una Mau, en ticks. El rayo ata la mitad").defineInRange("element_mark_ticks", 60, 0, 72000);
+        mauMantleTicks = b.comment("Manto elemental: ticks que dura").defineInRange("mantle_ticks", 140, 0, 72000);
+        mauMantleHit = b.comment("Manto elemental: dano base a quien te pega de cerca").defineInRange("mantle_hit", 0.5, 0.0, 1000.0);
+        mauGroundRange = b.comment("Terreno elemental: alcance").defineInRange("ground_range", 18.0, 1.0, 64.0);
+        mauGroundReach = b.comment("Terreno elemental: radio").defineInRange("ground_reach", 3.5, 0.0, 32.0);
+        mauGroundTicks = b.comment("Terreno elemental: ticks que dura").defineInRange("ground_ticks", 120, 0, 72000);
+        mauGroundHit = b.comment("Terreno elemental: dano base cada segundo").defineInRange("ground_hit", 0.25, 0.0, 1000.0);
+        mauStrideTicks = b.comment("Paso elemental: ticks que dura").defineInRange("stride_ticks", 200, 0, 72000);
+        mauRayRange = b.comment("Rayo: alcance").defineInRange("ray_range", 24.0, 1.0, 64.0);
+        mauRayTicks = b.comment("Rayo: ticks que dura").defineInRange("ray_ticks", 40, 0, 72000);
+        mauRayHit = b.comment("Rayo: dano base de cada toque, cuatro por segundo").defineInRange("ray_hit", 0.45, 0.0, 1000.0);
+        mauGrenadeReach = b.comment("Granada: radio").defineInRange("grenade_reach", 5.0, 0.0, 32.0);
+        mauGrenadePush = b.comment("Granada: lo que aparta").defineInRange("grenade_push", 1.3, 0.0, 5.0);
+        mauGrenadeHit = b.comment("Granada: dano base").defineInRange("grenade_hit", 0.5, 0.0, 1000.0);
+        mauCutRange = b.comment("Disparo de corte: alcance").defineInRange("cut_range", 32.0, 1.0, 64.0);
+        mauCutHit = b.comment("Disparo de corte: dano base").defineInRange("cut_hit", 0.5, 0.0, 1000.0);
+        mauBeaconMost = b.comment("Baliza: cuantas a la vez").defineInRange("beacon_most", 3, 1, 16);
+        mauBeaconTicks = b.comment("Baliza: ticks que dura cada una").defineInRange("beacon_ticks", 1200, 0, 72000);
+        mauBeaconReach = b.comment("Baliza: a cuantos bloques ve").defineInRange("beacon_reach", 10.0, 1.0, 64.0);
+        mauPistolHit = b.comment("Pistola de Nen: dano base de cada bala").defineInRange("pistol_hit", 0.75, 0.0, 1000.0);
+        mauPistolRange = b.comment("Pistola de Nen: alcance").defineInRange("pistol_range", 32.0, 1.0, 64.0);
+        mauPistolTicks = b.comment("Pistola de Nen: ticks que se sostiene").defineInRange("pistol_ticks", 240, 1, 72000);
+        mauBellRange = b.comment("Campana: alcance").defineInRange("bell_range", 16.0, 1.0, 64.0);
+        mauBellTicks = b.comment("Campana: ticks que encierra").defineInRange("bell_ticks", 30, 0, 72000);
+        mauSnareRange = b.comment("Cepo: hasta donde se deja").defineInRange("snare_range", 4.0, 1.0, 64.0);
+        mauSnareTicks = b.comment("Cepo: ticks que se queda puesto").defineInRange("snare_ticks", 1200, 0, 72000);
+        mauSnareHold = b.comment("Cepo: ticks que clava").defineInRange("snare_hold_ticks", 40, 0, 72000);
+        mauStepsMost = b.comment("Peldanos: cuantos").defineInRange("steps_most", 5, 1, 64);
+        mauStepsTicks = b.comment("Peldanos: ticks para gastarlos").defineInRange("steps_ticks", 200, 0, 72000);
+        mauPuppetRange = b.comment("Marioneta: alcance").defineInRange("puppet_range", 12.0, 1.0, 64.0);
+        mauPuppetTicks = b.comment("Marioneta: ticks que lo tiene en alto").defineInRange("puppet_ticks", 40, 0, 72000);
+        mauPuppetHit = b.comment("Marioneta: dano base del latigazo").defineInRange("puppet_hit", 3.5, 0.0, 1000.0);
+        mauPuppetThrow = b.comment("Marioneta: con que fuerza lo lanza").defineInRange("puppet_throw", 1.6, 0.0, 5.0);
+        mauNeedleRange = b.comment("Aguja: alcance").defineInRange("needle_range", 12.0, 1.0, 64.0);
+        mauNeedleTicks = b.comment("Aguja: ticks que espera su golpe").defineInRange("needle_ticks", 80, 0, 72000);
+        mauNeedleReach = b.comment("Aguja: a que distancia busca a otro").defineInRange("needle_reach", 4.0, 0.0, 16.0);
+        mauThreadTicks = b.comment("Hilos: ticks que paran lo que te lancen").defineInRange("threads_ticks", 30, 0, 72000);
+        mauThreadReach = b.comment("Hilos: a que distancia lo cogen").defineInRange("threads_reach", 3.0, 0.5, 16.0);
+        mauHandRange = b.comment("Mano larga: alcance").defineInRange("hand_range", 16.0, 1.0, 64.0);
+        mauDominionReach = b.comment("Dominio: radio").defineInRange("dominion_reach", 6.0, 0.0, 32.0);
+        mauDominionTicks = b.comment("Dominio: ticks que dura").defineInRange("dominion_ticks", 120, 0, 72000);
+        mauDominionHeal = b.comment("Dominio: vida que te da cada uno, cada segundo").defineInRange("dominion_heal", 0.5, 0.0, 100.0);
+        mauDominionMost = b.comment("Dominio: por cuantos te cura, como mucho").defineInRange("dominion_most", 5, 0, 64);
+        mauEyeRange = b.comment("Ojo suelto: hasta donde llega").defineInRange("eye_range", 24.0, 1.0, 64.0);
+        mauEyeTicks = b.comment("Ojo suelto: ticks que miras desde el").defineInRange("eye_ticks", 120, 0, 72000);
+        mauEyeReach = b.comment("Ojo suelto: a que distancia del ojo se ve a la gente a traves de la pared").defineInRange("eye_reach", 16.0, 1.0, 64.0);
+        mauMarkTicks = b.comment("Marca de vuelta: ticks para volver").defineInRange("mark_ticks", 1200, 0, 72000);
+        mauMarkRange = b.comment("Marca de vuelta: desde donde se puede volver").defineInRange("mark_range", 64.0, 1.0, 512.0);
         b.pop();
 
         b.push("impact");

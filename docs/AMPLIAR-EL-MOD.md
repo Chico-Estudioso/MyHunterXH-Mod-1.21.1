@@ -13,6 +13,7 @@ Qué se toca para añadir algo a este mod, en qué orden y quién avisa si te de
 | Un enemigo corriente, o cambiarle los números | Las cuentas de [`curva.py`](../art_templates/balance/curva.py) | [6](#6-la-dificultad-de-los-enemigos) |
 | Lo que pide un instructor | [`GonErrand`](../src/main/java/com/myhunterxh/mentor/meet/GonErrand.java) | [7](#7-el-encargo-de-un-instructor) |
 | Una letra de Nen | Una entrada de [`Glyph`](../src/main/java/com/myhunterxh/letter/Glyph.java) | [9](#9-una-letra-de-nen) |
+| Una Mau, o cambiar una | Una línea de [`MauRegistry`](../src/main/java/com/myhunterxh/nen/mau/MauRegistry.java) y su método | [11](#11-una-mau) |
 
 ## Cómo se trabaja
 
@@ -21,7 +22,7 @@ Qué se toca para añadir algo a este mod, en qué orden y quién avisa si te de
 3. **Pregunta qué falta**, las veces que haga falta. No escribe nada y tarda menos de un segundo:
 
 ```
-python3 art_templates/plantillas/que-falta.py hatsu <id>        también shu, gesto, carta y sonido
+python3 art_templates/plantillas/que-falta.py hatsu <id>        también shu, gesto, carta, sonido y mau
 python3 art_templates/plantillas/que-falta.py todo              todo el mod, y enseña solo lo que falta
 python3 art_templates/plantillas/que-falta.py nuevo hatsu <id> --tipo EMITTER --rango AVANZADO --como proyectil
 ```
@@ -244,7 +245,7 @@ La postura de quien juega al lanzar algo. Hay dos clases: **cargado**, que se ag
 | 1 | El nombre, y si es rápido, su tick | `hatsu/CastFocus.java`, **el último** | No existe. Que vaya el último, **nadie** |
 | 2 | Cómo se mueve el cuerpo | `art_templates/player_animations/generar.py`: `add` o `quick` | `AttributeTests.everyTechniqueHasAPose` |
 | 3 | Cómo se mueven los brazos en primera persona | El mismo archivo: `fadd` o `fquick` | La misma |
-| 4 | Quién lo usa | Una ficha de `HatsuSheets`, o `mau` en `CastFocus`; o `CastAnim.release` desde donde se lance | **Nadie** |
+| 4 | Quién lo usa | Una ficha de `HatsuSheets`, una línea de `MauRegistry`; o `CastAnim.release` desde donde se lance | **Nadie** |
 | 5 | Si sigue la mirada | `client/pose/PlayerPoser.java`. Por defecto, sí | **Nadie** |
 | 6 | Dónde se junta la energía | `client/pose/CastEnergyLayer.java` y `FirstPersonCast.java`. Por defecto, en la mano principal | **Nadie** |
 | 7 | Dónde se hincha el aura | `client/aura/AuraBody.java`, `held`, y `FirstPersonAura.java`, `size`. Por defecto, igual | **Nadie** |
@@ -461,6 +462,29 @@ Los carteles son quince, tres por cada peligro, y las imágenes grandes no está
 
 **Un cuadro en la pared de un edificio:** su `.json` en `data/myhunterxh/painting_variant/`, su imagen en `textures/painting/`, su título y su autor en los dos idiomas (`painting.myhunterxh.<id>.title` y `.author`) y una línea en el plano, `p.painting(x, y, z, "hacia dónde mira", "<id>")`.
 Los de los carteles miden dos por tres: el sitio que se dice es el de la fila de en medio, a la izquierda de quien lo mira. `SiteTests` falla si le falta pared o algo lo tapa; con otra medida hay que enseñárselo.
+
+---
+
+## 11. Una Mau
+
+Cómo funcionan está en [`DISENO-MAU.md`](DISENO-MAU.md). Son veinticuatro, cuatro por tipo, y las decidió el autor: **una nueva no se añade sin que lo diga**. El aura, la recarga, la barra, la pantalla y el gesto salen solos de su línea.
+
+| # | Qué | Dónde |
+|---|---|---|
+| 1 | Su línea: tipo, papel, gesto y qué hace. Con `aim` si va a por alguien, para que quien aprende se la pueda saber; con `add`, si no | `nen/mau/MauRegistry`. El orden es el de la barra. Se guarda por su nombre: una vez publicada, no se cambia |
+| 2 | Lo que hace | Un método en el `kit/` de su tipo. Devuelve `NO` si no ha salido (ni gasta ni deja recarga), `DONE`, o `HALF` si falta otro toque |
+| 3 | Lo que dura un rato | `MauEffects.add`. Su `close()` recoge lo que haya puesto. Si dura más que la recarga, la segunda sustituye a la primera |
+| 4 | Lo que cambia un golpe (pararlo, desviarlo) | Una marca en `MauMarks` y su rama en `MauEvents` |
+| 5 | Sus números | `NenConfig`, sección `mau`, con el prefijo `mau` |
+| 6 | Sus textos, en los dos idiomas | `mau.myhunterxh.<id>` y `.desc` |
+| 7 | Su icono | Una función en `art_templates/maus/iconos.py`, con `@mau` y el id. Sale en `textures/gui/mau/` |
+| 8 | De dónde sale | La ofensiva, con el tipo; la primera de explorar, en la Mesa; las demás, en el Gacha. Lo dice `MauUnlocks.sourceOf`, por su papel |
+| 9 | Su prueba | `gametest/MauTests`. Si hace daño, también en la lista de `noneReplacesAHatsu`: mira su línea `MAU` en la CI |
+| 10 | Su dibujo | `art_templates/hatsus/maus.json`. Lo hace Blockbench. Mientras, partículas con `MauSparks` y el material de su tipo |
+
+**A quién le da y qué le hace** sale siempre de `MauHits`: `target`, `near`, `hit`, `cut`, `push`, `open`. Ahí está quién no se toca y lo que aguanta un jefe. Los bloques, con `hatsu/matter/Loan`; lo que deja en la mano, con `items/Lent`.
+
+Para probarla, `/hxh mau <tipo>`. Para saber qué falta, `python3 art_templates/plantillas/que-falta.py mau <id>`.
 
 ---
 

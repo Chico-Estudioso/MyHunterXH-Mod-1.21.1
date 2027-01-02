@@ -78,6 +78,7 @@ public record SyncNenDataPacket(
         boolean hatsuTreeUnlocked,
         boolean characterCreated,
         String equippedMau,
+        String quickMau,
         List<String> unlockedMaus,
         List<Integer> attributes,
         int storyStage,
@@ -165,6 +166,7 @@ public record SyncNenDataPacket(
                 cap.isHatsuTreeUnlocked(),
                 cap.isCharacterCreated(),
                 cap.getEquippedMau(),
+                cap.getQuickMau(),
                 new ArrayList<>(cap.getUnlockedMaus()),
                 com.myhunterxh.nen.system.HunterAttributes.pack(cap),
                 cap.getStoryStage(),
@@ -257,6 +259,7 @@ public record SyncNenDataPacket(
         cap.setHatsuTreeUnlocked(hatsuTreeUnlocked);
         cap.setCharacterCreated(characterCreated);
         cap.setEquippedMau(equippedMau);
+        cap.setQuickMau(quickMau);
         cap.getUnlockedMaus().clear();
         cap.getUnlockedMaus().addAll(unlockedMaus);
         com.myhunterxh.nen.system.HunterAttributes.unpack(cap, attributes);
@@ -376,6 +379,7 @@ public record SyncNenDataPacket(
         buf.writeBoolean(p.hatsuTreeUnlocked);
         buf.writeBoolean(p.characterCreated);
         buf.writeUtf(p.equippedMau);
+        buf.writeUtf(p.quickMau);
         buf.writeVarInt(p.unlockedMaus.size());
         for (String id : p.unlockedMaus) {
             buf.writeUtf(id);
@@ -466,6 +470,7 @@ public record SyncNenDataPacket(
                 readStringIntMap(buf),
                 buf.readBoolean(),
                 buf.readBoolean(),
+                buf.readUtf(),
                 buf.readUtf(),
                 readStringList(buf),
                 readIntList(buf),

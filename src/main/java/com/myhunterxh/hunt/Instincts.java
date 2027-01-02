@@ -2,6 +2,7 @@ package com.myhunterxh.hunt;
 
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.common.registry.ModEffects;
 import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -69,7 +70,7 @@ public final class Instincts {
     @SubscribeEvent
     public static void onTick(final PlayerTickEvent.Post event) {
         Player player = event.getEntity();
-        if (has(player, Instinct.TREPAR)) climb(player);
+        if (has(player, Instinct.TREPAR) || player.hasEffect(ModEffects.CLINGING)) climb(player);
         if (!(player instanceof ServerPlayer p) || p.tickCount % 20 != 0) return;
         if (has(p, Instinct.RASTRO)) {
             show(p, NenConfig.COMMON.instinctTrailRadius.get(), e -> Wounds.isOpen(e) && p.getUUID().equals(Wounds.hunter(e))

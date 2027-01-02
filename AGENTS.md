@@ -154,8 +154,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     `BlockKeeper.fade`. **Ignorarlo no cuesta nada.** Lo que se dice de alguien, `Happenings.say`; lo que cuesta algo en una tienda, solo `ShopCatalog.price`: comprar para vender no puede dar dinero (`HappeningTests` lo mira). Quien no pelea es `WorldNpcEntity.isCivilian`. Mirar las líneas `SUCESO`. Para probar: `/hxh suceso <cuál>` y `/hxh rumor bien|mal|nada`.
 50. **Alguien de tu clan va contigo** (`company/Escort`, `docs/archivados/DISENO-ACOMPANANTE.md`): lo que hace en el mundo está ahí y solo ahí; quién es, en `Member`, con `away == Member.ESCORT`. **No remata, no pega más del 25 % y no muere.** Donde pelear sea cosa de quien juega,
     se aparta: un sitio nuevo así se añade a `stepsAside`. La mochila es de quien fundó el clan (`Clans.pack`). Mirar las líneas `ESCOLTA`. Para probar: `/hxh clan contigo <tipo>`.
-51. **Gestos rápidos, corazones y estandarte** (`docs/archivados/DISENO-AJUSTES.md`): algo que salte agachado y con clic derecho se pregunta antes a `nen/QuickUse`, que es donde se apaga, y no se come el clic si no hace nada. Una Mau nueva se apunta en
-    `CastFocus.BY_MAU`; un gesto nuevo, en `CastFocus`, en `art_templates/player_animations/generar.py` y en la foto `quick` de `ClientCheck`. Un gesto nunca frena un golpe. Cómo se pinta la vida lo dice solo `HeartRow`. El estandarte del clan es
+51. **Gestos rápidos, corazones y estandarte** (`docs/archivados/DISENO-AJUSTES.md`): algo que salte agachado y con clic derecho se pregunta antes a `nen/QuickUse`, que es donde se apaga, y no se come el clic si no hace nada. El gesto de una Mau va en
+    su línea de `MauRegistry`; uno nuevo, en `CastFocus`, en `art_templates/player_animations/generar.py` y en la foto `quick` de `ClientCheck`. Un gesto nunca frena un golpe. Cómo se pinta la vida lo dice solo `HeartRow`. El estandarte del clan es
     `company/Flag` y lo cuelga `Works.hang`: un edificio nuevo dice en su plano de dónde, con `flag(x, y, z, cara)`, o `AdjustTests` falla.
 52. **Quién habla y cómo** (`docs/archivados/DISENO-LLAMADAS.md`): una frase de la historia se dice con `story/Speech.tell` o, si son varias, con `StoryDialogue.play`; nunca con `sendSystemMessage`. La línea empieza por su nombre, `§6[Netero] §f…`, y quien no
     esté en `story/Speaker` hace fallar a `SpeechTests`. Sin nombre es una acotación. Si después de hablar se abre una pantalla, va en el `after` de `play`: con una abierta, lo dicho espera. Los gritos de un jefe en combate siguen en el chat.
@@ -283,6 +283,9 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 94. **Abrir y parar guardias, y cómo pelean los instructores y el Coliseo** (`nen/guard/Guard`, `nen/technique/Mastery`, `foe/Schools`, [`docs/DISENO-MAESTRIA.md`](docs/DISENO-MAESTRIA.md)): contra quién vale parar y abrir lo dice solo `Guard.between`: entre personas y contra quien va en serio, todo; contra un enemigo corriente, solo parar; **contra
     jefes, el Examen, los capítulos y los expedientes, nada**. Quien vea a alguien usar bien una técnica llama a `Mastery.X.well(p, rival)`, y lo que da cada grado se pregunta ahí. **La maestría no pega más fuerte** y se pierde al renacer. Un instructor o un rival nuevo es una línea en `Schools` y otra en `Habits`: solo cuenta cuando va en serio, **avisa siempre**
     y de un golpe no quita más del 20 % (`rivals.most`). Su historia, sus encargos y sus lecciones van aparte. Antes de tocar un número, `maestria.py` ([cómo](docs/AMPLIAR-EL-MOD.md#6-la-dificultad-de-los-enemigos)). En las pruebas, quien mira es `gametest/Eyes`. Mirar las líneas `MAESTRIA` y `COLISEO` y las fotos `guardia-*` y `gui-tarjeta-maestria` de la CI. Para probar: `/hxh maestria [técnica] [grado]`.
+95. **Maus** (`nen/mau/`, [`docs/DISENO-MAU.md`](docs/DISENO-MAU.md)): son las veinticuatro que decidió el autor. Una es una línea en `MauRegistry`, su método en el `kit/` de su tipo, sus números en la sección `mau`, sus textos y su icono ([cómo](docs/AMPLIAR-EL-MOD.md#11-una-mau)). **Nunca sustituye a un Hatsu**: `MauTests.noneReplacesAHatsu` falla si pega
+    como el de Principiante más flojo. A quién le da y qué le hace, solo con `MauHits`; lo que dura, con `MauEffects.add`, y su `close()` recoge lo que haya puesto; lo que cambia un golpe, una marca en `MauMarks` y su rama en `MauEvents`. Quien la lanza es `ActivateMauPacket.fire`: **si devuelve `NO`, ni gasta ni deja recarga.** Cuáles tiene alguien y de
+    dónde sale la que le falta se pregunta a `MauUnlocks`, que también pasa las de las partidas de antes: un nombre publicado no se cambia. Su dibujo lo hace Blockbench; mientras, `MauSparks`. Mirar las líneas `MAU` y las fotos `mau-*` de la CI. Para probar: `/hxh mau [tipo o elemento]`.
 
 ## Estado del proyecto (traspaso de sesión)
 
@@ -677,16 +680,12 @@ loadout, el botón «Árbol» abre el **Árbol de Hatsu** (`HatsuTreeScreen`): a
 técnicas de tu tipo (+ adyacentes). Lo que pide cada rama lo dice solo `mentor/Learning`, se mire desde el árbol o hablando con el instructor.
 
 ### Técnicas Mau (触, instinto innato del tipo)
-Mecánica innata de cada tipo de Nen, en `nen/mau/`. Se activa con **Shift + clic derecho
-con la mano vacía** (`client/MauInput` → `ActivateMauPacket` C2S → el servidor valida
-tipo/cooldown/aura y ejecuta `MauRegistry.forType(type)`). Coste bajo (`mau.aura_cost`) y
-cooldown corto (`mau.cooldown_ticks`, reusa el mapa `hatsuCooldowns` con la clave "mau").
-Los efectos con duración (rayo del Emisor, zona del Especialista, levitación del
-Manipulador) se ticking en `MauEffects` (`ServerTickEvent.Post`). El **Transmutador** tiene
-una `ElementAffinity` aleatoria (capability + sync, asignada al revelar el tipo en la Copa)
-que determina su proyectil elemental. La afinidad se muestra en HUD (anillo+nombre en el orbe),
-Tarjeta y Libro; el Mau usa estela/partículas del elemento + aviso en action bar (veneno deja charco). El **Conjurador** invoca `ConjuredNenPistolItem`
-(`nen_pistol`, 5 balas hitscan). **Las Mau no tocan los valores de daño del Nen existentes.**
+Cuatro por tipo de Nen: una ofensiva, las que abren hueco y una para explorar. Se llevan todas las que se
+tengan. Con la barra de Nen abierta ocupan la **novena ranura**: la rueda elige y la **9** lanza. Con la barra
+cerrada, **Shift + clic derecho con las manos vacías** lanza la de explorar. Una sola recarga para todas (la clave
+"mau" de `hatsuCooldowns`), según el papel: `MauRole`. Las reglas, en el punto 95. El **Transmutador** tiene una
+`ElementAffinity` aleatoria (capability + sync, asignada al revelar el tipo en la Copa), y sus cuatro Maus salen
+de ella. Se muestra en el HUD (anillo+nombre en el orbe), la Tarjeta y el Libro.
 
 ### Tipo de Nen oculto hasta la Copa
 Tras el examen, `cap.setNenType(NenType.UNKNOWN)` (blanco, "???") — el tipo real se decide

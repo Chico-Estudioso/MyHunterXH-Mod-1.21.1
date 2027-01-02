@@ -108,7 +108,7 @@ Bucle de economía:
 - ✅ **Shu** (A) — básico implementado; aplicaciones de Shu ampliadas después.
 - ✅ **Creador de Hatsus** (era E) — **construido y fusionado** (doc `DISENO-CREADOR-HATSUS.md`).
 - ✅ **Sistema de Mau** (parte de C) — registro + **UI de selección** (`MauSelectScreen`) + desbloqueo
-  (`MauUnlocks`/`unlockMau`) + Shift+clic derecho. Hay **1 Mau por tipo**. Ver `DISENO-MAU.md`.
+  (`MauUnlocks`/`unlockMau`) + Shift+clic derecho. Hoy son cuatro por tipo, y la Mesa da la de explorar: [`DISENO-MAU.md`](../DISENO-MAU.md).
 - 🟡 **Efectos y entidades 3D** (parte de B) — en progreso (proyectiles, auras, orbe de carga, y primeras
   criaturas cableadas: soldado de humo, bestia). Ver `PLAN-3D-GECKOLIB.md`.
 

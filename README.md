@@ -21,7 +21,7 @@ mantener la esencia **vanilla** de Minecraft y añadir sistemas encima (efectos 
   contrapartes/juramentos, con **balance por puntos**, vista previa 3D y export/import compartible.
 - **Shu (周)** — recubre tus ítems de aura: aplicaciones por categoría (espada, hacha, pala, azada, arco,
   tridente, maza, pesca…), maestría, emblemas y sellos permanentes.
-- **Mau (触)** — técnica de firma por tipo de Nen (Shift + clic derecho), con selección y desbloqueo.
+- **Mau (触)** — cuatro técnicas cortas por tipo de Nen, que se eligen con la rueda y se lanzan con la 9.
 - **Examen de Cazador**, **mentores** (21) que enseñan Hatsus, **jefes**, **Coliseo del Cielo**, **misiones**,
   **teléfono de Cazador** (GPS, bestiario, contactos, duelos), **cartas de Greed Island**, banco de Jenny.
 - **Mundo** — estructuras propias (sede de la Asociación, guaridas mafiosas, puestos, campos de entrenamiento,

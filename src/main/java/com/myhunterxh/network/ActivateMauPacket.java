@@ -1,105 +1,106 @@
 package com.myhunterxh.network;
 
 import com.myhunterxh.MyHunterXH;
-import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.foe.Minds;
+import com.myhunterxh.fusion.Fusions;
+import com.myhunterxh.fusion.Stillness;
+import com.myhunterxh.hatsu.CastAnim;
+import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.clash.Clashes;
+import com.myhunterxh.hatsu.trick.Vessel;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.QuickUse;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.mau.MauMarks;
 import com.myhunterxh.nen.mau.MauRegistry;
 import com.myhunterxh.nen.mau.MauTechnique;
+import com.myhunterxh.nen.mau.MauUnlocks;
+import com.myhunterxh.nen.mau.kit.LooseEye;
+import com.myhunterxh.nen.system.NenCombat;
+import com.myhunterxh.nen.technique.Stances;
+import com.myhunterxh.race.form.Forms;
+import com.myhunterxh.story.Tutorial;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
+import org.jetbrains.annotations.Nullable;
 
 /**
- * Paquete cliente -> servidor: el jugador activa su tecnica Mau (Shift + clic derecho con
- * la mano vacia). El servidor valida tipo, cooldown y aura, ejecuta la Mau del tipo y
- * aplica coste + cooldown. Sin payload: el tipo se deduce de la capability del jugador.
+ * Cliente → servidor: lanza una Mau (触), con la novena ranura de la barra o con el gesto (agachado y clic derecho, con las manos vacías). Aquí se mira si
+ * se puede, y se gasta el aura y se pone la recarga, que es una para todas.
+ *
+ * @param gesture ha salido con el gesto, que se puede apagar ({@link QuickUse}); la tecla no
  */
-public record ActivateMauPacket() implements CustomPacketPayload {
+public record ActivateMauPacket(String mau, boolean gesture) implements CustomPacketPayload {
 
-    public static final Type<ActivateMauPacket> TYPE =
-            new Type<>(MyHunterXH.id("activate_mau"));
+    public static final Type<ActivateMauPacket> TYPE = new Type<>(MyHunterXH.id("activate_mau"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ActivateMauPacket> CODEC =
-            StreamCodec.unit(new ActivateMauPacket());
+            StreamCodec.of(
+                    (buf, p) -> {
+                        buf.writeUtf(p.mau);
+                        buf.writeBoolean(p.gesture);
+                    },
+                    buf -> new ActivateMauPacket(buf.readUtf(), buf.readBoolean()));
 
-    /** Clave reservada en el mapa de cooldowns de Hatsu (que ya tickea cada tick). */
+    /** La recarga de las Maus, en el mapa de las de los Hatsus (que ya baja cada tick). */
     public static final String MAU_COOLDOWN_KEY = "mau";
-
-    /** Aura que gasta un Mau, según su rareza. */
-    public static float cost(String mau) {
-        float mult = switch (MauRegistry.rarityOf(mau)) {
-            case COMUN -> 1.0F;
-            case RARA -> NenConfig.COMMON.mauAuraCostRareMult.get().floatValue();
-            case EPICA -> NenConfig.COMMON.mauAuraCostEpicMult.get().floatValue();
-        };
-        return NenConfig.COMMON.mauAuraCost.get().floatValue() * mult;
-    }
-
-    /** Ticks hasta poder usar otro Mau, según su rareza. */
-    public static int cooldown(String mau) {
-        double mult = switch (MauRegistry.rarityOf(mau)) {
-            case COMUN -> 1.0;
-            case RARA -> NenConfig.COMMON.mauCooldownRareMult.get();
-            case EPICA -> NenConfig.COMMON.mauCooldownEpicMult.get();
-        };
-        return Math.max(1, (int) Math.round(NenConfig.COMMON.mauCooldownTicks.get() * mult));
-    }
 
     public static void handleServer(ActivateMauPacket payload, IPayloadContext context) {
         context.enqueueWork(() -> {
-            if (context.player() instanceof ServerPlayer player && !com.myhunterxh.hatsu.clash.Clashes.holds(player)) fire(player);
+            if (context.player() instanceof ServerPlayer player) fire(player, MauRegistry.byId(payload.mau), payload.gesture);
         });
     }
 
-    /** Lanza la Mau equipada, si puede. */
-    public static void fire(ServerPlayer player) {
+    /** Lanza esa Mau, si la tiene y puede. */
+    public static MauTechnique.Result fire(ServerPlayer player, @Nullable MauTechnique mau, boolean gesture) {
         INenCapability cap = NenCapabilityProvider.get(player);
-
-        if (!cap.isNenUnlocked() || QuickUse.MAU.isOff(cap) || cap.form().worn() != null) return;
-        NenType type = cap.getNenType();
-        if (type == NenType.UNKNOWN) {
-            player.displayClientMessage(
-                    Component.translatable("mau.myhunterxh.no_type"), true);
-            return;
+        if (LooseEye.isOut(player)) { // con el ojo fuera, cualquiera de las dos lo trae de vuelta
+            LooseEye.back(player);
+            return MauTechnique.Result.HALF;
         }
-        if (cap.getHatsuCooldown(MAU_COOLDOWN_KEY) > 0) return;
+        if (!cap.isNenUnlocked() || gesture && QuickUse.MAU.isOff(cap) || isBusy(player)) return MauTechnique.Result.NO;
+        if (cap.getNenType() == NenType.UNKNOWN) return says(player, Component.translatable("mau.myhunterxh.no_type"));
+        if (mau == null || !MauUnlocks.has(cap, mau) || cap.getHatsuCooldown(MAU_COOLDOWN_KEY) > 0) return MauTechnique.Result.NO;
+        if (NenCombat.isLockedOut(cap)) return says(player, Component.translatable("nen.myhunterxh.fail.collapse", (cap.getCollapseLockout() + 19) / 20));
+        if (cap.getCurrentAura() < mau.role().aura()) return says(player, Component.translatable("mau.myhunterxh.no_aura"));
 
-        // Resuelve la Mau equipada. La Mau por defecto de tu tipo siempre es válida; cualquier
-        // otra debe estar desbloqueada. Si el valor equipado no vale, cae a la de tu tipo.
-        String defaultId = MauRegistry.defaultIdFor(type);
-        String equippedId = cap.getEquippedMau();
-        boolean valid = equippedId != null && !equippedId.isEmpty() && MauRegistry.exists(equippedId)
-                && (equippedId.equals(defaultId) || cap.getUnlockedMaus().contains(equippedId));
-        if (!valid) equippedId = defaultId;
-
-        MauTechnique mau = MauRegistry.byId(equippedId);
-        if (mau == null) mau = MauRegistry.forType(type);
-        if (mau == null) return;
-
-        // Balance por rareza: cuanto más potente (rara/épica) la Mau, MÁS coste y MÁS cooldown. El
-        // base (común) es barato y de cooldown corto: útil, pero SIN sustituir a los Hatsus (que
-        // siguen siendo más efectivos, con más alcance/daño, por su mayor coste de aura).
-        float cost = cost(equippedId);
-        if (cap.getCurrentAura() < cost) {
-            player.displayClientMessage(Component.translatable("mau.myhunterxh.no_aura"), true);
-            return;
+        // Lanzar con el aura apagada o en Zetsu la enciende, como un Hatsu.
+        Stances.wake(player, cap);
+        // Hay que avisar antes de que salga: quien aprende de lo que ve se puede quitar.
+        if (mau.isAimed()) Minds.launching(player, mau.id(), false);
+        MauTechnique.Result[] out = {MauTechnique.Result.NO};
+        // Así su daño es el de un Hatsu: no gasta el Ko, pesa entero y quien aprende se puede quitar.
+        HatsuTechnique.asHatsu(mau.id(), () -> out[0] = mau.cast().cast(player, cap));
+        if (out[0] == MauTechnique.Result.NO) {
+            if (mau.isAimed()) Minds.fizzled(player, mau.id());
+            NenCapabilityProvider.sync(player);
+            return out[0];
         }
-
-        com.myhunterxh.race.birth.RedMist.solid(player);
-        if (!mau.execute(player, cap)) return;
-        com.myhunterxh.hatsu.CastAnim.release(player, com.myhunterxh.hatsu.CastFocus.ofMau(equippedId, type));
-
-        cap.consumeAura(cost, false);
-        int cd = cooldown(equippedId);
-        cap.setHatsuCooldown(MAU_COOLDOWN_KEY, cd);
-        cap.incrementAbilityUsage("mau");
+        CastAnim.release(player, mau.gesture());
+        if (out[0] == MauTechnique.Result.DONE) {
+            cap.consumeAura(mau.role().aura(), false);
+            cap.setHatsuCooldown(MAU_COOLDOWN_KEY, mau.role().rest());
+            cap.incrementAbilityUsage("mau");
+            Tutorial.once(player, "mau", "tutorial.myhunterxh.mau");
+        }
         NenCapabilityProvider.sync(player);
+        return out[0];
+    }
+
+    /** No está para eso: en un choque, parado en el tiempo, con otro cuerpo, encerrado o sin poder moverse. */
+    private static boolean isBusy(ServerPlayer p) {
+        return !p.isAlive() || p.isSpectator() || p.isSleeping() || Clashes.holds(p) || Stillness.holds(p) || Forms.isBusy(p) || Fusions.of(p) != null || Vessel.isInside(p)
+                || MauMarks.has(p, MauMarks.Mark.BELL);
+    }
+
+    private static MauTechnique.Result says(ServerPlayer player, Component why) {
+        player.displayClientMessage(why, true);
+        return MauTechnique.Result.NO;
     }
 
     @Override

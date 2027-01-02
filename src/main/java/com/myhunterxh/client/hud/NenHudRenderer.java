@@ -1,8 +1,11 @@
 package com.myhunterxh.client.hud;
 
 import com.myhunterxh.client.ClientNenData;
+import com.myhunterxh.client.MauInput;
 import com.myhunterxh.client.NenCombatBar;
+import com.myhunterxh.client.mau.MauWheel;
 import com.myhunterxh.client.ui.HatsuIcons;
+import com.myhunterxh.client.ui.MauIcons;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.common.config.NenConfig;
@@ -11,12 +14,17 @@ import com.myhunterxh.nen.NenTier;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.innate.Recall;
+import com.myhunterxh.nen.mau.MauRegistry;
+import com.myhunterxh.nen.mau.MauTechnique;
+import com.myhunterxh.nen.mau.MauUnlocks;
 import com.myhunterxh.nen.technique.GyoHandler;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.LayeredDraw;
+
+import java.util.List;
 
 /**
  * Lo que se ve siempre en pantalla: el medallón de aura y técnicas ({@link AuraMedallion}), la insignia de rango, lo que queda de
@@ -197,6 +205,43 @@ public final class NenHudRenderer implements LayeredDraw.Layer {
                         ch ? 0xFF5AC8FF : 0xFF55FFE0, true);
             }
         }
+        drawMau(g, font, cap, type, x0 + totalW + 8, y0, cw, chh);
+    }
+
+    /** La Mau, en la novena: la elegida, lo que falta para otra y, al lado, un punto por cada una de su tipo. La rueda pasa de una a otra. */
+    private static void drawMau(GuiGraphics g, Font font, INenCapability cap, NenType type, int x, int y, int w, int h) {
+        MauTechnique mau = MauUnlocks.chosen(cap);
+        g.fill(x, y, x + w, y + h, 0xCC0B0B12);
+        if (mau == null) { // aún no se sabe de qué tipo es
+            g.fill(x, y, x + w, y + h, 0x77000000);
+            g.drawString(font, "9", x + 2, y + 2, 0xFF555566, false);
+            NenUI.ring(g, x + w / 2, y + h / 2, w / 2, 1, 0xFF333344);
+            return;
+        }
+        int color = 0xFF000000 | type.getColor(), left = MauInput.left();
+        float cost = mau.role().aura();
+        boolean paid = cap.getCurrentAura() >= cost;
+        MauIcons.draw(g, mau, x + 2, y + 3, 16, 0xFFFFFFFF);
+        if (left > 0) g.fill(x + 1, y + 1, x + w - 1, y + 1 + Math.round((h - 2) * MauInput.share()), 0xC0050508);
+        else if (!paid) g.fill(x, y, x + w, y + h, 0x99200008);
+        frame(g, x, y, w, h, left <= 0 && paid ? color : 0xFF44444E);
+        g.drawString(font, "9", x + 2, y + 1, NenUI.GOLD, true);
+        String corner = String.valueOf(left > 0 ? (left + 19) / 20 : Math.round(cost));
+        g.drawString(font, corner, x + w - font.width(corner) - 1, y + h - 9, left > 0 ? 0xFFF0EEE8 : paid ? 0xFF9CD2FF : 0xFFFF6060, true);
+
+        int dx = x + w + 3, row = 4;
+        List<MauTechnique> all = MauRegistry.of(type);
+        if (MauUnlocks.owned(cap).size() > 1) for (int i = 0; i < 3; i++) { // dos flechitas: la rueda hace algo
+            g.fill(dx + 2 - i, y + i, dx + 3 + i, y + i + 1, color);
+            g.fill(dx + 2 - i, y + h - 1 - i, dx + 3 + i, y + h - i, color);
+        }
+        for (MauTechnique m : all) {
+            g.fill(dx + 1, y + row, dx + 4, y + row + 3, m == mau ? color : MauUnlocks.has(cap, m) ? 0xFF8A8698 : 0xFF2A2834);
+            row += 4;
+        }
+        if (!MauWheel.isFresh()) return;
+        int room = font.width(mau.title());
+        g.drawString(font, mau.title(), Math.min(x, g.guiWidth() - room - 3), y - 10, color, true);
     }
 
     // ── insignia de rango ─────────────────────────────────────────────────────

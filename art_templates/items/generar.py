@@ -714,6 +714,22 @@ def _(i):
     i.line([(2, 22), (11, 13), (20, 18), (30, 8)], 3, (95, 224, 160), bevel=0)
 
 
+# Los de Paso elemental, una Mau: la tierra sube un escalón y el veneno trepa.
+@icon('stone_step', 'mob_effect', 18)
+def _(i):
+    for x, y, k in ((3, 22, .0), (11.4, 14, .12), (19.8, 6, .24)):
+        i.rect(x, y, 29.4, y + 8.6, tuple(int(v * (.82 + k)) for v in (176, 124, 72)), 1.4, bevel=1.6)
+    i.poly([(8, 2), (13.4, 8.6), (10, 8.6), (10, 13), (6, 13), (6, 8.6), (2.6, 8.6)], (255, 226, 150), bevel=0)
+
+
+@icon('clinging', 'mob_effect', 18)
+def _(i):
+    i.rect(21, 2, 30, 30, (104, 110, 124), 1, bevel=1.4)
+    i.ell(13, 17, 7.6, (139, 209, 46), ry=6.4, bevel=1.8)
+    for a, b in ((8, 7), (13.6, 5), (20.4, 5), (26, 7)): i.line([(13, 11 + a * .3), (22.6, a)], 2.4, (96, 160, 24), bevel=0)
+    for y in (13, 18.6): i.ell(9.6, y, 1.5, (255, 250, 200), bevel=0)
+
+
 # ── Las letras de Nen ─────────────────────────────────────────────────────────
 
 def letter(i, name, x, y, size, w, color):

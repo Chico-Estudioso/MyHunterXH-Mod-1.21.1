@@ -8,6 +8,8 @@ import com.myhunterxh.nen.NenTier;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.guard.Guard;
+import com.myhunterxh.nen.mau.MauMarks;
+import com.myhunterxh.nen.mau.kit.EnhancerMaus;
 import com.myhunterxh.nen.system.NenCombat;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.common.config.NenConfig;
@@ -60,20 +62,6 @@ public final class CombatNenEvents {
         // Intel: cruzarse en combate con una entidad del mod revela su ficha de bestiario.
         if (event.getSource().getEntity() instanceof ServerPlayer disc) {
             com.myhunterxh.phone.Bestiary.discover(disc, target);
-        }
-
-        // Mau "Manto elemental" (Transmuter): si te golpean con el manto activo, contragolpe elemental
-        // al atacante (daño de represalia + efecto según tu elemento). Se ignora el propio contragolpe
-        // (fuente "thorns") para no encadenar represalias infinitas en PvP manto-vs-manto.
-        if (target instanceof ServerPlayer mantoP
-                && !event.getSource().is(net.minecraft.world.damagesource.DamageTypes.THORNS)
-                && event.getSource().getEntity() instanceof LivingEntity mantoAtk && mantoAtk != mantoP) {
-            INenCapability mCap = NenCapabilityProvider.getOrNull(mantoP);
-            if (mCap != null && mCap.getMantoUntilTick() > mantoP.tickCount) {
-                float rdmg = NenConfig.COMMON.mauMantoDamage.get().floatValue();
-                if (rdmg > 0) mantoAtk.hurt(mantoP.damageSources().thorns(mantoP), rdmg);
-                applyMantoRetaliation(mantoAtk, mCap.getElementAffinity(), mantoP.serverLevel());
-            }
         }
 
         float amount = event.getAmount();
@@ -134,22 +122,11 @@ public final class CombatNenEvents {
                 nenHit = true;
             }
 
-            // Mau "Puño certero" (Enhancer): durante su ventana, tus golpes A PUÑO (mano vacía y cuerpo a
-            // cuerpo) son SIEMPRE críticos y empujan más.
-            if (attackerCap != null && attacker instanceof ServerPlayer pcp
-                    && event.getSource().getDirectEntity() == attacker && weapon.isEmpty()
-                    && attackerCap.getPunoCerteroUntilTick() > pcp.tickCount) {
-                amount *= NenConfig.COMMON.mauPunoCritMult.get().floatValue();
+            // Puño certero, la Mau del Potenciador: mientras dura, cada puñetazo es crítico y empuja más. El Ko ya es el golpe entero: no lo sube.
+            if (melee && !koHit && weapon.isEmpty() && attacker instanceof ServerPlayer fists && MauMarks.has(fists, MauMarks.Mark.FIST)) {
+                amount *= NenConfig.COMMON.mauFistCrit.get().floatValue();
                 nenHit = true;
-                net.minecraft.world.phys.Vec3 dir = target.position().subtract(attacker.position());
-                if (dir.lengthSqr() > 1.0E-4) {
-                    dir = dir.normalize();
-                    double kb = NenConfig.COMMON.mauPunoKnockback.get();
-                    target.push(dir.x * kb, 0.32, dir.z * kb);
-                    target.hurtMarked = true;
-                }
-                pcp.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT,
-                        target.getX(), target.getY() + target.getBbHeight() * 0.6, target.getZ(), 8, 0.2, 0.2, 0.2, 0.1);
+                if (target.invulnerableTime <= 10) EnhancerMaus.punches(fists, target);
             }
 
             // Shu (周): el aura recubre el arma, pero no le suma daño: aporta utilidad (minar más deprisa, ver onShuBreakSpeed, y lo de
@@ -274,24 +251,6 @@ public final class CombatNenEvents {
         }
     }
 
-    /** Efecto elemental de represalia del Mau "Manto elemental" según la afinidad del portador. */
-    private static void applyMantoRetaliation(LivingEntity target, com.myhunterxh.nen.ElementAffinity ea,
-                                              net.minecraft.server.level.ServerLevel level) {
-        if (ea == null) ea = com.myhunterxh.nen.ElementAffinity.NONE;
-        switch (ea) {
-            case FUEGO -> target.setRemainingFireTicks(80);
-            case HIELO, AGUA -> target.addEffect(new net.minecraft.world.effect.MobEffectInstance(
-                    net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 60, 2));
-            case VENENO -> target.addEffect(new net.minecraft.world.effect.MobEffectInstance(
-                    net.minecraft.world.effect.MobEffects.POISON, 60, 0));
-            case RAYO -> target.addEffect(new net.minecraft.world.effect.MobEffectInstance(
-                    net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 40, 1));
-            default -> { }
-        }
-        level.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT,
-                target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(), 6, 0.3, 0.3, 0.3, 0.05);
-    }
-
     @SubscribeEvent
     public static void onDeath(final LivingDeathEvent event) {
         if (event.getEntity().level().isClientSide()) return;
@@ -340,7 +299,7 @@ public final class CombatNenEvents {
             xp = (int) Math.round(xp * mult);
             killer.displayClientMessage(net.minecraft.network.chat.Component.translatable(
                     "combat.myhunterxh.mentor_xp", xp, boss.getDisplayName()), true);
-            // Gacha: soltar una Ficha de Gacha (fuente de los Maus extra).
+            // Gacha: soltar una Ficha de Gacha (de ahí salen dos de las Maus de cada tipo).
             net.minecraft.world.item.ItemStack token =
                     new net.minecraft.world.item.ItemStack(com.myhunterxh.common.registry.ModItems.GACHA_TOKEN.get());
             if (!killer.getInventory().add(token)) killer.drop(token, false);

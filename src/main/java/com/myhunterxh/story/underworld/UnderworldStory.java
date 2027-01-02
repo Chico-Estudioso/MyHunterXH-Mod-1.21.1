@@ -12,8 +12,8 @@ import com.myhunterxh.hatsu.umbrella.HatsuUmbrellas;
 import com.myhunterxh.island.IslandAccess;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
-import com.myhunterxh.nen.mau.MauRarity;
-import com.myhunterxh.nen.mau.MauRegistry;
+import com.myhunterxh.nen.mau.MauTechnique;
+import com.myhunterxh.nen.mau.MauUnlocks;
 import com.myhunterxh.nen.system.AuraEye;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.network.OpenShopPacket;
@@ -321,10 +321,10 @@ public final class UnderworldStory {
         INenCapability cap = NenCapabilityProvider.get(p);
         if (!rewardPending(cap)) return;
         List<StoryChoices.Option> options = new ArrayList<>();
-        String mau = nextMau(cap);
+        MauTechnique mau = nextMau(cap);
         if (mau != null) {
             options.add(new StoryChoices.Option("mau", Component.literal("Mau: ")
-                    .append(Component.translatable("mau.myhunterxh." + mau)), Component.literal("Una Mau extra de tu tipo de Nen.")));
+                    .append(mau.title()), mau.text()));
         }
         List<HatsuTechnique> hatsus = veinHatsus(cap);
         if (hatsus.size() == 1) options.add(hatsu(hatsus.getFirst()));
@@ -360,7 +360,7 @@ public final class UnderworldStory {
 
     private static Component tr(String key, Object... args) { return Component.translatable("underworld.myhunterxh.vena." + key, args); }
 
-    private static void giveVeinReward(ServerPlayer p, String id, @Nullable String mau) {
+    private static void giveVeinReward(ServerPlayer p, String id, @Nullable MauTechnique mau) {
         INenCapability cap = NenCapabilityProvider.get(p);
         HatsuTechnique hatsu = id.startsWith("hatsu:") ? HatsuRegistry.get(id.substring(6)) : null;
         if (!rewardPending(cap)) return;
@@ -368,25 +368,15 @@ public final class UnderworldStory {
         if (hatsu != null) {
             Loadout.learn(cap, hatsu.id());
             Loadout.tell(p, cap, hatsu);
-        } else if (id.equals("mau")) {
-            cap.unlockMau(mau);
-            p.sendSystemMessage(Component.translatable("mau.myhunterxh.unlocked", Component.translatable("mau.myhunterxh." + mau)));
+        } else if (id.equals("mau") && mau != null) {
+            cap.unlockMau(mau.id());
+            p.sendSystemMessage(Component.translatable("mau.myhunterxh.unlocked", mau.title()));
         } else give(p, new ItemStack(ModItems.GACHA_TOKEN.get(), 2));
         NenCapabilityProvider.sync(p);
     }
 
-    /** Una Mau extra de tu tipo que no tengas. Siempre la misma mientras no la elijas; mejor una rara que una común. */
-    private static String nextMau(INenCapability cap) {
-        String base = cap.getNenType().getSerialName();
-        String best = null;
-        for (String id : MauRegistry.allIds()) {
-            if (MauRegistry.requiredType(id) != cap.getNenType() || cap.getUnlockedMaus().contains(id)) continue;
-            if (id.equals(base) || id.equals(base + "_quimera")) continue;
-            if (MauRegistry.rarityOf(id) == MauRarity.RARA) return id;
-            if (best == null || MauRegistry.rarityOf(id) == MauRarity.COMUN) best = id;
-        }
-        return best;
-    }
+    /** Una Mau de su tipo que no tenga, de las del Gacha. Siempre la misma mientras no la elija. */
+    private static @Nullable MauTechnique nextMau(INenCapability cap) { return MauUnlocks.missing(cap, MauUnlocks.Source.GACHA).stream().findFirst().orElse(null); }
 
     /**
      * Los Hatsus entre los que deja elegir: los que más cuesta aprender de un instructor, de su tipo, que no sepa y que su estrella permita. Hay tipos que no

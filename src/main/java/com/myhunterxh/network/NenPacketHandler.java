@@ -156,6 +156,7 @@ public final class NenPacketHandler {
                 ActivateMauPacket.TYPE,
                 ActivateMauPacket.CODEC,
                 ActivateMauPacket::handleServer);
+        registrar.playToClient(LooseEyePacket.TYPE, LooseEyePacket.CODEC, LooseEyePacket::handleClient);
 
         registrar.playToServer(
                 SelectMauPacket.TYPE,
