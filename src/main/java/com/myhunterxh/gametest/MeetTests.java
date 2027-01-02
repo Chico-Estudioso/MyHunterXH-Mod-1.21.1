@@ -148,7 +148,7 @@ public final class MeetTests {
             fails = Math.max(fails, state().tries());
             if (away >= 0 && leave()) return;
             Meeting it = Meetings.of(p);
-            if (it == null || StoryDialogue.isPlaying(p)) return;
+            if (it == null || StoryDialogue.isPlaying(p) || state().at(MeetState.Step.DONE)) return; // entre que acaba de hablar y le enseña puede pasar un tick
             if (StoryChoices.openTicket(p) != 0) pick();
             else if (!state().isAsked()) greet(it);
             else {
@@ -463,12 +463,13 @@ public final class MeetTests {
         s.setHave(1);
         s.owe(700);
         s.introduce(3);
+        s.carry(340);
         s.settle(new BlockPos(7, 71, 30));
         NenCapability back = new NenCapability();
         back.deserializeNBT(p.registryAccess(), ((NenCapability) cap(p)).serializeNBT(p.registryAccess()));
         MeetState got = back.meet();
         if (!got.save().equals(s.save())) helper.fail("Se guarda " + s.save() + " y vuelve " + got.save());
-        if (!got.is(Teacher.LEORIO) || !got.isAsked() || !got.has(2) || got.have() != 1 || got.debt() != 700 || got.introduced() != 1 || got.introducedOn() != 3 || !new BlockPos(7, 71, 30).equals(got.home()) || !got.heard().equals(s.heard())) helper.fail("Vuelve otra cosa: " + got.save());
+        if (!got.is(Teacher.LEORIO) || !got.isAsked() || !got.has(2) || got.have() != 1 || got.debt() != 700 || got.introduced() != 1 || got.introducedOn() != 3 || got.doll() != 340 || !new BlockPos(7, 71, 30).equals(got.home()) || !got.heard().equals(s.heard())) helper.fail("Vuelve otra cosa: " + got.save());
         bye(p);
         helper.succeed();
     }

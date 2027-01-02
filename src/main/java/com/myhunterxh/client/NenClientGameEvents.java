@@ -4,11 +4,14 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.client.fusion.ClientFusion;
 import com.myhunterxh.client.hud.AuraParticleHandler;
+import com.myhunterxh.client.mau.EyeCamera;
+import com.myhunterxh.client.mau.MauWheel;
 import com.myhunterxh.client.screen.HatsuLoadoutScreen;
 import com.myhunterxh.common.registry.ModCapabilities;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.hatsu.Dust;
 import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.items.NenImbuedItem;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.QuickUse;
@@ -61,12 +64,15 @@ public final class NenClientGameEvents {
         com.myhunterxh.client.hud.MissionOverlay.forget();
     }
 
+    /** Las teclas de la barra: un Hatsu por cada ranura que tenga y, si sobra la novena, la Mau. */
+    private static final int SLOTS = Loadout.MOST;
+
     /** Estado de teclas de hotbar el tick anterior, para detectar flancos (pulsar/soltar). */
-    private static final boolean[] prevSlotDown = new boolean[8];
+    private static final boolean[] prevSlotDown = new boolean[SLOTS];
 
     /**
-     * En "modo Nen" intercepta las teclas 1-8 ANTES de que Minecraft procese la hotbar
-     * (ClientTickEvent.Pre): bloquea el cambio de objeto y lanza el hatsu equipado. Las
+     * En "modo Nen" intercepta las teclas 1-9 ANTES de que Minecraft procese la hotbar
+     * (ClientTickEvent.Pre): bloquea el cambio de objeto y lanza el hatsu equipado, o la Mau con la 9 si no lleva ahí otro Hatsu. Las
      * técnicas CARGABLES se mantienen pulsadas para cargar y se lanzan al soltar; las demás
      * se lanzan al instante.
      */
@@ -82,7 +88,7 @@ public final class NenClientGameEvents {
         else NenCombatBar.clearArmed();
         INenCapability cap = mc.player.getData(ModCapabilities.NEN);
         boolean usable = mc.screen == null && NenCombatBar.isActive() && !ClientFusion.isFused() && !ClientForm.isWorn() // con otro cuerpo, la barra no es la de los Hatsus
-                && cap != null && cap.isNenUnlocked();
+                && cap != null && cap.isNenUnlocked() && !EyeCamera.isOut(); // con el Ojo suelto fuera, el cuerpo no hace nada
 
         // Carga en curso: si se soltó la tecla (o ya no se puede usar) -> lanzar/cancelar.
         if (NenCombatBar.isCharging()) {
@@ -125,11 +131,11 @@ public final class NenClientGameEvents {
         }
 
         if (!usable) {
-            java.util.Arrays.fill(prevSlotDown, false);
+            java.util.Arrays.fill(prevSlotDown, EyeCamera.isOut()); // la tecla que trae el ojo de vuelta no lo lanza otra vez
             return;
         }
 
-        int slots = Math.min(8, mc.options.keyHotbarSlots.length);
+        int slots = Math.min(SLOTS, mc.options.keyHotbarSlots.length);
         // Bloquea el cambio de objeto vanilla mientras el modo Nen está activo.
         for (int i = 0; i < slots; i++) {
             while (mc.options.keyHotbarSlots[i].consumeClick()) { /* drenar */ }
@@ -143,8 +149,12 @@ public final class NenClientGameEvents {
             boolean prev = prevSlotDown[i];
             prevSlotDown[i] = down;
             if (charging || casting || !down || prev) continue; // solo flanco de subida y sin cast activo
+            if (i >= equipped.size()) {
+                MauWheel.fire(cap);
+                continue;
+            }
 
-            String id = i < equipped.size() ? equipped.get(i) : "";
+            String id = equipped.get(i);
             if (id == null || id.isEmpty()) continue;
             HatsuTechnique tech = com.myhunterxh.hatsu.custom.HatsuLookup.resolve(cap, id);
             // Agachado, el que sabe hacer varias cosas pregunta cuál: se puede elegir aunque esté en recarga.
@@ -238,7 +248,7 @@ public final class NenClientGameEvents {
         BootsInput.tick(mc);
         com.myhunterxh.client.render.MineralVeil.tick(mc);
 
-        // Barra de combate de Hatsu: alterna el "modo Nen" de la hotbar (las teclas 1-8
+        // Barra de combate de Hatsu: alterna el "modo Nen" de la hotbar (las teclas
         // pasan a lanzar los hatsus equipados). No abre ninguna pantalla -> no bloquea la cámara.
         while (NenKeyMappings.HATSU_BAR.consumeClick()) {
             if (mc.screen == null) {

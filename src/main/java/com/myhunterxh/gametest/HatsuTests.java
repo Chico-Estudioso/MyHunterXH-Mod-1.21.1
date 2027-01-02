@@ -41,10 +41,12 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.in.InHandler;
 import com.myhunterxh.nen.system.MobMinds;
+import com.myhunterxh.nen.system.NenAttributes;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.technique.Stances;
 import com.myhunterxh.network.ActivateHatsuPacket;
 import com.myhunterxh.network.ChargedHatsuPacket;
+import com.myhunterxh.network.HatsuHitPacket;
 import com.myhunterxh.network.StartCastPacket;
 import com.myhunterxh.race.Race;
 import com.myhunterxh.race.Races;
@@ -80,6 +82,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
+import org.jetbrains.annotations.Nullable;
 
 import java.lang.reflect.Proxy;
 import java.util.ArrayList;
@@ -296,6 +299,11 @@ public final class HatsuTests {
 
     private static void dismissed(Stage s, int t) { if (t == 180) Tricks.stop(s.p); }
 
+    /** Lo último que se le ha dicho a su pantalla para dibujar la técnica, o null. */
+    private static @Nullable HatsuHitPacket told(Stage s, HatsuHitPacket.When when) {
+        return MissionTests.sent(s.p, HatsuHitPacket.class).stream().filter(h -> h.technique().equals(s.tech.id()) && h.when() == when).reduce((a, b) -> b).orElse(null);
+    }
+
     /** Un enemigo dispara una flecha a quien lanza la técnica. */
     private static void arrow(Stage s, int tick) {
         if (tick != 20) return;
@@ -410,12 +418,15 @@ public final class HatsuTests {
         }, s -> s.sees("intocable", "cuerpo")));
         TRIALS.put("canon_nucleo", new Trial(1, s -> {}, (s, t) -> {
             if (s.cap.race().isHot()) s.saw.add("caliente"); else if (s.saw.contains("caliente")) s.saw.add("frío");
-        }, s -> s.hits(100) + s.check(s.lostB == 0, "da a quien no está en la fila") + s.sees("caliente", "frío")));
+        }, s -> s.hits(100) + s.check(s.lostB == 0, "da a quien no está en la fila") + s.sees("caliente", "frío")
+                + s.check(told(s, HatsuHitPacket.When.HIT) instanceof HatsuHitPacket shot && shot.lasts() == NenConfig.COMMON.villageCannonHot.get() * 20, "no dice cuánto dura el vapor")));
         TRIALS.put("burbuja", new Trial(1, s -> {}, (s, t) -> {
             arrow(s, t);
             if (t == 40) s.p.setAirSupply(20);
             if (t == 42 && s.p.getAirSupply() == s.p.getMaxAirSupply()) s.saw.add("aire");
-        }, s -> s.check(s.hurt == 0, "la flecha llega") + s.sees("aire")));
+        }, s -> s.check(s.hurt == 0, "la flecha llega") + s.sees("aire")
+                + s.check(told(s, HatsuHitPacket.When.HIT) instanceof HatsuHitPacket open && told(s, HatsuHitPacket.When.AGAIN) instanceof HatsuHitPacket hit
+                        && hit.at().distanceTo(open.at()) > open.reach() / 2 && hit.at().distanceTo(open.at()) < open.reach() + 0.1, "no dice dónde le ha dado la flecha")));
         trial("desgarro", s -> s.hitsBoth(100) + s.foeHas("bleeding:3") + s.otherHas("bleeding:3"));
         trial("dentellada", s -> {
             s.p.setHealth(6.0F);
@@ -437,6 +448,7 @@ public final class HatsuTests {
         double[] calm = new double[2];
         TRIALS.put("eight_nodes", new Trial(1, s -> {
             s.p.doTick(); // para que ya no cuente lo que llevara en la mano
+            NenAttributes.update(s.p, s.cap); // y el puño ya lleve su aura
             calm[0] = s.p.getAttributeValue(Attributes.MOVEMENT_SPEED);
             calm[1] = s.p.getAttributeValue(Attributes.ATTACK_DAMAGE);
         }, (s, t) -> {
@@ -541,7 +553,7 @@ public final class HatsuTests {
     }
 
     /** El paquete, como si llegara de ese jugador. */
-    private static IPayloadContext from(ServerPlayer p) {
+    static IPayloadContext from(ServerPlayer p) {
         return (IPayloadContext) Proxy.newProxyInstance(IPayloadContext.class.getClassLoader(), new Class<?>[] {IPayloadContext.class},
                 (self, method, args) -> switch (method.getName()) {
                     case "player" -> p;
@@ -805,6 +817,9 @@ public final class HatsuTests {
     @GameTest(template = FLOOR, batch = "hatsus_bloques")
     public static void techniquesRespectWhatIsValuable(GameTestHelper helper) {
         Stage s = new Stage(helper, player(helper));
+        // Otra prueba que haya fallado a medias puede haberse dejado apagado lo de romper bloques, y aquí se mira justo eso.
+        boolean breaks = NenConfig.COMMON.impactBlockDamage.get();
+        NenConfig.COMMON.impactBlockDamage.set(true);
         s.p.teleportTo(s.spot.x, s.spot.y, s.spot.z);
         BlockPos wall = helper.absolutePos(new BlockPos(3, 3, 5));
         s.look(Vec3.atCenterOf(wall));
@@ -849,6 +864,7 @@ public final class HatsuTests {
         if (s.count(Items.IRON_SWORD) != 1) helper.fail("Se copia una copia");
         helper.onEachTick(s.p::doTick);
         helper.runAfterDelay(30, () -> {
+            NenConfig.COMMON.impactBlockDamage.set(breaks);
             if (s.count(Items.IRON_SWORD) != 0) helper.fail("La copia no se deshace");
             s.clear();
             s.p.server.getPlayerList().remove(s.p);

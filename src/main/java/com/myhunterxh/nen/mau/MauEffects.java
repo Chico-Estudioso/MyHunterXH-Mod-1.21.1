@@ -55,7 +55,8 @@ public final class MauEffects {
         try {
             return a.tick();
         } catch (Exception e) {
-            return false; // un efecto que falle no debe romper el bucle del servidor
+            a.close(); // un efecto que falle no debe romper el bucle del servidor, ni dejar lo que haya puesto
+            return false;
         }
     }
 }

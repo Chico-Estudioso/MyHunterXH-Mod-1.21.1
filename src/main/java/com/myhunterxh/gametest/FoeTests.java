@@ -111,8 +111,8 @@ public final class FoeTests {
         helper.succeed();
     }
 
-    /** Golpes de espada que aguanta. */
-    private static int blows(ServerPlayer p, WorldNpcEntity foe) {
+    /** Los espadazos enteros que aguanta, sin contar lo que pesa un arma ({@code Weight}): es una medida de su vida, no de lo que dura la pelea. */
+    static int blows(ServerPlayer p, WorldNpcEntity foe) {
         for (int n = 1; n <= 60; n++) {
             foe.invulnerableTime = 0;
             foe.hurt(p.damageSources().playerAttack(p), (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE));
@@ -122,7 +122,7 @@ public final class FoeTests {
     }
 
     /** Parte de la vida del jugador que quita uno de sus golpes. */
-    private static double bite(ServerPlayer p, WorldNpcEntity foe) {
+    static double bite(ServerPlayer p, WorldNpcEntity foe) {
         p.setHealth(p.getMaxHealth());
         p.invulnerableTime = 0;
         p.hurt(p.damageSources().mobAttack(foe), (float) foe.getAttributeValue(Attributes.ATTACK_DAMAGE));
@@ -132,7 +132,7 @@ public final class FoeTests {
     }
 
     /**
-     * Lo que se nota jugando, medido con golpes de verdad. Los del principio empiezan durando varios golpes y a nivel 100 caen
+     * Lo que se nota jugando, medido con espadazos enteros. Los del principio empiezan durando varios golpes y a nivel 100 caen
      * de uno; los que nacen con Nen, no. Ninguno deja de hacer daño ni mata de un par de golpes a quien lleva su nivel.
      */
     @GameTest(template = FLOOR)
@@ -150,7 +150,12 @@ public final class FoeTests {
                 // Los cinco, con sus propios números. Al que te persigue le salen 11: aquí se pega sin contar la Fuerza, y en el juego son 9.
                 new Row(ModWorldNpcs.DESPIERTA_CONTIGO.get(), 1, 2, 4), new Row(ModWorldNpcs.VETERANO_MAFIA.get(), 12, 5, 8),
                 new Row(ModWorldNpcs.ESCUDO_NEN.get(), 23, 7, 10), new Row(ModWorldNpcs.PERSEGUIDOR_NEN.get(), 39, 9, 12),
-                new Row(ModWorldNpcs.TIRADOR_NEN.get(), 39, 8, 10));
+                new Row(ModWorldNpcs.TIRADOR_NEN.get(), 39, 8, 10),
+                // Los cazadores furtivos.
+                new Row(ModWorldNpcs.FURTIVO_NOVATO.get(), 1, 5, 8), new Row(ModWorldNpcs.FURTIVO_TRAMPERO.get(), 12, 5, 8),
+                new Row(ModWorldNpcs.FURTIVO_RASTREADOR.get(), 12, 5, 8), new Row(ModWorldNpcs.FURTIVO_TIRADOR.get(), 23, 5, 8),
+                new Row(ModWorldNpcs.FURTIVO_MEDICO.get(), 23, 5, 9), new Row(ModWorldNpcs.FURTIVO_DUELISTA.get(), 23, 6, 9),
+                new Row(ModWorldNpcs.FURTIVO_MANDO.get(), 39, 8, 12));
         List<String> wrong = new java.util.ArrayList<>(); // se miden todos antes de quejarse
         for (Row row : rows) {
             StringBuilder line = new StringBuilder();
@@ -264,7 +269,7 @@ public final class FoeTests {
             at(p, level);
             WorldNpcEntity foe = spawn(helper, ModWorldNpcs.MERCENARIO_ELITE.get());
             RivalSheet seen = RivalSheets.read(p, foe), book = RivalSheets.read(p, Bestiary.byId("mercenario_elite"));
-            if (Math.abs(seen.maxHealth() - book.maxHealth()) > 0.1F || seen.verdict() != book.verdict()) {
+            if (Math.abs(seen.maxHealth() - book.maxHealth()) > 0.1F || seen.verdict() != book.verdict() || seen.tactics() != book.tactics() || seen.tactics() == 0) {
                 helper.fail("A nivel " + level + " el Bestiario dice " + book + " y delante es " + seen);
             }
             foe.discard();

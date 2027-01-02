@@ -7,7 +7,7 @@
 
 ![Quién te habla de quién](img/instructores-hilos.jpg)
 
-*Esquema, con las caras del mod. Los que salen en gris son los doce nuevos, que aún no tienen cara. El color del marco es su tipo.*
+*Esquema, con las caras del mod. El color del marco es su tipo.*
 
 ## Qué está construido
 
@@ -21,10 +21,23 @@
 | La deuda con Illumi | 🔀 |
 | Las misiones, de la llamada de Gon al primer Hatsu | 🔀 |
 | Los otros siete de ahora | 🔨 Se va a verlos a su sitio y piden lo de antes: lecciones, un duelo o vencerlos en Greed Island |
-| Los mensajes y los ocho asuntos | ⬜ |
-| Los doce instructores nuevos | ⬜ |
+| Los doce instructores nuevos, cada uno en su sitio y con su encargo | 🔀 |
+| Los mensajes y los ocho asuntos | 🔀 |
 
-**Las frases de los once encargos son de relleno.** Este guion cuenta qué pide cada uno, no con qué palabras. Las que hay dicen qué hacer y no cuentan nada nuevo: se cambian cuando el autor quiera ([IN8](DECISIONES.md#2-el-bloque-grande)).
+**Casi todo lo que dicen es de relleno.** Este guion cuenta qué pide cada uno y cómo acaba cada asunto, y solo trae algunas frases: esas están tal cual. Las demás, en los encargos, los recados y los mensajes, dicen qué hacer o hablan de lo que ya cuenta el guion, sin añadir historia. 🟦 El autor las da por buenas (2027-01-02).
+
+### Quién pregunta por Kurapika
+
+🟦 **Compran ojos.** Trabajan para quien colecciona los ojos escarlata de los Kurta. Lo decidió el autor el 2027-01-02, y sirve luego para la trama de ese linaje. Nadie dice quién los colecciona, y aquí no se cuenta nada más de los Kurta.
+
+Se va notando de una en una. En negrita, lo nuevo, aprobado por el autor (2027-01-02) 🟦; lo demás de cada una ya estaba.
+
+| Quién | Lo que dice |
+|---|---|
+| **Alguien que pasaba** | Perdona, ¿has visto a Kurapika por aquí? **Se le reconoce por los ojos.** |
+| **Alguien con prisa** | Te doy 500 Jenny si me dices dónde está Kurapika. Ahora mismo. **A mí me pagan mucho más por encontrarlo.** |
+| **Alguien muy amable** | Vengo de parte de Kurapika. Me ha dicho que tú sabes dónde está. **No te preocupes: a quien me paga solo le interesan sus ojos.** |
+| **Kurapika,** al acabar | Te han preguntado tres veces y no has dicho nada. **Ya sabes qué compran.** Entonces puedo enseñarte. |
 
 ### Cómo han quedado los cinco últimos
 
@@ -39,6 +52,49 @@ Se hacen en su casa: el dojo, la pirámide, el faro o la torre. Los detalles que
 | **Ging** | La torre está vacía. Tres notas, y la última dice que vuelvas: está al pie, junto a la hoguera. Después, un duelo | Cada nota dice hacia dónde está la siguiente y se ve una columna de humo. Sin brújula, aunque desde Misiones se puede poner |
 
 Para probarlo: `/hxh instructor <quién>` lo pone a unos pasos, y `/hxh instructor deuda` trae a Illumi a cobrar.
+
+### Cómo han quedado los doce
+
+Siete tienen casa nueva en el mundo, cuatro viven en las Calderas y Quilate no tiene casa. Lo que el guion no decía es mío 🟨.
+
+| Quién | Dónde | Qué se hace | Mío 🟨 | Qué enseña |
+|---|---|---|---|---|
+| **Machi** | Una sastrería, en llanos y bosques claros | Sujetar a alguien mientras cose | Agachado a su lado y sin quitarle ojo a la herida, doce puntadas. Da tirones: si la pierdes de vista, se suelta la última | Telaraña, Espinas |
+| **Kalluto** | Un templete de papel, en bosques oscuros y taigas | Llevar encima un muñeco de papel un día entero | Son veinte minutos, y durmiendo pasan antes. Si se moja, llega otro volando | Papel, Espejismos |
+| **Nobunaga** | Una sala vacía, en llanos, sabanas y bosques | Entrar en su círculo | Tres tajos seguidos, y cada uno se ve antes en el suelo. No hacen daño: te echan fuera | Las cuatro armas y el Shu, sin ningún Hatsu. Se entrena con él, arma en mano |
+| **Melody** | Un claro del bosque donde no cantan los pájaros | Escuchar la canción entera sin moverte | 56 segundos, con un siseo detrás, algo que brilla y alguien que pide ayuda. Nada es de verdad. Mirar sí se puede | Flauta de las tres bestias |
+| **Komonrra** | Una casa de baños, en taigas y sitios fríos | Llevarle a tres personas cansadas | Hay cinco y todas dicen que están bien. A las cansadas se les doblan las rodillas | Puño de nodos, Remolino, Sesenta y cuatro golpes |
+| **Kuin Lila** | Lo alto de un molino, en llanos y sabanas | Alcanzarle | Tres veces. En cuanto oye pasos salta al otro lado: hay que llegar agachado o en Zetsu | Patada de remolino, Ocho nodos |
+| **Porporoncho Sharp** | Una casa pintada por dentro y por fuera, en bosques claros | Encontrar el dibujo que se le ha escapado | Deja gotas de tinta. Se escapa tres veces, cada vez más cansado, y luego te sigue a casa | Tinta viva, Maqueta |
+| **Quilate** | Una aldea corriente, distinta cada semana | Ir a pagar a quien le busca | Le das oro que no dura, le dices la verdad o pones tú 600 Jenny. **Las tres valen** | Oro de araña |
+| **Virsical** | La Caldera encendida, en su puesto | Buscar la casa que enterró | Agachándote se oye si el suelo suena a hueco. Está bajo la puerta de la fábrica | Topo, Ramas |
+| **Ronoban** | La Caldera encendida, a la puerta de la fábrica | Recoger el hierro que se ha ido | Ocho virutas, detrás de alguien que pasea. Andando se vienen contigo; si corres, se asustan | Polvo de hierro |
+| **Sosta** | La Caldera tomada, en una celda del sótano | Liberar la Caldera | Se le habla por el hueco de la reja, también con la Caldera ocupada. Si ya está libre, basta con ir | Bisturí de aura, Hilo de vida |
+| **Ínfernal** | La Caldera apagada, dentro del último horno | Encenderla | Lo de siempre: agua, carbón y vapor. Si ya está encendida, basta con ir | Puños de brasa, Pulso perfecto |
+
+- **Rango:** Melody, Quilate e Ínfernal son Maestros. Los otros nueve, Avanzados.
+- **Salir mal no cuesta nada.** Y si en tu mundo no hay esa casa, esa aldea o esa Caldera, espera en otro sitio y pide algo parecido: a Sosta se le abre una jaula con el aura, y a Ínfernal se le encienden tres bocas de horno.
+- **En las Calderas** no se cuenta nada fuera de sus [cuatro hechos](DISENO-LA-CALDERA.md#quiénes-son).
+- **No los enseña nadie todavía:** Señor del elemento, que lo enseñará Chrollo al acabar [la trama de los Lucilfer](DISENO-LINAJES.md#lucilfer--se-ruega-devolver) 🟦, y los cinco de las familias, que esperan a su aldea. Hilo de vida lo enseña Sosta, y Pulso perfecto, Ínfernal: lo decidió el autor el 2027-01-02.
+- **Komonrra** lleva la túnica verde y negra, con su cuerpo. **Porporoncho Sharp**, la skin rosa y el cuerpo de todos hasta que tenga el suyo. Sus dos skins llegaron con el nombre cambiado.
+
+### Cómo han quedado los mensajes y los asuntos
+
+- **Cada uno tiene cuatro mensajes:** dos de lo suyo y dos de la otra persona. Se leen en su ficha del Teléfono, con el botón ✉. No se repiten.
+- **El recado llega antes que lo demás** cuando alguien se fía de ti, y solo llevas uno a la vez.
+- 🟨 **Un recado no es un objeto.** No se pierde, no caduca y no cuesta nada dejarlo. Se da hablando con esa persona: en su sitio o llamándole por teléfono. A Uvogin y a Meruem, solo llamando.
+- **La misión** dice a quién, qué llevas y dónde está, con la brújula.
+- **La escena** es en casa de uno de los dos y empieza al acercarte. Queda arreglado antes de la primera frase: si sales a mitad, no se pierde.
+- 🟨 **Las cartas de Sosta** no salen hasta que liberas la Caldera. La misión lo dice, y mientras tanto pueden pedirte otro recado.
+- 🟨 **Gon y Ging:** Gon no te pide nada hasta que conoces a su padre.
+- **Al renacer** solo queda lo arreglado. Quien te lo pidió te escribe una vez que algo ha cambiado y que no sabe por qué.
+- **Cada asunto da su pegatina** para la túnica:
+
+![Las ocho pegatinas](img/instructores-pegatinas.png)
+
+*Dibujos del mod, ampliados. Machi y Quilate, Nobunaga y Uvogin, Porporoncho y Kortopi, Leorio y Sosta, Meruem y Komonrra, Kuin Lila y Biscuit, Virsical y Ronoban, Gon y Ging.*
+
+Para probarlo: `/hxh instructor mensaje` hace que alguien te escriba ya, y `/hxh instructor asunto <cuál>` va paso a paso hasta la escena: `hermanos`, `espera`, `copia`, `cartas`, `partida`, `maestras`, `vecinos` o `padre`.
 
 ## Cómo se conoce a uno
 
@@ -178,7 +234,7 @@ Gon busca a su padre. Tú ya sabes dónde está.
 | **Gon** | En la orilla más cercana a un Puesto, pescando | Sacar juntos el pez grande: él tira y tú no le sueltas | Killua, Ging |
 | **Killua** | En lo alto de un Puesto, con los pies colgando | Quitarle la chocolatina de la mano | Gon, Kalluto |
 | **Leorio** | En una tienda con cola, junto a un Puesto | Atender a quien lleva más rato esperando | Kurapika, Sosta |
-| **Kurapika** | En el archivo de la Sede de la Asociación | Guardarle un secreto. Ese día, tres personas te preguntan por él | Leorio, Pairo, Melody |
+| **Kurapika** | En el archivo de la Sede de la Asociación | Guardarle un secreto. Ese día, tres personas te preguntan por él: [compran ojos](#quién-pregunta-por-kurapika) | Leorio, Pairo, Melody |
 | **Illumi** | No tiene sitio. Una noche está detrás de ti | 2.000 Jenny, como ahora | Hisoka, Killua |
 | **Pairo** | En un jardín lleno de campanillas colgadas | Cruzarlo con los ojos cerrados sin que suene ninguna | Kurapika, Komonrra |
 | **Biscuit** | En el dojo del bosque. Alguien barre y alguien muy serio da órdenes | Adivinar quién manda | Kuin Lila |
@@ -209,7 +265,7 @@ Sin recados ni escena: solo sale en los mensajes.
 Estas dos historias son de las tramas de los linajes ([BG5](DECISIONES.md#2-el-bloque-grande)). Aquí solo asoman:
 
 - **Los Zoldyck.** Illumi, Kalluto y Silva te preguntan por Killua, cada uno a su manera. Killua solo pregunta por Kalluto.
-- **Kurapika, Pairo y Melody.** Melody toca para que Kurapika duerma. Pairo te pide que le digas que está bien.
+- **Kurapika, Pairo y Melody.** Melody toca para que Kurapika duerma. Pairo te pide que le digas que está bien. Su trama está [escrita](GUION-LOS-KURTA.md) y espera el visto bueno.
 
 ## Lo que se decidió
 

@@ -3,6 +3,7 @@ package com.myhunterxh.gametest;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
+import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.common.registry.ModWorldNpcs.NpcDef;
 import com.myhunterxh.entity.WorldNpcEntity;
@@ -11,6 +12,7 @@ import com.myhunterxh.foe.Awakening;
 import com.myhunterxh.foe.Bulwark;
 import com.myhunterxh.foe.Habits;
 import com.myhunterxh.foe.Pursuit;
+import com.myhunterxh.foe.Words;
 import com.myhunterxh.hunt.PreyBook;
 import com.myhunterxh.island.IslandFoes;
 import com.myhunterxh.nen.HunterRank;
@@ -19,18 +21,26 @@ import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.RivalSheet.Verdict;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.in.Unseen;
 import com.myhunterxh.nen.system.FoeGrowth;
 import com.myhunterxh.nen.system.RivalSheets;
+import com.myhunterxh.nen.technique.Hiding;
 import com.myhunterxh.nen.technique.KoHandler;
 import com.myhunterxh.nen.technique.Stances;
+import com.myhunterxh.nen.technique.ZetsuHandler;
 import com.myhunterxh.phone.Bestiary;
+import com.myhunterxh.squad.Poachers;
+import com.myhunterxh.story.Speech;
+import com.myhunterxh.story.SpeechLog;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.locale.Language;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
@@ -41,6 +51,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Deque;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
@@ -187,6 +198,73 @@ public final class LooseTests {
         }.run();
     }
 
+    /** Lo de su casa lo dice una sola vez a cada cual, y nunca encima de otra cosa que le estén diciendo. La siguiente vez cuenta otra cosa, y ya está. */
+    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = LONG)
+    public static void hisHomeIsToldOnce(GameTestHelper helper) {
+        new Scene(helper, 6, 30) {
+            @Override
+            void play() {
+                if (t != 0) {
+                    foe.discard();
+                    finish();
+                    return;
+                }
+                for (round = 0; round < 4; round++) {
+                    bring("despierta_contigo", 11);
+                    if (round == 0) Speech.tell(p, "§6[Netero] §fHola.");
+                    else Speech.hurry(p);
+                    foe.knack().hurry();
+                    check(its().isNenActivated(), "No despierta");
+                    long told = times(p, "\"" + Awakening.HOME + "\""), warm = times(p, "\"" + Awakening.WARM + "\"");
+                    check(told == (round == 0 ? 0 : 1), round == 0 ? "Habla encima de otra persona" : "En la vuelta " + round + " lo ha dicho " + told + " veces");
+                    check(warm == (round < 2 ? 0 : 1), "En la vuelta " + round + " ha dicho " + warm + " veces lo de que estaba caliente");
+                    if (round == 3) check(!Speech.isListening(p), "Lo repite");
+                }
+                SpeechLog.Entry said = cap().speech().entries().stream().filter(e -> e.text().contains(Awakening.HOME)).findFirst().orElseThrow();
+                check(said.name().equals("Yango Sergon") && said.face().equals("despierta_contigo") && !said.call(), "No se sabe quién lo dice: " + said);
+            }
+        }.run();
+    }
+
+    private static long times(ServerPlayer p, String text) {
+        return NenCapabilityProvider.get(p).speech().entries().stream().filter(e -> e.text().contains(text)).count();
+    }
+
+    /** Los otros cuatro cuentan algo de sí al empezar a pelear: una vez, con su nombre y su cara, y nunca encima de otra persona. */
+    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = LONG)
+    public static void theOthersSayWhoTheyAre(GameTestHelper helper) {
+        new Scene(helper, 7, 45) {
+            @Override
+            void play() {
+                if (t != 0) {
+                    foe.discard();
+                    finish();
+                    return;
+                }
+                Set<String> left = new HashSet<>(five());
+                left.remove("despierta_contigo");
+                check(left.equals(Words.OF.keySet()), "Hablan " + Words.OF.keySet());
+                stand(0, 0);
+                for (var who : Words.OF.entrySet()) {
+                    String key = "\"tutorial.myhunterxh." + who.getValue() + "\"";
+                    for (round = 0; round < 3; round++) {
+                        bring(who.getKey(), 8);
+                        if (round == 0) Speech.tell(p, "§6[Netero] §fHola.");
+                        else Speech.hurry(p);
+                        for (int i = 0; i < 20; i++) {
+                            foe.tickCount++;
+                            Words.tick(foe);
+                        }
+                        check(times(p, key) == (round == 0 ? 0 : 1), who.getKey() + ": en la vuelta " + round + " lo ha dicho " + times(p, key) + " veces");
+                        if (round == 2) check(!Speech.isListening(p), who.getKey() + " lo repite");
+                    }
+                    SpeechLog.Entry said = cap().speech().entries().stream().filter(e -> e.text().contains(key)).findFirst().orElseThrow();
+                    check(said.name().equals(foe.getType().getDescription().getString()) && said.face().equals(who.getKey()) && !said.call(), "No se sabe quién lo dice: " + said);
+                }
+            }
+        }.run();
+    }
+
     /** El escudo para lo de delante y no lo de detrás; se rompe a golpes o con un Ko; corriendo se le rodea, y no le dura siempre. */
     @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = LONG)
     public static void theShieldHasItsWayRound(GameTestHelper helper) {
@@ -328,6 +406,90 @@ public final class LooseTests {
         }.run();
     }
 
+    /** El Zetsu esconde de los que van sueltos: te pierden y no se fijan, salvo encima, recién pegados o mirando con Gyo. Los que tienen su manera, o son de otra cosa, no cambian. */
+    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = LONG)
+    public static void zetsuHidesYouFromLooseFoes(GameTestHelper helper) {
+        new Scene(helper, 4, 45) {
+            static final double AWAY = 12;
+            int held;
+
+            private void pin() {
+                foe.setPos(mid);
+                foe.setDeltaMovement(Vec3.ZERO);
+            }
+
+            @Override
+            void play() {
+                double near = NenConfig.COMMON.zetsuNotice.get();
+                if (t == 0) {
+                    if (round == 0) whoIsFooled();
+                    stand(0, AWAY);
+                    Stances.enter(p, cap(), NenTechnique.TEN);
+                    bring("mercenario_elite", 0);
+                    if (round == 2) foe.mind().only(null); // que pelee como todos: solo así enciende el Gyo
+                    held = 0;
+                    return;
+                }
+                pin();
+                if (t == 5) {
+                    check(foe.getTarget() == p, "En Ten no va a por él");
+                    if (round == 1) hit(foe, 1);
+                    if (round == 2) Unseen.by(p, () -> hit(foe, 1));
+                    check(ZetsuHandler.activate(p, cap()), "No entra en Zetsu"); // como con la tecla: es lo que hace que lo pierdan en el acto
+                }
+                if (t <= 5) return;
+                switch (round) {
+                    case 0 -> { // lo pierde, no lo vuelve a ver de lejos y de cerca sí
+                        if (t < 80) check(foe.getTarget() == null, "En Zetsu a " + AWAY + " bloques lo sigue viendo a los " + (t - 5) + " ticks");
+                        if (t < 80) return;
+                        if (t == 80) stand(0, near - 1.5);
+                        check(t < 180, "En Zetsu y encima no lo ve");
+                        if (foe.getTarget() != p) return;
+                        MyHunterXH.LOGGER.info("ZETSU a {} bloques lo pierde en el acto; encima, lo nota a los {} ticks", AWAY, t - 80);
+                        next();
+                    }
+                    case 1, 2 -> { // recién pegado, no se despista; con Gyo, hasta que se le pasa
+                        if (foe.getTarget() == p) held++;
+                        if (t == 60) check(foe.getTarget() == p, round == 1 ? "Le acaba de pegar y lo pierde igual" : "Mira con Gyo y lo pierde igual");
+                        int most = round == 1 ? 100 : Math.max(100, NenConfig.COMMON.tacticGyoTicks.get());
+                        if (round == 2 && t == most) check(foe.getTarget() == p, "Lo pierde antes de que se le pase el Gyo");
+                        if (t < most + 30) return;
+                        check(foe.getTarget() == null, "Pasado el rato, lo sigue viendo");
+                        MyHunterXH.LOGGER.info("ZETSU después de {}: tarda {} ticks en perderlo", round == 1 ? "pegarle" : "darle con algo escondido", held);
+                        if (round == 1) next();
+                        else {
+                            foe.discard();
+                            finish();
+                        }
+                    }
+                    default -> { }
+                }
+            }
+
+            /** Quién es de los que se engañan así, por su nombre. */
+            private void whoIsFooled() {
+                List<String> wrong = new ArrayList<>();
+                for (var type : ModWorldNpcs.npcTypes()) {
+                    String id = BuiltInRegistries.ENTITY_TYPE.getKey(type.get()).getPath();
+                    WorldNpcEntity one = Objects.requireNonNull(type.get().create(level));
+                    one.setPos(mid);
+                    NpcDef def = ModWorldNpcs.npcDef(id);
+                    boolean own = Poachers.kinds().contains(id) || id.equals("perseguidor_nen"), fights = def.hostile() || def.retaliates();
+                    if (Hiding.isLoose(one) != (fights && FoeGrowth.isCommon(id) && !own)) wrong.add(id);
+                    one.getPersistentData().putString("StoryOwner", p.getUUID().toString());
+                    if (Hiding.isLoose(one)) wrong.add(id + ", de la historia");
+                    one.discard();
+                }
+                for (EntityType<?> type : List.of(ModWorldNpcs.JEFE_MAFIOSO.get(), ModWorldNpcs.BUSCADO.get(), ModWorldNpcs.PERSONAJE.get(), ModEntities.CANDIDATE.get(), ModEntities.NETERO.get(), ModEntities.HISOKA.get())) {
+                    Entity one = Objects.requireNonNull(type.create(level));
+                    if (Hiding.isLoose((LivingEntity) one)) wrong.add(type.toShortString());
+                    one.discard();
+                }
+                check(wrong.isEmpty(), "No tocaba con " + wrong);
+            }
+        }.run();
+    }
+
     // ── Cuándo salen ──────────────────────────────────────────────────────────
 
     /** Cada uno, desde su estrella y no antes. Al del todo notorio se le adelantan, al respetado lo evitan, y el de la mafia deja en paz a quien es de los suyos. */
@@ -389,7 +551,7 @@ public final class LooseTests {
         static final int TIMES = 3;
         final String id;
         final int hunter;
-        int done, time;
+        int done, time, casts;
         double lost;
 
         Bout(String id, int hunter) {
@@ -397,15 +559,16 @@ public final class LooseTests {
             this.hunter = hunter;
         }
 
-        String line() { return String.format(Locale.ROOT, "SUELTO %s nivel %d: son 1, dura %.1f s y le quita %d %%", id, hunter, time / 20.0 / done, Math.round(100 * lost / done)); }
+        String line() { return String.format(Locale.ROOT, "SUELTO %s nivel %d: son 1, dura %.1f s y le quita %d %%, con %.1f Hatsus", id, hunter, time / 20.0 / done, Math.round(100 * lost / done), casts / (double) done); }
     }
 
-    /** Uno tras otro en el mismo llano. Quien pelea es el de {@code SquadTests}: va de frente, da un espadazo cada 14 ticks y no esquiva, ni lanza, ni se cura. */
+    /** Uno tras otro en el mismo llano. Quien pelea es el de {@code SquadTests}: va de frente con los Hatsus que puede tener y los puños ({@link Hand}), y no esquiva ni se cura. */
     private static final class Lane extends Walker {
         static final int START = 12, MOST = 2400;
         final Deque<Bout> todo;
         WorldNpcEntity foe;
         Bout bout;
+        Hand hand;
         int time, all;
         double lost;
         boolean met;
@@ -434,6 +597,8 @@ public final class LooseTests {
             foe.setPersistenceRequired();
             FoeGrowth.meet(foe, p);
             foe.setTarget(p);
+            cap().setCurrentAura(cap().getMaxAura());
+            hand = Hand.fighting(p);
             time = all = 0;
             lost = 0;
             met = false;
@@ -448,14 +613,15 @@ public final class LooseTests {
             double now = p.getLastDamageSource() != null && p.getLastDamageSource().getEntity() instanceof WorldNpcEntity ? Math.max(0, p.getMaxHealth() - p.getHealth()) / p.getMaxHealth() : 0;
             lost += now;
             p.setHealth(p.getMaxHealth());
-            cap().setCurrentAura(cap().getMaxAura());
             WorldNpcEntity next = near().stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
             Vec3 to = next == null ? Vec3.ZERO : next.position().subtract(p.position()).multiply(1, 0, 1);
-            met |= to.length() <= 3.5 || now > 0; // se cuenta desde que empieza, no lo que tarda en encontrarlo
+            met |= to.length() <= 3.5 || now > 0 || hand.casts > 0; // se cuenta desde que empieza, no lo que tarda en encontrarlo
             if (met) time++;
             if (!foe.isAlive() || ++all > MOST) {
                 near().forEach(Entity::discard);
                 foe.discard();
+                hand.end();
+                bout.casts += hand.casts;
                 bout.done++;
                 bout.time += time;
                 bout.lost += lost;
@@ -466,7 +632,7 @@ public final class LooseTests {
             }
             if (next == null) return;
             if (to.length() > 2.5) p.setPos(p.position().add(to.normalize().scale(0.25)));
-            if (all % 14 == 0 && to.length() <= 3.5) hit(next, (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE));
+            hand.play(next);
         }
     }
 
@@ -484,7 +650,7 @@ public final class LooseTests {
         if (all.size() < 30) helper.fail("Solo hay " + all.size() + " peleas");
         Deque<Bout> todo = new ArrayDeque<>(all);
         List<Lane> lanes = new ArrayList<>();
-        for (int i = 0; i < 8; i++) lanes.add(new Lane(helper, i, todo));
+        for (int i = 0; i < 14; i++) lanes.add(new Lane(helper, i, todo));
         lanes.forEach(Walker::run);
         helper.succeedWhen(() -> {
             helper.assertTrue(lanes.stream().allMatch(l -> l.done), "Quedan peleas");

@@ -156,6 +156,7 @@ public final class NenPacketHandler {
                 ActivateMauPacket.TYPE,
                 ActivateMauPacket.CODEC,
                 ActivateMauPacket::handleServer);
+        registrar.playToClient(LooseEyePacket.TYPE, LooseEyePacket.CODEC, LooseEyePacket::handleClient);
 
         registrar.playToServer(
                 SelectMauPacket.TYPE,
@@ -163,6 +164,7 @@ public final class NenPacketHandler {
                 SelectMauPacket::handleServer);
         registrar.playToServer(SpeechNextPacket.TYPE, SpeechNextPacket.CODEC, SpeechNextPacket::handleServer);
         registrar.playToServer(QuickUsePacket.TYPE, QuickUsePacket.CODEC, QuickUsePacket::handleServer);
+        registrar.playToServer(PuddlePacket.TYPE, PuddlePacket.CODEC, PuddlePacket::handleServer);
 
         registrar.playToServer(
                 CraftAlchemyPacket.TYPE,

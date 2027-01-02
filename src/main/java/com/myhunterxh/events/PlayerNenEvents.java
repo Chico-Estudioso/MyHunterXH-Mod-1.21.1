@@ -9,6 +9,7 @@ import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.system.NenRegeneration;
 import com.myhunterxh.nen.technique.EnHandler;
 import com.myhunterxh.nen.technique.GyoHandler;
+import com.myhunterxh.nen.technique.Hiding;
 import com.myhunterxh.nen.technique.KoHandler;
 import com.myhunterxh.nen.technique.RenHandler;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -47,8 +48,14 @@ public final class PlayerNenEvents {
         // Cooldown de Ko.
         changed |= KoHandler.tick(serverPlayer, cap);
 
+        // Guardias: el destello del Ko, y el aura que recupera escondido en plena pelea.
+        com.myhunterxh.nen.guard.Guard.tick(serverPlayer, cap);
+
         // Duracion/cooldown de Gyo.
         changed |= GyoHandler.tick(cap);
+
+        // Zetsu: quien lo iba siguiendo lo pierde.
+        Hiding.tick(serverPlayer);
 
         // Ojo de Aura: latido y cierre de los nodos (antes de que bajen las recargas).
         changed |= com.myhunterxh.nen.system.AuraEye.tick(serverPlayer, cap);
@@ -127,8 +134,8 @@ public final class PlayerNenEvents {
             com.myhunterxh.story.StoryGuide.check(serverPlayer, cap);
             // Logros de Nen: comprobacion de hitos una vez por segundo.
             changed |= com.myhunterxh.nen.system.NenAchievements.check(serverPlayer, cap);
-            // Las dos primeras Maus nuevas llegan con el Árbol de Hatsus.
-            changed |= com.myhunterxh.nen.mau.MauUnlocks.check(serverPlayer, cap);
+            // Las Maus que podía llevar cualquiera pasan a las de su tipo, en cuanto se sabe cuál es.
+            changed |= com.myhunterxh.nen.mau.MauUnlocks.settle(cap);
             // Ciencia Quimera: entrega de la Mesa de Alquimia al desbloquear el Árbol de Hatsus.
             changed |= com.myhunterxh.quimera.QuimeraGrant.check(serverPlayer, cap);
             // Creador de Hatsus: se abre con uno de los tres primeros jefes; los huecos, por nivel.

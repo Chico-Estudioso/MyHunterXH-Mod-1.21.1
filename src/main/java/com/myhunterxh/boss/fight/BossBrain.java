@@ -338,7 +338,10 @@ public final class BossBrain {
         } finally {
             falling = false;
         }
-        if (lethal) Doom.fall(level, boss.blockPosition(), marks);
+        if (lethal) {
+            Doom.fall(level, boss.blockPosition(), marks);
+            Doom.tip(player);
+        }
         if (state != State.WINDUP) return;
         Gesture how = move.blow == null ? null : move.blow.apply(this);
         act(how == null ? move.hit() : how, move.beat, move.beat == 0 ? 0 : move.falls.applyAsInt(this));

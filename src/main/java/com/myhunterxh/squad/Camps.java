@@ -1,5 +1,6 @@
 package com.myhunterxh.squad;
 
+import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.boss.BossArena;
 import com.myhunterxh.coliseum.ColiseumTravel;
 import com.myhunterxh.common.config.NenConfig;
@@ -11,11 +12,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.QuartPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BiomeTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.biome.Biome;
@@ -38,6 +41,8 @@ import java.util.Map;
 public final class Camps extends SavedData {
 
     private static final String FILE = "myhunterxh_campamentos";
+    /** Donde cazan los furtivos: bosques, taigas, sabanas y selvas. */
+    private static final TagKey<Biome> POACHERS = TagKey.create(Registries.BIOME, MyHunterXH.id("poachers"));
     /** Separación con el borde de su cuadro: dos vecinos nunca quedan pegados. */
     private static final int EDGE = 48;
     /** Más allá de esto se olvida el que nadie haya tocado. */
@@ -95,13 +100,14 @@ public final class Camps extends SavedData {
         SquadKind kind = pick(random.nextDouble(), stars);
         Holder<Biome> biome = level.getUncachedNoiseBiome(QuartPos.fromBlock(at.getX()), QuartPos.fromBlock(at.getY()), QuartPos.fromBlock(at.getZ()));
         if (biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_RIVER) || !level.getWorldBorder().isWithinBounds(at)) return null;
-        return new Camp(key(cx, cz), turn, kind, level, at, random, null);
+        boolean poachers = biome.is(POACHERS) && random.nextDouble() < NenConfig.COMMON.poachShare.get();
+        return new Camp(key(cx, cz), turn, kind, level, at, random, null, poachers ? Camp.Guests.POACHERS : Camp.Guests.ANYONE);
     }
 
     /** Qué hay en ese cuadro y dónde, en una línea; vacío si nada. Para probar. */
     public static String peek(ServerLevel level, int cx, int cz, long turn, int stars) {
         Camp c = make(level, cx, cz, turn, stars);
-        return c == null ? "" : c.kind.id + " " + c.at().toShortString();
+        return c == null ? "" : c.kind.id + (c.isPoachers() ? " de furtivos " : " ") + c.at().toShortString();
     }
 
     // ── En marcha ─────────────────────────────────────────────────────────────
@@ -155,9 +161,12 @@ public final class Camps extends SavedData {
     public static Camp summon(ServerPlayer p, SquadKind kind) { return summon(p, kind, null, null); }
 
     /** Lo mismo, en ese sitio exacto y mirando hacia ahí. */
-    public static Camp summon(ServerPlayer p, SquadKind kind, @Nullable BlockPos exact, @Nullable Rotation facing) {
+    public static Camp summon(ServerPlayer p, SquadKind kind, @Nullable BlockPos exact, @Nullable Rotation facing) { return summon(p, kind, exact, facing, Camp.Guests.ANYONE); }
+
+    /** Y diciendo quién acampa. */
+    public static Camp summon(ServerPlayer p, SquadKind kind, @Nullable BlockPos exact, @Nullable Rotation facing, Camp.Guests guests) {
         Vec3 ahead = p.position().add(Vec3.directionFromRotation(0, p.getYRot()).scale(kind.reach + 24));
-        Camp c = new Camp(summoned++, 0, kind, p.serverLevel(), exact != null ? exact : BlockPos.containing(ahead), p.getRandom(), facing);
+        Camp c = new Camp(summoned++, 0, kind, p.serverLevel(), exact != null ? exact : BlockPos.containing(ahead), p.getRandom(), facing, guests);
         c.placed = exact != null;
         NOW.put(c.key, c);
         return c;

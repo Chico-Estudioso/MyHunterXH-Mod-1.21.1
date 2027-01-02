@@ -69,6 +69,8 @@ De un solo golpe ganan el Ko y los Hatsus: a nivel 60, el Ko a puño quita 262 y
    | Con Shu | 99 | 112 | 124 |
 
    Los jefes están medidos con una espada sin Shu: habría que medirlos otra vez.
+
+   ✅ **Superado (2027-01-01):** ha entrado la escala del autor, [`BALANCE.md`](../BALANCE.md) §46. Contra quien domina el Nen, sin Shu pasa el 28 % del golpe y con él, el 33 %, en cualquier postura. Contra los demás, un arma sigue como en la primera fila.
 2. **Maestría de espada**, que hoy cuenta los usos y no da nada más que un Emblema. Que dé **alcance a algunos Hatsus** cuando se lleva una espada con Shu, y no daño.
 3. **De paso:** que las habilidades del arma salten solo con golpes de verdad, porque hoy saltan también con los Hatsus; un tope al robo de aura; un Sangrado que se note; y pedir el nivel 40 que dice el árbol, que hoy no lo mira nadie.
 
@@ -86,7 +88,7 @@ Haría los dos primeros, en ese orden, y dejaría el tercero.
 
 ## 4. Que gane quien mejor lo usa
 
-**Desarrollado, con cuentas y un combate contado, en [`PROPUESTA-MAESTRIA.md`](PROPUESTA-MAESTRIA.md).** Contestadas de la ME6 a la ME10 (2026-12-31).
+**Construido: [`DISENO-MAESTRIA.md`](DISENO-MAESTRIA.md), con las cuentas de después de la escala del combate.** Contestadas de la ME6 a la ME10 (2026-12-31).
 
 **Hoy el nivel pesa poco, y la Resistencia, muchísimo.** Entre dos personas iguales de entrenadas, nivel 30 contra 100 es una ventaja de ×1,9. Pero con la Resistencia al máximo, la de nivel 30 le gana a la de 100 sin entrenar por ×3,6. Eso no es saber usar el Nen: es un número.
 

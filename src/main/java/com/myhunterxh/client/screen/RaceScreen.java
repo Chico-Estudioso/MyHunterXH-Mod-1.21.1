@@ -4,27 +4,34 @@ import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.nen.QuickUse;
 import com.myhunterxh.network.EyeRowPacket;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.myhunterxh.network.QuickUsePacket;
 import com.myhunterxh.race.Flesh;
 import com.myhunterxh.race.Race;
 import com.myhunterxh.race.RaceState;
 import com.myhunterxh.race.Races;
 import com.myhunterxh.race.Trait;
+import com.myhunterxh.race.gift.Moon;
+import com.myhunterxh.race.gift.Puddles;
+import com.myhunterxh.race.gift.Taste;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.neoforged.neoforge.network.PacketDistributor;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /** El carnet de tu raza: tu cuerpo, lo que se te da mejor y peor, y cómo estás ahora mismo de lo que solo tienes tú. */
 public class RaceScreen extends NenScreen {
 
-    private static final int W = 420, H = 250;
+    private static final int W = 420, H = 262;
     private static final int BODY_W = 150, BODY_H = 142;
     private static final int LIST_X = 8 + BODY_W + 10, LIST_W = W - LIST_X - 8;
-    private static final int ROW_H = 38, TOP = HEAD + 22;
+    private static final int ROW_H = 32, TOP = HEAD + 22;
 
     /** De dónde se viene, o null si se ha abierto con el Perfil. */
     private final Screen parent;
@@ -75,15 +82,20 @@ public class RaceScreen extends NenScreen {
         g.fill(l + 8, y + BODY_H + 5, l + 10, t + H - 8, color);
         own(g, cap, race, me, l + 16, y + BODY_H + 10, BODY_W - 14);
 
+        if (race.worse != null) {
+            g.drawString(this.font, race.gains(), l + LIST_X + 2, y, GOOD, false);
+            g.drawString(this.font, race.loses(), l + W - 8 - this.font.width(race.loses()), y, BAD, false);
+            y += 12;
+        }
         for (Trait trait : race.traits()) {
             int x = l + LIST_X, tone = trait.good ? GOOD : BAD;
             cell(g, x, y, LIST_W, ROW_H, false, false, tone);
             item(g, trait.icon(), x + 7, y + ROW_H / 2 - 8, 16);
-            g.drawString(this.font, trait.label(), x + 29, y + 4, tone, false);
-            lines(g, trait.text(), x + 29, y + 15, LIST_W - 34, 2, TEXT);
-            y += ROW_H + 3;
+            g.drawString(this.font, trait.label(), x + 29, y + 2, tone, false);
+            lines(g, trait.text(), x + 29, y + 12, LIST_W - 33, 2, TEXT);
+            y += ROW_H + 2;
         }
-        if (race.traits().size() < 4) lines(g, race.about(), l + LIST_X + 2, y + 4, LIST_W - 4, 3, DIM);
+        if (race.traits().size() < 3) lines(g, race.about(), l + LIST_X + 2, y + 4, LIST_W - 4, 3, DIM);
         EyeRow.draw(g, me, l + LIST_X, t + H - 30, cap.race().eyeOffset());
         drawActs(g, mouseX, mouseY);
         super.render(g, mouseX, mouseY, partial);
@@ -100,7 +112,9 @@ public class RaceScreen extends NenScreen {
             case VAMPIRO -> {
                 boolean sun = Races.isInSun(me);
                 fact(g, tr("sun"), tr(sun ? "sun.on" : "sun.off"), sun ? BAD : GOOD, x, y, w);
-                lines(g, tr(sun ? "sun.on.text" : "sun.off.text"), x, y + 12, w, 3, DIM);
+                lines(g, tr(sun ? "sun.on.text" : "sun.off.text"), x, y + 12, w, 2, DIM);
+                int owing = cap.race().debts().size();
+                fact(g, tr("debts"), Component.literal(String.valueOf(owing)), owing > 0 ? GOLD : TEXT, x, y + 35, w);
             }
             case AUTOMATA -> {
                 float part = me.getHealth() / Math.max(1, me.getMaxHealth());
@@ -113,20 +127,27 @@ public class RaceScreen extends NenScreen {
                 boolean dry = Races.isDry(me);
                 fact(g, tr("wet"), tr(part > 0 ? "wet.on" : dry ? "wet.dry" : "wet.off"), part > 0 ? GOOD : dry ? BAD : TEXT, x, y, w);
                 bar(g, x, y + 12, w, 5, part, 0xFF000000 | race.color);
-                lines(g, tr(dry ? "wet.dry.text" : "wet.text"), x, y + 21, w, 2, DIM);
+                int marked = cap.race().puddles().size();
+                fact(g, tr("puddles"), tr("tasted.count", marked, Puddles.MOST), marked == Puddles.MOST ? GOLD : TEXT, x, y + 20, w);
             }
             case LOBO -> {
                 int nights = Races.nightsToFullMoon(me.level());
                 fact(g, tr("moon"), nights == 0 ? tr("moon.full") : nights == 1 ? tr("moon.tomorrow") : tr("moon.left", nights), nights == 0 ? BAD : TEXT, x, y, w);
                 moon(g, me.level().getMoonPhase(), x + 9, y + 23);
-                lines(g, tr(nights == 0 ? "moon.full.text" : "moon.text"), x + 24, y + 13, w - 24, 3, DIM);
+                Moon now = Moon.of(me.level());
+                if (now == null) return;
+                g.drawString(this.font, now.label(), x + 24, y + 12, GOOD, false);
+                lines(g, now.text(), x + 24, y + 22, w - 24, 2, DIM);
             }
             case CANIBAL -> {
                 float part = me.getFoodData().getFoodLevel() / 20.0F;
                 fact(g, tr("hunger"), Component.literal(Math.round(part * 100) + " %"), part > 0.3F ? GOOD : BAD, x, y, w);
                 bar(g, x, y + 12, w, 5, part, 0xFF000000 | race.color);
                 long tasted = cap.race().tasted().stream().filter(Flesh.all()::containsKey).count();
-                fact(g, tr("tasted"), tr("tasted.count", tasted, Flesh.all().size()), GOLD, x, y + 23, w);
+                fact(g, tr("tasted"), tr("tasted.count", tasted, Flesh.all().size()), GOLD, x, y + 20, w);
+                Taste lent = Taste.on(me);
+                int left = lent == null || !(me.getEffect(lent.effect()) instanceof MobEffectInstance e) ? 0 : e.getDuration() / 20;
+                fact(g, lent == null ? tr("lent") : lent.text(), lent == null ? tr("lent.none") : Component.literal(String.format("%d:%02d", left / 60, left % 60)), lent == null ? TEXT : GOLD, x, y + 32, w);
             }
         }
     }
@@ -164,8 +185,15 @@ public class RaceScreen extends NenScreen {
         });
         if (cap.race().is(Race.HUMANA) && cap.race().worn().isEmpty()) return List.of(row);
         int w = 110;
-        return List.of(row, new Act(tr("wardrobe"), left() + W - w - 8, top() + H - 27, w, 18, true,
-                () -> this.minecraft.setScreen(new RobeScreen().wardrobe())));
+        List<Act> out = new ArrayList<>(List.of(row, new Act(tr("wardrobe"), left() + W - w - 8, top() + H - 27, w, 18, true,
+                () -> this.minecraft.setScreen(new RobeScreen().wardrobe()))));
+        // El gesto de marcar charcos se puede apagar, como los demás que salen agachado.
+        boolean off = QuickUse.PUDDLE.isOff(cap);
+        if (cap.race().is(Race.AGUA)) out.add(new Act(tr(off ? "puddles.off" : "puddles.on"), left() + 15, top() + H - 24, BODY_W - 14, 14, true, () -> {
+            QuickUse.PUDDLE.set(cap, !off);
+            PacketDistributor.sendToServer(new QuickUsePacket(QuickUse.PUDDLE, !off));
+        }));
+        return out;
     }
 
     @Override

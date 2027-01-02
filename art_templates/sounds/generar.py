@@ -220,6 +220,14 @@ def veil_break(r):
     return room(r, 0.32 * glass + 1.1 * breath(r, t, curve(t, (0, 3600), (0.3, 1200), (1.1, 500)), 0.9) * np.exp(-t * 7) + 0.7 * thump(t, 0, 210, 70, 0.3), 0.5, 0.3)
 
 
+def parry(r):
+    """Un golpe parado: seco y corto, dos hierros que se encuentran y el aire que rebota."""
+    t = time(0.45)
+    clank = sum(bell(t, 0.004, f, d) * g for f, d, g in ((932, 0.16, 1.0), (1397, 0.12, 0.8), (2217, 0.08, 0.5)))
+    back = breath(r, t, curve(t, (0, 900), (0.05, 3000), (0.45, 900)), 0.7) * curve(t, (0, 0), (0.01, 1), (0.16, 0))
+    return room(r, 0.45 * clank + 0.6 * back + 1.5 * thump(t, 0, 190, 62, 0.14), 0.25, 0.15)
+
+
 def en(r):
     """Una onda que se aleja y vuelve más floja."""
     t = time(1.5)
@@ -432,7 +440,7 @@ SOUNDS = {
     "nen/ten_activate": (ten, 3, -20), "nen/ren_activate": (ren, 4, -16), "nen/zetsu_activate": (zetsu, 5, -20),
     "nen/ken_activate": (ken, 6, -18), "nen/ryu_activate": (ryu, 7, -19), "nen/stance_off": (stance_off, 8, -23),
     "nen/ko_ready": (ko_ready, 9, -18), "nen/ko_hit": (ko_hit, 10, -14), "nen/gyo": (gyo, 11, -22), "nen/en": (en, 12, -20),
-    "nen/in_ready": (in_ready, 17, -23), "nen/prick": (prick, 18, -17), "nen/veil_break": (veil_break, 19, -18),
+    "nen/in_ready": (in_ready, 17, -23), "nen/prick": (prick, 18, -17), "nen/veil_break": (veil_break, 19, -18), "nen/parry": (parry, 61, -16),
     "boss/doom": (doom, 55, -14),
     "nen/collapse": (collapse, 13, -17), "foe/chase": (chase, 20, -18),
     "nen/exam_correct": (correct, 14, -20), "nen/exam_wrong": (wrong, 15, -20), "nen/reveal_type": (reveal, 16, -19),

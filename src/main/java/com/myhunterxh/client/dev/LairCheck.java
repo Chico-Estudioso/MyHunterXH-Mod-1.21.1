@@ -18,6 +18,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.List;
+
 /**
  * Las ocho Calamidades, en su guarida y en pleno combate: saliendo, en cada golpe, a mitad de camino, durmiéndose y despiertas. Parte {@code calamidades} de
  * {@link ClientCheck}. Cada golpe se fotografía en el tick en que cae su marca, así que en la foto tiene que estar pegando.
@@ -68,9 +70,17 @@ final class LairCheck {
             stand(p, lair);
         }));
         ClientCheck.when(ClientCheck.drawn(mc), ClientCheck.DRAW_WAIT, () -> ClientCheck.standIn(mc));
+        // Dormida, según se llega: desde los ojos y de lejos.
+        ClientCheck.then(20, () -> {
+            asleep(form);
+            eyes(mc, form);
+        });
+        ClientCheck.then(2, () -> ClientCheck.photo(mc, name + "dormida-ojos"));
+        ClientCheck.then(1, () -> far(mc, form, lair));
+        ClientCheck.then(2, () -> ClientCheck.photo(mc, name + "dormida"));
         begin(mc, lair);
         ClientCheck.then(1, () -> far(mc, form, lair));
-        ClientCheck.then(CalamityEntity.RISE / 3, () -> ClientCheck.photo(mc, name + "sale"));
+        ClientCheck.then(CalamityEntity.RISE / 2, () -> ClientCheck.photo(mc, name + "sale"));
         started(mc, form);
         // Primero, cada golpe desde los ojos.
         Shot[] shots = shots(form);
@@ -112,9 +122,7 @@ final class LairCheck {
             ClientCheck.inside(mc);
             ClientCheck.server(StoryEncounters::forget);
         });
-        ClientCheck.then(CalamityEntity.FLEE + 8, () -> ClientCheck.server(p -> {
-            if (!p.serverLevel().getEntitiesOfClass(CalamityEntity.class, p.getBoundingBox().inflate(40)).isEmpty()) ClientCheck.error("Se queda " + form.id + " en su guarida");
-        }));
+        ClientCheck.then(form.sleep + 20, () -> asleep(form));
         ClientCheck.then(50, () -> { });
     }
 
@@ -131,6 +139,14 @@ final class LairCheck {
         ClientCheck.then(2, () -> ClientCheck.photo(mc, name + "letal-ojos"));
         ClientCheck.then(1, () -> far(mc, form, lair));
         ClientCheck.when(() -> now == null || !now.doom().isComing(), 400, () -> { }, 1);
+    }
+
+    /** Hay una, y duerme. */
+    private static void asleep(CalamityForm form) {
+        ClientCheck.server(p -> {
+            List<CalamityEntity> all = p.serverLevel().getEntitiesOfClass(CalamityEntity.class, p.getBoundingBox().inflate(40));
+            if (all.size() != 1 || !all.getFirst().isDozing()) ClientCheck.error("En la guarida de " + form.id + " no duerme nadie, o hay " + all.size());
+        });
     }
 
     private static CalamityEntity body() { return now == null ? null : now.body(); }

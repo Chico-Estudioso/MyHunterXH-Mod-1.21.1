@@ -40,7 +40,8 @@ import static com.myhunterxh.gametest.TrickTests.use;
 @PrefixGameTestTemplate(false)
 public final class CloneTests {
 
-    private static final String FLOOR = "test_floor", BATCH = "clones";
+    /** Cada una en su tanda: al acabar recogen lo que haya en cuarenta bloques, y se llevarían los clones de la sala de al lado. */
+    private static final String FLOOR = "test_floor", DOUBLE = "clones_doble", SMOKE = "clones_humo", ALL = "clones_todos";
     private static final String BALL = "nen_ball";
 
     private CloneTests() {}
@@ -56,7 +57,7 @@ public final class CloneTests {
     private static List<SmokeSoldierEntity> bodies(ServerPlayer p) { return Clones.of(p) instanceof Clones c ? c.bodies() : List.of(); }
 
     /** El doble da tus mismos pasos, se lleva a quien iba a por ti y se cambia contigo, sin volver a pagar. */
-    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = 200)
+    @GameTest(template = FLOOR, batch = DOUBLE, timeoutTicks = 200)
     public static void theDoubleDoesWhatYouDo(GameTestHelper helper) {
         ServerPlayer p = player(helper, 2.5, 2.5);
         Mob foe = mob(helper, EntityType.HUSK, 5.5, 5.5, 100);
@@ -102,7 +103,7 @@ public final class CloneTests {
     }
 
     /** Salís cuatro del humo, cada uno cae de un golpe, ciega a quien lo rompe, y el siguiente se lo echa a suertes. */
-    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = 200)
+    @GameTest(template = FLOOR, batch = SMOKE, timeoutTicks = 200)
     public static void smokeHidesYou(GameTestHelper helper) {
         ServerPlayer p = player(helper, 3.5, 3.5);
         Mob foe = mob(helper, EntityType.HUSK, 3.5, 5.9, 100);
@@ -132,7 +133,7 @@ public final class CloneTests {
     }
 
     /** Lo que llevan los Hatsus que pueden lanzar todos: de los que se cargan. Si no, agachado no haría nada. */
-    @GameTest(template = FLOOR, batch = BATCH)
+    @GameTest(template = FLOOR)
     public static void whatTheyShareCanBeCharged(GameTestHelper helper) {
         int many = 0;
         for (HatsuTechnique tech : HatsuRegistry.all()) {
@@ -145,7 +146,7 @@ public final class CloneTests {
     }
 
     /** Los cuatro a la vez: cuatro bolas, cada una de un cuerpo, por bastante más aura y no por cuatro veces más daño. */
-    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = 300)
+    @GameTest(template = FLOOR, batch = ALL, timeoutTicks = 300)
     public static void fourCastOne(GameTestHelper helper) {
         ServerPlayer p = player(helper, 3.5, 1.5);
         Mob foe = mob(helper, EntityType.HUSK, 3.5, 5.8, 2000);

@@ -7,19 +7,17 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.skills.SkillTree;
 import com.myhunterxh.nen.system.NenCombat;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.Mob;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.monster.Enemy;
 
 /**
  * Zetsu: supresion total del aura. Con los nodos cerrados el cuerpo descansa: es como antes vuelve
- * el aura, pero sin ninguna defensa. Vuelve al usuario indetectable para los mobs hostiles. Toggle.
+ * el aura, pero sin ninguna defensa. De quien esconde lo dice {@link Hiding}. Toggle.
  */
 public final class ZetsuHandler {
 
-    private static final double DEAGGRO_RADIUS = 32.0;
     private static final ResourceLocation SPEED_MOD_ID = MyHunterXH.id("zetsu_speed");
     private static final AttributeModifier SPEED_BOOST =
             new AttributeModifier(SPEED_MOD_ID, 0.30, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
@@ -41,15 +39,8 @@ public final class ZetsuHandler {
         cap.setActiveTechnique(NenTechnique.ZETSU);
         GyoHandler.deactivate(entity, cap);
 
-        // Los mobs hostiles que ya nos perseguian pierden el objetivo.
-        if (!entity.level().isClientSide()) {
-            for (Mob mob : entity.level().getEntitiesOfClass(Mob.class,
-                    entity.getBoundingBox().inflate(DEAGGRO_RADIUS))) {
-                if (mob instanceof Enemy && mob.getTarget() == entity) {
-                    mob.setTarget(null);
-                }
-            }
-        }
+        // Quien ya iba a por nosotros nos pierde, si es de los que pierden.
+        if (entity instanceof ServerPlayer p) Hiding.start(p);
 
         // Speed boost: Zetsu elimina la carga del aura, liberando el cuerpo fisico.
         var speedAttr = entity.getAttribute(Attributes.MOVEMENT_SPEED);
@@ -63,7 +54,7 @@ public final class ZetsuHandler {
             com.myhunterxh.items.NenImbuedItem.clearImbue(entity.getMainHandItem());
         }
 
-        ModSounds.play(entity, ModSounds.ZETSU, 0.6F, 1.0F);
+        if (!Mastery.isSilent(cap)) ModSounds.play(entity, ModSounds.ZETSU, 0.6F, 1.0F);
         return true;
     }
 
@@ -71,7 +62,7 @@ public final class ZetsuHandler {
     public static boolean deactivate(LivingEntity entity, INenCapability cap) {
         if (cap.getActiveTechnique() != NenTechnique.ZETSU) return false;
         Stances.rest(entity, cap);
-        ModSounds.play(entity, ModSounds.AURA_ON, 0.5F, 1.2F);
+        if (!Mastery.isSilent(cap)) ModSounds.play(entity, ModSounds.AURA_ON, 0.5F, 1.2F);
         return true;
     }
 

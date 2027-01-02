@@ -33,7 +33,8 @@
    "nombre": "Kalluto",
    "x": 45,
    "y": 4,
-   "tipo": "MANIPULADOR"
+   "tipo": "MANIPULADOR",
+   "piel": "kalluto.png"
   },
   "silva": {
    "nombre": "Silva",
@@ -67,7 +68,8 @@
    "nombre": "Sosta",
    "x": 1,
    "y": 31,
-   "tipo": "EMISOR"
+   "tipo": "EMISOR",
+   "piel": "sosta.png"
   },
   "kurapika": {
    "nombre": "Kurapika",
@@ -87,7 +89,8 @@
    "nombre": "Melody",
    "x": 38,
    "y": 44,
-   "tipo": "MANIPULADOR"
+   "tipo": "MANIPULADOR",
+   "piel": "melody.png"
   },
   "pouf": {
    "nombre": "Pouf",
@@ -107,7 +110,8 @@
    "nombre": "Komonrra",
    "x": 12,
    "y": 80,
-   "tipo": "TRANSMUTADOR"
+   "tipo": "TRANSMUTADOR",
+   "piel": "komonrra.png"
   },
   "neferpitou": {
    "nombre": "Neferpitou",
@@ -127,13 +131,15 @@
    "nombre": "Ínfernal",
    "x": 52,
    "y": 80,
-   "tipo": "POTENCIADOR"
+   "tipo": "POTENCIADOR",
+   "piel": "infernal.png"
   },
   "lila": {
    "nombre": "Kuin Lila",
    "x": 67,
    "y": 80,
-   "tipo": "POTENCIADOR"
+   "tipo": "POTENCIADOR",
+   "piel": "kuin_lila.png"
   },
   "biscuit": {
    "nombre": "Biscuit",
@@ -146,31 +152,36 @@
    "nombre": "Machi",
    "x": 83,
    "y": 24,
-   "tipo": "TRANSMUTADOR"
+   "tipo": "TRANSMUTADOR",
+   "piel": "machi.png"
   },
   "quilate": {
    "nombre": "Quilate",
    "x": 97,
    "y": 26,
-   "tipo": "CONJURADOR"
+   "tipo": "CONJURADOR",
+   "piel": "quilate.png"
   },
   "virsical": {
    "nombre": "Virsical",
    "x": 97,
    "y": 50,
-   "tipo": "MANIPULADOR"
+   "tipo": "MANIPULADOR",
+   "piel": "virsical.png"
   },
   "ronoban": {
    "nombre": "Ronoban",
    "x": 97,
    "y": 74,
-   "tipo": "MANIPULADOR"
+   "tipo": "MANIPULADOR",
+   "piel": "ronoban.png"
   },
   "nobunaga": {
    "nombre": "Nobunaga",
    "x": 83,
    "y": 50,
-   "tipo": "POTENCIADOR"
+   "tipo": "POTENCIADOR",
+   "piel": "nobunaga.png"
   },
   "uvogin": {
    "nombre": "Uvogin",
@@ -197,7 +208,8 @@
    "nombre": "Porporoncho Sharp",
    "x": 97,
    "y": 4,
-   "tipo": "CONJURADOR"
+   "tipo": "CONJURADOR",
+   "piel": "porporoncho_sharp.png"
   }
  },
  "lineas": [

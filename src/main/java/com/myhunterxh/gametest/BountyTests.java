@@ -43,6 +43,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
@@ -86,11 +87,52 @@ public final class BountyTests {
             }
             check(helper, outfit == 1 && trinket == 1 && aura == 1, "Hay una pista que sobra: " + it);
             Look seen = Look.unpack(wanted.pack());
-            check(helper, seen.outfit() == wanted.outfit() && seen.face() == wanted.face() && seen.trinket() == wanted.trinket() && seen.aura() == null, "Se ve otra cosa, o se cuenta su aura: " + seen);
+            check(helper, seen.outfit() == wanted.outfit() && seen.face() == wanted.face() && seen.tone() == wanted.tone() && seen.trinket() == wanted.trinket() && seen.aura() == null, "Se ve otra cosa, o se cuenta su aura: " + seen);
             seats[it.guilty()]++;
         }
         for (int n : seats) check(helper, n > 700, "Casi siempre está en el mismo sitio: " + java.util.Arrays.toString(seats));
         helper.succeed();
+    }
+
+    /**
+     * La cara del cartel: una de las tres de su peligro, y la misma en las cuatro personas del fuego, cada una de otro color. El color de quien se busca puede
+     * ser cualquiera, así que no delata a nadie; y quien lo vio tiene otra cara.
+     */
+    @GameTest(template = FLOOR, batch = BATCH)
+    public static void theFaceSaysNothing(GameTestHelper helper) {
+        int[] drawn = new int[Look.FACES], tones = new int[Look.TONES], first = new int[4], witness = new int[Look.FACES];
+        for (int danger = 1; danger <= Poster.TOP; danger++) for (long seed = 0; seed < 2000; seed++) {
+            Poster poster = new Poster(seed * 7919, danger);
+            Poster.Case it = poster.open();
+            int face = poster.portrait();
+            check(helper, face / Poster.PORTRAITS + 1 == danger, "Un retrato de peligro " + (face / Poster.PORTRAITS + 1) + " en un cartel de peligro " + danger);
+            check(helper, it.suspects().stream().allMatch(one -> one.face() == face), "Alguien del fuego no tiene la cara del cartel: " + it);
+            check(helper, it.suspects().stream().map(Look::tone).distinct().count() == 4, "Dos del fuego son del mismo color: " + it);
+            check(helper, it.witness().face() != face, "Quien lo vio tiene la cara del cartel");
+            drawn[face]++;
+            tones[it.wanted().tone()]++;
+            witness[it.witness().face()]++;
+            for (int i = 0; i < 4; i++) if (it.suspects().get(i).tone() == 0) first[i]++;
+        }
+        for (int n : drawn) check(helper, n > 500, "Hay retratos que casi no salen: " + Arrays.toString(drawn));
+        for (int n : tones) check(helper, n > 2200, "Quien se busca es casi siempre del mismo color: " + Arrays.toString(tones));
+        for (int n : first) check(helper, n > 2200, "Los colores del retrato caen casi siempre en el mismo sitio: " + Arrays.toString(first));
+        for (int n : witness) check(helper, n > 400, "Quien lo vio tiene casi siempre la misma cara: " + Arrays.toString(witness));
+        for (Look.Outfit outfit : Look.Outfit.values()) {
+            there(helper, "textures/gui/bounty/outfit_" + outfit.id() + ".png");
+            for (int face = 0; face < Look.FACES; face++) for (int tone = 0; tone < Look.TONES; tone++) there(helper, Look.texture(outfit, face, tone).getPath());
+        }
+        for (int face = 0; face < Look.FACES; face++) {
+            there(helper, "textures/gui/bounty/face_" + face + ".png");
+            there(helper, "textures/painting/wanted_" + (face + 1) + ".png");
+        }
+        for (String sheet : new String[] {"sheet_es", "sheet_en", "figures"}) there(helper, "textures/gui/bounty/" + sheet + ".png");
+        helper.succeed();
+    }
+
+    private static void there(GameTestHelper helper, String path) {
+        String at = "/assets/" + MyHunterXH.MOD_ID + "/" + path;
+        check(helper, BountyTests.class.getResource(at) != null, "Falta " + at);
     }
 
     /** Tres al día, de fácil a difícil, los mismos a los dos lados y otros mañana. Los más peligrosos, según el grado. */
@@ -101,12 +143,9 @@ public final class BountyTests {
             List<Poster> today = Poster.today(who, n, Poster.DAILY), more = Poster.today(who, n, Poster.DAILY + 1);
             check(helper, more.subList(0, Poster.DAILY).equals(today) && more.size() == Poster.DAILY + 1 && more.getLast().danger() >= 4, "El cuarto cartel cambia los otros tres, o no es de los difíciles: " + more);
             check(helper, more.stream().map(x -> x.open().name()).distinct().count() == more.size() && more.stream().map(x -> x.open().crime()).distinct().count() == more.size(), "El mismo apodo, o el mismo delito, dos veces en un día: " + more);
+            check(helper, more.stream().map(Poster::portrait).distinct().count() == more.size(), "La misma cara en dos carteles del mismo día: " + more);
             check(helper, today.equals(Poster.today(who, n, Poster.DAILY)) && !today.equals(Poster.today(who, n + 1, Poster.DAILY)), "Los carteles no cambian de un día a otro, o cambian solos");
             check(helper, today.size() == Poster.DAILY && today.get(0).danger() <= 2 && today.get(1).danger() >= 2 && today.get(1).danger() <= 3 && today.get(2).danger() >= 3 && today.get(2).danger() <= Poster.TOP, "Peligros: " + today);
-        }
-        for (Look.Outfit outfit : Look.Outfit.values()) for (int face = 0; face < Look.FACES; face++) {
-            String at = "/assets/" + MyHunterXH.MOD_ID + "/" + Look.texture(outfit, face).getPath();
-            check(helper, BountyTests.class.getResource(at) != null, "Falta " + at);
         }
         ServerPlayer p = HappeningTests.join(helper, 30);
         INenCapability cap = cap(p);

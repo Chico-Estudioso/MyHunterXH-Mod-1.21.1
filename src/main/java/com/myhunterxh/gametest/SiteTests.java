@@ -1,13 +1,18 @@
 package com.myhunterxh.gametest;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.bounty.Look;
 import com.myhunterxh.caldera.Folk;
 import com.myhunterxh.dimension.continent.Hollow;
+import com.myhunterxh.entity.Citizen;
+import com.myhunterxh.mentor.Teacher;
 import com.myhunterxh.village.Kin;
 import com.myhunterxh.worldgen.OldPiece;
+import com.myhunterxh.worldgen.SiteDrawing;
 import com.myhunterxh.worldgen.SitePiece;
 import com.myhunterxh.worldgen.island.IslandSitePiece;
 import com.myhunterxh.worldgen.site.BridgePlan;
+import com.myhunterxh.worldgen.site.CalderaPlans;
 import com.myhunterxh.worldgen.site.Site;
 import com.myhunterxh.worldgen.site.SitePen;
 import com.myhunterxh.worldgen.site.SiteWalk;
@@ -23,6 +28,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.decoration.Painting;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.BasePressurePlateBlock;
@@ -48,6 +54,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -81,6 +88,7 @@ public final class SiteTests {
         List<int[]> people = new ArrayList<>();
         List<String> roles = new ArrayList<>(), guards = new ArrayList<>();
         Map<SitePen.Loot, int[]> chests = new HashMap<>();
+        List<SiteDrawing.Picture> pictures = new ArrayList<>();
         site.draw(new SitePen(new SitePen.Canvas() {
             @Override
             public void set(int x, int y, int z, String block) {
@@ -93,7 +101,7 @@ public final class SiteTests {
                 people.add(new int[] {x, y, z});
                 if (site.isTown() && !name.isEmpty()) guards.add(entity); // con zona, de los que la ocupan; sin ella, vive allí
                 else roles.add(entity);
-                if (!site.isManned() && !site.isTown() && !site.isVillage()) for (String who : entity.split("\\|")) if (!BuiltInRegistries.ENTITY_TYPE.containsKey(MyHunterXH.id(who))) wrong.add(id + ": no hay nadie que se llame " + who);
+                if (!site.isManned() && !site.isTown() && !site.isVillage()) for (String who : entity.split("\\|")) if (!BuiltInRegistries.ENTITY_TYPE.containsKey(MyHunterXH.id(who.split("#")[0])) || who.contains("#") && Citizen.byId(who.split("#")[1]) == null) wrong.add(id + ": no hay nadie que se llame " + who);
             }
 
             @Override
@@ -101,6 +109,9 @@ public final class SiteTests {
                 if (chests.put(loot, new int[] {x, y, z}) != null && site.isManned()) wrong.add(id + ": dos cofres iguales, y solo se cuenta uno");
                 if (loot != SitePen.Loot.VEILED) set(x, y, z, "chest[facing=" + facing + "]");
             }
+
+            @Override
+            public void painting(int x, int y, int z, String facing, String name) { pictures.add(new SiteDrawing.Picture(x, y, z, facing, name)); }
         }), half, water);
         plan.values().stream().distinct().forEach(block -> {
             try {
@@ -114,10 +125,18 @@ public final class SiteTests {
             if (PLANTS.contains(block) && under != null && !IslandSitePiece.state(under).is(BlockTags.DIRT) && !under.startsWith("farmland")) wrong.add(id + ": " + block + " crece encima de " + under);
             if (!holds(plan, at, block)) wrong.add(id + ": no hay nada que sujete " + block + " en " + ((at >> 40) - 512) + "," + height(at) + "," + ((at & 0xFFFFF) - 512));
         });
-        if (people.isEmpty() && !site.buried && site != Site.FALLEN_TREE && site != Site.CALDERA_DARK) wrong.add(id + ": está vacío");
+        hung(id, plan, pictures, wrong);
+        if (people.isEmpty() && !site.buried && site != Site.FALLEN_TREE) wrong.add(id + ": está vacío");
         if (site.isVillage()) village(site, id, plan, people, roles, wrong);
-        else wrong.addAll(SiteWalk.check(id, Math.max(wide, deep), site.buried, site.hall, plan, people));
-        if (site.isTown()) for (String role : roles) if (Folk.byId(role) == null) wrong.add(id + ": nadie sabe qué hace un " + role);
+        else {
+            // A la celda de la tomada no se llega hasta que se abre: en la encendida, que es como queda, sí.
+            int cell = site == Site.CALDERA_TAKEN ? roles.size() - 1 : -1;
+            if (cell >= 0 && !roles.get(cell).equals(Teacher.SOSTA.id)) wrong.add(id + ": falta quien está en la celda");
+            if (cell >= 0) people.removeLast();
+            if (site == Site.CALDERA || site == Site.CALDERA_DARK) people.add(CalderaPlans.CELL);
+            wrong.addAll(SiteWalk.check(id, Math.max(wide, deep), site.buried, site.hall, plan, people));
+        }
+        if (site.isTown()) for (String role : roles) if (Folk.byId(role) == null && Teacher.byId(role) == null) wrong.add(id + ": nadie sabe qué hace un " + role);
         if (site == Site.CALDERA_TAKEN && (guards.stream().filter("lead"::equals).count() != 1 || !List.of("post", "watch", "walk", "fire", "lead").containsAll(guards))) wrong.add(id + ": no se sabe quién la ocupa: " + guards);
         if (site.isTown() && site != Site.CALDERA && !chests.containsKey(SitePen.Loot.CAMP)) wrong.add(id + ": le falta el cofre");
         if (!site.isManned()) return;
@@ -128,6 +147,24 @@ public final class SiteTests {
         if (!chests.containsKey(SitePen.Loot.CAMP) || !chests.containsKey(SitePen.Loot.VEILED)) wrong.add(id + ": le falta un cofre");
         int[] veiled = chests.get(SitePen.Loot.VEILED);
         if (veiled != null && !SitePen.AIR.equals(plan.getOrDefault(SiteWalk.key(veiled[0], veiled[1], veiled[2]), SitePen.AIR))) wrong.add(id + ": el cofre escondido cae dentro de un bloque");
+    }
+
+    /** Cada cuadro, con pared detrás en sus seis bloques, nada delante y ninguno encima de otro: si no, se cae al poco de llegar alguien. */
+    private static void hung(String id, Map<Long, String> plan, List<SiteDrawing.Picture> pictures, List<String> wrong) {
+        Set<Long> taken = new HashSet<>();
+        for (SiteDrawing.Picture one : pictures) {
+            Direction to = Direction.byName(one.facing());
+            if (to == null || to.getAxis().isVertical() || SiteTests.class.getResource("/data/" + MyHunterXH.MOD_ID + "/painting_variant/" + one.id() + ".json") == null) {
+                wrong.add(id + ": no hay un cuadro así: " + one);
+                continue;
+            }
+            for (int side = 0; side < 2; side++) for (int up = -1; up <= 1; up++) {
+                long at = SiteWalk.key(one.x() + to.getCounterClockWise().getStepX() * side, one.y() + up, one.z() + to.getCounterClockWise().getStepZ() * side);
+                String behind = plan.get(beside(at, to.getOpposite()));
+                if (!taken.add(at) || !IslandSitePiece.state(plan.getOrDefault(at, SitePen.AIR)).isAir()) wrong.add(id + ": algo tapa " + one);
+                if (behind == null || !IslandSitePiece.state(behind).isFaceSturdy(EmptyBlockGetter.INSTANCE, BlockPos.ZERO, to)) wrong.add(id + ": a " + one + " le falta pared");
+            }
+        }
     }
 
     /** En una aldea no se entra por los bordes, que son roca, sino por su callejón. Y tiene que haber uno de cada. */
@@ -193,6 +230,32 @@ public final class SiteTests {
             if (hollow[1] > 0) wrong.add(site.id + ": " + hollow[1] + " huecos del sótano tapados, de " + (hollow[0] + hollow[1]));
         }
         if (!wrong.isEmpty()) helper.fail(String.join(" | ", wrong));
+        helper.succeed();
+    }
+
+    /** Los quince carteles del autor están colgados, entre el Puesto de Cazadores y la Sede, y se quedan en la pared se gire como se gire el edificio. */
+    @GameTest(template = FLOOR)
+    public static void postersHang(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos at = new BlockPos(-6000, 60, 2000);
+        for (Rotation turn : Rotation.values()) {
+            Set<String> seen = new HashSet<>();
+            for (Site site : List.of(Site.HUNTER_POST, Site.ASSOCIATION_HQ)) {
+                at = at.offset(-256, 0, 0);
+                SitePiece piece = new SitePiece(site, at, turn);
+                BoundingBox box = piece.getBoundingBox();
+                for (int x = box.minX() >> 4; x <= box.maxX() >> 4; x++) for (int z = box.minZ() >> 4; z <= box.maxZ() >> 4; z++) level.getChunk(x, z);
+                piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), RandomSource.create(1), box, new ChunkPos(at), at);
+                level.getEntitiesOfClass(Entity.class, AABB.of(box)).forEach(Entity::discard); // se prueban otros iguales: dos en el mismo sitio se tirarían uno al otro
+                for (SiteDrawing.Picture one : piece.drawing().pictures) {
+                    Painting hung = piece.picture(level, one).orElse(null);
+                    if (hung == null) helper.fail("No hay un cuadro que se llame " + one.id());
+                    if (!hung.survives()) helper.fail(site.id + " girado " + turn + ": se cae " + one);
+                    if (!seen.add(one.id())) helper.fail("Está dos veces " + one.id());
+                }
+            }
+            if (seen.size() != Look.FACES) helper.fail("Con los edificios girados " + turn + " hay " + seen.size() + " carteles colgados y son " + Look.FACES + ": " + seen);
+        }
         helper.succeed();
     }
 

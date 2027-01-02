@@ -65,7 +65,8 @@ Si a uno no le va bien, `held(o, "leer", first=…, third=…, fixed=…)` cambi
 - **Lo que mide más de un bloque** también se ve entero en la foto suelta: la cámara se aleja sola.
 - **No tapa la mira** en primera persona: cabe en el cuarto de abajo a la derecha.
 - **Algo se mueve**, si tiene sentido: una pantalla, el agua, una aguja que duda. Es una cara con `live()`, y no cuesta nada: es una textura animada de las de siempre.
-- **Lo que brilla, poco.** `glow` va de 0 a 15. Una pantalla, 15; una piedra, entre 5 y 9. **Ojo con los dieciséis primeros:** el taller no hacía caso al número y en el juego brillan todos a 15. Ya está arreglado, así que si se vuelve a preparar uno, brillará menos. Está [preguntado](../DECISIONES.md#5-sueltas).
+- **Lo que brilla, poco.** `glow` va de 0 a 15. Una pantalla, 15; una piedra, entre 5 y 9. Lo ha dicho el autor (2027-01-01).
+- **Cambiar cuánto brilla algo no pide volver a Blockbench:** se cambia su `glow` en `objetos.py` y `python hacer.py brillo` lo lleva al juego y al `.bbmodel`, sin tocar nada más. Dice qué ha cambiado, y `comprobar` falla si un modelo no brilla lo que pone ahí.
 
 ## Lo que no se puede en 1.21.1
 
@@ -89,3 +90,10 @@ Si a uno no le va bien, `held(o, "leer", first=…, third=…, fixed=…)` cambi
 | `art/blockbench/objetos/<id>.bbmodel` | El de Blockbench, con las texturas dentro |
 
 **No hay código que tocar**, y cambiar el dibujo del inventario no estropea el modelo: es una línea de `models/item/<id>.json`.
+
+## Fallos que ya han pasado
+
+| Qué se veía | Por qué | Cómo se evita |
+|---|---|---|
+| Los dieciséis primeros brillaban al máximo, hasta de noche: la llave, el cuchillo, el agua | El taller no hacía caso al número de `glow` y ponía 15 a todo | `comprobar` compara cada pieza con `objetos.py` |
+| Al retocar el brillo, el `.bbmodel` se quedaba sin él: al volver a exportar, el objeto habría salido apagado | El primer `brillo` quitaba `light_emission` del `.bbmodel` en vez de cambiarle el número. Ese nombre sobra en el juego, pero es el que usa Blockbench | `brillo` escribe siempre el número, aunque sea 0 |

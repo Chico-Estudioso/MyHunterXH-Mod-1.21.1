@@ -213,7 +213,7 @@ public final class ClientNenData {
     private static com.myhunterxh.story.StoryGuide.Step story;
 
     private static net.minecraft.network.chat.Component clanAdvice = net.minecraft.network.chat.CommonComponents.EMPTY;
-    private static boolean caldera;
+    private static boolean caldera, watch;
     private static com.myhunterxh.mission.MissionLog.Bond bond = com.myhunterxh.mission.MissionLog.Bond.NONE;
     public static com.myhunterxh.mission.MissionLog.Bond bond() { return bond; }
 
@@ -222,6 +222,7 @@ public final class ClientNenData {
         story = news == null ? null : com.myhunterxh.story.StoryGuide.decode(news.step());
         clanAdvice = news == null ? net.minecraft.network.chat.CommonComponents.EMPTY : news.clan();
         caldera = news != null && news.caldera();
+        watch = news != null && news.watch();
         bond = news == null ? com.myhunterxh.mission.MissionLog.Bond.NONE
                 : new com.myhunterxh.mission.MissionLog.Bond(news.beast(), news.affection(), news.wins());
     }
@@ -231,6 +232,9 @@ public final class ClientNenData {
 
     /** ¿Te han hablado ya de La Caldera? */
     public static boolean knowsCaldera() { return caldera; }
+
+    /** ¿Ha visto a Furnadoom y sigue sin ganarle nadie? */
+    public static boolean isWatched() { return watch; }
 
     /** Lo que toca, o null si todavía no se sabe. En las primeras misiones no hace falta: las dice {@link com.myhunterxh.story.FirstStep}. */
     @Nullable

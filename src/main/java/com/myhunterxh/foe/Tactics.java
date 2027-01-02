@@ -4,6 +4,7 @@ import com.myhunterxh.boss.fight.BossBrain;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
 import com.myhunterxh.common.registry.ModSounds;
+import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.entity.SceneEntity;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.hatsu.CastAnim;
@@ -32,7 +33,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Cómo pelea cualquier enemigo corriente, sepa o no alguna costumbre: cuándo se cubre, cuándo aprieta, cuándo entra y cuándo sale ({@link Tactic}). Mira lo
+ * Cómo pelea cualquier enemigo corriente, y un instructor o un rival del Coliseo cuando va en serio ({@link Schools}), sepa o no alguna costumbre: cuándo se cubre, cuándo aprieta, cuándo entra y cuándo sale ({@link Tactic}). Mira lo
  * mismo que vería una persona (que has dado al aire, que cargas, que te quedas sin aura), tarda lo que una persona y nunca lee las teclas. Su aura se gasta
  * de verdad: todo esto le cuesta, y cuando se le acaba se queda abierto ({@link Open}). No le da golpes de más: entre uno y otro espera lo mismo que antes.
  *
@@ -44,13 +45,23 @@ public final class Tactics {
     private static final int CHECK = 20, TURNS = 10;
     /** Ticks en los que dos golpes cuentan como seguidos, y lo que tarda en olvidarse el ritmo de quien da al aire. */
     private static final int COMBO = 45, FORGETS = 40;
+    /** Lo que puede variar el compás de quien pega siempre igual, y los golpes a compás que hacen falta para cogérselo. */
+    private static final int EVEN = 2, CATCHES = 2;
+    /** Los que tarda en volver a entrar de un brinco: sale un poco antes de poder pegar. */
+    private static final int RETURNS = 6;
     private static final double NEAR = 1.9, FAR = 5, REACH = 3.2, CROWD = 16;
 
     /** Ticks del servidor hasta los que nadie más le hace nada especial a cada cual, y hasta los que no se le da otro consejo. */
     private static final Map<UUID, Integer> CLAIMED = new HashMap<>(), ADVISED = new HashMap<>();
 
-    private final WorldNpcEntity foe;
+    private final AbstractNenNpc foe;
+    /** El mismo, si es un enemigo corriente; null si es un instructor. */
+    private final @Nullable WorldNpcEntity npc;
     private final FoeMind mind;
+    /** Lo que sabe un instructor ahora mismo: nada hasta que va en serio. Por dentro no lleva el aura encendida, que pegaría más: la parte que le queda y la postura en la que se le ve van aquí. */
+    private Set<Tactic> taught = Set.of();
+    private double aura = 1;
+    private NenTechnique worn = NenTechnique.TEN;
     /** Para probar: con esto o sin esto, diga lo que diga lo demás. */
     private @Nullable Boolean forced;
 
@@ -64,7 +75,13 @@ public final class Tactics {
     private int struck = -100, took = -100, swung = -100, hit = -100;
     /** Golpes seguidos que le han dado, espadazos seguidos que ha visto, y lo que lleva esperando el momento. */
     private int blows, rhythm, waited;
+    /** Ticks que pasan entre sus dos últimos espadazos: el ritmo que lleva. */
+    private int beat;
+    /** Espadazos seguidos al mismo compás, y ticks que faltan para poder parar otro y para que se le pueda volver a abrir. */
+    private int steady, parry, shut;
     private boolean leaves;
+    /** Acaba de salir, y le toca volver a entrar. */
+    private boolean out;
     /** Se ha quedado a cero, y aún no lo ha pagado. */
     private boolean dry;
     /** Lo que lleva viendo cargar, o un Ko en la mano, y si ya ha decidido. */
@@ -72,8 +89,9 @@ public final class Tactics {
     private long charge = -1;
     private boolean judged;
 
-    Tactics(WorldNpcEntity foe, FoeMind mind) {
+    Tactics(AbstractNenNpc foe, FoeMind mind) {
         this.foe = foe;
+        npc = foe instanceof WorldNpcEntity it ? it : null;
         this.mind = mind;
         lunge = 30 + foe.getRandom().nextInt(30);
     }
@@ -86,22 +104,38 @@ public final class Tactics {
 
     private boolean isMine() {
         if (forced != null) return forced;
-        return NenConfig.COMMON.tacticsOn.get() && !mind.isTold() && !(foe instanceof SceneEntity) && !foe.getPersistentData().getBoolean(BossBrain.MINION) && FoeGrowth.isCommon(foe);
+        return NenConfig.COMMON.tacticsOn.get() && !mind.isTold() && (npc == null ? !taught.isEmpty() : isFair(npc));
     }
+
+    /** Uno corriente: ni de una escena, ni de la historia, ni de los que saca un jefe. */
+    public static boolean isFair(WorldNpcEntity foe) { return !(foe instanceof SceneEntity) && !foe.getPersistentData().getBoolean(BossBrain.MINION) && FoeGrowth.isCommon(foe); }
+
+    /** Va en serio, y así es como pelea. Con nada, se le ha pasado. */
+    void learns(Set<Tactic> some) {
+        taught = some;
+        aura = 1;
+        worn = NenTechnique.TEN;
+        press = glare = blows = steady = parry = shut = 0;
+        dry = out = false;
+        look();
+    }
+
+    /** En qué postura se le ve a un instructor, o ninguna si no está peleando. */
+    NenTechnique posture() { return npc == null && on && foe.getTarget() != null ? worn : NenTechnique.NONE; }
 
     private void look() {
         begun = true;
         on = isMine();
-        known = EnumSet.noneOf(Tactic.class);
-        if (!on) return;
-        int level = Minds.level(foe);
-        boolean nen = Minds.isAwake(foe);
-        for (Tactic t : Tactic.values()) if (t.isKnown(foe.getType(), level, nen)) known.add(t);
-        if (foe.shoots()) { // de lejos, ni se te echa encima ni tiene con qué darte de cerca
-            known.remove(Tactic.LUNGE);
-            known.remove(Tactic.KO);
-        }
-        if (foe.squad() != null && foe.squad().isPosted(foe)) known.removeAll(EnumSet.of(Tactic.STEPS, Tactic.LUNGE, Tactic.KO, Tactic.ZETSU)); // de ahí arriba no se baja
+        known = known();
+    }
+
+    /** Lo que sabe ahora mismo, con el nivel que lleva y donde está. */
+    public Set<Tactic> known() {
+        if (!isMine()) return Set.of();
+        if (npc == null) return taught;
+        Set<Tactic> out = Tactic.of(foe.getType(), Minds.level(foe), Minds.isAwake(foe), foe.shoots());
+        if (npc.squad() != null && npc.squad().isPosted(npc)) out.removeAll(EnumSet.of(Tactic.STEPS, Tactic.LUNGE, Tactic.KO, Tactic.ZETSU)); // de ahí arriba no se baja
+        return out;
     }
 
     /** Para probar: que pelee así, o que no. Con null, lo que le toque. */
@@ -117,6 +151,7 @@ public final class Tactics {
 
     /** Parte que le queda. */
     double left() {
+        if (npc == null) return aura;
         INenCapability cap = cap();
         return cap.getMaxAura() <= 0 ? 1 : cap.getCurrentAura() / (double) cap.getMaxAura();
     }
@@ -124,6 +159,10 @@ public final class Tactics {
     /** Gasta esa parte de la que le cabe. */
     void spend(double share) {
         if (!on) return;
+        if (npc == null) {
+            aura = Mth.clamp(aura - share, 0, 1);
+            return;
+        }
         INenCapability cap = cap();
         cap.setCurrentAura((float) (cap.getCurrentAura() - share * cap.getMaxAura()));
     }
@@ -142,21 +181,25 @@ public final class Tactics {
 
     /** Cambia de postura, y se le ve. */
     void stance(NenTechnique which) {
-        if (Minds.isAwake(foe)) Stances.enter(foe, cap(), which);
+        if (npc == null) worn = which;
+        else if (Minds.isAwake(foe)) Stances.enter(foe, cap(), which);
     }
+
+    private NenTechnique stance() { return npc == null ? worn : cap().getActiveTechnique(); }
 
     /** Vuelve a estar como siempre. */
     private void calm() {
         press = 0;
-        if (cap().getActiveTechnique() != NenTechnique.REN) return;
+        if (stance() != NenTechnique.REN) return;
         stance(NenTechnique.TEN);
         ModSounds.play(foe, ModSounds.STANCE_OFF, 0.6F, 1.0F);
     }
 
     /** El terreno se guardó con él cubierto, apretando o sin aura: vuelve como siempre. */
     void recover() {
+        if (npc == null) return;
         NenTechnique was = cap().getActiveTechnique();
-        if (FoeGrowth.isCommon(foe) && (was == NenTechnique.REN || was == NenTechnique.KEN || was == NenTechnique.ZETSU)) stance(NenTechnique.TEN);
+        if (FoeGrowth.isCommon(npc) && (was == NenTechnique.REN || was == NenTechnique.KEN || was == NenTechnique.ZETSU)) stance(NenTechnique.TEN);
     }
 
     // ── Cada tick ─────────────────────────────────────────────────────────────
@@ -173,13 +216,16 @@ public final class Tactics {
         cover = Math.max(0, cover - 1);
         hop = Math.max(0, hop - 1);
         rest = Math.max(0, rest - 1);
+        parry = Math.max(0, parry - 1);
+        shut = Math.max(0, shut - 1);
         if (glare > 0 && --glare % 12 == 0) eyes();
         if (left() <= 0) dry = true; // antes de que recupere nada
         ServerPlayer p = foe.getTarget() instanceof ServerPlayer it ? it : null;
         breathe(p != null);
         if (p == null) {
             if (press > 0) calm();
-            rhythm = blind = blows = 0;
+            rhythm = blind = blows = beat = steady = 0;
+            out = false;
             dry = false;
             turn = true;
             return;
@@ -187,11 +233,14 @@ public final class Tactics {
         blind = foe.hasLineOfSight(p) ? 0 : blind + 1;
         // Lo ve todo el mundo: el brazo que baja. Dé o no dé.
         if (p.swinging && p.swingTime <= 1 && foe.tickCount - swung > 4) swings();
-        if (foe.tickCount - swung > FORGETS) rhythm = 0;
+        if (foe.tickCount - swung > FORGETS) rhythm = steady = 0;
         if (foe.tickCount % TURNS == foe.getId() % TURNS) turn = takesTurn(p);
     }
 
     private void swings() {
+        int was = beat;
+        beat = foe.tickCount - swung > FORGETS ? 0 : foe.tickCount - swung;
+        steady = beat > 0 && Math.abs(beat - was) <= EVEN ? steady + 1 : 0;
         swung = foe.tickCount;
         rhythm++;
     }
@@ -213,7 +262,7 @@ public final class Tactics {
     boolean waits() { return on && !turn && foe.getTarget() != null; }
 
     private boolean takesTurn(ServerPlayer p) {
-        if (foe.squad() != null) return true;
+        if (npc == null || npc.squad() != null) return true;
         NenConfig c = NenConfig.COMMON;
         int ahead = 0, most = (foe.shoots() ? c.tacticTurnsRanged : c.tacticTurnsClose).get();
         for (WorldNpcEntity e : foe.level().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(CROWD), e -> e != foe && e.isAlive() && e.getTarget() == p && e.squad() == null && e.shoots() == foe.shoots()))
@@ -264,11 +313,11 @@ public final class Tactics {
         }
         if (mind.waits()) return;
         double far = foe.distanceTo(p);
-        if (seesCharge(p, far) || seesKo(p, far) || covers(p) || lunges(p, far) || leaves(p, far) || hides(p, far)) return;
+        if (seesCharge(p, far) || seesKo(p, far) || parries(p, far) || covers(p) || lunges(p, far) || leaves(p, far) || hides(p, far) || enters(p, far)) return;
         presses(p);
     }
 
-    private boolean canCover() { return knows(Tactic.KEN) && cover <= 0 && press <= 0 && left() > 0.2 && foe.onGround() && !(foe.knack() instanceof Bulwark shield && shield.isUp()); }
+    private boolean canCover() { return knows(Tactic.KEN) && cover <= 0 && press <= 0 && left() > 0.2 && foe.onGround() && !(npc != null && npc.knack() instanceof Bulwark shield && shield.isUp()); }
 
     private boolean cover(ServerPlayer p, boolean waiting) {
         cover = NenConfig.COMMON.tacticKenRest.get();
@@ -308,6 +357,28 @@ public final class Tactics {
 
     private boolean covers(ServerPlayer p) { return blows >= NenConfig.COMMON.tacticKenAfter.get() && foe.tickCount - took <= 20 && canCover() && cover(p, false); }
 
+    /** Le ha cogido el compás: levanta la guardia justo antes del golpe que toca. Si no llega, el que se queda vendido es él. */
+    private boolean parries(ServerPlayer p, double far) {
+        if (!knows(Tactic.PARRY) || parry > 0 || press > 0 || steady < CATCHES || far > REACH + 1 || !foe.onGround() || foe.tickCount - swung != Math.max(1, beat - Parry.AHEAD)) return false;
+        parries(p);
+        return true;
+    }
+
+    private void parries(ServerPlayer p) {
+        parry = NenConfig.COMMON.guardOpenRest.get();
+        steady = 0;
+        mind.does(new Parry(foe, p, this));
+    }
+
+    /** Se le cae la guardia. False si acaba de pasarle. */
+    boolean breaks(ServerPlayer p, int ticks) {
+        if (!on || shut > 0) return false;
+        shut = ticks + NenConfig.COMMON.guardOpenRest.get();
+        if (press > 0) calm();
+        mind.does(Open.reels(foe, p, this, ticks));
+        return true;
+    }
+
     /** Ha dado al aire, o está comiendo. Quien da espadazos sin parar lleva un ritmo, y a ese lo coge antes. */
     private boolean lunges(ServerPlayer p, double far) {
         if (!knows(Tactic.LUNGE) || lunge > 0 || far < NEAR || far > FAR || !foe.onGround() || !foe.hasLineOfSight(p)) return false;
@@ -325,14 +396,29 @@ public final class Tactics {
     /** Lo suelto que está, de 0 a 1: los del principio se lo piensan más y dan más flojo. */
     private float grown() { return Mth.clamp(Minds.level(foe) / 30F, 0, 1); }
 
-    /** Sale: después de dar, cuando le caen dos seguidas sin saber cubrirse, o si tira de lejos y se le ha pegado alguien. */
+    /** Sale: después de dar, cuando le caen dos seguidas sin saber cubrirse, o si tira de lejos y se le ha pegado alguien. Por lo que le caiga, solo si entre tanto no le tocaba pegar: apartarse no puede salirle más caro que quedarse. */
     private boolean leaves(ServerPlayer p, double far) {
         if (!knows(Tactic.STEPS) || hop > 0 || !foe.onGround()) return false;
-        boolean after = leaves && foe.tickCount - struck < 10, beaten = !known.contains(Tactic.KEN) && blows >= 2 && foe.tickCount - took <= 20, crowded = foe.shoots() && far < 4.5;
+        boolean after = leaves && foe.tickCount - struck < 10, beaten = !known.contains(Tactic.KEN) && blows >= 2 && foe.tickCount - took <= 20 && foe.tickCount - struck <= NenConfig.COMMON.tacticStrikes.get() - Skip.LASTS, crowded = foe.shoots() && far < 4.5;
         leaves = false;
-        if (!after && !beaten && !crowded || far > FAR) return false;
+        if (!after && !beaten && !crowded || far > FAR || !after && !crowded && !isTime()) return false;
         blows = 0;
-        return steps(p, 0.45, 1);
+        out = steps(p, 0.45, 1) && !foe.shoots();
+        return out;
+    }
+
+    /** Quien ya sabe esperar no salta al tuntún: le coge el ritmo a quien pega siempre igual y se quita justo antes del siguiente, que da al aire. */
+    private boolean isTime() { return !knows(Tactic.TIMING) || beat == 0 || foe.tickCount - swung >= beat - NenConfig.COMMON.tacticAhead.get(); }
+
+    /** Y entra: vuelve de un brinco en cuanto puede pegar otra vez. Si volviera andando, cada salto le costaría un golpe. */
+    private boolean enters(ServerPlayer p, double far) {
+        if (!out || !foe.onGround() || foe.tickCount - struck < NenConfig.COMMON.tacticStrikes.get() - RETURNS) return false;
+        out = false;
+        Vec3 way = p.position().subtract(foe.position()).multiply(1, 0, 1).normalize();
+        if (far < NEAR || far > FAR + 1 || NenCapabilityProvider.get(p).isKoArmed() || !Skip.hasRoom(foe, way)) return false;
+        foe.setDeltaMovement(way.scale(Math.min(0.6, 0.15 * far)).add(0, 0.2, 0));
+        foe.hurtMarked = true;
+        return true;
     }
 
     /** Un salto corto: {@code side} hacia un lado, {@code back} hacia atrás. False si no tiene adónde. */
@@ -476,6 +562,7 @@ public final class Tactics {
             case ZETSU -> mind.does(new Breather(foe, p, this));
             case KEN -> cover(p, false);
             case KO -> mind.does(new Smash(foe, p, this, c.tacticKoHit.get()));
+            case PARRY -> parries(p);
         }
         return true;
     }

@@ -33,6 +33,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
@@ -202,8 +203,8 @@ public final class Towns {
         HEARD.clear();
     }
 
-    /** Pone a uno donde se diga, igual que en su pueblo. */
-    public static WorldNpcEntity place(ServerLevel level, Folk folk, BlockPos at, float yaw) { return Town.place(level, folk, at, yaw); }
+    /** Pone a uno donde se diga, igual que en su pueblo y con esa cara ({@link Folk#face}). */
+    public static WorldNpcEntity place(ServerLevel level, Folk folk, BlockPos at, float yaw, int face) { return Town.place(level, folk, at, yaw, face); }
 
     /** Los que hay ahora mismo en ese pueblo y los que tendría que haber. */
     public static int[] headcount(Calderas.Kind kind) {
@@ -229,9 +230,8 @@ public final class Towns {
         List<String> all = plan ? List.of("freed.keeper.plan") : lines(p, folk, town == null ? Calderas.Kind.LIT : town.spot.kind(), held);
         int next = HEARD.computeIfAbsent(p.getUUID(), id -> new EnumMap<>(Folk.class)).merge(folk, 1, Integer::sum) - 1;
         who.triggerAnim(next % 2 == 0 ? "talk_right" : "talk_left");
-        String face = BuiltInRegistries.ENTITY_TYPE.getKey(who.getType()).getPath();
-        Component name = folk.label(), line = Component.literal("§6[").append(name).append("] §f").append(tr(all.get(next % all.size())));
-        Speech.remark(p, new Speaker(name.getString(), GOLD, face, Speaker.Kind.PERSON, false), line);
+        Component name = folk.label(who.face()), line = Component.literal("§6[").append(name).append("] §f").append(tr(all.get(next % all.size())));
+        Speech.remark(p, new Speaker(name.getString(), GOLD, who.actor(), Speaker.Kind.PERSON, false), line);
     }
 
     /** El plano de la Prensa, uno por persona. */
@@ -303,6 +303,19 @@ public final class Towns {
         p.getPersistentData().put(ServerPlayer.PERSISTED_NBT_TAG, kept);
     }
 
+    /** ¿Ha estado en la apagada y Furnadoom sigue sin ser de los suyos? */
+    public static boolean isWatched(ServerPlayer p) {
+        return (kept(p).getInt(SEEN) >> Calderas.Kind.DARK.ordinal() & 1) != 0 && !Fates.of(p.server, Calderas.Kind.DARK).friend;
+    }
+
+    /** El pie del sendero de esa, o null si no está en pie. */
+    public static @Nullable BlockPos foot(ServerPlayer p, Calderas.Kind kind) {
+        Calderas.Spot spot = Calderas.spot(p.server.overworld(), kind);
+        return Calderas.standing(p.server.overworld(), spot) == null ? null : trail(spot);
+    }
+
+    private static BlockPos trail(Calderas.Spot spot) { return spot.at(CalderaShape.MOUTHS[0][0], spot.mouths()[0], CalderaShape.MOUTHS[0][1]); }
+
     /**
      * El pie del sendero de la que le toca: por orden, la primera en la que no ha estado; vistas todas, la más cercana. Null si no hay ninguna en pie:
      * en una partida de antes, ese terreno podía estar ya hecho.
@@ -314,7 +327,7 @@ public final class Towns {
             if (kind.site() == null) continue;
             Calderas.Spot spot = Calderas.spot(level, kind);
             if (Calderas.standing(level, spot) == null) continue;
-            BlockPos foot = spot.at(CalderaShape.MOUTHS[0][0], spot.mouths()[0], CalderaShape.MOUTHS[0][1]);
+            BlockPos foot = trail(spot);
             if ((kept(p).getInt(SEEN) >> kind.ordinal() & 1) == 0) return foot;
             if (best == null || foot.distSqr(p.blockPosition()) < best.distSqr(p.blockPosition())) best = foot;
         }
@@ -331,11 +344,35 @@ public final class Towns {
         return true;
     }
 
+    /** Furnadoom, otra vez en su sitio: como si nadie la hubiera tocado, o ya de aliada. */
+    public static void watch(ServerLevel level, boolean friend) {
+        Fates.of(level.getServer(), Calderas.Kind.DARK).friend = friend;
+        Fates.of(level.getServer()).setDirty();
+        FurnadoomEntity it = furnadoom();
+        if (it != null) it.discard(); // su pueblo la vuelve a poner
+    }
+
+    /** Furnadoom, si hay alguien cerca. */
+    public static @Nullable FurnadoomEntity furnadoom() {
+        Town town = TOWNS.get(Calderas.Kind.DARK);
+        return town == null ? null : town.watch;
+    }
+
+    /** ¿Le ha ganado ya alguien? */
+    public static boolean isFriend(ServerLevel level) { return Fates.of(level.getServer(), Calderas.Kind.DARK).friend; }
+
     /** Como si alguien acabara de llegar a una que nadie ha tocado, aunque no la haya hecho el terreno: la han puesto con una orden. */
     public static void open(ServerLevel level, Calderas.Spot spot) {
         Town had = TOWNS.put(spot.kind(), new Town(spot));
         if (had != null) had.close();
         Fates.of(level.getServer()).forget(spot.kind());
+    }
+
+    /** Como si se cerrara la partida y se volviera a abrir con alguien allí. */
+    public static void reload(ServerLevel level, Calderas.Spot spot) {
+        Town had = TOWNS.put(spot.kind(), new Town(spot));
+        if (had != null) had.close();
+        Fates.reload(level);
     }
 
     /** Deja de estar pendiente de ella. */
@@ -344,6 +381,31 @@ public final class Towns {
         if (town != null) town.close();
         Fates.of(level.getServer()).forget(kind);
     }
+
+    // ── Lo que lleva hecho ────────────────────────────────────────────────────
+
+    /** ¿Está ahí de verdad? La ha hecho el terreno, o la han puesto con una orden. */
+    public static boolean isStanding(ServerLevel level, Calderas.Spot spot) { return TOWNS.containsKey(spot.kind()) || Calderas.standing(level, spot) != null; }
+
+    /** Cuántas partes hay que arreglar en esa, y cuántas lo están ya. */
+    public static int parts(Calderas.Kind kind) { return Repair.parts(kind); }
+
+    public static int fixed(ServerLevel level, Calderas.Kind kind) {
+        Fates.Fate fate = Fates.of(level.getServer(), kind);
+        int out = 0;
+        for (int part = 0; part < Repair.parts(kind); part++) if (fate.has(part)) out++;
+        return out;
+    }
+
+    /** ¿Hay alguien ocupando la tomada? En Pacífico, o donde no la hay, no. */
+    public static boolean isHeld(ServerLevel level) {
+        if (level.getDifficulty() == Difficulty.PEACEFUL || fixed(level, Calderas.Kind.TAKEN) >= parts(Calderas.Kind.TAKEN)) return false;
+        Calderas.Spot spot = Calderas.known(level, Calderas.Kind.TAKEN);
+        return spot != null && isStanding(level, spot);
+    }
+
+    /** ¿Arde ya ese horno de la apagada? */
+    public static boolean isBurning(ServerLevel level, int furnace) { return Fates.of(level.getServer(), Calderas.Kind.DARK).has(furnace + 1); }
 
     /** ¿Se ve ya en todo el pueblo lo que se ha arreglado? */
     public static boolean isSettled(ServerLevel level, Calderas.Kind kind) {

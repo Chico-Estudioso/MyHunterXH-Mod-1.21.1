@@ -5,6 +5,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.race.gift.Gifts;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -74,6 +75,7 @@ public final class HatsuMastery {
     public static void used(ServerPlayer player, INenCapability cap, HatsuTechnique tech) {
         String id = tech.id();
         spent(cap, id);
+        Gifts.cast(cap, id);
         int before = level(cap, id);
         cap.incrementAbilityUsage(id);
         int now = level(cap, id);

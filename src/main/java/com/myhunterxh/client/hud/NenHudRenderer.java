@@ -1,22 +1,32 @@
 package com.myhunterxh.client.hud;
 
 import com.myhunterxh.client.ClientNenData;
+import com.myhunterxh.client.MauInput;
 import com.myhunterxh.client.NenCombatBar;
+import com.myhunterxh.client.mau.MauWheel;
 import com.myhunterxh.client.ui.HatsuIcons;
+import com.myhunterxh.client.ui.MauIcons;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.hatsu.HatsuTechnique;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.nen.HunterRank;
 import com.myhunterxh.nen.NenTier;
 import com.myhunterxh.nen.NenType;
+import com.myhunterxh.nen.QuickUse;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.innate.Recall;
+import com.myhunterxh.nen.mau.MauRegistry;
+import com.myhunterxh.nen.mau.MauTechnique;
+import com.myhunterxh.nen.mau.MauUnlocks;
 import com.myhunterxh.nen.technique.GyoHandler;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.LayeredDraw;
+
+import java.util.List;
 
 /**
  * Lo que se ve siempre en pantalla: el medallón de aura y técnicas ({@link AuraMedallion}), la insignia de rango, lo que queda de
@@ -92,9 +102,10 @@ public final class NenHudRenderer implements LayeredDraw.Layer {
         if (slot >= 0) g.drawString(font, String.valueOf(slot + 1), x + 20, y + 5, NenUI.GOLD, true);
     }
 
-    /** Barra de 8 ranuras de Hatsu equipados, dibujada encima de la hotbar en modo Nen. */
+    /** Las ranuras de los Hatsus equipados, en el sitio de la hotbar en modo Nen, y a su derecha la Mau. */
     private void drawCombatBar(GuiGraphics g, Font font, INenCapability cap, NenType type) {
-        final int cells = 8;
+        List<String> bar = cap.getEquippedHatsus();
+        int cells = bar.size();
         final int cw = 20, chh = 22, gap = 2;
         int totalW = cells * cw + (cells - 1) * gap;
         int x0 = (g.guiWidth() - totalW) / 2;
@@ -102,14 +113,14 @@ public final class NenHudRenderer implements LayeredDraw.Layer {
 
         // Etiqueta "MODO NEN"
         String label = net.minecraft.network.chat.Component
-                .translatable("hud.myhunterxh.nen_mode").getString();
+                .translatable("hud.myhunterxh.nen_mode", cells).getString();
         g.drawString(font, label, (g.guiWidth() - font.width(label)) / 2, y0 - 10,
                 0xFF000000 | type.getColor(), true);
 
         float aura = cap.getCurrentAura();
         for (int i = 0; i < cells; i++) {
             int x = x0 + i * (cw + gap);
-            String id = i < cap.getEquippedHatsus().size() ? cap.getEquippedHatsus().get(i) : "";
+            String id = bar.get(i);
             HatsuTechnique tech = com.myhunterxh.hatsu.custom.HatsuLookup.resolve(cap, id);
 
             g.fill(x, y0, x + cw, y0 + chh, 0xCC0B0B12);
@@ -197,6 +208,91 @@ public final class NenHudRenderer implements LayeredDraw.Layer {
                         ch ? 0xFF5AC8FF : 0xFF55FFE0, true);
             }
         }
+        if (Loadout.hasNinth(cap)) drawMauByHand(g, font, cap, type, x0 + totalW + 8, y0, chh);
+        else drawMau(g, font, cap, type, x0 + totalW + 8, y0, cw, chh);
+    }
+
+    /** La Mau, en la novena: la elegida, lo que falta para otra y, al lado, un punto por cada una de su tipo. La rueda pasa de una a otra. */
+    private static void drawMau(GuiGraphics g, Font font, INenCapability cap, NenType type, int x, int y, int w, int h) {
+        MauTechnique mau = MauUnlocks.chosen(cap);
+        g.fill(x, y, x + w, y + h, 0xCC0B0B12);
+        if (mau == null) { // aún no se sabe de qué tipo es
+            g.fill(x, y, x + w, y + h, 0x77000000);
+            g.drawString(font, "9", x + 2, y + 2, 0xFF555566, false);
+            NenUI.ring(g, x + w / 2, y + h / 2, w / 2, 1, 0xFF333344);
+            return;
+        }
+        int color = 0xFF000000 | type.getColor(), left = MauInput.left();
+        float cost = mau.role().aura();
+        boolean paid = cap.getCurrentAura() >= cost;
+        MauIcons.draw(g, mau, x + 2, y + 3, 16, 0xFFFFFFFF);
+        if (left > 0) g.fill(x + 1, y + 1, x + w - 1, y + 1 + Math.round((h - 2) * MauInput.share()), 0xC0050508);
+        else if (!paid) g.fill(x, y, x + w, y + h, 0x99200008);
+        frame(g, x, y, w, h, left <= 0 && paid ? color : 0xFF44444E);
+        g.drawString(font, "9", x + 2, y + 1, NenUI.GOLD, true);
+        String corner = String.valueOf(left > 0 ? (left + 19) / 20 : Math.round(cost));
+        g.drawString(font, corner, x + w - font.width(corner) - 1, y + h - 9, left > 0 ? 0xFFF0EEE8 : paid ? 0xFF9CD2FF : 0xFFFF6060, true);
+
+        drawWheel(g, font, cap, mau, color, x, y, x + w + 3, h);
+    }
+
+    /**
+     * La de un autómata: la novena es de un Hatsu, así que va más pequeña, sin tecla y con su gesto al lado, agacharse y el botón derecho. Recarga y se
+     * elige igual que las demás.
+     */
+    private static void drawMauByHand(GuiGraphics g, Font font, INenCapability cap, NenType type, int x, int y, int h) {
+        MauTechnique mau = MauUnlocks.chosen(cap);
+        final int size = 16;
+        int top = y + h - size;
+        g.fill(x, top, x + size, y + h, 0xCC0B0B12);
+        if (mau == null) { // aún no se sabe de qué tipo es
+            g.fill(x, top, x + size, y + h, 0x77000000);
+            frame(g, x, top, size, size, 0xFF333344);
+            return;
+        }
+        int color = 0xFF000000 | type.getColor(), left = MauInput.left();
+        boolean off = QuickUse.MAU.isOff(cap), paid = cap.getCurrentAura() >= mau.role().aura(), ready = left <= 0 && paid && !off;
+        MauIcons.draw(g, mau, x + 1, top + 1, 14, off ? 0xFF50505C : 0xFFFFFFFF);
+        if (left > 0) {
+            g.fill(x + 1, top + 1, x + size - 1, top + 1 + Math.round((size - 2) * MauInput.share()), 0xC0050508);
+            String secs = String.valueOf((left + 19) / 20);
+            g.drawString(font, secs, x + size - font.width(secs), y + h - 8, 0xFFF0EEE8, true);
+        } else if (!paid) g.fill(x, top, x + size, y + h, 0x99200008);
+        frame(g, x, top, size, size, ready ? color : 0xFF44444E);
+        drawGesture(g, x + size + 11, y, ready ? color : 0xFF6A6678, off);
+        drawWheel(g, font, cap, mau, color, x, y, x + size + 3, h);
+    }
+
+    /** Agacharse y el botón derecho del ratón, en 9×22. Tachado, si tiene el gesto apagado. */
+    private static void drawGesture(GuiGraphics g, int x, int y, int lit, boolean off) {
+        final int line = 0xFFB8B4C6, body = 0xFF1A1822;
+        g.fill(x + 3, y, x + 6, y + 4, lit); // una flecha hacia abajo: agáchate
+        for (int i = 0; i < 4; i++) g.fill(x + 1 + i, y + 4 + i, x + 8 - i, y + 5 + i, lit);
+        g.fill(x + 1, y + 9, x + 8, y + 10, line);
+        g.fill(x + 1, y + 21, x + 8, y + 22, line);
+        g.fill(x, y + 10, x + 1, y + 21, line);
+        g.fill(x + 8, y + 10, x + 9, y + 21, line);
+        g.fill(x + 1, y + 10, x + 8, y + 21, body);
+        g.fill(x + 5, y + 10, x + 8, y + 14, lit); // el derecho, encendido
+        g.fill(x + 4, y + 10, x + 5, y + 14, line);
+        g.fill(x + 1, y + 14, x + 8, y + 15, line);
+        if (off) for (int i = 0; i < 9; i++) g.fill(x + i, y + 20 - i, x + i + 1, y + 22 - i, 0xFFE0483C);
+    }
+
+    /** Lo que mueve la rueda: un punto por cada Mau de su tipo, dos flechitas y, recién cambiada, su nombre encima. */
+    private static void drawWheel(GuiGraphics g, Font font, INenCapability cap, MauTechnique mau, int color, int x, int y, int dx, int h) {
+        if (MauUnlocks.owned(cap).size() > 1) for (int i = 0; i < 3; i++) { // la rueda hace algo
+            g.fill(dx + 2 - i, y + i, dx + 3 + i, y + i + 1, color);
+            g.fill(dx + 2 - i, y + h - 1 - i, dx + 3 + i, y + h - i, color);
+        }
+        int row = 4;
+        for (MauTechnique m : MauRegistry.of(mau.type())) {
+            g.fill(dx + 1, y + row, dx + 4, y + row + 3, m == mau ? color : MauUnlocks.has(cap, m) ? 0xFF8A8698 : 0xFF2A2834);
+            row += 4;
+        }
+        if (!MauWheel.isFresh()) return;
+        int room = font.width(mau.title());
+        g.drawString(font, mau.title(), Math.min(x, g.guiWidth() - room - 3), y - 10, color, true);
     }
 
     // ── insignia de rango ─────────────────────────────────────────────────────

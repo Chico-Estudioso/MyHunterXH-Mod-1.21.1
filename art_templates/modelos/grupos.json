@@ -64,7 +64,7 @@
   },
   "gente-instructores": {"titulo": "Instructores", "al_lado": 20, "cambios": {"infernal_body": {"escala": 1.08, "alto": 2.9, "centro": [0, 18, 0]}, "quilate_body": {"escala": 1.02}}, "gente": {
     "kuin_lila_body": "Kuin Lila: ochenta años y la espalda rectísima. Moño lila con su glicina, kimono hasta los pies y kunais por todas partes",
-    "porporoncho_sharp_body": "Porporoncho Sharp: túnica negra y verde con capucha; dentro solo se ve un ojo encendido",
+    "komonrra_body": "Komonrra: túnica negra y verde con capucha; dentro solo se ve un ojo encendido",
     "quilate_body": "Quilate: traje de oro, pelo hacia atrás y dientes de oro. La cara, de la familia de Machi",
     "virsical_body": "Virsical: la pala en la mano, el mandil de cuero y tierra hasta en el pelo",
     "ronoban_body": "Ronoban: media cara negra con dientes y un ojo de cada color, con el pelo corto para que se le vea",
@@ -98,11 +98,24 @@
     "osvaldo_body": "Lance, de joven: pelo rosa de punta, casaca azul, capa granate y su dragoncito al hombro",
     "lazaro_body": "Lázaro: medio niño y medio mantis, con la mano en la barbilla"
   }},
+  "gente-versiones": {"titulo": "La gente de la trama, en otra versión: los seis", "al_lado": 22, "cambios": {"osvaldo_hoy_body": {"alto": 3, "centro": [0, 19, 0]}, "osvaldo_gafas_body": {"alto": 3, "centro": [0, 19, 0]}}, "gente": {
+    "vesna_joven_body": "Vispen, de joven: la mitad del pelo roja, la trenza por delante y la moneda al cinto",
+    "abel_joven_body": "Mateo, de joven: los mismos brazos, menos dados tatuados y un solo guante",
+    "hugo_joven_body": "Estrada, de joven: las trenzas cortas y rojas, y el trapo rojo de bufanda",
+    "dalia_cara_body": "Luna Fall, con la cara al aire: bajada de la luna y con un solo guante",
+    "osvaldo_hoy_body": "Lance, ahora: el pelo descolorido bajo el sombrero, bigote, bufanda, remiendos y los mapas a la espalda",
+    "osvaldo_gafas_body": "Lance, ahora y con las gafas que le prestan"
+  }},
   "gente-alas": {"titulo": "Pablo y Ruxiona", "al_lado": 22, "cambios": {"ala_mayor_body": {"alto": 3, "centro": [0, 19, 0]}}, "gente": {
     "ala_huesped_body": "Pablo: sudadera morada con su robot, barba con canas y un cañón por brazo",
     "ala_mayor_body": "Ruxiona: dos moños, flequillo y trenza lima, y el traje rojo con dos alas en el pecho"
   }},
   "gente-primero": {"titulo": "El Primero", "al_lado": 22, "momentos": [["idle", 0.9, -30], ["walk", 0.5, 70], ["cast", 0.28, -25], ["cast", 0.5, -20], ["palma", 0.58, 50], ["palma", 0.7, 50], ["alzarse", 0.4, -25], ["alzarse", 1.2, -25]], "centro": [0, 22, 0], "alto": 3.4, "gente": {
     "el_primero_body": "El Primero: la capucha vacía, dos ojos encendidos y otro de oro en el pecho. No toca el suelo"
-  }}
+  }},
+  "caras-de-la-trama": {"titulo": "La misma persona, en cada versión que sale en el juego", "filas": [
+    {"Vispen": {"vesna_body": "hoy", "vesna_joven_body": "de joven, en la foto del examen"}, "Mateo": {"abel_body": "hoy", "abel_joven_body": "de joven, en la foto del examen"}},
+    {"Estrada": {"hugo_body": "hoy", "hugo_joven_body": "de joven, en la foto del examen"}, "Luna Fall": {"dalia_body": "siempre", "dalia_cara_body": "con la cara al aire, en la hoguera"}},
+    {"Lance": {"osvaldo_body": "de joven, en las fotos", "osvaldo_hoy_body": "ahora, sin gafas", "osvaldo_gafas_body": "ahora, con las que le prestan"}}
+  ]}
 }

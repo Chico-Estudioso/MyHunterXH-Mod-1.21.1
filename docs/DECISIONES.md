@@ -4,7 +4,7 @@
 
 Con cada una va lo que haré si dices que sí. Para contestar basta con «sí a todo el grupo 1», o con los números que cambiarías.
 
-Última actualización: **2027-01-01**
+Última actualización: **2027-01-02**
 
 ## 1. Kolumflower, PilarDeath y la voz
 
@@ -26,14 +26,7 @@ Los **nombres** ya los ha repasado: [`NOMBRES.md`](NOMBRES.md).
 
 ## 2. El bloque grande
 
-Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres familias están decididos, y escritos en **[`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md)**. Queda por hablar:
-
-| | Pregunta | Lo que haría |
-|---|---|---|
-| **BG5** | Las tramas de las nueve ramas del linaje. Son historia: van con guion y con tu ok | Empezar por los Kurta, que lleva a Kurapika |
-| **BG6** | Quién lleva el **Arma con voluntad** y cómo se consigue. Es historia | Está hecha y no sale de ningún sitio. Espera a que lo digas |
-| **IN8** | Lo que dicen once instructores al pedirte lo suyo: los seis primeros, Biscuit, Shizuku, Kortopi, Morel y Ging. El [guion](GUION-INSTRUCTORES.md#qué-está-construido) dice qué piden, no con qué palabras. Y quién pregunta por Kurapika: ahora son tres personas sin nombre ni motivo | Dejar las frases de relleno, que solo dicen qué hacer, hasta que las cambies |
-| **DF4** | La historia de Yango Sergon, Sargento Escarlata, Krust Goldon, Denkonito y Pirs Sitto | Una frase de cada uno basta para lo que dicen. ¿Yango Sergon es familia de **Sergon**, quien cerró la Segunda Muralla, y de **Lía Sergon**? |
+Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres familias están decididos, y escritos en **[`DISENO-BLOQUE-GRANDE.md`](DISENO-BLOQUE-GRANDE.md)**. No queda nada por hablar de aquí.
 
 ## 3. La tercera opción al acabar una trama ✅
 
@@ -54,30 +47,17 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **D24–D27** | Sergon renació antes que el Primero, el cuarto renacer pide acabar el acto, el Primero se llama **Iven**, y contestar a Sergon solo cambia un título | [Segunda Muralla](archivados/DISENO-SEGUNDA-MURALLA.md) |
 | **N1** | El Hatsu de nacimiento se duerme durante el reto del tercer acto, como todos los que no elegiste al renacer | [Las razas](DISENO-RAZAS.md#los-seis-de-nacimiento-en-el-juego) |
 | **I1–I4** | El In es para todos, el Gyo dura 8 s y tarda 10, los enemigos corrientes también esconden, y el doble es de dos tipos | [In y Gyo](archivados/DISENO-IN-GYO.md) |
+| **La ventaja de cada raza** | Diez puntos de atributo arriba o abajo, que lo que sube no cuente para pegar, los números de cada ventaja, qué da cada luna y qué presta cada carne. Que el Hatsu a mitad de precio y el crítico tras esquivar se abran solo con tus puntos, sin los de la raza | [Las razas](DISENO-RAZAS.md#la-ventaja-de-cada-raza) |
 | **Los Hatsus nuevos** | El octavo nodo cuesta tres días sin Nen, y la deuda espera en la historia, el Examen y los duelos. La niebla ciega también a tu grupo. La recarga de Mar abierto empieza cuando se acaba. Un corazón te levanta al morir cada cinco minutos. El Ritual vale con cualquier espada o hacha. Los tipos y rangos de los tres que eran natas | [Los veintiséis](HATSUS-NUEVOS.md) |
+| **Cómo pelea cada instructor y cada rival del Coliseo** | Qué sabe cada uno, las costumbres de los doce nuevos, quién para, que ningún golpe suyo quite más del 20 %, que avisen de todos sus Hatsus y que el Coliseo suba más despacio desde el piso 20 | [La maestría](DISENO-MAESTRIA.md#3-los-instructores) |
+| **Furnadoom** | Está en mitad de la nave de la Caldera apagada, se despierta al tocarla y solo le duele de verdad el horno, por delante y abierto. Al ganarle da 300 de XP de Cazador y nada más. Dice «Enhorabuena. Pronto tendrás noticias mías.» y, si le vuelves a hablar, «Aquí sigo. Pronto tendrás noticias mías.» | [La Caldera](DISENO-LA-CALDERA.md#furnadoom) |
+| **Las Maus** | Los números de las veinticuatro, que con la barra de Nen abierta la rueda no cambie de objeto, que dejar la Marca de vuelta y volver gasten cada una su uso, y que el golpe de otro Especialista no cuente para la Mano ajena | [Cómo han quedado](DISENO-MAU.md#cómo-han-quedado) |
 
 ## 5. Sueltas
 
 | Qué | Por qué importa |
 |---|---|
-| **«No hay campana a la vista»** | Es lo que se lee al empezar su combate, y encima del altar hay una de treinta bloques. ¿Cambio el texto? Yo diría que sí |
-| **V1 · ¿Se para La Vena mientras avisa su carrera?** | Con su cuerpo nuevo se agacha como en una salida, pero puede seguir andando y pegando: entonces patina, o el gesto se corta. Pararla esos 25 tics es un cambio del combate: se le puede pegar mientras. Yo la pararía |
-| **GL1 · ¿Valen los nombres de los diecisiete golpes letales?** | Están todos en [`DISENO-GOLPES-LETALES.md`](DISENO-GOLPES-LETALES.md) y son míos: «Sed de raíz», «El otro lado», «Mortaja»… Cambiar uno es cambiar un texto |
-| **¿Se ve a las Calamidades antes de pelear?** | Hoy no: salen cuando se hunde la tarima. Podrían estar ahí dormidas al llegar. Yo las pondría dormidas |
-| **SP1 · ¿Cambian de postura todos los enemigos con Nen?** | En la ME9 dijiste que solo los de la propuesta, y después pediste una IA más genérica. He hecho lo último: todos los corrientes, según su nivel. Si prefieres que sean pocos, es un archivo de datos. Yo lo dejaría para todos. [Saber pelear](DISENO-RIVALES.md#saber-pelear) |
-| **SP2 · ¿Y los instructores y el Coliseo?** | Se han quedado fuera. Sus duelos van con la maestría, que trae también tus paradas, y darles antes lo de todos sería hacerlo dos veces. Yo esperaría |
-| **SP3 · ¿Cada cuánto lanza su técnica un enemigo?** | El código dice cada 4 a 7 segundos, pero sale cada 8 a 14. Siempre ha sido así, y lo que has jugado es eso. Yo lo dejaría y corregiría el texto. Ponerlo como dice sería darles el doble de técnicas |
-| **SP4 · ¿Se ve en la Tarjeta lo que sabe cada uno?** | Las costumbres salen al comparar y con el Gyo; esto, todavía no. Y el veredicto tampoco lo cuenta. Yo lo añadiría cuando la CI lo haya medido |
-| **LE1 · ¿Desde cuándo se pueden escribir letras?** | Ahora, en cuanto despiertas el Nen y te haces el Pincel, que pide una Gema de Nen. ¿Mejor desde un nivel, o que las enseñe alguien? Yo lo dejaría así: trazarlas bien ya cuesta |
-| **LE2 · ¿Un Hatsu escrito lo puede lanzar cualquiera?** | Cualquiera con Nen y con el rango de Cazador que pide esa técnica, aunque no sea de su tipo. Sale con la fuerza de quien lo escribió. En un servidor se podrían vender. Yo lo dejaría así |
-| **LE3 · Las seis letras** | He usado caracteres de verdad: fuego, parar, ojo, cortar, girar y el *nen* de Nen. [Míralas](DISENO-LETRAS.md). ¿Alguna la prefieres de otra forma? |
-| **¿Cuánto brillan los objetos en la mano?** | Por un fallo del taller, lo que brilla en los dieciséis primeros lo hace al máximo, hasta de noche: la llave, el Cuchillo de Nen, el agua de la Copa… Yo bajaría las piedras y el agua, y dejaría al máximo las pantallas. Mientras, se quedan como están |
-| **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
 | **Las nueve bestias** | Están en el juego y nadie las ha jugado. Al probarlas, decir si se pueden elegir ya al renacer. Hasta entonces, no |
-| **Tres frases de los caníbales** | «Tan'nin» parece una errata de «Tanin» (他人, los demás). La de «Kono sekai wa machigatte iru» no traía traducción y he puesto «El mundo está equivocado.». Y la de los números, creo que en la serie es «Sen hiku nana wa?». El japonés está como lo escribiste. [Las quince](GUION-ORIGEN.md#lo-que-dicen-los-caníbales-) |
-| **¿Porporoncho Sharp o Komonrra?** | La imagen de Porporoncho es una túnica verde y negra con capucha, y así se describe a Komonrra, que no ha llegado. Se ha hecho con el nombre de Porporoncho. Si estaban cambiadas, es cambiar el nombre |
-| **El libro de Milo Lucifer** | Lleva el libro de los Yevia y en su imagen no hay ninguno. Yo se lo pondría, atado a la muñeca |
-| **Las otras caras de la trama** | Vispen, Mateo, Estrada, Luna Fall y Lance salen también de jóvenes o de ahora, con su skin de antes, que ya no se parece a la nueva. ¿Mandas imagen o las saco yo de las nuevas? |
 | **Próximo ejecutable** | Espera a que lo digas |
 | **Sonidos** | Dime cuáles no te gustan al oírlos |
 
@@ -97,23 +77,52 @@ Los argumentos los confirmaste tú; esto son detalles que puse yo. **Ya están e
 
 ## 8. Las skins que mandaste
 
-Las 102 están [guardadas y miradas](blockbench/SKINS.md). Cinco ya salen en el juego. Lo que no sé:
+Los tres lotes están [guardados y mirados](blockbench/SKINS.md): ahí dice quién lleva cada una. Lo que no sé:
 
 | | Pregunta | Lo que haría |
 |---|---|---|
-| **SK1** | El «Maestro» de los Blue, el de los Grin y el del Corazón Carmesí, ¿sustituyen a Rebeka Blue, Lepre BrisaDurmiente y Ardion, o son otra gente? Son personas distintas, y esos tres ya tienen cuerpo | Se quedan esos tres, y las nuevas son otros de la familia |
-| **SK2** | La «Cabeza de familia» y la «Mano derecha» del Corazón Carmesí, ¿quiénes son? Esos puestos ya los tienen Corazón Escarlata y Arteria Carmesí | Quienes mandan en su aldea del Continente, que no son los de la ciudad |
-| **SK3** | La ficha dice «Familia Carmín». ¿Es otro nombre del Corazón Carmesí? | Dejarlo en Corazón Carmesí |
-| **SK4** | El Cártel Ámbar: ¿quiénes son, dónde salen y tienen algo que ver con el Cartel Yevia? No están en ningún guion | Nada hasta que lo cuentes |
-| **SK5** | La ficha llama «Mercadera de telas» a quien en el juego es «Mercader Temático». Vende talismanes, sedas y estatuas. ¿Le cambio el nombre? | «Mercadera Temática» |
-| **SK6** | No ha venido gente corriente para los ciudadanos: los vecinos y los oficios son de las cinco razas, que viven escondidas. ¿Mandas seis u ocho personas normales? | Esperar a las tuyas, y no sacar a esas razas a la calle |
-| **SK7** | Ninguna de las nuevas trae nombre propio. ¿Quién lo lleva? | Al menos quien manda en cada aldea, su Huésped y las cabezas de familia. Se apuntan en [`PERSONAJES-PENDIENTES.md`](PERSONAJES-PENDIENTES.md) |
-| **SK8** | Los Yevia son la única familia sin sus ocho. ¿También los quieres? | Sí, pero no corre prisa |
+| **SK7** | Ninguna de las nuevas trae nombre propio, y a las tramas de las familias les faltan los suyos | **[La tabla](NOMBRES-POR-REPASAR.md), con 78 propuestas.** Cambia las que quieras; las demás se ponen tal cual cuando digas que ya está |
 
 ## Cerradas hace poco
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
 
+- ✅ **MU1, las Maus al renacer** (2027-01-02): se quedan todas, con la elegida y la del gesto. Hecho. Y la **MU2**, quién ve las siluetas de la Baliza y del Ojo suelto, se mira jugando con gente.
+- ✅ **DF4** (2027-01-02): Sargento Escarlata, Krust Goldon, Denkonito y Pirs Sitto dicen una frase cada uno, escritas por mí y puestas directamente: [cuáles](PERSONAJES-PENDIENTES.md#2-los-cinco-enemigos-nuevos). **Lía Sergon** sí es de la familia de Yango, y nadie lo dice claro: [la silla](GUION-HISTORIA.md#arco-10--las-caras-mar-colgante). Hecho.
+- ✅ **PE1** (2027-01-02): los enemigos sueltos suben un poco. Con la barra de Hatsus entera tienen que costar alrededor de un 10 % de la vida, no un 5 %.
+- ✅ **ME11 a ME13** (2027-01-02): de 30 contra 100 se queda como está, y el duelo de Ging también. La lección de posturas **sí** acaba parando tres golpes de tu instructor.
+- ✅ **IN8** (2027-01-02): las frases de relleno de los instructores se quedan.
+- ✅ **Cómo se llaman las ramas** (2027-01-02): la de Kurapika es solo «Kurta», y Krueger es la de Biscuit. Hecho.
+- ✅ **Señor del elemento** (2027-01-02): lo enseña Chrollo, al acabar [la trama de los Lucilfer](DISENO-LINAJES.md#lucilfer--se-ruega-devolver).
+- ✅ **SK5** (2027-01-02): se llama «Mercadera Temática». Hecho.
+- ✅ **La licencia** (2027-01-02): todos los derechos reservados, y se puede meter en paquetes de mods citando el original. Está en [`LICENSE`](../LICENSE).
+- ✅ **Dos cosas que se quedan** (2027-01-02): Furnadoom a partir del nivel 40, y Ramas, que es de Conjurador, enseñado por Virsical.
+- ✅ **Las otras ocho familias,** de la BG5 (2027-01-02): «me fío totalmente de tus decisiones». Se escriben y se construyen sin esperar un visto bueno de cada una, con las mismas reglas y más difíciles para quien no es de la familia. La idea de cada una: [`DISENO-LINAJES.md`](DISENO-LINAJES.md).
+- ✅ **Los Kurta,** de la BG5 (2027-01-02): los ojos los colecciona alguien de su aldea, para devolvérselos a sus dueños; están todos vivos; la quesera es la madre de Kurapika y el juego no lo dice nunca; y quien no es Kurta juega la trama entera. El guion: [«Un queso en la puerta»](GUION-LOS-KURTA.md).
+- ✅ **Jugar la trama de un linaje que no es el tuyo** (2027-01-02), para las nueve: siempre con sus textos adaptados y más difícil, porque se juega en otro momento. [La regla](DISENO-BLOQUE-GRANDE.md#si-la-trama-no-es-de-tu-linaje).
+- ✅ **BG6, el Arma con voluntad** (2027-01-02): la lleva alguien que vaga por los caminos y ya no puede soltarla. Sale de vez en cuando desde el nivel 40 y, si ganas, te elige a ti. Hecho: [`HATSUS-NUEVOS.md`](HATSUS-NUEVOS.md#quién-la-lleva).
+- ✅ **Quién pregunta por Kurapika,** de la IN8 (2027-01-02): compran ojos para quien colecciona los de los Kurta. Sirve luego para la trama de ese linaje. Hecho: [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md#quién-pregunta-por-kurapika).
+- ✅ **Yango Sergon,** de la DF4 (2027-01-02): es familia de Sergon, y nadie lo dice claro. Él cree que Sergon murió allí. Una frase cada uno, sobre la misma silla: [`GUION-HISTORIA.md`](GUION-HISTORIA.md#arco-10--las-caras-mar-colgante).
+- ✅ **AU1, los autómatas** (2027-01-02): la A. Llevan nueve Hatsus, la tecla 9 es del noveno y su Mau sale solo con el gesto, agachado y clic derecho. La rueda sigue eligiendo cuál. Hecho, sin jugar: [`DISENO-RAZAS.md`](DISENO-RAZAS.md#nueve-hatsus).
+- ✅ **Las Maus** (2027-01-01): 24, cuatro por tipo; se llevan todas, se eligen con la rueda y se lanzan con la 9; una recarga para todas; un material por tipo; y se quitan las dos que podía llevar cualquiera. Los números son propuesta mía y se afinan jugando: [`DISENO-MAU.md`](DISENO-MAU.md). Hechas, sin jugar.
+- ✅ **FU1 a FU3** (2027-01-02): la gente los llama cazadores furtivos y, al vencer a la jefa, descubres que son el **Cártel Ámbar**. Van por su cuenta: cazan bestias y Cazadores por dinero, y no le deben nada a nadie. Ella es solo «la jefa», y los suyos se quedan con su papel hasta que les pongas nombre. Hecho: [`DISENO-FURTIVOS.md`](DISENO-FURTIVOS.md#quiénes-son).
+- ✅ **La pista de Luna Fall** (2027-01-02): «Aprobó, y nadie recuerda su cara.» Hecho.
+- ✅ **PE2 y PE3** (2027-01-02): las armas de caza entran enteras contra lo que se caza, aunque lleve aura, y contra personas y jefes pesan como las demás. Lo que te hace golpear más rápido, a puño te devuelve más aura por golpe. Hecho: [`BALANCE.md`](../BALANCE.md) §46.
+- ✅ **La #374, «Nen Reborn»** (2027-01-02): entra detrás de la #371.
+- ✅ **SP1 a SP4** (2027-01-01): [saber pelear](DISENO-RIVALES.md#saber-pelear) es para todos los enemigos corrientes, según su nivel. Los instructores y el Coliseo también, [cada uno con lo suyo](DISENO-MAESTRIA.md#3-los-instructores); la historia de los instructores y sus misiones se quedan pase lo que pase. Su técnica sigue saliendo cada 8 a 14 segundos, y lo corregido es el texto. Y lo que sabe cada uno se ve en la Tarjeta y con el Gyo. Hecho.
+- ✅ **V1** (2027-01-01): La Vena se para mientras avisa su carrera, y se le puede pegar. Hecho.
+- ✅ **GL1 y LE1 a LE3** (2027-01-01): los nombres de los golpes letales, desde cuándo se escriben letras, quién puede lanzar un Hatsu escrito y las seis letras se quedan como están.
+- ✅ **Las Calamidades** (2027-01-01): se las ve dormidas en su guarida antes de pelear, y el texto de la campana ya no dice que no haya ninguna. Hecho: [`CALAMIDADES.md`](blockbench/CALAMIDADES.md#cómo-están-en-el-juego-).
+- ✅ **El brillo de los objetos en la mano** (2027-01-01): bajan las piedras y el agua, y las pantallas se quedan al máximo. Hecho.
+- ✅ **Las frases de los caníbales** (2027-01-01): en el juego se leen en español, o en inglés si juegas en inglés. Hecho: [las quince](GUION-ORIGEN.md#lo-que-dicen-los-caníbales-).
+- ✅ **Porporoncho Sharp y Komonrra** (2027-01-02): sí estaban cambiados. Komonrra lleva la túnica verde y negra con su cuerpo, y Porporoncho Sharp, la rosa. Hecho. [El cuerpo que falta](blockbench/ENCARGOS.md#porporoncho-sharp-otra-vez).
+- ✅ **IN9** (2027-01-02): Hilo de vida lo enseña Sosta, y Pulso perfecto, Ínfernal. Hecho. De Señor del elemento se encarga Chrollo.
+- ✅ **Furnadoom** (2027-01-02): sus dos frases se quedan y ganarle da experiencia de Cazador. Hecho. Para qué sirve de aliada, más adelante.
+- ✅ **SK9** (2027-01-02): los treinta y cinco que llevan algo que nombra el juego se quedan como están. Las skins que sobraban dan variedad a quien sale varias veces a la vez con la misma cara. Hecho, sin que sobre ninguna: [quién lleva cada una](blockbench/SKINS.md#más-caras-para-quien-sale-varias-veces).
+- ✅ **SK1, SK2, SK3 y el libro de los Yevia** (2027-01-02): los «Maestros» nuevos son más gente de su familia, y siguen Rebeka Blue, Lepre BrisaDurmiente y Ardion. La Cabeza de familia y la Mano derecha del Corazón Carmesí mandan en su aldea del Continente. La «Familia Carmín» es el Corazón Carmesí y se queda con ese nombre. `yevia_libro` es otra persona, que guarda el libro en la aldea; Milo Lucifer se queda como está.
+- ✅ **Vispen, Mateo, Estrada, Luna Fall y Lance** (2027-01-01): las skins que mandó el autor son las definitivas, y [sus otras versiones](blockbench/GENTE.md#la-misma-persona-en-otra-versión) salen de ellas. Hecho.
+- ✅ **SK6 y SK8** (2027-01-01): han llegado los vecinos, los oficios y los ocho Yevia, en [el segundo lote](blockbench/SKINS.md#el-segundo-lote).
+- ✅ **SK4** (2027-01-01): los del Cártel Ámbar son **cazadores furtivos**, una facción enemiga más para subir la dificultad. Hecho: [`DISENO-FURTIVOS.md`](DISENO-FURTIVOS.md). Su historia, en FU1 a FU3, aquí arriba.
 - ✅ **Renacer** (2027-01-01): se acaban las habilidades natas. En cada renacer eliges entre **recordar** un Hatsu, con lo que lo tenías dominado, o **abrirte** a un tipo de Nen vecino. Las siete de antes se reparten: [`DISENO-RENACER.md`](DISENO-RENACER.md).
 - ✅ **BG1, BG3 y BG4** (2027-01-01): los instructores nuevos, con sus nombres. Las Manos de asesino y la hoja de la mano se quedan como estaban pensadas.
 - ✅ **Sin subidones de poder** (2027-01-01): el reparto de fuerza de Hunter × Hunter ya está bien, y tocarlo sería un error. No habrá potenciadores ni transformaciones sueltas, y el Ojo de Aura se queda como está.

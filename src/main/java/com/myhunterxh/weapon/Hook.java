@@ -53,7 +53,7 @@ final class Hook implements MauEffects.Active {
 
     static void toss(ServerPlayer p, ItemStack chain, boolean disarms) {
         NenConfig cfg = NenConfig.COMMON;
-        p.getCooldowns().addCooldown(chain.getItem(), (disarms ? cfg.armDisarmWait : cfg.armHookWait).get());
+        Drill.rest(p, chain, (disarms ? cfg.armDisarmWait : cfg.armHookWait).get());
         chain.hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
         MauEffects.add(new Hook(p, disarms));
         CastAnim.release(p, CastFocus.THROW);

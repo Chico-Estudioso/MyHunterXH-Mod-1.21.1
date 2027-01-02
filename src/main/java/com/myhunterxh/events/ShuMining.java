@@ -1,6 +1,7 @@
 package com.myhunterxh.events;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.nen.mau.kit.LongHand;
 import com.myhunterxh.shu.ShuApp;
 import com.myhunterxh.shu.ShuEffects;
 import net.minecraft.core.BlockPos;
@@ -43,7 +44,7 @@ public final class ShuMining {
 
     @SubscribeEvent
     public static void onBreak(final BlockEvent.BreakEvent event) {
-        if (breaking) return;
+        if (breaking || LongHand.isMoving()) return;
         if (event.getLevel().isClientSide()) return;
         if (!(event.getPlayer() instanceof ServerPlayer player)) return;
 

@@ -2,7 +2,7 @@
 
 Lo que el código necesita ahora, en orden y por separado. Cada bloque se le puede pegar tal cual a la sesión de Blockbench. Cuando uno llega a `main`, se borra de aquí.
 
-**Ahora mismo hay tres:** [los seis Hatsus de la aldea](#los-seis-hatsus-de-la-aldea), [los veintiséis Hatsus nuevos](#los-veintiséis-hatsus-nuevos) y, cuando el autor tenga las imágenes, [los personajes sencillos](#personajes-sencillos-desde-una-imagen). Las seis formas de raza ya están hechas y en el juego (#365 y #371).
+**Ahora mismo hay cuatro:** [los seis Hatsus de la aldea](#los-seis-hatsus-de-la-aldea), [los veintiséis Hatsus nuevos](#los-veintiséis-hatsus-nuevos), [las veinticuatro Maus](#las-veinticuatro-maus) y, cuando el autor tenga las imágenes, [los personajes sencillos](#personajes-sencillos-desde-una-imagen). Las seis formas de raza ya están hechas y en el juego (#365 y #371).
 
 **Qué está hecho y nadie usa todavía** lo dice [un script](LO-QUE-YA-HAY.md#lo-que-está-hecho-y-el-juego-no-usa). Un modelo nuevo se engancha o se apunta en `art_templates/modelos/esperan.json`.
 
@@ -150,7 +150,49 @@ Haz el modelo en la mano del Arma con voluntad (willful_blade), con docs/blockbe
 - Es una espada grande y oscura que se come el aura de a quien golpea, y que muerde a quien la lleva hasta que lo acepta.
 - Hoja casi negra con venas moradas que brillan, un ojo en la guarda y dientes a lo largo del filo. Que parezca viva aunque esté quieta.
 - El dibujo del inventario no cambia.
+- La lleva una persona que no puede soltarla y que pelea a rastras de ella (/hxh suceso wanderer): tiene que verse bien también en esa mano, de pie y de rodillas.
 - Enséñame la lámina antes de darla por buena. Para verla: /give @s myhunterxh:willful_blade.
+```
+
+## Las veinticuatro Maus
+
+Son cuatro por tipo. Qué hace cada una, con su silueta, en [`DISENO-MAU.md`](../DISENO-MAU.md). Ya están programadas, con partículas en vez de dibujo: `/hxh mau <tipo>` te da las cuatro de ese tipo. **Van después del lote 11.**
+
+```
+Te encargo el aspecto de las veinticuatro Maus del mod, cuatro por cada tipo de Nen. Una Mau es una técnica corta y barata, menos que un Hatsu. Hoy todas son partículas.
+
+ANTES DE EMPEZAR
+- Lee docs/DISENO-MAU.md entero. Si no está en main, está en la rama claude/dreamy-fermi-vBH6i.
+- Lo de cada una (qué hace, medidas, plantilla, gesto, silueta y movimiento) está en art_templates/hatsus/maus.json, con el mismo formato que hatsus.json. ficha.py no las conoce: no son Hatsus.
+- Se hacen igual que los Hatsus, con docs/blockbench/RECETA-HATSUS.md: una clase HatsuFx por cada una, con las mismas piezas y el mismo ensayo fuera del juego.
+- La silueta y el movimiento son el punto de partida: mejóralos si se te ocurre algo mejor. Lo que hace y lo que mide, no.
+
+CÓMO TIENEN QUE SER
+- Siempre por debajo de un Hatsu de Principiante: una sola forma clara, un golpe con su pausa y se va. Entre medio segundo y uno de dibujo, sin contar lo que se queda puesto.
+- Un material por tipo, que comparten sus cuatro. Tiene que saberse de qué tipo es sin leerlo:
+  Potenciador, placas doradas de aura maciza con el canto mellado.
+  Transmutador, su elemento. Son siete, así que sus cuatro Maus salen de siete maneras.
+  Emisor, luz roja con un punto blanco dentro, en guiones y gajos sueltos.
+  Conjurador, hierro forjado con remaches y un filo de luz verde.
+  Manipulador, hilo morado trenzado, siempre tenso.
+  Especialista, velo rosa, una tela de aura que no pesa.
+- Cada una con su silueta, distinta de las otras veintitrés y de los cien Hatsus.
+- Miden lo que hacen, y no tapan la mira de quien la lanza.
+
+CÓMO TRABAJAR
+- Empieza por la Campana (bell) y enséñame la lámina y el vídeo. Con mi visto bueno, las otras tres del Conjurador, y después un tipo cada vez.
+- Por cada tipo, una lámina con sus cuatro juntas: se tiene que ver que son de la misma familia.
+- own_element, element_mantle, element_ground y element_stride usan las piezas que ya hiciste para element_lord. own_element es ese mismo estallido, más pequeño y más corto: el Hatsu tiene que seguir siendo el grande.
+- borrowed_hand saca la ofensiva de otro tipo: haz solo el guante y el borde rosa que se le pone encima a la otra.
+- La pistola ya existe como objeto en la mano (nen_pistol). Aquí va cómo se monta, el disparo y cómo se deshace; si le cambias el modelo, con docs/blockbench/RECETA-OBJETOS.md.
+- En loose_eye hace falta también el ojo suelto como criatura, que se queda posado: avísame cuando esté y la otra sesión lo engancha.
+- Los gestos son los que ya hay. Si a alguna le va mejor uno nuevo, dímelo antes de hacerlo.
+
+LO QUE NO TIENES QUE HACER
+- No las metas en el juego. Deja las clases en client/hatsu, los modelos en su sitio y los nombres apuntados en art_templates/modelos/esperan.json. La otra sesión las engancha.
+- No toques nada de nen/mau ni ningún número.
+- Antes de cada commit, python dibujar.py iguales: nada de lo aprobado puede cambiar.
+- Lo que uses dos veces, como pieza o script, y apuntado en la receta. Un pull request por cada dos tipos, con el seguimiento y el changelog al día.
 ```
 
 ## Las cuatro armas
@@ -226,3 +268,14 @@ Si te mando a alguien que no está aquí, pregúntame cómo se llama su archivo.
 ```
 
 **Al llegar,** la sesión del código copia la skin a `textures/entity/<archivo>.png`, engancha el cuerpo y marca su fila en la tabla.
+
+## Porporoncho Sharp, otra vez
+
+Su skin y la de Komonrra llegaron con el nombre cambiado. El cuerpo de la túnica verde y negra ya es de **Komonrra** (`komonrra_body`), sin tocar nada. **Porporoncho Sharp se ha quedado sin el suyo.** Para la sesión de Blockbench, tal cual:
+
+```
+Falta un personaje sencillo: Porporoncho Sharp. Su skin es art_templates/personajes/skins/personajes/porporoncho_sharp.png, de 64×64: pelo negro con mechas rosas y ropa rosa.
+Pinta encima de todo, también de su ropa: que lleve salpicaduras de tinta y un pincel a mano.
+Hazlo como a Machi, Kalluto, Melody y Nobunaga, que también salieron de una skin del autor: la suya, retocada lo justo, a 16 píxeles por bloque. Lee antes «La gente sencilla» de RECETA.md y GENTE.md, en docs/blockbench/.
+Deja porporoncho_sharp_body: modelo, animaciones, textura y .bbmodel, su línea en GENTE.md y su sitio en la lámina. No toques komonrra_body, que es el de la túnica verde y negra, ni el código Java.
+```

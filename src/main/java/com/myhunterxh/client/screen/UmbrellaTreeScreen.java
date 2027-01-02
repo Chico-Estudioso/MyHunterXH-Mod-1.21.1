@@ -43,7 +43,12 @@ public class UmbrellaTreeScreen extends NenScreen {
 
     private final List<NenType> types = new ArrayList<>();
     private final Map<String, GuiActor> actors = new HashMap<>();
+    /** Maestros que caben a la vez con su nombre entero. */
+    private static final int ROW = 4;
+
     private int tab;
+    /** El primero que se ve, cuando un tipo tiene más de los que caben. */
+    private int from;
     private HatsuUmbrellas.Umbrella open;
     private String chosen = "";
 
@@ -58,6 +63,7 @@ public class UmbrellaTreeScreen extends NenScreen {
     /** Abre directamente el paraguas de un mentor. */
     public UmbrellaTreeScreen open(String mentorId) {
         open = HatsuUmbrellas.forMentor(mentorId);
+        if (open != null && open.isBare()) open = null; // no enseña ningún Hatsu: no tiene árbol
         chosen = open == null ? "" : open.rootTechniqueId();
         return this;
     }
@@ -108,8 +114,21 @@ public class UmbrellaTreeScreen extends NenScreen {
     private int creatorX(INenCapability cap) { return left() + W - 6 - backChipWidth(creator(cap)); }
 
     private List<HatsuUmbrellas.Umbrella> shown() {
-        return types.isEmpty() ? List.of() : HatsuUmbrellas.forType(types.get(tab));
+        List<HatsuUmbrellas.Umbrella> all = all();
+        from = Math.max(0, Math.min(from, all.size() - ROW));
+        return all.subList(from, Math.min(all.size(), from + ROW));
     }
+
+    private List<HatsuUmbrellas.Umbrella> all() { return types.isEmpty() ? List.of() : HatsuUmbrellas.forType(types.get(tab)); }
+
+    /** Las flechas de los lados: a la izquierda, los de antes; a la derecha, los que faltan. */
+    private boolean turns(int side) { return side < 0 ? from > 0 : from + ROW < all().size(); }
+
+    private int arrowX(int side) { return side < 0 ? left() + 1 : left() + W - 13; }
+
+    private boolean onArrow(int side, double mx, double my) { return turns(side) && hit(mx, my, arrowX(side), top() + HEAD + 62, 12, 22); }
+
+    private void turn(int side) { from = Math.max(0, Math.min(all().size() - ROW, from + side)); }
 
     private int cardW(int count) { return Math.min(170, (W - 16 - (count - 1) * 5) / count); }
 
@@ -135,6 +154,16 @@ public class UmbrellaTreeScreen extends NenScreen {
             int w = cardW(all.size()), x = cardX(i, all.size()), y = t + HEAD + 20, h = H - HEAD - 28;
             teacher(g, cap, all.get(i), x, y, w, h, hit(mouseX, mouseY, x, y, w, h), mouseX, mouseY);
         }
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 280);
+        for (int side = -1; side <= 1; side += 2) {
+            if (!turns(side)) continue;
+            int x = arrowX(side), y = t + HEAD + 62;
+            g.fill(x, y, x + 12, y + 22, onArrow(side, mouseX, mouseY) ? CELL_ON : CELL);
+            g.renderOutline(x, y, 12, 22, GOLD);
+            g.drawCenteredString(this.font, side < 0 ? "‹" : "›", x + 6, y + 7, GOLD);
+        }
+        g.pose().popPose();
         if (!creatorOpen(cap) && inBackChip(mouseX, mouseY, creatorX(cap), t + 3, creator(cap))) {
             g.pose().pushPose();
             g.pose().translate(0, 0, 300);
@@ -435,6 +464,13 @@ public class UmbrellaTreeScreen extends NenScreen {
         if (next >= 0) {
             click();
             tab = next;
+            from = 0;
+            return true;
+        }
+        for (int side = -1; side <= 1; side += 2) {
+            if (!onArrow(side, mx, my)) continue;
+            click();
+            turn(side);
             return true;
         }
         List<HatsuUmbrellas.Umbrella> all = shown();

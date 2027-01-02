@@ -10,7 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ItemLike;
 
 /**
- * Plugin de JEI para MyHunterXH. Las recetas del mod son todas de tipos vanilla
+ * Plugin de JEI para Nen Reborn. Las recetas del mod son todas de tipos vanilla
  * (crafteo, fundicion, cortado), asi que JEI ya las muestra solo. Aqui anadimos
  * paginas de informacion (pestana "i") para los coleccionables sin receta, explicando
  * que son y como obtenerlos. Solo se carga en cliente (JEI descubre @JeiPlugin alli).

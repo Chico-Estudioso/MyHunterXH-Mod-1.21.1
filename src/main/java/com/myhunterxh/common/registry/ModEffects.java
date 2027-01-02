@@ -1,12 +1,16 @@
 package com.myhunterxh.common.registry;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.race.gift.Taste;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.EnumMap;
+import java.util.Map;
 
 /**
  * Efectos de pocion del mod. El Colapso de Aura aplica Weakness/Slowness vanilla;
@@ -70,6 +74,13 @@ public final class ModEffects {
                     .addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, MyHunterXH.id("sea_legs"), 0.3,
                             net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
+    /** Paso elemental, una Mau del Transmutador: con la tierra se sube un bloque sin saltar, y con el veneno se trepa ({@code hunt/Instincts}). */
+    public static final DeferredHolder<MobEffect, MobEffect> STONE_STEP =
+            EFFECTS.register("stone_step", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0x9A6B3A) {}
+                    .addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.STEP_HEIGHT, MyHunterXH.id("stone_step"), 0.5,
+                            net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+    public static final DeferredHolder<MobEffect, MobEffect> CLINGING = boon("clinging", 0x8BD12E);
+
     /** Lo que dura de tres Hatsus: el elemento prestado, los latidos en la mira y el hilo que sujeta. Lo que hacen está en hatsu/inner. */
     public static final DeferredHolder<MobEffect, MobEffect> ELEMENT_LORD = boon("element_lord", 0x5FC8FF);
     public static final DeferredHolder<MobEffect, MobEffect> PERFECT_PULSE = boon("perfect_pulse", 0xFFD23C);
@@ -98,6 +109,12 @@ public final class ModEffects {
 
     private static DeferredHolder<MobEffect, MobEffect> boon(String id, int color) {
         return EFFECTS.register(id, () -> new MobEffect(MobEffectCategory.BENEFICIAL, color) {});
+    }
+
+    /** Lo que presta a un caníbal la carne que se come. Lo que hace cada una está en race/gift/Taste. */
+    public static final Map<Taste, DeferredHolder<MobEffect, MobEffect>> TASTES = new EnumMap<>(Taste.class);
+    static {
+        for (Taste t : Taste.values()) TASTES.put(t, boon(t.id(), t.color));
     }
 
     private ModEffects() {}

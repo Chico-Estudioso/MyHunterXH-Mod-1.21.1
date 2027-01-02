@@ -1,26 +1,38 @@
 package com.myhunterxh.race;
 
+import com.myhunterxh.race.gift.Debt;
+import com.myhunterxh.race.gift.Moon;
+import com.myhunterxh.race.gift.Puddles;
 import com.myhunterxh.race.piece.Change;
 import com.myhunterxh.race.piece.Piece;
 import com.myhunterxh.race.piece.Slot;
 import com.myhunterxh.race.piece.Worn;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 
 /** De qué raza es, lo que lleva puesto en el cuerpo y lo que le va pasando. Es su cuerpo, no su aura: al renacer se queda entero. */
 public final class RaceState {
@@ -55,6 +67,13 @@ public final class RaceState {
     private long mist;
     /** Hasta cuándo está un autómata demasiado caliente para usar sus piezas. */
     private long hot;
+    /** A quién le ha hecho sangre un vampiro, de la deuda más vieja a la última. */
+    private final List<Debt> debts = new ArrayList<>();
+    /** Los charcos marcados, del más viejo al último, y cuándo se podrá volver a viajar entre ellos. */
+    private final List<GlobalPos> puddles = new ArrayList<>();
+    private long puddleAt;
+    /** Lo que ha probado de la ventaja de su raza. Qué es cada bit lo dice {@code race/gift/Gifts}. */
+    private int tried;
     private boolean dirty;
 
     // Lo de ahora mismo. No se guarda.
@@ -71,6 +90,10 @@ public final class RaceState {
     /** El mollogón que sale ahora, y cuándo podrán volver a parar un golpe. */
     private int limb;
     private long parryAt;
+    /** Ticks agachado dentro de un charco. En negativo, ya ha viajado y tiene que levantarse antes de volver. */
+    private int dip;
+    /** La luna que se le ha contado. */
+    private @Nullable Moon moon;
 
     public Race race() { return race; }
     public int eyeOffset() { return eyeOffset; }
@@ -88,7 +111,11 @@ public final class RaceState {
         worn.clear();
         spare.clear();
         awake = taught = false;
-        blood = 0;
+        blood = tried = 0;
+        debts.clear();
+        puddles.clear();
+        puddleAt = 0;
+        moon = null;
         rest();
         dirty = true;
     }
@@ -232,8 +259,69 @@ public final class RaceState {
     /** Lo que estuviera en marcha se acaba: ha muerto o ha cambiado de cuerpo. */
     public void rest() {
         limbs = drained = parryAt = mist = hot = 0;
-        heat = 0;
+        heat = dip = 0;
         dirty = true;
+    }
+
+    // ── La ventaja de su raza ─────────────────────────────────────────────────
+
+    public List<Debt> debts() { return Collections.unmodifiableList(debts); }
+
+    public @Nullable Debt debt(UUID who) {
+        for (Debt d : debts) if (d.who().equals(who)) return d;
+        return null;
+    }
+
+    /** Le debe sangre, o se la debe otra vez. Con más de {@code most}, se olvida la más vieja. */
+    public void owe(Debt debt, int most) {
+        debts.removeIf(d -> d.who().equals(debt.who()));
+        debts.add(debt);
+        while (debts.size() > most) debts.removeFirst();
+        dirty = true;
+    }
+
+    /** Por dónde andan ahora. A su pantalla solo se le cuenta si falta alguno: el sitio lo enseña el servidor. */
+    public void setDebts(Collection<Debt> now) {
+        List<Debt> next = List.copyOf(now);
+        dirty |= next.size() != debts.size();
+        debts.clear();
+        debts.addAll(next);
+    }
+
+    public List<GlobalPos> puddles() { return Collections.unmodifiableList(puddles); }
+
+    /** Marca ese charco. Con más de los que caben, se olvida el más viejo. */
+    public void addPuddle(GlobalPos at) {
+        puddles.add(at);
+        while (puddles.size() > Puddles.MOST) puddles.removeFirst();
+        dirty = true;
+    }
+
+    public void dropPuddle(GlobalPos at) { dirty |= puddles.remove(at); }
+
+    /** Ticks que faltan para poder viajar otra vez, o cero. */
+    public long puddleWait(long now) { return Math.max(0, puddleAt - now); }
+
+    public void restPuddles(long until) {
+        puddleAt = until;
+        dirty = true;
+    }
+
+    public int dip() { return dip; }
+    public void setDip(int ticks) { dip = ticks; }
+
+    public int tried() { return tried; }
+
+    public void tryOut(int bit) {
+        dirty |= (tried & bit) == 0;
+        tried |= bit;
+    }
+
+    /** ¿Es otra luna que la última que se le contó? Si lo es, se apunta. */
+    public boolean turns(Moon now) {
+        if (moon == now) return false;
+        moon = now;
+        return true;
     }
 
     // ── Lo de ahora mismo ─────────────────────────────────────────────────────
@@ -293,6 +381,19 @@ public final class RaceState {
         tag.putBoolean("awake", awake);
         tag.putBoolean("taught", taught);
         tag.putInt("blood", blood);
+        if (tried != 0) tag.putInt("tried", tried);
+        ListTag owed = new ListTag();
+        for (Debt d : debts) owed.add(d.save());
+        if (!owed.isEmpty()) tag.put("debts", owed);
+        ListTag marked = new ListTag();
+        for (GlobalPos puddle : puddles) {
+            CompoundTag at = new CompoundTag();
+            at.putString("where", puddle.dimension().location().toString());
+            at.putLong("at", puddle.pos().asLong());
+            marked.add(at);
+        }
+        if (!marked.isEmpty()) tag.put("puddles", marked);
+        if (puddleAt > 0) tag.putLong("puddleAt", puddleAt);
         return tag;
     }
 
@@ -325,6 +426,16 @@ public final class RaceState {
         awake = tag.getBoolean("awake");
         taught = tag.getBoolean("taught");
         blood = tag.getInt("blood");
+        tried = tag.getInt("tried");
+        debts.clear();
+        for (Tag t : tag.getList("debts", Tag.TAG_COMPOUND)) if (Debt.load((CompoundTag) t) instanceof Debt d) debts.add(d);
+        puddles.clear();
+        for (Tag t : tag.getList("puddles", Tag.TAG_COMPOUND)) {
+            CompoundTag at = (CompoundTag) t;
+            ResourceLocation where = ResourceLocation.tryParse(at.getString("where"));
+            if (where != null) puddles.add(GlobalPos.of(ResourceKey.create(Registries.DIMENSION, where), BlockPos.of(at.getLong("at"))));
+        }
+        puddleAt = tag.getLong("puddleAt");
     }
 
     public void load(CompoundTag tag, HolderLookup.Provider registries) {

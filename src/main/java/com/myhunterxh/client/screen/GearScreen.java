@@ -5,6 +5,7 @@ import com.myhunterxh.client.ClientScreenOpener;
 import com.myhunterxh.client.NenKeyMappings;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.hunt.Harvest;
 import com.myhunterxh.hunt.HuntForge;
 import com.myhunterxh.nen.capability.INenCapability;
@@ -212,7 +213,7 @@ public class GearScreen extends NenScreen {
                 for (int i = 0; i < PrestigeState.LOADOUTS; i++) {
                     String to = String.valueOf(i);
                     boolean now = i == state.loadout();
-                    long full = (now ? cap.getEquippedHatsus() : state.loadout(i)).stream().filter(id -> !id.isEmpty()).count();
+                    long full = (now ? cap.getEquippedHatsus() : state.loadout(i)).stream().limit(Loadout.slots(cap)).filter(id -> !id.isEmpty()).count();
                     names.add(tr(now ? "bar_now" : "bar", i + 1, full));
                     can.add(!now);
                     runs.add(() -> send(Kind.LOADOUT, to));

@@ -12,7 +12,7 @@ La trama de **Cazador de Tesoros**, escena por escena. El argumento lo confirmó
 
 **La regla de la caja** 🟨. Es un voto de Nen: *lo que se encierra con él, se olvida. Y solo vuelve si otra persona abre la caja y se lo da.*
 
-**Lance sale en la foto del Examen.** Es el de la bufanda. En su ficha pone: «Dice que ve perfectamente. No lleva gafas».
+**Lance sale en la foto del Examen.** Es el del dragón al hombro. En su ficha pone: «Dice que ve perfectamente. No lleva gafas».
 
 ---
 
@@ -54,7 +54,7 @@ En la entrada hay siempre algo escrito: «No molestar». «Aquí no yace nadie. 
 > **Lance:** Lance El Vivo, Cazador de Tesoros. Llevo treinta años con una caja que no abre. Hacen falta cinco llaves, y están en cinco tumbas.
 > **Lance:** La primera la tengo aquí mismo. Venga, que le hago un té.
 
-**Un campamento con treinta años.** La tienda tiene felpudo y buzón. Al lado, un arco de piedra que baja al suelo. Encima de un tocón, **una caja con cinco cerraduras**. Clavada en el poste, la foto del Examen: siete personas, y una con bufanda.
+**Un campamento con treinta años.** La tienda tiene felpudo y buzón. Al lado, un arco de piedra que baja al suelo. Encima de un tocón, **una caja con cinco cerraduras**. Clavada en el poste, la foto del Examen: siete personas, y una con un dragón al hombro.
 
 > **Lance:** La caja me la dio alguien para que se la guardara. No me acuerdo de quién. Me acuerdo de que dije que sí.
 > **Lance:** Llevo aquí acampado treinta años. Es provisional.
@@ -223,14 +223,14 @@ YaporAky está de espaldas, cortando pan. Lance abre la caja contigo. Dentro hay
 |---|---|---|
 | Qué pasa | *La abre despacio. Lee. Se sienta en el suelo.* | *Mira dentro, aunque le has dicho que no hay nada. Le das la vuelta a la tapa antes de que llegue.* |
 | **YaporAky** | «Simón. …Simón Alba. Qué letra más fea tengo.» | «¿Vacía? Bueno. La caja es bonita.» |
-| | «Lance. ¡Lance! ¡Pero si sigues con la bufanda!» — «Es que tengo frío, Simón.» | «¿Desayunamos?» |
+| | «Lance. ¡Lance! ¡Pero si sigues con la capa!» — «Es que tengo frío, Simón.» | «¿Desayunamos?» |
 | Qué haces | **Te hace una tumba.** La sexta, para ti, con cinco galerías. *«Se me ha ocurrido una cosa esta noche. Deme un rato y venga. Y no corra.»* En la puerta pone «Esta es un regalo». En cada galería hay una nota firmada, y todas son verdad. Al fondo están los dos, con la foto en la pared y otra al lado: vosotros tres. **Y al salir, esta vez es el cuarto escalón** | **Le haces tú una a él.** Hay que esconder la caja donde no la encuentre, y es el mejor del mundo encontrando cosas. Lance cava. **Las trampas las pones tú**: se elige losa a losa, de cuatro a ocho, y dejando siempre un camino, que es un panadero. Y entra él, sin mirar el suelo, hablando del pan, y las esquiva todas. A un paso de la caja, se para |
 | Cómo acaba | **Simón:** Era un buen sitio para perder algo. Y mejor para encontrarlo. — **Lance:** El cuarto escalón. Ese lo he visto venir. *(Se oye un cubo.)* | **YaporAky:** Aquí hay algo. …Pues está muy bien guardado. Sus razones tendrá. ¿Desayunamos? *(Y al salir, por primera vez en su vida, pisa el tercer escalón. Se ríe hasta que se le caen los bollos.)* |
 | **Te llevas** | **Sus notas, firmadas.** «*Simón. P. D.: el anís era broma*» | **Sus notas, sin firmar. Y un bollo recién hecho**, que también llega antes que tú |
 
 **Lo que te llevas.** En la mitad de las tumbas que abras después hay una nota en una de las galerías, **y siempre dice la verdad**: por dónde se pisa, cuándo se salta o qué puerta es. Las dos elecciones dan lo mismo, y ninguna pega más fuerte.
 
-*La foto del Examen, otra vez. El de la bufanda mira hacia otro lado. Detrás de él, fuera de la foto, asoma la punta de un delantal.*
+*La foto del Examen, otra vez. El del dragón al hombro mira hacia otro lado. Detrás de él, fuera de la foto, asoma la punta de un delantal.*
 
 ---
 

@@ -81,9 +81,15 @@ public final class RaceTests {
 
     private static boolean near(double a, double b) { return Math.abs(a - b) < 0.01; }
 
-    /** Elegir raza no toca nada de lo que se usa para pelear. */
+    /** Elegir raza no toca nada de lo que se usa para pelear. Con el Nen abierto y entrenando, lo mide {@link GiftTests#whatTheRaceGivesHitsNoHarder}. */
     @GameTest(template = FLOOR)
     public static void noRaceHitsHarder(GameTestHelper helper) {
+        // Siempre con la misma luna: a un hombre lobo le cambia lo que corre.
+        at(helper.getLevel(), NOON, () -> noRaceHitsHarderToday(helper));
+        helper.succeed();
+    }
+
+    private static void noRaceHitsHarderToday(GameTestHelper helper) {
         ServerPlayer p = player(helper, Race.HUMANA);
         List<Holder<Attribute>> fight = List.of(Attributes.ATTACK_DAMAGE, Attributes.ATTACK_SPEED, Attributes.ATTACK_KNOCKBACK, Attributes.MAX_HEALTH, Attributes.ARMOR,
                 Attributes.ARMOR_TOUGHNESS, Attributes.KNOCKBACK_RESISTANCE);
@@ -99,7 +105,6 @@ public final class RaceTests {
             if (race != Race.HUMANA && race.traits().stream().allMatch(t -> t.good)) helper.fail(race.id + " no tiene nada malo");
         }
         for (Trait t : Trait.values()) if (!t.race.traits().contains(t)) helper.fail(t + " no sale en su raza");
-        helper.succeed();
     }
 
     /** El linaje es de las personas; la raza es para siempre, y las partidas de antes siguen siendo humanas. */

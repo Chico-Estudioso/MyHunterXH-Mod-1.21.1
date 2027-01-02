@@ -16,6 +16,7 @@ import com.myhunterxh.nen.in.Prick;
 import com.myhunterxh.nen.skills.SkillTree;
 import com.myhunterxh.nen.system.NenXp;
 import com.myhunterxh.nen.technique.KoHandler;
+import com.myhunterxh.nen.technique.Mastery;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -39,7 +40,7 @@ import java.util.Locale;
 public final class AuraMedallion {
 
     private static final ResourceLocation BASE = MyHunterXH.id("textures/gui/nen/medallion.png"), GLYPHS = MyHunterXH.id("textures/gui/nen/techniques.png");
-    private static final int SIZE = 96, GLYPH = 9, CHIPS = 9, RING = 31, HEX = 23, ORB = 17;
+    private static final int SIZE = 96, GLYPH = 9, CHIPS = 9, RING = 31, HEX = 23, ORB = 17, SHINES = 16;
     /** Centro, desde la esquina. */
     private static final int LEFT = 47, BOTTOM = 48;
     /** Dónde empiezan las letras, lo que hay que tener libre hasta la barra de objetos y lo más anchas que son. */
@@ -58,6 +59,10 @@ public final class AuraMedallion {
     /** Tick en el que se encendió cada técnica; -1 si está apagada. */
     private static final int[] LIT = new int[CHIPS];
     private static int seen = -1, renPeak;
+    /** Los usos buenos que llevaba cada una, y el tick del último: brilla un momento, que es como se sabe que ha salido bien. */
+    private static final int[] USES = new int[CHIPS], GOOD = new int[CHIPS];
+    /** Las maestrías, en el orden del anillo. */
+    private static final Mastery[] RINGED = {Mastery.TEN, Mastery.REN, Mastery.KEN, Mastery.RYU, Mastery.ZETSU, Mastery.KO, Mastery.GYO, Mastery.EN, Mastery.IN};
     private static float last, steady, trail;
 
     /** Apunta el aura de este tick. Un lanzamiento de golpe no cuenta como un gasto que se mantiene. */
@@ -176,6 +181,11 @@ public final class AuraMedallion {
     private static void techniques(GuiGraphics g, Minecraft mc, INenCapability cap, int cx, int cy, int tick, float time, int color) {
         NenTechnique stance = cap.getActiveTechnique();
         NenConfig c = NenConfig.COMMON;
+        for (int i = 0; i < CHIPS; i++) {
+            int uses = cap.mastery().uses(RINGED[i]);
+            if (uses == USES[i] + 1) GOOD[i] = tick;
+            USES[i] = uses;
+        }
         renPeak = cap.getRenCooldownTicks() > 0 ? Math.max(renPeak, cap.getRenCooldownTicks()) : 0; // depende de lo que se aguantó
         // En sentido horario desde arriba: las posturas, el golpe de Ko y las de percibir.
         chip(g, mc, cap, cx, cy, 0, NenKeyMappings.TEN, SkillTree.TEN, stance == NenTechnique.TEN, 0, 0, color, tick, time);
@@ -183,10 +193,10 @@ public final class AuraMedallion {
         chip(g, mc, cap, cx, cy, 2, NenKeyMappings.KEN, SkillTree.KEN, stance == NenTechnique.KEN, 0, 0, stanceColor(NenTechnique.KEN), tick, time);
         chip(g, mc, cap, cx, cy, 3, NenKeyMappings.RYU, SkillTree.RYU, stance == NenTechnique.RYU, 0, 0, stanceColor(NenTechnique.RYU), tick, time);
         chip(g, mc, cap, cx, cy, 4, NenKeyMappings.ZETSU, SkillTree.ZETSU, stance == NenTechnique.ZETSU, 0, 0, stanceColor(NenTechnique.ZETSU), tick, time);
-        chip(g, mc, cap, cx, cy, 5, NenKeyMappings.KO, SkillTree.KO, cap.isKoArmed(), cap.getKoCooldownTicks(), c.koCooldownTicks.get(), 0xFFFFD23C, tick, time);
-        chip(g, mc, cap, cx, cy, 6, NenKeyMappings.GYO, SkillTree.GYO, cap.getGyoActiveTicks() > 0, cap.getGyoCooldownTicks(), c.gyoCooldownTicks.get(), color, tick, time);
+        chip(g, mc, cap, cx, cy, 5, NenKeyMappings.KO, SkillTree.KO, cap.isKoArmed(), cap.getKoCooldownTicks(), Math.round(c.koCooldownTicks.get() * Mastery.KO.rest(cap)), 0xFFFFD23C, tick, time);
+        chip(g, mc, cap, cx, cy, 6, NenKeyMappings.GYO, SkillTree.GYO, cap.getGyoActiveTicks() > 0, cap.getGyoCooldownTicks(), Mastery.gyoRest(cap), color, tick, time);
         chip(g, mc, cap, cx, cy, 7, NenKeyMappings.EN, SkillTree.EN, cap.isEnActive(), 0, 0, color, tick, time);
-        chip(g, mc, cap, cx, cy, 8, NenKeyMappings.IN, SkillTree.IN, InHandler.isReady(cap), cap.getHatsuCooldown(InHandler.REST), c.inRestTicks.get(), 0xFF000000 | Prick.VEIL, tick, time);
+        chip(g, mc, cap, cx, cy, 8, NenKeyMappings.IN, SkillTree.IN, InHandler.isReady(cap), cap.getHatsuCooldown(InHandler.REST), Math.round(c.inRestTicks.get() * Mastery.IN.rest(cap)), 0xFF000000 | Prick.VEIL, tick, time);
     }
 
     private static int stanceColor(NenTechnique stance) {
@@ -226,6 +236,12 @@ public final class AuraMedallion {
             else g.drawString(mc.font, secs, x - mc.font.width(secs) / 2 + (secs.length() == 1 ? 0 : 1), y - 3, 0xFFB8B4C6, false);
         } else {
             NenUI.image(g, GLYPHS, x - GLYPH / 2, y - GLYPH / 2, GLYPH, GLYPH, slot * GLYPH, 0, GLYPH, GLYPH, GLYPH * CHIPS, GLYPH, on ? 0xFFFFFFFF : 0xFFC4C0D2);
+        }
+        float good = time - GOOD[slot];
+        if (GOOD[slot] > 0 && good >= 0 && good < SHINES) { // usada bien: dos aros dorados que se abren
+            int alpha = (int) (255 * (1 - good / SHINES));
+            NenUI.ring(g, x, y, 8 + Math.round(good * 0.5F), 2, NenUI.withAlpha(0xFFE680, alpha));
+            NenUI.ring(g, x, y, 8 + Math.round(good * 0.9F), 1, NenUI.withAlpha(0xFFFFFF, alpha));
         }
         String letter = key.getKey().getDisplayName().getString().toUpperCase(Locale.ROOT);
         small(g, mc, Component.literal(letter), x + 0.5F + (float) Math.cos(a) * 11, y - 1.5F + (float) Math.sin(a) * 11, on ? 0xFFFFD65A : 0xFFC4C0D2);

@@ -58,6 +58,9 @@ public abstract class Meeting extends Stage {
     /** ¿Sigue haciendo falta? */
     protected boolean lasts(INenCapability cap) { return cap.meet().is(teacher); }
 
+    /** ¿Deja el sitio si hay que montar un encargo ahí al lado? */
+    protected boolean yields() { return false; }
+
     @Override
     protected void spoken(ServerPlayer p, CastEntity who) {}
 
@@ -73,24 +76,30 @@ public abstract class Meeting extends Stage {
 
     /** Lo pone ahí, quieto. */
     protected NenMentor bring(Vec3 pos, Vec3 towards) {
-        NenMentor who = teacher.entity().create(level);
-        if (who == null) throw new IllegalStateException("No se puede crear a " + teacher.id);
+        host = join(teacher, pos, towards);
+        alone();
+        return host;
+    }
+
+    /** Otro instructor más, quieto y mirando hacia ahí. Quien lo pone lo recoge. */
+    protected final NenMentor join(Teacher t, Vec3 pos, Vec3 towards) {
+        NenMentor who = t.entity().create(level);
+        if (who == null) throw new IllegalStateException("No se puede crear a " + t.id);
         who.moveTo(pos.x, pos.y, pos.z, 0, 0);
         who.setNoAi(true);
         who.setMeeting(this);
-        host = who;
-        face(towards);
+        turn(who, towards);
         level.addFreshEntity(who);
-        alone();
         return who;
     }
 
-    protected void face(Vec3 towards) {
-        if (host == null) return;
-        float yaw = (float) Math.toDegrees(Mth.atan2(towards.z - host.getZ(), towards.x - host.getX())) - 90;
-        host.setYRot(yaw);
-        host.setYBodyRot(yaw);
-        host.setYHeadRot(yaw);
+    protected void face(Vec3 towards) { if (host != null) turn(host, towards); }
+
+    protected static void turn(NenMentor who, Vec3 towards) {
+        float yaw = (float) Math.toDegrees(Mth.atan2(towards.z - who.getZ(), towards.x - who.getX())) - 90;
+        who.setYRot(yaw);
+        who.setYBodyRot(yaw);
+        who.setYHeadRot(yaw);
     }
 
     /** Lleva eso en la mano, y no lo suelta. */
@@ -141,7 +150,7 @@ public abstract class Meeting extends Stage {
     }
 
     /** Con su nombre corto delante: de ahí sale quién habla ({@code story/Speaker}). */
-    private Component line(String key) { return Component.literal("§d[" + Character.toUpperCase(teacher.id.charAt(0)) + teacher.id.substring(1) + "] §f").append(tr(key)); }
+    private Component line(String key) { return Component.literal("§d[" + teacher.shortName() + "] §f").append(tr(key)); }
 
     protected final Component tr(String key, Object... args) { return Meetings.tr(teacher.id + "." + key, args); }
 

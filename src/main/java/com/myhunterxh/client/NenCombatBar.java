@@ -2,7 +2,7 @@ package com.myhunterxh.client;
 
 /**
  * Estado (solo cliente) de la barra de combate de Hatsu. Cuando esta activa, la hotbar
- * pasa a "modo Nen": las teclas 1-8 lanzan el hatsu equipado en esa ranura en vez de
+ * pasa a "modo Nen": las teclas lanzan el hatsu equipado en esa ranura (ocho, o nueve en un automata) en vez de
  * cambiar de objeto, y el HUD pinta la barra de Hatsus sobre la hotbar.
  *
  * <p>Tambien guarda el estado de CARGA: mientras se mantiene pulsada la tecla de una

@@ -42,8 +42,10 @@ Son dos cosas distintas:
 | **Los que no dan la cara** | Asesino a sueldo: engaña y se aparta. Renegado: engaña y se cansa. Soldado: corta y se aparta |
 | **Jefes de mafia** | Jefe Mafioso: manda y se cansa. La Arteria: manda, corta y se cansa. El Corazón: manda, choca y se cansa |
 | **El resto de Carmesí** | Púrpura: corta. Verdugo: choca. Vena: corta y se cansa. Sangrador: engaña y corta. El Forzado, nada: ese solo sabe ir hacia delante |
+| **Cazadores furtivos** | Trampero: engaña. Rastreador: corta. Tiradora y médico: se apartan. Duelista: choca. Quien manda, manda. El ojeador, nada: bastante tiene con silbar |
 | **Pórpora** | Centinela: choca y se cansa. Alquimista: corta y se aparta. Espectro: corta y choca. Conjurador: engaña y se aparta. Titiritero: engaña y corta. Vidente: engaña, choca y se cansa |
-| **Instructores, cuando se enfadan o en el Coliseo** | Gon y Uvogin: chocan. Killua, Silva y Neferpitou: cortan y se cansan. Kurapika y Pouf: engañan y se cansan. Illumi: corta y engaña. Razor: corta y choca. Hisoka y Ging: engañan, chocan y se cansan. Meruem: corta, choca y se cansa. Biscuit: choca y se cansa. Morel: engaña y choca. Kortopi: engaña y se aparta. Leorio: corta. Pairo y Shizuku: se cansan |
+| **Instructores, cuando se enfadan, en un duelo o en el Coliseo** | Gon y Uvogin: chocan. Killua, Silva y Neferpitou: cortan y se cansan. Kurapika y Pouf: engañan y se cansan. Illumi: corta y engaña. Razor: corta y choca. Hisoka y Ging: engañan, chocan y se cansan. Meruem: corta, choca y se cansa. Biscuit: choca y se cansa. Morel: engaña y choca. Kortopi: engaña y se aparta. Leorio: corta. Pairo y Shizuku: se cansan |
+| **Los doce que llegaron después** 🟨 | Machi y Ronoban: cortan y se cansan. Kalluto: engaña y se aparta. Nobunaga y Kuin Lila: cortan. Komonrra: choca. Melody: se cansa. Porporoncho Sharp: engaña. Quilate: engaña y choca. Virsical: engaña y corta. Sosta: se aparta. Ínfernal: choca y se cansa |
 
 **Los siete grandes** ya elegían ataques. Ahora, además, no esperan a su turno si te ven cargar: sueltan uno de los que chocan, o uno de los rápidos. Si ese te da, te la cortan. Curarse o esconderse no cuenta como cortar. Y se cansan de lo mismo, pero solo si los pillas entre dos ataques. **Sus aberturas siguen siendo aberturas.**
 
@@ -51,7 +53,11 @@ Son dos cosas distintas:
 
 ## Saber pelear
 
-**Sin medir todavía:** está construido, con sus pruebas, pero la CI no lo ha jugado.
+**Medido en la CI y sin confirmar jugando.** De media, a quien solo pega le cuesta lo mismo que antes, un 31 % de la vida por pelea. A quien mira y se aparta, un 10 %, y antes un 25 %. Son números de antes de [la escala de las armas](../BALANCE.md): hay que repetirlos. Enemigo por enemigo, en [`BALANCE.md`](../BALANCE.md), «Saber pelear».
+
+**Es para todos,** según su nivel: lo confirma el autor (2027-01-01).
+
+**Se ve** en la pestaña Comparar de la Tarjeta, a los pies del rival: un botón dice cuántas cosas sabe, y con el ratón encima se lee cuáles y cómo se le gana a cada una. También sale al mirarlo con Gyo. No cambia el veredicto.
 
 Antes, un enemigo corriente se ponía en Ten al salir y no lo tocaba más. Corría hacia ti, pegaba y cada rato soltaba su técnica, sirviera o no. Su aura no se gastaba nunca. Le daba igual que te cubrieras, que dieras al aire o que te quedaras seco.
 
@@ -59,7 +65,7 @@ Ahora cada uno sabe lo mismo que sabría una persona de su nivel:
 
 | | Desde su nivel | Cuándo lo hace | Cómo se nota | Cómo se le gana |
 |---|---|---|---|---|
-| **Entra y sale** | 1 | A veces, después de darte. También si le caen dos golpes y no sabe cubrirse, si cargas un Hatsu o si llevas un Ko en la mano | Un salto corto, con su polvo | No persiguiéndolo a lo loco: vuelve él |
+| **Entra y sale** | 1 | A veces, después de darte. También si le caen dos golpes y no sabe cubrirse, si cargas un Hatsu o si llevas un Ko en la mano. Desde el nivel 10 te coge el ritmo: si pegas siempre igual, se quita justo antes del siguiente. Y entra otra vez de un brinco en cuanto puede pegar | Un salto corto, con su polvo | No pegando siempre al mismo compás, ni persiguiéndolo a lo loco: vuelve él |
 | **Castiga un fallo** | 5 | Das un espadazo al aire, o te pones a comer a su lado | Se agacha medio segundo | Un paso a un lado, o un golpe mientras está agachado |
 | **Guarda su técnica** | 10 | Espera hasta tres segundos a que le sirva | Tarda más, y acierta más | Alejándote, o en Ken |
 | **Aprieta en Ren** | 10 | Apagas el aura, entras en Zetsu o te queda menos de una cuarta parte | El aura se le ensancha, y suena | Volviendo a Ten. Le dura 3 s, y mientras a él también le duele más |
@@ -86,9 +92,21 @@ Se le ve venir: el aura se le encoge y parpadea cuando le queda menos de una cua
 
 ### Quién se queda fuera
 
-Los que ya tienen su propia regla, o que van con la historia: los siete jefes, los enormes, las Calamidades, los expedientes, los rivales del torneo, la gente de las tramas, los buscados, el Examen, los capítulos, las salas, los ecos y los soldados que llama un jefe. **Los instructores enfadados y el Coliseo tampoco,** de momento: eso es lo de la [maestría](PROPUESTA-MAESTRIA.md#3-los-rivales-que-también-saben).
+Los que ya tienen su propia regla, o que van con la historia: los siete jefes, los enormes, las Calamidades, los expedientes, los rivales del torneo, la gente de las tramas, los buscados, el Examen, los capítulos, las salas, los ecos y los soldados que llama un jefe.
 
 Quien tira de lejos no se te echa encima ni da un Ko. El del escudo no se cubre, que ya tiene el escudo. Quien te persigue no descansa: a ese se le pierde, no se le espera.
+
+### Los instructores y el Coliseo
+
+Saben pelear igual que los demás, pero **no según su nivel: cada uno tiene lo suyo**, y lo dice `foe/Schools`. Solo cuando va en serio: en un duelo, en el Coliseo o si lo enfadas. Tranquilo, sigue como siempre. Su historia, sus encargos y sus misiones no cambian.
+
+Algunos saben además una cosa que nadie más sabe:
+
+| | Quién | Cuándo lo hace | Cómo se nota | Cómo se le gana |
+|---|---|---|---|---|
+| **Parada** | Hisoka, Machi, Nobunaga, Ging, Melody y, en el Coliseo, Conde Dientón | Pegas cuatro veces seguidas al mismo compás | Levanta la guardia justo antes del siguiente. Si le das, suena un golpe seco y quien se queda abierto eres tú | Esperando un momento antes de pegar: para al aire y se queda vendido |
+
+Qué sabe cada uno, lo que dura un duelo y lo que te cuesta: [`DISENO-MAESTRIA.md`](DISENO-MAESTRIA.md#3-los-instructores).
 
 ### Un combate, antes y ahora
 
@@ -111,19 +129,19 @@ Quien tira de lejos no se te echa encima ni da un Ko. El del escudo no se cubre,
 
 Para que uno sepa otra cosa, se le pone **una línea** en `data/myhunterxh/data_maps/entity_type/foe_tactics.json`: qué, y desde qué nivel. `-1` es nunca. Lo que no se diga, sigue como en la tabla de arriba.
 
-Por ejemplo, una facción de cazadores furtivos, del novato a quien manda:
+Por ejemplo, [los cazadores furtivos](DISENO-FURTIVOS.md):
 
 ```json
 {
   "values": {
     "myhunterxh:furtivo_novato": { "pasos": -1, "embestida": 12 },
     "myhunterxh:furtivo_rastreador": { "gyo": 1, "zetsu": 10 },
-    "myhunterxh:furtivo_jefa": { "ken": 1, "ko": 1, "gyo": 1 }
+    "myhunterxh:furtivo_medico": { "embestida": -1, "ko": -1 }
   }
 }
 ```
 
-El novato no salta nunca, y no castiga un fallo hasta el nivel 12. Quien rastrea mira con Gyo desde el principio y descansa antes. La jefa lo sabe todo desde el primer día. *Los nombres son de ejemplo.*
+El ojeador no salta nunca, y no castiga un fallo hasta el nivel 12. Quien rastrea mira con Gyo desde el principio y descansa antes. El médico ni embiste ni aprieta el puño. Quien manda no lleva línea: sale a tanto nivel que ya lo sabe todo.
 
 - Los nombres de cada cosa: `pasos`, `embestida`, `momento`, `ren`, `gyo`, `zetsu`, `ken` y `ko`.
 - **El nivel es el suyo**, no el de quien juega. Lo que crece cada uno lo dice `FoeGrowth`.
@@ -179,13 +197,13 @@ Medido en la CI el 2027-01-01, con alguien que juega solo y siempre igual. **Sin
 ## Para probar
 
 - `/hxh costumbre <corta|choca|se_aparta|engana|se_cansa|manda>` mirando a alguien que pelee.
-- `/hxh tactica <pasos|embestida|ren|gyo|zetsu|ken|ko>` mirando a un enemigo corriente: lo hace ya.
+- `/hxh tactica <pasos|embestida|ren|gyo|zetsu|ken|ko|parada>` mirando a un enemigo corriente, o a un instructor en un duelo: lo hace ya.
 - Para comparar con lo de antes, `minds.tactics.on` en `false`. Y `levels_later` retrasa o adelanta todo lo que saben.
 
 ## Por dentro
 
 Todo está en `foe/`. `Habits` dice quién sabe qué. `FoeMind` es la cabeza, y la lleva cualquiera que herede de `AbstractNenNpc`. Cada cosa que hace es un `Move`. `Minds` es lo común: qué se ve, a quién le toca y cómo se corta una carga. Los siete grandes usan de ahí los ojos (`Watch`) y la memoria (`Memory`) dentro de `BossBrain`.
 
-Lo de saber pelear es `Tactic`, qué hay y desde qué nivel, y `Tactics`, cuándo. Son otros `Move`: `Cover` (Ken), `Smash` (Ko), `Lunge`, `Skip`, `Breather` (Zetsu) y `Open`, que es quedarse abierto. El golpe de siempre lo da `FoeMeleeGoal`, que guarda el segundo entre uno y otro. Un `Move` de estos no gasta el turno de las costumbres.
+Lo de saber pelear es `Tactic`, qué hay y desde qué nivel, y `Tactics`, cuándo. Son otros `Move`: `Cover` (Ken), `Smash` (Ko), `Lunge`, `Skip`, `Breather` (Zetsu) y `Open`, que es quedarse abierto. El golpe de siempre lo da `FoeMeleeGoal`, que guarda el segundo entre uno y otro. Un `Move` de estos no gasta el turno de las costumbres. `Parry` es la parada, y qué sabe cada instructor y cada rival del Coliseo, `Schools`.
 
 `TacticTests` prueba cada cosa por separado, y juega siete peleas de tres maneras, antes y ahora: quien solo pega, quien mira y quien se queda quieto. Son las líneas `TACTICA`. Falla si a quien solo pega le da igual que sepan, si mirar no compensa o si alguno le quita a quien está quieto un cuarto más que antes.

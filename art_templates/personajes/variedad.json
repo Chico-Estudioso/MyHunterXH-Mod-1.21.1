@@ -1,0 +1,9 @@
+[
+  ["Matón, en las tramas y en la calle", [["personaje/maton", "El de siempre"], ["secundario/alba", "Alba"], ["secundario/elia", "Elia"], ["secundario/olga", "Olga"], ["secundario/gael", "Gael"], ["secundario/helena", "Helena"], ["secundario/milo", "Milo"], ["secundario/vito", "Vito"], ["secundario/faro", "Faro"]]],
+  ["Ladrón, en las tramas y en la calle", [["personaje/ladron", "El de siempre"], ["secundario/dante", "Dante"], ["secundario/mara", "Mara"], ["secundario/uri", "Uri"], ["secundario/yago", "Yago"], ["secundario/bela", "Bela"], ["secundario/selma", "Selma"]]],
+  ["Matón Callejero: su cara, estas cuatro y las catorce nuevas de arriba", [["maton_callejero", "El de siempre"], ["ciudadano/carterista", "Carterista"], ["ciudadano/contrabandista", "Contrabandista"], ["ciudadano/ladrona_tejados", "Ladrona tejados"], ["ciudadano/salteador", "Salteador"]]],
+  ["De la Imprenta", [["personaje/impresor", "El de siempre"], ["secundario/ines", "Ines"], ["secundario/lino", "Lino"], ["secundario/flora", "Flora"], ["secundario/ivan", "Ivan"], ["secundario/julia", "Julia"], ["secundario/uma", "Uma"], ["secundario/yaiza", "Yaiza"], ["secundario/greta", "Greta"], ["secundario/hector", "Hector"]]],
+  ["Cabeza de familia", [["personaje/capo", "El de siempre"], ["secundario/berto", "Berto"], ["secundario/hugo", "Hugo"], ["secundario/ciro", "Ciro"], ["secundario/lara", "Lara"]]],
+  ["Mafioso Armado", [["mafioso_armado", "El de siempre"], ["secundario/vera", "Vera"], ["secundario/dalia", "Dalia"], ["secundario/clara", "Clara"]]],
+  ["Delincuente con Nen", [["delincuente_nen", "El de siempre"], ["secundario/gala", "Gala"], ["secundario/zoe", "Zoe"], ["secundario/xavi", "Xavi"], ["secundario/eva", "Eva"]]]
+]

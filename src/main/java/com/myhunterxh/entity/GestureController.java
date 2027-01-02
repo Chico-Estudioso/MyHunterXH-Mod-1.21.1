@@ -12,7 +12,7 @@ final class GestureController extends ClockController<CalamityEntity> {
 
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle"), SLEEP = RawAnimation.begin().thenPlayAndHold("death");
     /** Lo que tarda en volver a mecerse. */
-    private static final int SETTLE = 6;
+    static final int SETTLE = 6;
 
     @Nullable private Move move;
     private boolean asleep;
@@ -27,16 +27,18 @@ final class GestureController extends ClockController<CalamityEntity> {
     @Override
     protected PlayState choose(AnimationState<CalamityEntity> state, double time) {
         CalamityEntity it = state.getAnimatable();
-        Move want = it.isAsleep() ? null : it.move();
+        boolean lies = !Double.isNaN(it.slumber(time));
+        Move want = lies ? null : it.move();
         Gesture g = want == null ? null : it.form().gesture(want);
         if (g != null && !g.isLoop() && Gestures.at(g, it.lead(), time - it.begun()) >= g.length()) want = null; // ya lo ha hecho
-        if (want != move || want != null && begun != it.begun() || asleep != it.isAsleep()) {
+        if (want != move || want != null && begun != it.begun() || asleep != lies) {
             move = want;
             begun = it.begun();
-            asleep = it.isAsleep();
+            asleep = lies;
             now = asleep ? SLEEP : want == null ? IDLE : RawAnimation.begin().thenPlay(g.clip());
             if (want != null && g.isLoop()) now = RawAnimation.begin().thenLoop(g.clip());
-            transitionLength(want == null ? SETTLE : Gestures.BLEND);
+            // A quien ya dormía cuando alguien llega, o se despierta, no se la ve colocarse: aparece tumbada.
+            transitionLength(lies && (it.isDozing() || !it.isAsleep()) ? 0 : want == null ? SETTLE : Gestures.BLEND);
             forceAnimationReset();
         }
         return state.setAndContinue(now);
@@ -44,6 +46,7 @@ final class GestureController extends ClockController<CalamityEntity> {
 
     @Override
     protected double clock(double time) {
+        if (asleep) return animatable.slumber(time);
         Gesture g = gesture();
         return g == null || g.isLoop() ? Double.NaN : Gestures.at(g, animatable.lead(), time - animatable.begun());
     }

@@ -16,7 +16,8 @@
     "StuckMixin",
     "TidyValleyMixin",
     "UnseenHitMixin",
-    "UnseenParticlesMixin"
+    "UnseenParticlesMixin",
+    "WaterWalkMixin"
   ],
   "client": [
     "CapeMixin",

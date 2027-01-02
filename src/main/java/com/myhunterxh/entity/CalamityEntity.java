@@ -28,8 +28,9 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.List;
 
 /**
- * El cuerpo de una Calamidad mientras se aguanta su Aliento. No es un enemigo: no tiene caja ni vida, no se le puede dar, no se guarda y no decide nada. La pone y la recoge
- * {@code expedition/BreathEncounter}; aquí solo se elige qué gesto hace ({@link Gestures}) y hacia dónde mira. Con {@code visuals_3d} apagado no se dibuja, como antes de tener cuerpo.
+ * El cuerpo de una Calamidad: dormida en su guarida, y despierta mientras se aguanta su Aliento. No es un enemigo: no tiene caja ni vida, no se le puede dar, no se guarda y no decide
+ * nada. Dormida la pone {@code expedition/Sleepers}; despierta la lleva {@code expedition/BreathEncounter}, y aquí solo se elige qué gesto hace ({@link Gestures}) y hacia dónde mira. Se
+ * duerme con su animación de caer y despierta con la misma, al revés. Con {@code visuals_3d} apagado no se dibuja, como antes de tener cuerpo.
  */
 public class CalamityEntity extends Entity implements GeoEntity {
 
@@ -39,19 +40,27 @@ public class CalamityEntity extends Entity implements GeoEntity {
     private static final EntityDataAccessor<Long> SINCE = SynchedEntityData.defineId(CalamityEntity.class, EntityDataSerializers.LONG);
     private static final EntityDataAccessor<Boolean> AWAKE = SynchedEntityData.defineId(CalamityEntity.class, EntityDataSerializers.BOOLEAN);
 
-    /** Lo que tarda en salir, en hundirse después de dormirse y en irse si la prueba se corta. */
-    public static final int RISE = 30, SINK = 40, FLEE = 12;
-    /** Sin nadie que la lleve durante este rato, se recoge sola. */
-    private static final int LOST = 20;
-    private static final int STAYS = 0, SLEEPS = 1, FLEES = 2;
+    /** Lo que tarda en despertarse. */
+    public static final int RISE = 30;
+    /** Sin nadie que la lleve durante este rato, se duerme; y dormida, sin nadie cerca, se recoge sola. */
+    private static final int LOST = 20, ALONE = 60;
+    /** A esta distancia es la misma: en una guarida nunca hay dos. */
+    private static final double SAME = 4;
+    private static final int STAYS = 0, SLEEPS = 1, DOZES = 2;
+
+    /** Lo que le queda del cuello torcido, de un tick al siguiente, mientras se duerme. */
+    private static final float STRAIGHTENS = 0.9F;
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     // En el servidor.
     @Nullable private Gestures gestures;
     private int kept, goes;
-    // En el cliente: desde cuándo hace lo que hace y desde cuándo se va, en sus propios ticks, y hacia dónde mira.
+    /** Desde cuándo se está despertando. Cada lado, en sus propios ticks. */
+    private int woke;
+    // En el cliente: desde cuándo hace lo que hace y desde cuándo se duerme, lo dormida que estaba cuando la han despertado, y hacia dónde mira.
     private int begun, left = -1;
+    private double lay = Double.NaN;
     private float body, bodyO, neck, neckO;
 
     public CalamityEntity(EntityType<?> type, Level level) {
@@ -62,20 +71,49 @@ public class CalamityEntity extends Entity implements GeoEntity {
 
     // ── Lo que le dice el combate ─────────────────────────────────────────────
 
-    /** Sale en {@code at}, mirando a {@code target}. Null si esa guarida todavía no tiene cuerpo que enseñar. */
+    /** Dormida en {@code at}, con la cara hacia {@code toward}. Nadie la ve caer: ya estaba así. */
+    @Nullable
+    public static CalamityEntity doze(ServerLevel level, CalamityForm form, Vec3 at, Vec3 toward) {
+        CalamityEntity it = make(level, form, at, yawTo(at, toward));
+        if (it == null) return null;
+        it.entityData.set(LEAVING, DOZES);
+        return level.addFreshEntity(it) ? it : null;
+    }
+
+    /** Las que hay en {@code at}. */
+    public static List<CalamityEntity> at(ServerLevel level, Vec3 at) { return level.getEntitiesOfClass(CalamityEntity.class, AABB.ofSize(at, SAME, SAME, SAME), e -> !e.isRemoved()); }
+
+    /** Despierta en {@code at}, en el sitio y como estuviera la que dormía, y se gira hacia {@code target}. Null si esa guarida todavía no tiene cuerpo que enseñar. */
     @Nullable
     public static CalamityEntity rise(ServerLevel level, @Nullable CalamityForm form, Vec3 at, boolean awake, Entity target) {
         if (form == null) return null;
+        for (CalamityEntity old : at(level, at)) {
+            if (old.isStaying()) continue; // la de otra persona, que está con lo suyo
+            old.wake(awake, target);
+            return old;
+        }
+        CalamityEntity it = make(level, form, at, yawTo(at, target.position()));
+        if (it == null) return null;
+        it.wake(awake, target);
+        return level.addFreshEntity(it) ? it : null;
+    }
+
+    private void wake(boolean awake, Entity target) {
+        entityData.set(LEAVING, STAYS);
+        entityData.set(AWAKE, awake);
+        entityData.set(TARGET, target.getId());
+        gestures = new Gestures(form());
+        if (awake) gestures.roar();
+        woke = kept = tickCount;
+    }
+
+    @Nullable
+    private static CalamityEntity make(ServerLevel level, CalamityForm form, Vec3 at, float yaw) {
         CalamityEntity it = ModEntities.CALAMITY.get().create(level);
         if (it == null) return null;
-        for (CalamityEntity old : level.getEntitiesOfClass(CalamityEntity.class, AABB.ofSize(at, 4, 4, 4))) if (!old.isStaying()) old.discard(); // aún se estaba durmiendo
-        it.moveTo(at.x, at.y, at.z, yawTo(at, target.position()), 0);
+        it.moveTo(at.x, at.y, at.z, yaw, 0);
         it.entityData.set(FORM, form.ordinal());
-        it.entityData.set(AWAKE, awake);
-        it.entityData.set(TARGET, target.getId());
-        it.gestures = new Gestures(form);
-        if (awake) it.gestures.roar();
-        return level.addFreshEntity(it) ? it : null;
+        return it;
     }
 
     /** Hace un gesto cuyo golpe cae dentro de {@code lead} ticks. */
@@ -93,21 +131,23 @@ public class CalamityEntity extends Entity implements GeoEntity {
         share();
     }
 
-    /** El combate sigue. */
+    /** El combate sigue; o, si duerme, hay alguien cerca. */
     public void keep() { kept = tickCount; }
 
-    /** Se vuelve a dormir, y el suelo se la traga. */
-    public void sleep() { leave(SLEEPS, form().sleep + SINK); }
-
-    /** Se acabó antes de tiempo. */
-    public void flee() { leave(FLEES, FLEE); }
-
-    private void leave(int how, int after) {
-        entityData.set(LEAVING, how);
-        goes = tickCount + after;
+    /** Se vuelve a dormir, y ahí se queda. Acabe como acabe la prueba. */
+    public void sleep() {
+        if (!isStaying()) return;
+        entityData.set(LEAVING, SLEEPS);
+        entityData.set(MOVE, -1);
+        goes = tickCount + form().sleep + GestureController.SETTLE;
+        Entity target = level().getEntity(entityData.get(TARGET));
+        if (target != null && form().turn > 0) setYRot(yawTo(position(), target.position())); // hacia donde ha acabado mirando
     }
 
     private boolean isStaying() { return entityData.get(LEAVING) == STAYS; }
+
+    /** Dormida del todo. */
+    public boolean isDozing() { return entityData.get(LEAVING) == DOZES; }
 
     /** Lo que lleva hecho. Solo en el servidor. */
     @Nullable public Gestures gestures() { return gestures; }
@@ -132,13 +172,23 @@ public class CalamityEntity extends Entity implements GeoEntity {
             look();
             return;
         }
-        if (gestures == null || !isStaying() && tickCount >= goes) {
+        if (isDozing()) {
+            if (tickCount - kept > ALONE) discard();
+            return;
+        }
+        if (gestures == null) {
             discard();
             return;
         }
-        if (!isStaying()) return;
-        if (tickCount - kept > LOST) flee();
-        if (tickCount > RISE) gestures.tick(tickCount);
+        if (!isStaying()) {
+            if (tickCount < goes) return;
+            if (at((ServerLevel) level(), position()).size() > 1) discard(); // ya hay otra en su sitio
+            else entityData.set(LEAVING, DOZES);
+            keep();
+            return;
+        }
+        if (tickCount - kept > LOST) sleep();
+        if (tickCount - woke > RISE) gestures.tick(tickCount);
         share();
     }
 
@@ -147,8 +197,12 @@ public class CalamityEntity extends Entity implements GeoEntity {
         if (tickCount <= 1) body = getYRot();
         bodyO = body;
         neckO = neck;
+        if (!isStaying()) {
+            neck *= STRAIGHTENS;
+            lay = slumber(tickCount);
+        }
         Entity target = level().getEntity(entityData.get(TARGET));
-        if (target == null || !isStaying() || isStill()) return;
+        if (target == null || !isStaying() || isStill() || tickCount - woke < RISE / 2) return;
         CalamityForm form = form();
         float to = yawTo(position(), target.position());
         body += Mth.clamp(Mth.wrapDegrees(to - body), -form.turn, form.turn);
@@ -172,15 +226,25 @@ public class CalamityEntity extends Entity implements GeoEntity {
     @Nullable public Move move() { return entityData.get(MOVE) < 0 ? null : Move.values()[entityData.get(MOVE)]; }
     int lead() { return entityData.get(LEAD); }
     int begun() { return begun; }
-    boolean isAsleep() { return entityData.get(LEAVING) == SLEEPS; }
+    /** Dormida, o durmiéndose. */
+    public boolean isAsleep() { return !isStaying(); }
     public float body(float partial) { return Mth.lerp(partial, bodyO, body); }
     public float neck(float partial) { return Mth.lerp(partial, neckO, neck); }
 
-    /** Lo que le falta por salir, de 1 (escondida del todo) a 0. */
-    public double hidden(float partial) {
-        double age = tickCount + partial, in = 1 - Mth.clamp(age / RISE, 0, 1), out = 0;
-        if (left >= 0) out = isAsleep() ? Mth.clamp((age - left - form().sleep) / SINK, 0, 1) : Mth.clamp((age - left) / FLEE, 0, 1);
-        return Math.max(in * in * in, out * out);
+    /** Por qué tick de su animación de dormirse va con esa edad: hacia delante si se duerme, hacia atrás si se despierta. {@code NaN} si está despierta. */
+    double slumber(double age) {
+        double sleep = form().sleep;
+        if (isDozing()) return sleep;
+        if (!isStaying()) return left < 0 ? 0 : Mth.clamp(age - left - GestureController.SETTLE, 0, sleep);
+        double t = (age - woke) / RISE;
+        if (t >= 1 || move() != null) return Double.NaN;
+        return (Double.isNaN(lay) ? sleep : lay) * (1 - t * t * (3 - 2 * t));
+    }
+
+    /** Lo despierta que está, de 0 a 1. */
+    public float wakefulness(float partial) {
+        double lies = slumber(tickCount + partial);
+        return Double.isNaN(lies) ? 1 : (float) (1 - lies / form().sleep);
     }
 
     @Override
@@ -190,7 +254,9 @@ public class CalamityEntity extends Entity implements GeoEntity {
         for (SynchedEntityData.DataValue<?> v : values) {
             // Quien ya estaba mirando empieza a contar ahora, igual que con las marcas del suelo; quien acaba de llegar la coge por donde va.
             if (v.id() == SINCE.id()) begun = tickCount - (tickCount == 0 ? (int) Math.clamp(level().getGameTime() - entityData.get(SINCE), 0, 1000) : 0);
-            if (v.id() == LEAVING.id() && !isStaying()) left = tickCount;
+            if (v.id() != LEAVING.id()) continue;
+            if (isStaying()) woke = tickCount;
+            left = isStaying() ? -1 : left < 0 ? tickCount : left;
         }
     }
 

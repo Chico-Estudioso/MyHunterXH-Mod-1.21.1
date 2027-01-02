@@ -16,8 +16,9 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  * @param clan    lo que aconseja hacer la Sede de su clan, o nada si no tiene
  * @param beast bestia de la misión de vínculo. Con wins negativo se sigue el afecto previo a la prueba.
  * @param caldera ya le han hablado de La Caldera
+ * @param watch ha estado en la apagada y Furnadoom sigue sin ser de los suyos
  */
-public record StoryStepPacket(String step, Component clan, boolean caldera, String beast, int affection, int wins) implements CustomPacketPayload {
+public record StoryStepPacket(String step, Component clan, boolean caldera, boolean watch, String beast, int affection, int wins) implements CustomPacketPayload {
 
     public static final Type<StoryStepPacket> TYPE = new Type<>(MyHunterXH.id("story_step"));
 
@@ -25,10 +26,11 @@ public record StoryStepPacket(String step, Component clan, boolean caldera, Stri
         buf.writeUtf(p.step);
         ComponentSerialization.TRUSTED_STREAM_CODEC.encode(buf, p.clan);
         buf.writeBoolean(p.caldera);
+        buf.writeBoolean(p.watch);
         buf.writeUtf(p.beast);
         buf.writeVarInt(p.affection);
         buf.writeVarInt(p.wins);
-    }, buf -> new StoryStepPacket(buf.readUtf(), ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf), buf.readBoolean(),
+    }, buf -> new StoryStepPacket(buf.readUtf(), ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf), buf.readBoolean(), buf.readBoolean(),
             buf.readUtf(), buf.readVarInt(), buf.readVarInt()));
 
     public static void handleClient(StoryStepPacket payload, IPayloadContext context) {

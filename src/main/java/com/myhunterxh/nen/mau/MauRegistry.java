@@ -1,95 +1,72 @@
 package com.myhunterxh.nen.mau;
 
+import com.myhunterxh.hatsu.CastFocus;
 import com.myhunterxh.nen.NenType;
+import com.myhunterxh.nen.mau.kit.ConjurerMaus;
+import com.myhunterxh.nen.mau.kit.EmitterMaus;
+import com.myhunterxh.nen.mau.kit.EnhancerMaus;
+import com.myhunterxh.nen.mau.kit.ManipulatorMaus;
+import com.myhunterxh.nen.mau.kit.SpecialistMaus;
+import com.myhunterxh.nen.mau.kit.TransmuterMaus;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Collections;
-import java.util.EnumMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Registro de las técnicas Mau (触). Doble índice:
- * <ul>
- *   <li><b>por tipo</b>: cada tipo de Nen tiene su Mau <i>por defecto</i> (la que traes al
- *       desbloquear el Nen). El Transmutador despacha internamente según su afinidad elemental.</li>
- *   <li><b>por id</b>: todas las Maus (las 6 de tipo + las <i>nuevas diseñadas aparte</i>) se
- *       indexan por un id de texto, que es lo que el jugador tiene desbloqueado/equipado.</li>
- * </ul>
- * El id de una Mau de tipo es el nombre serializado de su tipo (p. ej. {@code "enhancer"}); las
- * Maus nuevas se registran con su propio id.
- */
+/** Las veinticuatro Maus, cuatro por tipo. Una nueva es una línea aquí, lo que hace en {@code kit/} y sus textos ({@code docs/DISENO-MAU.md}). El orden es el de la barra. */
 public final class MauRegistry {
 
-    private static final Map<NenType, MauTechnique> BY_TYPE = new EnumMap<>(NenType.class);
-    private static final Map<String, MauTechnique> BY_ID = new LinkedHashMap<>();
-    /** Tipo requerido de cada Mau por id (o {@code null} si es universal / sin tipo). */
-    private static final Map<String, NenType> TYPE_OF = new LinkedHashMap<>();
-    /** Rareza de cada Mau por id (por defecto {@link MauRarity#COMUN}). */
-    private static final Map<String, MauRarity> RARITY_OF = new LinkedHashMap<>();
+    private static final Map<String, MauTechnique> ALL = new LinkedHashMap<>();
+
+    static {
+        add("sure_fist", NenType.ENHANCER, MauRole.OFFENSE, CastFocus.FIST, EnhancerMaus::sureFist);
+        add("seismic_leap", NenType.ENHANCER, MauRole.GAP, CastFocus.LEAP, EnhancerMaus::seismicLeap);
+        add("brace", NenType.ENHANCER, MauRole.GAP, CastFocus.GUARD, EnhancerMaus::brace);
+        add("great_leap", NenType.ENHANCER, MauRole.EXPLORE, CastFocus.LEAP, EnhancerMaus::greatLeap);
+
+        aim("own_element", NenType.TRANSMUTER, MauRole.OFFENSE, CastFocus.PALM, TransmuterMaus::ownElement);
+        add("element_mantle", NenType.TRANSMUTER, MauRole.GAP, CastFocus.GUARD, TransmuterMaus::mantle);
+        aim("element_ground", NenType.TRANSMUTER, MauRole.GAP, CastFocus.GROUND, TransmuterMaus::ground);
+        add("element_stride", NenType.TRANSMUTER, MauRole.EXPLORE, CastFocus.BODY, TransmuterMaus::stride);
+
+        aim("aura_ray", NenType.EMITTER, MauRole.OFFENSE, CastFocus.PALMS, EmitterMaus::ray);
+        aim("aura_grenade", NenType.EMITTER, MauRole.GAP, CastFocus.THROW, EmitterMaus::grenade);
+        aim("cut_shot", NenType.EMITTER, MauRole.GAP, CastFocus.FINGER, EmitterMaus::cutShot);
+        add("beacon", NenType.EMITTER, MauRole.EXPLORE, CastFocus.THROW, EmitterMaus::beacon);
+
+        add("nen_pistol", NenType.CONJURER, MauRole.OFFENSE, CastFocus.DRAW, ConjurerMaus::pistol);
+        aim("bell", NenType.CONJURER, MauRole.GAP, CastFocus.SKY, ConjurerMaus::bell);
+        add("snare", NenType.CONJURER, MauRole.GAP, CastFocus.GROUND, ConjurerMaus::snare);
+        add("footholds", NenType.CONJURER, MauRole.EXPLORE, CastFocus.RAISE, ConjurerMaus::footholds);
+
+        aim("marionette", NenType.MANIPULATOR, MauRole.OFFENSE, CastFocus.STRINGS, ManipulatorMaus::marionette);
+        aim("stray_needle", NenType.MANIPULATOR, MauRole.GAP, CastFocus.FINGER, ManipulatorMaus::needle);
+        add("catch_strings", NenType.MANIPULATOR, MauRole.GAP, CastFocus.STRINGS, ManipulatorMaus::threads);
+        add("long_hand", NenType.MANIPULATOR, MauRole.EXPLORE, CastFocus.PALM, ManipulatorMaus::longHand);
+
+        add("borrowed_hand", NenType.SPECIALIST, MauRole.OFFENSE, CastFocus.PALM, SpecialistMaus::borrowed);
+        add("dominion", NenType.SPECIALIST, MauRole.GAP, CastFocus.CLASP, SpecialistMaus::dominion);
+        add("loose_eye", NenType.SPECIALIST, MauRole.EXPLORE, CastFocus.THROW, SpecialistMaus::looseEye);
+        add("return_mark", NenType.SPECIALIST, MauRole.EXPLORE, CastFocus.GROUND, SpecialistMaus::returnMark);
+    }
 
     private MauRegistry() {}
 
-    /** Registra la Mau <b>por defecto</b> de un tipo (rareza común). Se indexa por id = tipo serializado. */
-    public static void register(NenType type, MauTechnique technique) {
-        register(type, MauRarity.COMUN, technique);
-    }
+    private static void add(String id, NenType type, MauRole role, CastFocus gesture, MauTechnique.Cast cast) { ALL.put(id, new MauTechnique(id, type, role, gesture, false, cast)); }
+    /** La que se le lanza a alguien. */
+    private static void aim(String id, NenType type, MauRole role, CastFocus gesture, MauTechnique.Cast cast) { ALL.put(id, new MauTechnique(id, type, role, gesture, true, cast)); }
 
-    /** Registra la Mau <b>por defecto</b> de un tipo con su rareza. Se indexa por id = tipo serializado. */
-    public static void register(NenType type, MauRarity rarity, MauTechnique technique) {
-        BY_TYPE.put(type, technique);
-        String id = type.getSerialName();
-        BY_ID.put(id, technique);
-        TYPE_OF.put(id, type);
-        RARITY_OF.put(id, rarity == null ? MauRarity.COMUN : rarity);
-    }
+    public static @Nullable MauTechnique byId(@Nullable String id) { return id == null ? null : ALL.get(id); }
+    public static boolean exists(@Nullable String id) { return byId(id) != null; }
 
-    /**
-     * Registra una Mau <b>nueva</b> (diseñada aparte) con su propio id (rareza común). {@code requiredType}
-     * puede ser {@code null} si cualquier tipo puede equiparla.
-     */
-    public static void register(String id, NenType requiredType, MauTechnique technique) {
-        register(id, requiredType, MauRarity.COMUN, technique);
-    }
+    public static Set<String> allIds() { return Collections.unmodifiableSet(ALL.keySet()); }
 
-    /** Registra una Mau nueva con su id, tipo requerido y rareza. */
-    public static void register(String id, NenType requiredType, MauRarity rarity, MauTechnique technique) {
-        BY_ID.put(id, technique);
-        TYPE_OF.put(id, requiredType);
-        RARITY_OF.put(id, rarity == null ? MauRarity.COMUN : rarity);
-    }
+    /** Las de un tipo: primero la ofensiva y al final la de explorar. */
+    public static List<MauTechnique> of(NenType type) { return ALL.values().stream().filter(m -> m.type() == type).toList(); }
 
-    /** Rareza de una Mau por id (común si no consta). */
-    public static MauRarity rarityOf(String id) {
-        return RARITY_OF.getOrDefault(id, MauRarity.COMUN);
-    }
-
-    /** Mau por defecto de un tipo. */
-    public static MauTechnique forType(NenType type) {
-        return BY_TYPE.get(type);
-    }
-
-    /** Id de la Mau por defecto de un tipo (el que se equipa al desbloquear el Nen). */
-    public static String defaultIdFor(NenType type) {
-        return type == null ? NenType.ENHANCER.getSerialName() : type.getSerialName();
-    }
-
-    /** Mau por id, o {@code null} si no existe. */
-    public static MauTechnique byId(String id) {
-        return id == null ? null : BY_ID.get(id);
-    }
-
-    public static boolean exists(String id) {
-        return id != null && BY_ID.containsKey(id);
-    }
-
-    /** Tipo requerido de una Mau (o {@code null} si es universal / desconocida). */
-    public static NenType requiredType(String id) {
-        return TYPE_OF.get(id);
-    }
-
-    /** Todos los ids registrados (orden de inserción: primero las 6 de tipo). */
-    public static Set<String> allIds() {
-        return Collections.unmodifiableSet(BY_ID.keySet());
-    }
+    /** La que viene con el tipo, desde la Copa, o null si aún no se sabe cuál es. */
+    public static @Nullable MauTechnique first(NenType type) { return of(type).stream().findFirst().orElse(null); }
 }

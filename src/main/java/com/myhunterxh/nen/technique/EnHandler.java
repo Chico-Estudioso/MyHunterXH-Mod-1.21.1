@@ -49,7 +49,7 @@ public final class EnHandler {
     public static double perceptionRadius(INenCapability cap) {
         return perceptionRadius(cap.getHunterLevel())
                 * com.myhunterxh.nen.system.HunterAttributes.perceptionMult(cap) * com.myhunterxh.quimera.Preps.enMult(cap)
-                * com.myhunterxh.race.piece.Pieces.enFactor(cap);
+                * com.myhunterxh.race.piece.Pieces.enFactor(cap) * Mastery.enReach(cap);
     }
 
     /** Radio por nivel: base al nivel 1, max al nivel 100. */

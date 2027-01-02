@@ -82,6 +82,12 @@ public final class AttributeBonuses {
         return of(p).swingCharge > 0.8F;
     }
 
+    /** True mientras entra un golpe suyo, entero o no, a quien ha dado y a los que alcance de paso. */
+    public static boolean isSwinging(ServerPlayer p) {
+        State s = STATES.get(p.getUUID());
+        return s != null && s.swingTime == now(p);
+    }
+
     /** True mientras entra un golpe suyo, de los de verdad y entero: también para los de alrededor a los que alcance. */
     public static boolean isFullSwing(ServerPlayer p) { return of(p).swingTime == now(p) && isCharged(p); }
 

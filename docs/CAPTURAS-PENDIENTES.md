@@ -165,7 +165,7 @@ Rama `claude/blockbench-hatsus-7`. Van al final de **`cliente (mente)`** (y `men
 | `hatsu-niebla-roja-*` | En `-roja` el cuerpo se pone rojo, y desde `-jirones` **no hay cuerpo**: ni brazos, ni ropa, ni lo que lleve en la mano. El nombre, sí. En `-vuelve` las tiras se le enrollan | ⬜ |
 | `hatsu-niebla-roja-cortada` | Se ha cortado antes de tiempo: se le ve entero, y las tiras cayendo | ⬜ |
 | `hatsu-canon-nucleo-*` | El pecho se abre al cargar. En `-chorro` atraviesa a los dos. En `-vapor`, los radiadores de la espalda al rojo, sin salirse del cuerpo del autómata. En `-se-cierra`, casi cerrado | ⬜ |
-| `hatsu-burbuja-*` | Cúpula entera, sin rayas entre trozos. En `-peces` hay tres. Por los ojos se ve lo de fuera a través | ⬜ |
+| `hatsu-burbuja-*` | Cúpula entera, sin rayas entre trozos. En `-peces` hay tres. En `-golpe`, la flecha rebota y el agua tiembla en corros justo ahí. Por los ojos se ve lo de fuera a través | ⬜ |
 | `hatsu-burbuja-noche-peces` | Se ve sin deslumbrar | ⬜ |
 | `hatsu-desgarro-*` | Cada zarpazo, cuatro cortes negros con el filo rojo. En `-zanjas`, las del suelo pegadas a los bloques, no flotando | ⬜ |
 | `hatsu-dentellada-*` | La mandíbula se cierra con el otro dentro, no delante. En `-tira`, el hilo llega hasta quien muerde | ⬜ |
@@ -508,18 +508,30 @@ Trabajo `cliente (bestias)`, menos las dos últimas, que van en `cliente (pantal
 
 ## La gente nueva
 
-Trabajo `cliente (bestias)`. Se hacen solas: `gente-enemigos-*`, los cinco enemigos y el Primero, y `gente-trama-*`, los ocho de las tramas. Los instructores y los maestros, cuando salgan en el juego. Cómo tienen que verse: las láminas de [`GENTE.md`](blockbench/GENTE.md#la-gente-de-las-aldeas-de-la-trama-y-los-instructores).
+Trabajo `cliente (bestias)`. Se hacen solas: `gente-enemigos-*`, los cinco enemigos y el Primero; `gente-instructores-*`, los doce nuevos; `gente-trama-*`, los ocho de las tramas, y `gente-trama-versiones-*`, cinco de ellos junto a sus otras versiones. Los maestros, cuando salgan en el juego. Cómo tienen que verse: las láminas de [`GENTE.md`](blockbench/GENTE.md#la-gente-de-las-aldeas-de-la-trama-y-los-instructores).
 
 | Qué | Está bien si… | Estado |
 |---|---|---|
 | `-delante`, `-detras` | Enteros, apoyados en el suelo y cada uno de su tamaño. Ninguno con un cuadro morado | ⬜ |
 | `-pega`, `-lanza` | Mateo pega con la izquierda, Krust Goldon planta el escudo en el suelo y Melody toca la flauta | ⬜ |
 | `-anda`, `-anda-2`, a tres tics una de otra | El pie que está en el suelo no se ha movido. Luna Fall y el Primero se deslizan, sin pisar | ⬜ |
+| `gente-trama-versiones-*` | Se sabe que es la misma persona sin leer el nombre. Luna Fall con la cara al aire anda; la otra flota. Lance lleva el sombrero puesto en todos los gestos | ⬜ |
 | De noche | Brillan los ojos, la lava de Ínfernal y la luna de Luna Fall, y nada más | ⬜ |
 | `-retratos`, `-enteros` | Se les ve la cara. No se corta la peluca de Rebeka Blue, los cuernos de Ardion ni las llamas de Ínfernal | ⬜ |
 | El Primero: sentado, levantándose y pegando | Al levantarse no da un salto, y la palma llega cuando duele | ⬜ |
 | `-sin-3d` | Cada uno con su skin normal, sin una raya sin pintar | ⬜ |
+| `gente-furtivos-delante`, `-detras`, `-retratos` y `gente-furtivos-mandos-*` | Las veinte caras de [los cazadores furtivos](DISENO-FURTIVOS.md), cada una la suya y con los dos brazos distintos | ⬜ |
+| `campamento-furtivos-destacamento`, `-compania` y `-jaula` (trabajo `cliente (guaridas)`) | Telas negras y amarillas, las pieles a secar y el animal dentro de la jaula, sin atravesar los barrotes | ⬜ |
+| `furtivo-trampero`, `-tirador`, `-medico`, `-duelista` y `-mando` | Se ve qué hace cada uno: el cepo, la línea, el hilo, la guardia y el círculo | ⬜ |
 | `gente-skins-delante`, `-detras`, `-retratos` | Los tres mercaderes y los dos caníbales con [su skin](blockbench/SKINS.md). El del mercado negro lleva una mano clara y otra oscura: si salen iguales, el brazo izquierdo está copiado | ⬜ |
+| `gente-con-la-suya-delante`, `-detras`, `-retratos` | Las ocho [del tercer lote](blockbench/SKINS.md#quienes-compartían-cara), del Cazador Renegado al Subastador. Al Renegado no se le repite el brazo | ⬜ |
+| `gente-secundarios-1`, `-2` y `gui-gente-secundarios` | Los 24 de las tramas y los expedientes con [su skin nueva](blockbench/SKINS.md#los-secundarios-uno-por-uno). Se les reconoce por lo que dice la tabla, también de lejos | ⬜ |
+| Las láminas `expedientes.jpg`, `trama-voz.jpg` y `trama-nombre.jpg`, de `docs/img/` | Enseñan todavía la cara de antes: los Blue y Corvin Geits; Elvira y Nora; Bravinio y los guardias. Rehacerlas con las fotos `expediente-*`, `gui-expedientes*` y `trama-*` de la CI | ⬜ |
+| `gente-variedad-1` a `-3` y `gui-gente-variedad` | Las 34 [caras de más](blockbench/SKINS.md#más-caras-para-quien-sale-varias-veces), por grupos. Cada una le va a lo que es, y no hay dos iguales | ⬜ |
+| `suceso-wanderer`, `-se-lanza`, `-clavada` y `-libre` (trabajo `cliente (guaridas)`) | [La persona errante](HATSUS-NUEVOS.md#quién-la-lleva): paseando con la espada en la mano; con la línea pintada en el suelo, que se ve entera; de rodillas, tirando de ella; y con las manos vacías | ⬜ |
+| `gente-ciudadanos-1` a `-4` y `gui-gente-ciudadanos` | Los 39 [vecinos, guardias y gente de mala vida](blockbench/SKINS.md#el-segundo-lote), cada uno con su ropa y sin dos iguales | ⬜ |
+| `gente-coliseo-delante`, `-detras`, `-retratos` | Los quince luchadores. Lo que les da el mote se ve de lejos: la nariz, las rodillas, el puño | ⬜ |
+| `caldera-gente` | Los 23 de la Caldera encendida, en tres filas. Cada oficio con su cara y nadie repetido al lado | ⬜ |
 
 ## Las formas de raza
 
@@ -557,6 +569,71 @@ Se sacan con `/hxh raza forma <cuál>`, y la CI hace las suyas: `forma-*`. Cómo
 | El murciélago, volando, junto a un jugador | Pequeño y rojo oscuro. Se le ven la cara, los ojos y los colmillos | ⬜ |
 | El murciélago, en el suelo y andando | Envuelto en las alas, con los pies en el suelo | ⬜ |
 | El murciélago, lanzando el eco en vuelo | Salen los anillos de la boca y no deja de volar | ⬜ |
+
+## Furnadoom
+
+En el trabajo `cliente (edificios)`, con la Caldera apagada. Cómo es: [la lámina de Blockbench](blockbench/CALDERA.md). Menos la primera, todas llevan visión nocturna: la nave está a oscuras, y lo que hay que mirar es el cuerpo.
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `furnadoom-dormida` | Sentada en la vía, sin meterse en los raíles ni en la Prensa. **Se la tiene que ver a oscuras:** si no, hará falta una luz en la nave | ⬜ |
+| `furnadoom-se-levanta`, `-alto` | Se enciende sin dar un salto. Enseña la mano del sello | ⬜ |
+| `furnadoom-palazo`, `-llamarada` | El golpe cae cuando la pala o la puerta llegan, y lo pintado en el suelo sale de sus pies | ⬜ |
+| `furnadoom-llamarada-aviso` | El triángulo del suelo se lee, y va hacia donde mira | ⬜ |
+| `furnadoom-horno-abierto` | La puerta, abierta del todo, con fuego dentro. Se ve de un vistazo que es distinto | ⬜ |
+| `furnadoom-rodilla`, `-aliada` | En el suelo y a oscuras; después, de pie y encendida | ⬜ |
+| `edificio-caldera-apagada-prensa` | La de siempre, ahora con ella en primer plano. No tapa la Prensa | ⬜ |
+
+## La guardia y la maestría
+
+Cómo va: [`DISENO-MAESTRIA.md`](DISENO-MAESTRIA.md). Las dos primeras, en el mismo sitio que `rival-*`, con Nobunaga delante.
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `guardia-parada` | Se ve el aro en el sitio del golpe, entre los dos, y el fogonazo no tapa a nadie | ⬜ |
+| `guardia-abierta` | El aura salta en trozos y se queda encogida. Se distingue de un vistazo de quien está en guardia | ⬜ |
+| `gui-tarjeta-maestria` | En Hazañas, tres puntos por cada una de las nueve, sin que nada se salga. La explicación del Ken se lee entera | ⬜ |
+
+## Las Maus
+
+Cómo van: [`DISENO-MAU.md`](DISENO-MAU.md). Se hacen solas, en `cliente (pantallas)`. `<tipo>` es `enhancer`, `transmuter`, `emitter`, `conjurer`, `manipulator` o `specialist`.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `mau-<tipo>-barra` | La novena ranura, a la derecha de las ocho, con su icono y el nombre de la Mau encima. Nada tapa a nada | ⬜ |
+| `mau-recarga` | La ranura, apagada y con los segundos que faltan. Los Hatsus, igual que siempre | ⬜ |
+| `mau-<tipo>` | Las cuatro, con su papel y de dónde salen. En la del Potenciador, la que falta se ve apagada y dice dónde está | ⬜ |
+| `mau-ojo` | Se mira desde el ojo, no desde los ojos del jugador. La barra sigue en su sitio | ⬜ |
+
+## La ventaja de cada raza
+
+Cómo va: [`DISENO-RAZAS.md`](DISENO-RAZAS.md#la-ventaja-de-cada-raza). Las `raza-*` salen con las demás de las razas.
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `raza-vampiro-deuda` | Detrás de la pared, una gota roja sobre uno de los dos aldeanos y nada sobre el otro. El hilo sale de los pies y abajo se lee a cuántos bloques está | ⬜ |
+| `raza-agua-encima` | De pie encima del agua, sin hundirse ni flotar | ⬜ |
+| `raza-agua-charco` | Por sus ojos, dentro del agua, con el aro del charco marcado | ⬜ |
+| `gui-personaje-raza-*` | La línea con lo que sube y lo que baja, y los rasgos enteros, sin tapar el cuerpo ni los botones | ⬜ |
+| `gui-carnet-vampiro`, `-agua`, `-lobo`, `-canibal` | Quién te debe sangre, los charcos con su botón, lo que da la luna de hoy y lo prestado con su cuenta atrás. Nada se sale | ⬜ |
+| `raza-automata-barra` | Nueve Hatsus, del 1 al 9, y a la derecha la Mau más pequeña, con su nombre encima y el dibujo del gesto. Nada se sale ni tapa a nada | ⬜ |
+| `raza-automata-gesto` | La Mau ha salido: los segundos que faltan se leen y el gesto está apagado | ⬜ |
+| `raza-automata-gesto-apagado` | El ratón, tachado. La Mau, en gris | ⬜ |
+| `gui-hatsus-automata` | Nueve ranuras a lo ancho, sin que ninguna pise a otra, y los números del 1 al 9 | ⬜ |
+| `gui-mau-automata`, `gui-guia-automata` | Ningún texto habla de la 9 como tecla de la Mau. Los avisos caben enteros | ⬜ |
+| `gui-tarjeta-raza` | Con un hombre lobo, flecha arriba en Agilidad y Percepción y abajo en Control | ⬜ |
+
+## Quien habla, sin tapar nada
+
+Se hacen solas: la primera, en `cliente (guaridas)`; la del callejón, en `cliente (edificios)`; las demás, en `cliente (pantallas)`.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `rival-gyo-llamada` | El panel del Gyo, a la izquierda de la mira, y el cuadro de Gon a la derecha. Ninguno tapa al otro | ⬜ |
+| `hud-cartel-llamada` | El título y «Póntelo antes de que acabe» se leen enteros, a la izquierda del cuadro | ⬜ |
+| `forma-orca-llamada` | La ayuda de la forma, abajo y entera, con el cuadro encima | ⬜ |
+| `enemigos-lo-suyo` | Ni chat ni consejos por medio | ⬜ |
+| `aldea-humana-callejon` | El callejón entero desde encima de la plaza: el puente, los faroles y la puerta al fondo | ⬜ |
 
 ## Lo que ha salido mal
 
