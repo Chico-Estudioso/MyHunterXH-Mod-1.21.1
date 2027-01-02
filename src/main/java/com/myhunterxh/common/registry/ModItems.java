@@ -634,7 +634,7 @@ public final class ModItems {
     public static final DeferredItem<com.myhunterxh.items.RavenItem> RAVEN_MEDALLION = ITEMS.registerItem("raven_medallion", props -> new com.myhunterxh.items.RavenItem(true, props),
             new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
 
-    /** El Arma con voluntad. Quién la lleva lo dirá la historia: de momento, solo con una orden o en creativo. */
+    /** El Arma con voluntad. La lleva alguien que vaga por los caminos (happening/Wanderer), y se le gana. */
     public static final DeferredItem<com.myhunterxh.items.WillfulBladeItem> WILLFUL_BLADE = ITEMS.registerItem("willful_blade", com.myhunterxh.items.WillfulBladeItem::new,
             new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
 

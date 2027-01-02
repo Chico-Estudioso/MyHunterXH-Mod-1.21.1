@@ -153,7 +153,7 @@ Estos cuatro son los únicos de la Caldera con nombre propio. El resto de su gen
 | 🟢 **Grin** | Dos en uno |
 | 🔴 **Corazón Carmesí** | Ritual de sangre, Cinco corazones |
 
-El **Arma con voluntad** no la enseña nadie: se le gana a quien la lleva.
+El **Arma con voluntad** no la enseña nadie: se le gana a quien la lleva, [alguien que vaga por los caminos](HATSUS-NUEVOS.md#quién-la-lleva).
 
 ## 4 · Los clones
 

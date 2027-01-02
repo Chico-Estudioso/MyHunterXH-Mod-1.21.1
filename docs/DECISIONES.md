@@ -31,7 +31,6 @@ Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres 
 | | Pregunta | Lo que haría |
 |---|---|---|
 | **BG5** | Las tramas de las nueve ramas del linaje. Son historia: van con guion y con tu ok | Empezar por los Kurta, que lleva a Kurapika |
-| **BG6** | Quién lleva el **Arma con voluntad** y cómo se consigue. Es historia | Está hecha y no sale de ningún sitio. Espera a que lo digas |
 | **IN8** | Lo que dicen los instructores: al pedirte lo suyo, en los mensajes y en los ocho asuntos. El [guion](GUION-INSTRUCTORES.md#qué-está-construido) trae algunas frases, y esas van tal cual. El resto es mío | Dejar las de relleno, que no cuentan historia nueva, hasta que las cambies |
 | **ME11** | [La maestría](DISENO-MAESTRIA.md#entre-personas-1): con nivel 30 no se le gana a un 100 ni parándolo casi todo. Sí de 45 contra 60, y de 60 contra 100 | Dejarlo así. Es lo que sale de que los Hatsus manden |
 | **ME12** | La lección de posturas iba a acabar parando tres golpes de tu instructor, y dijiste que lo suyo no se toca | No hacerlo. Lo enseña un consejo la primera vez que paras |
@@ -107,6 +106,7 @@ Los tres lotes están [guardados y mirados](blockbench/SKINS.md): ahí dice qui�
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
 
+- ✅ **BG6, el Arma con voluntad** (2027-01-02): la lleva alguien que vaga por los caminos y ya no puede soltarla. Sale de vez en cuando desde el nivel 40 y, si ganas, te elige a ti. Hecho: [`HATSUS-NUEVOS.md`](HATSUS-NUEVOS.md#quién-la-lleva).
 - ✅ **Quién pregunta por Kurapika,** de la IN8 (2027-01-02): compran ojos para quien colecciona los de los Kurta. Sirve luego para la trama de ese linaje. Hecho: [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md#quién-pregunta-por-kurapika).
 - ✅ **Yango Sergon,** de la DF4 (2027-01-02): es familia de Sergon, y nadie lo dice claro. Él cree que Sergon murió allí. Una frase cada uno, sobre la misma silla: [`GUION-HISTORIA.md`](GUION-HISTORIA.md#arco-10--las-caras-mar-colgante).
 - ✅ **Las Maus** (2027-01-01): 24, cuatro por tipo; se llevan todas, se eligen con la rueda y se lanzan con la 9; una recarga para todas; un material por tipo; y se quitan las dos que podía llevar cualquiera. Los números son propuesta mía y se afinan jugando: [`DISENO-MAU.md`](DISENO-MAU.md). Sin hacer.

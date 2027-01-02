@@ -29,7 +29,9 @@ public enum Cast {
     /** Dos caníbales, sin nombre ni aldea todavía. Lo que dicen es de {@link com.myhunterxh.village.Saying}. */
     BOCA_VECINO, BOCA_VECINA,
     /** Quien llama de parte del Cartel Yevia. No sale en ninguna trama: solo se le ve la cara al hablar. */
-    YEVIA_AGENTE;
+    YEVIA_AGENTE,
+    /** Quien vaga sin poder soltar el Arma con voluntad ({@link com.myhunterxh.happening.Wanderer}). */
+    ERRANTE;
 
     /** Con lo que se pide para dibujarlo: su criatura y, detrás, quién es. */
     public static final String ACTOR = "personaje#";

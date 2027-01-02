@@ -113,6 +113,7 @@ public record Speaker(String name, int color, String face, Kind kind, boolean ph
         for (String thief : new String[] {"Ladrón", "Thief"}) person(thief, Cast.LADRON.actor(), false);
         for (String owner : new String[] {"Su dueño", "Its owner"}) person(owner, Cast.DUENO.actor(), false);
         for (String chaser : new String[] {"Perseguidor", "Pursuer"}) person(chaser, Cast.PERSEGUIDOR.actor(), false);
+        for (String lost : new String[] {"Errante", "Wanderer"}) person(lost, Cast.ERRANTE.actor(), false); // happening/Wanderer
         for (String clerk : new String[] {"Funcionario", "Clerk"}) person(clerk, Cast.FUNCIONARIO.actor(), false);
         for (String door : new String[] {"Su madre", "Her mother"}) KNOWN.put(door, new Known("", Kind.VOICE, false)); // habla desde el otro lado de la puerta
         for (String fermin : new String[] {"Fermín", "Fermin"}) person(fermin, Cast.FERMIN.actor(), true);

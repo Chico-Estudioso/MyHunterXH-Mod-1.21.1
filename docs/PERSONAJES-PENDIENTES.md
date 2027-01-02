@@ -9,7 +9,7 @@
 | [3. Las tres familias](#3-las-tres-familias) | 4 | Nada tuyo. Nombre y cuerpo ya tienen (#368) |
 | [4. Las otras cinco aldeas](#4-las-otras-cinco-aldeas) | 55 | El nombre. Skin ya tienen. **Mejor las últimas:** aún no tienen guion |
 | [5. Lo que pide modelo 3D](#5-lo-que-pide-modelo-3d) | 4 | Lo hace la sesión de Blockbench. Tú eliges uno de los bocetos del Primero |
-| [6. Los que ya están en el juego](#6-los-que-ya-están-en-el-juego) | 82 | Nada. Solo si quieres cambiarles la cara |
+| [6. Los que ya están en el juego](#6-los-que-ya-están-en-el-juego) | 83 | Nada. Solo si quieres cambiarles la cara, o ponerle nombre a la persona errante |
 | [7. Las familias y el Cártel Ámbar](#7-las-familias-y-el-cártel-ámbar) | 44 | El nombre y quiénes son. Skin ya tienen |
 
 **Por orden:** los doce instructores son lo siguiente que se construye, así que son los que más prisa tienen.
@@ -197,6 +197,7 @@ Lo que yo cambiaría primero:
 
 | Quién | Por qué | Skin o 3D | Hecho |
 |---|---|---|---|
+| **La persona errante** | La que vaga con [el Arma con voluntad](HATSUS-NUEVOS.md#quién-la-lleva). No tiene nombre: pone «Errante». ✏️ Si quieres ponérselo | Skin, la de Teo | 🔀 |
 | **Estudiante de Medicina, Periodista, Candidato al Examen, Jefe Mafioso, Cazador Experimentado y Naipe** | Compartían cara. Ya tienen la que mandaste | Skin, en el juego (#371) | 🔀 |
 | **La Caldera** | Las quince que mandaste, una por oficio | Skin, en el juego (#371) | 🔀 |
 | **Los quince del Coliseo y los vecinos** | Llevaban la cara de otro | Skin, en el juego (#371) | 🔀 |

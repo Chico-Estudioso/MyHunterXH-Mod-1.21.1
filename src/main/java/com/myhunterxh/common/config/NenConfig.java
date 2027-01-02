@@ -227,8 +227,8 @@ public final class NenConfig {
     public final ModConfigSpec.DoubleValue poachZetsu, poachCallRange, poachSnareHit, poachTrackRange, poachShotRange, poachShotHit, poachMendBelow, poachMendHeals, poachMendRange, poachAnswerHit, poachNetRadius, poachShare, poachBossHealth;
     public final ModConfigSpec.DoubleValue squadChance, squadChiefHealth, squadChiefDamage, squadLedDamage, squadYield, squadWorthLow, squadWorthHigh, squadStolen;
     public final ModConfigSpec.BooleanValue happenOn;
-    public final ModConfigSpec.IntValue happenEvery, happenLast, happenFrom, happenTo, happenSee, happenCaravanFoes, happenCaravanBlows, happenCaravanStay, happenRockOre;
-    public final ModConfigSpec.DoubleValue happenPreyHealth, happenPreyDamage, happenWantedHealth, happenWantedDamage, happenWantedPay, happenCaravanPrice, talkDays, talkGood, talkBad, fleeRadius;
+    public final ModConfigSpec.IntValue happenEvery, happenLast, happenFrom, happenTo, happenSee, happenCaravanFoes, happenCaravanBlows, happenCaravanStay, happenRockOre, happenWandererLevel, happenWandererOpenTicks;
+    public final ModConfigSpec.DoubleValue happenPreyHealth, happenPreyDamage, happenWantedHealth, happenWantedDamage, happenWantedPay, happenCaravanPrice, happenWandererHealth, happenWandererLunge, happenWandererSweep, happenWandererGuard, happenWandererOpen, happenWandererPay, happenWandererLost, talkDays, talkGood, talkBad, fleeRadius;
     public final ModConfigSpec.IntValue partySize, partyInviteSeconds, duelMaxSeconds;
     public final ModConfigSpec.DoubleValue partyReach, partyXpShare, partyJobMore, partyStoryReach, partyStoryTough, duelRadius;
     // Elementos
@@ -1431,6 +1431,15 @@ public final class NenConfig {
         happenCaravanStay = b.comment("Caravana: segundos que se queda despues de salvarla").defineInRange("caravan_stay_seconds", 180, 1, 7200);
         happenCaravanPrice = b.comment("Caravana: a cuanto te vende si la salvas (0.5 = a mitad de precio)").defineInRange("caravan_price", 0.5, 0.0, 1.0);
         happenRockOre = b.comment("Roca del cielo: bloques de mena").defineInRange("rock_ore", 10, 1, 60);
+        happenWandererLevel = b.comment("Alguien errante: nivel desde el que sale").defineInRange("wanderer_level", 40, 1, 100);
+        happenWandererHealth = b.comment("Alguien errante: vida, por la de alguien de un cartel de peligro 3").defineInRange("wanderer_health", 2.6, 0.1, 100.0);
+        happenWandererLunge = b.comment("Alguien errante: parte de la vida maxima que quita la espada cuando se lanza").defineInRange("wanderer_lunge", 0.22, 0.0, 1.0);
+        happenWandererSweep = b.comment("Alguien errante: lo mismo, cuando barre de cerca").defineInRange("wanderer_sweep", 0.15, 0.0, 1.0);
+        happenWandererGuard = b.comment("Alguien errante: lo que le llega de un golpe mientras la espada lo para (0-1)").defineInRange("wanderer_guard", 0.4, 0.0, 1.0);
+        happenWandererOpen = b.comment("Alguien errante: por cuanto cuenta un golpe con la espada clavada").defineInRange("wanderer_open", 1.6, 1.0, 10.0);
+        happenWandererOpenTicks = b.comment("Alguien errante: ticks que tarda en sacar la espada del suelo").defineInRange("wanderer_open_ticks", 70, 10, 1200);
+        happenWandererPay = b.comment("Alguien errante: lo que paga, en encargos de caza, ademas de la espada").defineInRange("wanderer_pay", 1.0, 0.0, 100.0);
+        happenWandererLost = b.comment("Dias de Minecraft sin llevar encima el Arma con voluntad para que pueda volver a salir en otra mano").defineInRange("wanderer_lost_days", 10.0, 0.0, 10000.0);
         talkDays = b.comment("Dias de Minecraft que se habla de lo que has hecho").defineInRange("talk_days", 3.0, 0.0, 1000.0);
         talkGood = b.comment("Rebaja en las tiendas si se habla bien de ti (0.1 = 10%)").defineInRange("good_discount", 0.10, 0.0, 1.0);
         talkBad = b.comment("Lo que suben los precios si se habla mal").defineInRange("bad_surcharge", 0.25, 0.0, 10.0);

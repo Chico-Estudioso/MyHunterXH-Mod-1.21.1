@@ -150,6 +150,7 @@ Haz el modelo en la mano del Arma con voluntad (willful_blade), con docs/blockbe
 - Es una espada grande y oscura que se come el aura de a quien golpea, y que muerde a quien la lleva hasta que lo acepta.
 - Hoja casi negra con venas moradas que brillan, un ojo en la guarda y dientes a lo largo del filo. Que parezca viva aunque esté quieta.
 - El dibujo del inventario no cambia.
+- La lleva una persona que no puede soltarla y que pelea a rastras de ella (/hxh suceso wanderer): tiene que verse bien también en esa mano, de pie y de rodillas.
 - Enséñame la lámina antes de darla por buena. Para verla: /give @s myhunterxh:willful_blade.
 ```
 

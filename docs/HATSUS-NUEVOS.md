@@ -121,7 +121,34 @@ Aparte van los doce de las razas.
 
 Una espada que se come tu aura. Hasta que te acepta, te quita vida con cada golpe. Cuando ha comido bastante contigo deja de morder, te da parte de lo que come y se arregla sola.
 
-**No sale de ningún sitio todavía.** Quién la lleva es historia, y eso lo decides tú. Para verla: `/give @s myhunterxh:willful_blade`.
+### Quién la lleva
+
+**Alguien errante.** El autor, el 2027-01-02: una persona que vaga por los caminos y ya no puede soltarla. La espada pelea por ella. Sale de vez en cuando desde el nivel 40 y, si ganas, la espada te elige a ti.
+
+- **Es un suceso más,** de los que pasan cerca de ti: aviso, brújula, sitio en la lista de misiones y quince minutos. Si no vas, no pierdes nada. 🟨 Un suceso, y no un cartel ni un expediente: esos son de una profesión y van de averiguar a quién buscas, y aquí no hay nada que averiguar.
+- **Nadie muere.** Al ganar, cae de rodillas, la espada le suelta la mano y te da las gracias. No tiene nombre: en el juego pone «Errante».
+- **Lleva la cara de Teo,** una de [tus skins](blockbench/SKINS.md#más-caras-para-quien-sale-varias-veces): canas, ojeras y los brazos al aire.
+
+**Pelea la espada, no la persona.** 🟨 La regla es una sola:
+
+| | Qué hace la espada | Qué haces tú |
+|---|---|---|
+| **De cerca** | Barre a su alrededor. El círculo se ve antes en el suelo | Apartarte. No se clava |
+| **De lejos** | Se lanza en línea recta y se lleva a la persona a rastras. También se ve antes | Apartarte. **Si no le da a nadie, se clava en el suelo**, y la persona tira de ella de rodillas: ahí le entra todo |
+| **El resto del tiempo** | Para los golpes ella sola | Le entra menos de la mitad. Se le puede ganar así, y cuesta bastante más |
+
+Lo cuenta quien la lleva: al acercarte, que no pelea ella sino la espada; y si te empeñas en pegarle de cerca, que te alejes y dejes que se lance.
+
+### Una para cada persona 🟨
+
+- Mientras la lleves encima no vuelve a salir nadie con otra. Renacer no cambia nada: la espada se queda contigo, como todo lo que llevas.
+- **Si la pierdes, no es para siempre.** A los diez días de Minecraft sin llevarla encima, vuelve a salir alguien con ella y la puedes ganar otra vez.
+- Si entonces aparece la vieja, en un cofre o en otra mano, se queda en una espada de diamante corriente, con sus encantamientos. Nunca hay dos.
+- En grupo elige a una sola persona: a quien le da el último golpe o, si esa ya tiene la suya, a quien esté más cerca sin ella. Todos cobran.
+
+Para probarlo: `/hxh suceso wanderer`. La espada sola, `/give @s myhunterxh:willful_blade`; las de esa orden no cuentan para nada de esto.
+
+*Hecho, sin pasar por la CI. Los números, en [`BALANCE.md`](../BALANCE.md) §51.*
 
 ## Lo que les falta
 

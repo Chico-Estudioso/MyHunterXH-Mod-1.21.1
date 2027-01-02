@@ -3597,7 +3597,7 @@ public final class ClientCheck {
         then(1, () -> ClientParty.receive(new PartyPacket("", false, List.of())));
     }
 
-    /** Los cuatro sucesos recién llegados, y cómo se ven en el Teléfono, en la caravana y en el tablón. */
+    /** Los sucesos recién llegados, y cómo se ven en el Teléfono, en la caravana y en el tablón. */
     private static void living(Minecraft mc) {
         for (HappeningKind kind : HappeningKind.values()) {
             then(4, () -> {
@@ -3623,6 +3623,7 @@ public final class ClientCheck {
                 then(8, () -> { if (ClientNenData.gpsTarget() == null) error("el Teléfono no marca el suceso"); });
                 screen(mc, "telefono-suceso", () -> phone().tab(2));
             }
+            if (kind == HappeningKind.WANDERER) WandererCheck.plan(mc);
             then(2, () -> server(Happenings::drop));
             then(6, () -> { if (ClientHappening.kind() != null || ClientNenData.gpsTarget() != null) error("el suceso se queda apuntado"); });
         }

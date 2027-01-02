@@ -1550,6 +1550,27 @@ Lo que pide la prueba: que quieto se pierda; que por detrás se gane, tarde lo q
 
 **No lleva golpe letal:** no es un jefe final (§44). **No da nada que pegue más fuerte:** 300 de XP de Cazador, una vez por mundo. Hisoka, que es de ese nivel, da lo mismo.
 
+## 51. Alguien errante, con el Arma con voluntad (`happening/Wanderer`, `wanderer_*` en la sección `happenings` de `NenConfig`)
+
+Todo es propuesta mía 🟨, menos el nivel 40, que es del autor.
+
+| Qué | Cuánto |
+|---|---|
+| Con qué números pelea | Los de un enemigo corriente de los que te tocan, como alguien de un cartel de peligro 3, con 2,6 veces su vida. Es lo mismo que aguanta quien sale en un expediente |
+| Lo que le entra mientras la espada para | El 40 % de cada golpe |
+| Con la espada clavada | El 160 %, durante 70 tics |
+| Barre, a menos de 4,5 bloques | El 15 % de tu vida entera. Alcanza 3,4 bloques y avisa 26 tics |
+| Se lanza, de 4,5 a 11 bloques | El 22 %. Dos bloques y pico de ancho, y pasa dos y medio de donde estabas. Avisa 22 tics |
+| Lo que descansa | 30 tics entre golpe y golpe |
+| Lo que paga, además de la espada | Lo de un encargo de caza |
+
+Las partes del 40 % y el 160 % y los 70 tics son las de La Estatua (`dossierStill`, `dossierOpen`, `dossierOpenTicks`), que ya están medidas: en la CI del 2027-01-01, a espada y a nivel 60, 98 segundos sin saber la regla y 43 sabiéndola (líneas `EXPEDIENTE roen`). Eso era antes de la escala de §46.
+
+**Cuánto dura esta, por medir.** `WandererTests` la juega dos veces a nivel 45, con puños y Hatsus: pegando siempre de cerca, y separándose para que se lance. Saldrá en las líneas `SUCESO wanderer`. Lo que pide: que sin saber la regla se gane antes de cinco minutos; que sabiéndola se
+gane en 10 a 120 segundos, con dos golpes recibidos como mucho; y que sin saberla cueste al menos 1,3 veces más por punto de vida.
+
+**La espada no pega más que antes:** es la de siempre, con el daño de una de diamante (§46).
+
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).
 - Afinar vida de Meruem: con su perfil ronda 1160 a nivel 39 (la nota anterior de ~245 no contaba el perfil).

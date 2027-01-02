@@ -495,6 +495,7 @@ Trabajo `cliente (bestias)`. Se hacen solas: `gente-enemigos-*`, los cinco enemi
 | `gente-secundarios-1`, `-2` y `gui-gente-secundarios` | Los 24 de las tramas y los expedientes con [su skin nueva](blockbench/SKINS.md#los-secundarios-uno-por-uno). Se les reconoce por lo que dice la tabla, también de lejos | ⬜ |
 | Las láminas `expedientes.jpg`, `trama-voz.jpg` y `trama-nombre.jpg`, de `docs/img/` | Enseñan todavía la cara de antes: los Blue y Corvin Geits; Elvira y Nora; Bravinio y los guardias. Rehacerlas con las fotos `expediente-*`, `gui-expedientes*` y `trama-*` de la CI | ⬜ |
 | `gente-variedad-1` a `-3` y `gui-gente-variedad` | Las 34 [caras de más](blockbench/SKINS.md#más-caras-para-quien-sale-varias-veces), por grupos. Cada una le va a lo que es, y no hay dos iguales | ⬜ |
+| `suceso-wanderer`, `-se-lanza`, `-clavada` y `-libre` (trabajo `cliente (guaridas)`) | [La persona errante](HATSUS-NUEVOS.md#quién-la-lleva): paseando con la espada en la mano; con la línea pintada en el suelo, que se ve entera; de rodillas, tirando de ella; y con las manos vacías | ⬜ |
 | `gente-ciudadanos-1` a `-4` y `gui-gente-ciudadanos` | Los 39 [vecinos, guardias y gente de mala vida](blockbench/SKINS.md#el-segundo-lote), cada uno con su ropa y sin dos iguales | ⬜ |
 | `gente-coliseo-delante`, `-detras`, `-retratos` | Los quince luchadores. Lo que les da el mote se ve de lejos: la nariz, las rodillas, el puño | ⬜ |
 | `caldera-gente` | Los 23 de la Caldera encendida, en tres filas. Cada oficio con su cara y nadie repetido al lado | ⬜ |
