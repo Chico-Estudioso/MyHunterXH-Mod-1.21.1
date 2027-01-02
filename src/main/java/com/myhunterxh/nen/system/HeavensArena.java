@@ -100,8 +100,9 @@ public final class HeavensArena {
     private static double blowFor(double steps) { return NenConfig.COMMON.arenaDmgBase.get() * (1.0 + steps * NenConfig.COMMON.arenaDmgPerFloor.get()); }
 
     /** Lo mismo para un duelo con un instructor: lo que pediría el Coliseo a alguien de ese nivel. */
-    public static double healthAt(int level) { return healthFor(Math.max(0, level - NenConfig.COMMON.rivalFrom.get())); }
-    public static double blowAt(int level) { return blowFor(Math.max(0, level - NenConfig.COMMON.rivalFrom.get())); }
+    public static double healthAt(int level) { return healthFor(steps(level)); }
+    public static double blowAt(int level) { return blowFor(steps(level)); }
+    private static double steps(int level) { return Math.max(0, level - NenConfig.COMMON.rivalFrom.get()) * NenConfig.COMMON.rivalStep.get(); }
 
     /** Piso que el jugador disputaria en el proximo combate (el siguiente al superado). */
     public static int nextFloor(INenCapability cap) {

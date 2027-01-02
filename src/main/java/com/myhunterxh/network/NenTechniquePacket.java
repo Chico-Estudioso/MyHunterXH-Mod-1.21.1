@@ -55,49 +55,51 @@ public record NenTechniquePacket(Action action) implements CustomPacketPayload {
 
     /** Manejador en servidor. */
     public static void handleServer(NenTechniquePacket payload, IPayloadContext context) {
-        context.enqueueWork(() -> {
-            if (!(context.player() instanceof ServerPlayer player)) return;
-            INenCapability cap = NenCapabilityProvider.get(player);
-            if (!cap.isNenUnlocked()) return;
-            if (com.myhunterxh.race.form.Forms.isTravelling(player)) {
-                com.myhunterxh.race.form.Forms.say(player, "aura");
-                return;
-            }
+        context.enqueueWork(() -> { if (context.player() instanceof ServerPlayer player) press(player, payload.action); });
+    }
 
-            com.myhunterxh.nen.NenTechnique before = cap.getActiveTechnique();
-            boolean changed = switch (payload.action) {
-                case TOGGLE_AURA -> AuraActivation.toggle(player, cap);
-                case TEN -> TenHandler.toggle(player, cap);
-                case REN -> RenHandler.toggle(player, cap);
-                case ZETSU -> ZetsuHandler.toggle(player, cap);
-                case KO -> {
-                    boolean armed = KoHandler.activate(player, cap);
-                    if (armed) {
-                        player.displayClientMessage(Component.translatable("combat.myhunterxh.ko_armed",
-                                (int) com.myhunterxh.nen.NenTier.fromLevel(cap.getHunterLevel()).koMultiplier(),
-                                NenConfig.COMMON.koWindowTicks.get() / 20), true);
-                    }
-                    yield armed;
-                }
-                case KEN -> KenHandler.toggle(player, cap);
-                case EN -> EnHandler.toggle(player, cap);
-                case GYO -> GyoHandler.toggle(player, cap);
-                case RYU -> RyuHandler.toggle(player, cap);
-                case IN -> InHandler.toggle(player, cap);
-                case OFF -> {
-                    com.myhunterxh.nen.technique.Stances.off(player, cap);
-                    yield true;
-                }
-            };
+    /** Ha pulsado esa tecla. */
+    public static void press(ServerPlayer player, Action action) {
+        INenCapability cap = NenCapabilityProvider.get(player);
+        if (!cap.isNenUnlocked()) return;
+        if (com.myhunterxh.race.form.Forms.isTravelling(player)) {
+            com.myhunterxh.race.form.Forms.say(player, "aura");
+            return;
+        }
 
-            if (changed) {
-                com.myhunterxh.nen.guard.Guard.changed(player, cap, before); // justo antes de un golpe, lo para
-                NenCapabilityProvider.sync(player);
-                com.myhunterxh.nen.system.AuraLook.now(player); // que quien pelea contigo la vea al momento
-            } else {
-                sendFailureFeedback(player, payload.action, cap);
+        com.myhunterxh.nen.NenTechnique before = cap.getActiveTechnique();
+        boolean changed = switch (action) {
+            case TOGGLE_AURA -> AuraActivation.toggle(player, cap);
+            case TEN -> TenHandler.toggle(player, cap);
+            case REN -> RenHandler.toggle(player, cap);
+            case ZETSU -> ZetsuHandler.toggle(player, cap);
+            case KO -> {
+                boolean armed = KoHandler.activate(player, cap);
+                if (armed) {
+                    player.displayClientMessage(Component.translatable("combat.myhunterxh.ko_armed",
+                            (int) com.myhunterxh.nen.NenTier.fromLevel(cap.getHunterLevel()).koMultiplier(),
+                            NenConfig.COMMON.koWindowTicks.get() / 20), true);
+                }
+                yield armed;
             }
-        });
+            case KEN -> KenHandler.toggle(player, cap);
+            case EN -> EnHandler.toggle(player, cap);
+            case GYO -> GyoHandler.toggle(player, cap);
+            case RYU -> RyuHandler.toggle(player, cap);
+            case IN -> InHandler.toggle(player, cap);
+            case OFF -> {
+                com.myhunterxh.nen.technique.Stances.off(player, cap);
+                yield true;
+            }
+        };
+
+        if (changed) {
+            com.myhunterxh.nen.guard.Guard.changed(player, cap, before); // justo antes de un golpe, lo para
+            NenCapabilityProvider.sync(player);
+            com.myhunterxh.nen.system.AuraLook.now(player); // que quien pelea contigo la vea al momento
+        } else {
+            sendFailureFeedback(player, action, cap);
+        }
     }
 
     /** Mensaje en la action bar cuando una tecnica no se pudo activar: siempre dice por qué. */

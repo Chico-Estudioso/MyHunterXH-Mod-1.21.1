@@ -163,7 +163,7 @@ def odds(la, sa, lb, sb, rules, turtle=False):
 def duels():
     print("\n## Quién gana de cada cien peleas entre personas, hoy → con las reglas nuevas. «Acierta» es lo que para de lo que se ve venir\n")
     print("| | Solo pega | Acierta 5 de 10 | Acierta 7 de 10 | Acierta 9 de 10 |\n|---|---|---|---|---|")
-    for name, la, lb, sb, turtle in (("30 contra un 60 que solo pega", 30, 60, 0, False), ("60 contra un 60 que solo pega", 60, 60, 0, False), ("60 contra un 60 que acierta 7", 60, 60, .7, False),
+    for name, la, lb, sb, turtle in (("30 contra un 60 que solo pega", 30, 60, 0, False), ("45 contra un 60 que solo pega", 45, 60, 0, False), ("60 contra un 60 que solo pega", 60, 60, 0, False), ("60 contra un 60 que acierta 7", 60, 60, .7, False),
                                      ("30 contra un 60 que acierta 7", 30, 60, .7, False), ("30 contra un 100 que solo pega", 30, 100, 0, False), ("60 contra un 100 que solo pega", 60, 100, 0, False),
                                      ("60 contra un 60 que se esconde en Ken", 60, 60, 0, True), ("30 contra un 60 que se esconde en Ken", 30, 60, 0, True)):
         print(f"| {name} | " + " | ".join(f"{odds(la, s, lb, sb, TODAY, turtle)} → {odds(la, s, lb, sb, NEW, turtle)}" for s in (0, .5, .7, .9)) + " |")
@@ -209,8 +209,9 @@ class Rival:
         self.awake, self.id, self.ranged = False, "", False
 
 
-def bout(level, foe, parries=0.0):
-    """Alguien de ese nivel, en Ten, con su barra y sus puños. Devuelve (segundos, parte de la vida que cuesta, el golpe mayor). Parar un Hatsu deja entrar la mitad, pero no abre a nadie."""
+def bout(level, foe, parries=0.0, reads=0.0):
+    """Alguien de ese nivel, en Ten, con su barra y sus puños. {parries}: la parte de los golpes que para. {reads}: la parte de lo que avisa (un Ko, un Hatsu) ante lo que hace lo que toca:
+    del Ko se aparta, y el Hatsu lo para. Devuelve (segundos, parte de la vida que cuesta, el golpe mayor). Parar un Hatsu deja entrar la mitad, pero no abre a nadie."""
     p, rng = curva.Player(level), random.Random(5)
     weight = curva.Foe("", 1, 1, level)
     weight.awake, weight.nen = True, "ENHANCER"
@@ -241,21 +242,23 @@ def bout(level, foe, parries=0.0):
             left -= d
         blows = []
         if lands and t >= lands[0]:
-            blows.append(lands[1:])
-            lands, hit = None, t + SETTLES
+            told, lands, hit = lands, None, t + SETTLES
+            seen = rng.random() < reads
+            if seen and not told[2]: opened = t + c("tacticKoOpen")  # el Ko falla, y se queda vendido
+            else: blows.append((told[1], told[2], seen))
         elif lands is None and t >= opened and t >= area and (foe.nen or learnt):
             # Lo que se ve venir ocupa su sitio: mientras lo prepara no pega. De cada diez, siete son un Ko si lo sabe.
             area = t + (foe.pace if foe.nen else c("rivalKoRest"))
             if learnt and (not foe.nen or rng.random() < c("tacticKoChance")): lands = (t + KO_WINDS, foe.attack * c("tacticKoHit"), False)
             elif strong: lands = (t + c("rivalWindup"), foe.attack * foe.area, True)
-            else: blows.append((foe.attack * foe.area, True))  # como antes: sin avisar
+            else: blows.append((foe.attack * foe.area, True, False))  # como antes: sin avisar
         if lands is None and t >= hit and t >= opened:
             hit = t + curva.BLOW
-            if rng.random() < foe.lands: blows.append((foe.attack * (c("tacticKenHit") if t < until else 1), False))
-        for a, magic in blows:
+            if rng.random() < foe.lands: blows.append((foe.attack * (c("tacticKenHit") if t < until else 1), False, False))
+        for a, magic, seen in blows:
             e = p.takes(foe, a, magic)
             if foe.most: e = min(e, foe.most * p.health)
-            if t >= ready and rng.random() < parries:
+            if seen or t >= ready and rng.random() < parries:
                 e, ready = e * c("guardShare"), t + c("guardAgain")
                 if not magic and t >= opened + c("guardOpenRest"): opened = t + c("guardOpenTicks")
             lost, worst = lost + e, max(worst, e / p.health)
@@ -279,34 +282,38 @@ def arena(floor, level, old=False, who=None):
 FLOORS = ((1, 12), (5, 18), (10, 23), (15, 30), (20, 39), (30, 42), (60, 48), (100, 56), (150, 68), (199, 78), (200, 78), (215, 82), (230, 86), (251, 92))
 
 
+# Quien solo pega; quien se aparta del Ko y para el Hatsu 7 de cada 10 veces que avisan; y quien además para la mitad de los golpes corrientes.
+WAYS = ((0, 0), (0, .7), (.5, .8))
+
+
 def coliseum():
-    print("\n## El Coliseo por pisos, en Ten y sin esquivar: lo que dura · lo que cuesta de tu vida · el golpe mayor\n")
-    print("| Piso | Nivel | Como estaba | Ahora, quien solo pega | Ahora, quien para 6 de 10 |\n|---|---|---|---|---|")
+    print("\n## El Coliseo por pisos, en Ten, sin curarse y sin esquivar nada más: lo que dura · lo que cuesta de tu vida · el golpe mayor\n")
+    print("| Piso | Nivel | Quién | Como estaba | Solo pega | Hace caso a lo que avisan, 7 de 10 | Y para la mitad de los demás golpes |\n|---|---|---|---|---|---|---|")
     show = lambda r: f"{r[0]:.0f} s · {100 * r[1]:.0f} % · {100 * r[2]:.0f} %"
     for floor, level in FLOORS:
-        print(f"| {floor} | {level} | {show(bout(level, arena(floor, level, True)))} | {show(bout(level, arena(floor, level)))} | {show(bout(level, arena(floor, level), .6))} |")
+        for who in schools("FIGHTERS.put") if floor in (200, 251) else (None,):
+            print(f"| {floor} | {level} | {who or 'cualquiera'} | {show(bout(level, arena(floor, level, True)))} | " + " | ".join(show(bout(level, arena(floor, level, who=who), *w)) for w in WAYS) + " |")
 
 
 def teacher(id, level, angry):
     """Ese instructor contra alguien de ese nivel: NenMentor.against."""
     hp, hit = base(teachers()[id], level)
-    prof, steps, own = profiles().get(id, (1, 1, 1, 0, 1)), max(0, level - c("rivalFrom")), c("rivalOwn") if angry else 0
+    prof, steps, own = profiles().get(id, (1, 1, 1, 0, 1)), max(0, level - c("rivalFrom")) * c("rivalStep"), c("rivalOwn") if angry else 0
     hp *= c("arenaHpBase") * (1 + steps * c("arenaHpPerFloor")) * (1 + (prof[0] - 1) * own) * (c("rivalAngry") if angry else 1)
     hit *= c("arenaDmgBase") * (1 + steps * c("arenaDmgPerFloor")) * (1 + (prof[1] - 1) * own)
     return Rival(hp, hit, level, angry, c("mentorHatsuIntervalTicks") * prof[4] * c("rivalPace"), schools("knows").get(id, ()), c("rivalMost"))
 
 
 def instructors():
-    print("\n## Los instructores. Lo que dura · lo que cuesta de tu vida, en Ten y sin esquivar. El golpe mayor, como mucho, es {:.0f} de cada cien\n".format(100 * c("rivalMost")))
-    print("| Quién | Nivel | Duelo, como estaba | Duelo, quien solo pega | Duelo, quien para 6 de 10 | Enfadado, como estaba | Enfadado, quien solo pega | Enfadado, quien para 6 de 10 | 8 de 10 |\n|---|---|---|---|---|---|---|---|---|")
+    print("\n## Los instructores. Lo que dura · lo que cuesta de tu vida, en Ten, sin curarse y sin esquivar nada más. Un golpe quita como mucho {:.0f} de cada cien\n".format(100 * c("rivalMost")))
+    print("| Quién | Nivel | Duelo, como estaba | Solo pega | Hace caso | Y para la mitad | Enfadado, como estaba | Solo pega | Hace caso | Y para la mitad |\n|---|---|---|---|---|---|---|---|---|---|")
     show = lambda r: f"{r[0]:.0f} s · {100 * r[1]:.0f} %"
     for level, who in ((15, ("gon", "pairo")), (30, ("gon", "leorio", "hisoka")), (60, sorted(teachers(), key=lambda x: (RANKS[teachers()[x]], x))), (90, ("hisoka", "meruem", "ging", "melody"))):
         for id in who:
             hp, hit = base(teachers()[id], level)
             prof = profiles().get(id, (1, 1, 1, 0, 1))
             was = (Rival(hp, hit, level), Rival(hp * prof[0], hit * prof[1], level, True, c("mentorHatsuIntervalTicks") * prof[4]))
-            print(f"| {id} | {level} | " + " | ".join(map(show, (bout(level, was[0]), bout(level, teacher(id, level, False)), bout(level, teacher(id, level, False), .6),
-                                                         bout(level, was[1]), bout(level, teacher(id, level, True)), bout(level, teacher(id, level, True), .6), bout(level, teacher(id, level, True), .8)))) + " |")
+            print(f"| {id} | {level} | " + " | ".join(f"{show(bout(level, was[i]))} | " + " | ".join(show(bout(level, teacher(id, level, i == 1), *w)) for w in WAYS) for i in (0, 1)) + " |")
 
 
 PARTS = {"golpes": blows, "duelos": duels, "coliseo": coliseum, "instructores": instructors}

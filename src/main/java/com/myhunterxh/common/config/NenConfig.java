@@ -466,7 +466,7 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue[] craftUses, craftUsesRare;
     public final ModConfigSpec.IntValue craftEach, craftWindow, craftKoTo, craftRest, craftTimely, craftGyo, craftInOpen;
     public final ModConfigSpec.DoubleValue craftLess, craftSooner, craftRegen, craftReach, craftInCost, craftEnRegen;
-    public final ModConfigSpec.DoubleValue rivalKen, rivalMost, rivalPace, rivalAngry, rivalOwn;
+    public final ModConfigSpec.DoubleValue rivalKen, rivalMost, rivalPace, rivalStep, rivalAngry, rivalOwn;
     public final ModConfigSpec.IntValue rivalFrom;
     public final ModConfigSpec.IntValue rivalWindup, rivalKoRest;
     public final ModConfigSpec.IntValue masteryFree;
@@ -1934,8 +1934,9 @@ public final class NenConfig {
         rivalKen = b.comment("Parte del dano que paran mientras se cubren en Ken").defineInRange("ken", 0.6, 0.0, 1.0);
         rivalMost = b.comment("Lo que quita como mucho uno de sus golpes o Hatsus, en partes de tu vida maxima").defineInRange("most", 0.2, 0.01, 1.0);
         rivalPace = b.comment("Cada cuanto lanzan un Hatsu, respecto a mentor.hatsu_interval: avisan de todos, y mientras tanto no pegan").defineInRange("hatsu_pace", 2.0, 0.1, 100.0);
-        rivalFrom = b.comment("Un duelo con un instructor pide lo que el Coliseo a tu nivel: vida y golpe crecen con cada nivel a partir de este, como con cada piso").defineInRange("from_level", 12, 0, 1000);
-        rivalAngry = b.comment("Vida de un instructor enfadado, respecto a la que tendria en un duelo").defineInRange("angry_health", 0.5, 0.01, 100.0);
+        rivalFrom = b.comment("Un duelo con un instructor pide lo que el Coliseo a tu nivel: su vida y su golpe son los de un piso, y a este nivel es el primero").defineInRange("from_level", 12, 0, 1000);
+        rivalStep = b.comment("Y a partir de ahi, cuantos de los primeros pisos cuenta cada nivel").defineInRange("per_level", 0.7, 0.0, 100.0);
+        rivalAngry = b.comment("Vida de un instructor enfadado, respecto a la que tendria en un duelo").defineInRange("angry_health", 0.7, 0.01, 100.0);
         rivalOwn = b.comment("Enfadado, cuanto cuenta lo que tiene cada uno de especial en vida y en golpe: 0 nada, 1 todo").defineInRange("own", 0.4, 0.0, 1.0);
         rivalWindup = b.comment("Ticks que avisan antes de soltar un Hatsu de los corrientes").defineInRange("windup_ticks", 24, 1, 1200);
         rivalKoRest = b.comment("Ticks entre un Ko y otro de un luchador que no usa Hatsus").defineInRange("ko_rest_ticks", 240, 1, 72000);
@@ -1962,7 +1963,7 @@ public final class NenConfig {
         arenaDmgPerFloor = b.comment("Multiplicador extra de dano del retador por piso (0.02 = +2%/piso)")
                 .defineInRange("dmg_per_floor", 0.02, 0.0, 1.0);
         arenaLateFrom = b.comment("Piso desde el que cada piso suma menos: hasta ahi sube deprisa y despues, despacio").defineInRange("late_from", 20, 1, 1000);
-        arenaLate = b.comment("Lo que suma cada piso a partir de ese, en partes de lo que suma uno de los primeros").defineInRange("late", 0.25, 0.0, 1.0);
+        arenaLate = b.comment("Lo que suma cada piso a partir de ese, en partes de lo que suma uno de los primeros").defineInRange("late", 0.15, 0.0, 1.0);
         arenaKenFloor = b.comment("Piso desde el que los rivales se cubren").defineInRange("ken_floor", 30, 1, 1000);
         arenaKoFloor = b.comment("Piso desde el que dan un Ko").defineInRange("ko_floor", 100, 1, 1000);
         arenaJennyBase = b.comment("Jenny base por ganar un combate de arena")
