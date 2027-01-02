@@ -43,7 +43,7 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 - **Hatsus de la aldea** 🔀 (`race/birth/`, #361): el segundo de cada raza, cada uno en su clase, que hereda de `VillageHatsu`. Quién lo tiene y enseñarlo, en `Births.villageOf` y `Births.teach`. El humano lo enseña la aldea; los otros cinco esperan a la suya. Falta su aspecto de Blockbench.
 - **Aldeas de cada raza** 🔀 (`village/`, #361): de momento, la humana. `dimension/continent/Hollow` es la hoya, sin clases de Minecraft, y `worldgen/site/HumanVillage`, el plano. `Threshold` es la entrada escondida con In; `Villages`, quién puede estar dentro; `Village`, su gente mientras hay alguien cerca; `Kin`, lo que hace cada uno. El torneo: `Round` son los cuatro combates, cada uno en `village/bout/`, y `Tourney` lleva el que esté en marcha. Lo que ha hecho cada cual se guarda en `VillageState`, que no se pierde al renacer. Se ve en `PeopleScreen`. Lo que suelta la gente de una raza al pasar o al hablarle está en `Saying`, y cuándo sale, en `Sayings`; `Passers` los pone delante sin su aldea. De momento, las quince de los caníbales (#366).
 - **«¿De dónde vengo?»** 🔀 (`village/tale/`, #364): la misión que lleva hasta la aldea. `Beat` son sus ocho partes y `Tale`, lo que se guarda de cada cual, por aldea. `Tales` dice cuándo toca cada una y lleva lo de fuera: la visión, la marca, la hoja y la brújula; `Signs` y `Shadow`, a quien te sigue; `Elder`, todo lo que se habla dentro, la ropa, el medallón y lo que se decide mandando. `Wanderer` es Bilina en tu clan. Las pantallas: `TaleVisionScreen`, `TaleMarkScreen` y `TalePageScreen`. `GUION-ORIGEN.md`.
-- **La forma de cada raza** 🔀 (`race/form/`, #364): `Form` es la lista, `Forms` las reglas, `Shift` lo que dura y `Turning` los cinco segundos de antes. Cuervo, murciélago, orca y lobo se juegan con animales de Minecraft; Armazón y Rampage solo por comando, hasta enganchar los seis cuerpos, que ya están hechos (#365, `blockbench/FORMAS.md`). En la pantalla, `BirthScreen` y `FormBar`; en el mundo, `FormBodies`. Lo que comparte con la fusión está en `fusion/Brawl`. `DISENO-FORMAS.md`.
+- **La forma de cada raza** 🔀 (`race/form/`, #364): `Form` es la lista, `Forms` las reglas, `Shift` lo que dura y `Turning` los cinco segundos de antes. Las seis llevan ya su cuerpo de Blockbench (#365 y #371, `blockbench/FORMAS.md`): qué gesto toca, `client/race/form/FormBody`; lo que dura cada uno, `race/form/FormClip`. Jugando solo se consigue el cuervo, hasta que haya más aldeas. En la pantalla, `BirthScreen` y `FormBar`. Lo que comparte con la fusión está en `fusion/Brawl`. `DISENO-FORMAS.md`.
 - **La Caldera** ✅ (`caldera/`, sin confirmar en juego): una montaña con un pueblo dentro. `worldgen/Calderas` calcula de la semilla dónde va cada una de las tres y cuida de que nada les pise el sitio; `CalderaShape` es la montaña y `CalderaPlans`, el pueblo; `CalderaPiece` los levanta trozo a trozo, y `mixin/TidyValleyMixin` quita los árboles y la nieve que saldrían encima. `Towns` lleva quién está en el pueblo y lo que dice; `Folk`, los oficios; `Press` y `PressLog`, la Prensa. Las otras dos: `squad/Occupation` es la familia que ocupa la tomada y `Relight`, encender la apagada por su orden; `Fates` guarda con el mundo lo que se ha hecho en cada una, y `Repair` cambia los bloques, trozo a trozo, hasta dejarla como la encendida. Falta la máquina que vigila la apagada, que espera su modelo. `DISENO-LA-CALDERA.md`.
 - **Sitios con guardia** ✅ (`squad/Grounds`, sin confirmar en juego): el puente, la fortaleza, el cuartel y el bosque de bestias. `Grounds` busca los que haya cerca y guarda de quién es cada uno y quién ha pagado; `Garrison` lleva a su gente y lo que piensa de cada cual; `Herd`, a las bestias. Comparte con los campamentos la pelea (`Band`) y el botín (`Stash`). `archivados/DISENO-LUGARES.md`.
 - **Campamentos** ✅ (`squad/`, sin confirmar en juego): `Camps` dice en qué cuadros del mundo hay uno y guarda cuáles se han ganado; `Camp` lo monta, lleva a su gente (dar la voz, turnos, rendirse) y lo
@@ -61,7 +61,7 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 - **Enemigos corrientes** ✅ (sin confirmar en juego): `FoeGrowth` los pone a la altura del jugador al empezar la pelea (`FoeEvents`), mucho
   más despacio que él. Partida en `ModWorldNpcs`, reglas en la sección `foe_growth`, medidos por `FoeTests`. `BALANCE.md` §13.
   - 🔀 **Los que salen sueltos crecen más** (curva D): `FoeGrowth.appeared` apunta quién lo es. Los de un campamento, un suceso o una trama siguen como estaban.
-  - 🔀 **Cinco nuevos**, solo sueltos: el que despierta contigo, el veterano de la mafia, el del escudo, el que te persigue y el tirador. Lo que solo sabe hacer uno es un `foe/Knack`; config `knacks`. Medidos por `LooseTests`.
+  - 🔀 **Cinco nuevos**, solo sueltos: Yango Sergon (el que despierta contigo), Sargento Escarlata (el veterano de la mafia), Krust Goldon (el del escudo), Denkonito (el que te persigue) y Pirs Sitto (el tirador). Lo que solo sabe hacer uno es un `foe/Knack`; config `knacks`. Medidos por `LooseTests`.
     🟨 **Nombres y lore pendientes**: van con el de su papel. Doc: `PROPUESTA-DIFICULTAD.md`.
 - **Combate** ✅: `NenCombat` (multiplicadores por cobertura + **Colapso de Aura**), `NenRegeneration`.
 - **Clanes/roles/tipos** ✅: `HunterClan`+`ClanPassives`, `HunterRole`+`profession/`, `NenType` (6+UNKNOWN, hexágono).
@@ -89,6 +89,8 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 ## 2. Hatsu ✅ (+ Creador ✅)
 
 - **62 técnicas** que se consiguen jugando, los doce de las razas y **26 nuevas sin instructor** ([`HATSUS-NUEVOS.md`](HATSUS-NUEVOS.md): `hatsu/strike/`, `hatsu/matter/`, `hatsu/trick/` y `hatsu/inner/`) + **19 umbrellas** (árboles por mentor).
+- **Armas y venenos** 🔀 (`weapon/`; #371): guadaña, katana, cadena con peso y abanico de guerra, que hacen lo suyo con el Shu puesto, y cinco venenos de la Mesa de Alquimia para untar cualquier arma. En la mano, planas: esperan su modelo.
+- **Clones** 🔀 (`hatsu/trick/Clones`, `client/render/hatsu/Lookalikes`; #371): el Doble Falso y el Clon de Humo repiten a su dueño entero, con su gesto y su aura. Se cambia de sitio con ellos y, los de humo, lanzan con él.
 - Modelo string-id: `HatsuRegistry`/`HatsuTechnique` (modos INSTANT/CHARGE/CHANNELED/CAST_TIME), maestría (`HatsuMastery`: no se pierde al morir, más alcance a nivel 3 y gratis de vez en cuando a nivel 5), cooldowns, `HatsuCasting`, upgrades (`umbrella/`).
 - **Dos toques** (`TwoStep`): `bungee_pull`, `dowsing_chain`, `spore_cloud`. El jugador guarda la técnica preparada y a quién enganchó; `HatsuArmedPacket` avisa al HUD.
 - **Iconos** (`client/ui/HatsuIcons`): `textures/gui/hatsu/<id>.png`, con `type_<tipo>.png` de reserva para los Hatsus creados.
@@ -112,6 +114,9 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
 
 Aura sobre ítems (`shu/`): categorías espada/hacha/pala/azada/arco/tridente/maza/pesca + GraveDigger, maestría→emblemas→sellos permanentes, teleport. Selección en `ShuSelectScreen`. Docs: `archivados/DISENO-SHU-APLICACIONES.md`, `archivados/DISENO-SHU-ORERUTI.md`.
 
+**Letras de Nen** 🔀 (`letter/`, `client/letter/`, `client/screen/LetterScreen`; #371): seis letras que se trazan con el Pincel de Nen y van en un arma (talismán de tres golpes), en el suelo (trampa, guardada con el mundo en `Traps`) o en un pergamino (`Sealing`, para mover cofres; `Written`, para un Hatsu ya pagado).
+La nota la pone el servidor repitiendo el trazo. Conviven con el Shu en la misma arma. Doc: `DISENO-LETRAS.md`.
+
 ## 4. Mau (触) ✅ 1ª tanda
 
 Técnicas de firma por tipo (Shift+clic derecho con la mano vacía): `MauRegistry`, `MauEffects`, `MauRarity`,
@@ -126,15 +131,20 @@ Técnicas de firma por tipo (Shift+clic derecho con la mano vacía): `MauRegistr
 
 - **Registradas**: `examiner`, `candidate`, `netero`, `nen_beast` (✅ modelo cuadrúpedo propio), `smoke_soldier`
   (✅ soldado, clon o doble, según `Shape`), `aura_crystal` (el Cristal), `nen_projectile` (✅ orbe/formas 3D) + **21 mentores** + NPCs de mundo. La mayoría de NPC
-  usan el humanoide `nen_npc` con skin.
+  usan el humanoide `nen_npc` con skin. Con cuerpo propio de Blockbench (`entity/NpcBody`), los doce de la serie, los seis Guardianes y los siete del Corazón Carmesí 🔀; lo que solo sabe hacer uno,
+  en `entity/NpcFeat`, y caer a su manera, en `WorldNpcEntity`.
 - **Boss** 🔀 (`boss/`): siete jefes con sus números en `Bosses` y el combate en `BossArena`. Cada uno es un **kit** de ataques
   (`boss/fight/<Nombre>Kit`): aviso en el suelo, golpe y abertura, con distancia preferida y fases. `BossBrain` decide y lleva el
   ritmo; no usa las metas de Minecraft. Los avisos viajan en `BossCuePacket` y los pinta `client/render/BossCueRenderer`.
   Las arenas salen de `ArenaPlan` y `ArenaGuard` las hace indestructibles (mixin en `Level.setBlock`). Perder no mata y devuelve la
   carta (`BossReturn`). La CI juega los catorce combates con `gametest/BossCheck`; números en `BALANCE.md` §6.
+  Cada uno lleva su cuerpo de Blockbench y un gesto por ataque (`boss/fight/Gesture`, `entity/Act` y `entity/ActController`), y al perder se queda de rodillas: [`JEFES.md`](blockbench/JEFES.md).
+- **Golpes letales** 🔀 (`boss/fight/Doom`): los de las Calamidades, los dos gigantes y los siete jefes en su versión fuerte. Daño exacto, suelo negro y siempre esquivables. Los juegan `BossCheck`, `ExpeditionCheck` y `GiantTests`; que tumben, `DoomTests`. Números en `BALANCE.md` §44. Doc: `DISENO-GOLPES-LETALES.md`.
 - **Rivales que piensan** 🔀 (`foe/`): `Habits` dice qué sabe cada cual (seis costumbres, en `Habit`) y `FoeMind`, que lleva todo `AbstractNenNpc`, decide. Lo que hace es un `Move`: `Cut`, `Answer` o `Retreat`. Engañar son
   `Twin` y `Ambush`. `Watch` son los ojos y `Memory`, lo que le han lanzado; los siete grandes usan los dos dentro de `BossBrain`. `Minds` corta la carga (`ChargeCutPacket`) y dice a quién le toca contestar y quién se ha quitado de algo. Aparte, `Reflex` (a quien saca mucho
   nivel casi no le tocan) y `HeadShot` (lo que vuela y da en la cabeza). No se guarda nada con el mundo. Los juega `RivalTests`, y a los siete, `ClashCheck`; números en `BALANCE.md` §41. Doc: `DISENO-RIVALES.md`.
+- **Saber pelear** 🔀 (`foe/Tactic` y `Tactics`): lo que sabe cualquier enemigo corriente según su nivel, del salto atrás al Ko, y su aura, que se gasta. Se cambia por tipo en `data_maps/entity_type/foe_tactics.json`. Fuera: escenas, historia, salas, ecos, Examen, jefes e instructores. Lo juega
+  `TacticTests`, sin pasar aún por la CI. Doc: `DISENO-RIVALES.md`.
 - **3D/criaturas** 🟡: las 9 bestias tienen modelo de Blockbench, sin jugar (E3 en el seguimiento). Las ocho Calamidades salen en su combate, sin jugar: `entity/CalamityEntity`, `blockbench/CALAMIDADES.md`. Kolumflower y PilarDeath, quienes te hacen renacer, salen en su combate con su cuerpo acabado; los gestos de la escena (dormir, despertar, coger, tragar) esperan a la historia: `blockbench/RENACER.md`.
 
 ## 6. Ítems y bloques ✅
@@ -215,8 +225,10 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
 - **Instructores** 🟡 (`mentor/`): rehechos en #309 y repasados en #361, **sin confirmar en juego**. Diseño en `archivados/DISENO-INSTRUCTORES.md`; lo que se encontró, en `archivados/REVISION-INSTRUCTORES.md`.
   - `Teacher`: los dieciocho, con su rango, dónde viven, su prueba y cuándo empiezan a enseñar. Lo que enseña cada uno, solo en `hatsu/HatsuSheets`: tres técnicas, y ocho de ellos cuatro. Ningún Hatsu se queda sin instructor.
   - `Learning`: lo que falta para aprender una técnica, se mire desde donde se mire; una rama cerrada también se lee. `NextTechnique`: cuál es la próxima y de quién, para la misión «Tu próxima técnica». `Bonds`: el vínculo (0 a 100) y lo que da. `BondState`, lo que se guarda.
+  - `meet/` (#371): cómo se conoce a uno. `Tells`, quién habla de quién; `Places`, dónde está; `Meetings`, a quién se va a ver y el encuentro en marcha, uno por persona; `Errand`, lo que pide, una clase por instructor. `MeetState` guarda con quién vas, por qué paso y la deuda con
+    Illumi. Están los seis Principiantes, Biscuit, Shizuku, Kortopi, Morel y Ging; los otros siete conservan su prueba de antes. Cómo se añade uno, en `AMPLIAR-EL-MOD.md`. Líneas `ENCARGO` de la CI.
   - `lesson/`: siete lecciones (`Lesson` y una clase por cada una). Quien la da es un `Coach`: un instructor o alguien del clan. Las seis primeras las juega la CI con alguien recién salido del Examen.
-  - `hatsu/Loadout`: aprender un Hatsu y ponerlo en la barra, se aprenda como se aprenda. `story/FirstStep.Stage`: por dónde va el primero, de conocer a alguien a lanzarlo.
+  - `hatsu/Loadout`: aprender un Hatsu y ponerlo en la barra, se aprenda como se aprenda. `story/FirstStep.Stage`: por dónde va el primero, de la llamada de Gon a lanzarlo.
 - **Tu clan** 🟡 (`company/`): **sin confirmar en juego**. Diseño en `archivados/DISENO-CLAN.md`. Su estandarte es `Flag`: lo cuelga `Works.hang` donde dice cada plano, y se elige en `ClanFlagScreen`.
   - `Clans` guarda los del mundo (fichero `myhunterxh_clanes`) y cuenta los segundos; `Clan` es uno: gente, caja, Arca, edificios, encargos y libro.
   - `BuildingKind` y `Plans`: los once edificios y sus planos a tres niveles. `Plots` dice si caben y `Works` los levanta bloque a bloque y los vigila.
@@ -311,6 +323,7 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
 - `DISENO-FORMA-HIBRIDA.md` — fundirse con una bestia de Nen. Los ataques están hechos; el cuerpo, los de las nueve.
 - `blockbench/RECETA.md` — cómo se hace un modelo, de la idea al juego. `CAPTURAS-PENDIENTES.md` — las fotos y pruebas que se hacen en la nube.
 - `DISENO-RIVALES.md` — qué sabe hacer cada rival y cómo se le gana.
+- `DISENO-LETRAS.md` — las seis letras de Nen: cómo se trazan, qué hace cada una y los dos pergaminos.
 - `DISENO-LA-CALDERA.md` — la montaña con la fábrica dentro, sus tres versiones y la Prensa.
 - `PROPUESTA-MAESTRIA.md` — guardias, parada, Ko que parte y maestría de las técnicas base. Sin construir: espera al autor.
 - `AMPLIAR-EL-MOD.md` — cómo añadir un Hatsu, un uso de Shu, un gesto, una carta o un sonido, con plantillas.

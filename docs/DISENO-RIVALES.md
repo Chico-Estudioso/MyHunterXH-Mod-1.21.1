@@ -1,8 +1,13 @@
 # Diseño — Rivales que piensan
 
-Paso 1 del [bloque grande](DISENO-BLOQUE-GRANDE.md#1--rivales-que-piensan). **Está en el juego**, sin confirmar jugando. Los números viven en `NenConfig`, secciones `minds`, `reflex` y `head`.
+Paso 1 del [bloque grande](DISENO-BLOQUE-GRANDE.md#1--rivales-que-piensan). **Está en el juego**, sin confirmar jugando. Los números viven en `NenConfig`, secciones `minds`, `minds.tactics`, `reflex` y `head`.
 
 **La idea en tres frases.** Los rivales se fijan en lo que haces. Cada uno sabe una o dos cosas, y las mejores cabezas, tres. El más difícil no es el que más pega: es el que más sabe.
+
+Son dos cosas distintas:
+
+- **[Las costumbres](#las-seis-costumbres)** son de cada uno. Un Mercenario corta; un Asesino engaña.
+- **[Saber pelear](#saber-pelear)** es de todos. Lo que sabe cada uno depende de su nivel.
 
 ## Las seis costumbres
 
@@ -43,6 +48,88 @@ Paso 1 del [bloque grande](DISENO-BLOQUE-GRANDE.md#1--rivales-que-piensan). **Es
 **Los siete grandes** ya elegían ataques. Ahora, además, no esperan a su turno si te ven cargar: sueltan uno de los que chocan, o uno de los rápidos. Si ese te da, te la cortan. Curarse o esconderse no cuenta como cortar. Y se cansan de lo mismo, pero solo si los pillas entre dos ataques. **Sus aberturas siguen siendo aberturas.**
 
 **No piensan así** los de un expediente ni los del torneo de la aldea, que tienen su propia regla que descubrir. Tampoco las Calamidades ni los enormes, que son bestias. En una sala, en un combate de la historia o en un campamento nadie se aparta a curarse.
+
+## Saber pelear
+
+**Sin medir todavía:** está construido, con sus pruebas, pero la CI no lo ha jugado.
+
+Antes, un enemigo corriente se ponía en Ten al salir y no lo tocaba más. Corría hacia ti, pegaba y cada rato soltaba su técnica, sirviera o no. Su aura no se gastaba nunca. Le daba igual que te cubrieras, que dieras al aire o que te quedaras seco.
+
+Ahora cada uno sabe lo mismo que sabría una persona de su nivel:
+
+| | Desde su nivel | Cuándo lo hace | Cómo se nota | Cómo se le gana |
+|---|---|---|---|---|
+| **Entra y sale** | 1 | A veces, después de darte. También si le caen dos golpes y no sabe cubrirse, si cargas un Hatsu o si llevas un Ko en la mano. Desde el nivel 10 te coge el ritmo: si pegas siempre igual, se quita justo antes del siguiente. Y entra otra vez de un brinco en cuanto puede pegar | Un salto corto, con su polvo | No pegando siempre al mismo compás, ni persiguiéndolo a lo loco: vuelve él |
+| **Castiga un fallo** | 5 | Das un espadazo al aire, o te pones a comer a su lado | Se agacha medio segundo | Un paso a un lado, o un golpe mientras está agachado |
+| **Guarda su técnica** | 10 | Espera hasta tres segundos a que le sirva | Tarda más, y acierta más | Alejándote, o en Ken |
+| **Aprieta en Ren** | 10 | Apagas el aura, entras en Zetsu o te queda menos de una cuarta parte | El aura se le ensancha, y suena | Volviendo a Ten. Le dura 3 s, y mientras a él también le duele más |
+| **Mira con Gyo** | 15 | Le das con algo escondido con In | Le brillan los ojos | Son 8 s. Espera, o carga a cubierto |
+| **Descansa en Zetsu** | 20 | Le queda poca aura y no te ve | Se le apaga el aura | Yendo a por él: está sin defensa |
+| **Se cubre en Ken** | 25 | Le caen dos golpes seguidos, o te ve cargar | Planta los pies y el aura se le pega al cuerpo | Dejándolo, que no le dura más de 2 s, o con un Ko. Si le pegas, te la devuelve |
+| **Da un Ko** | 30 | En vez de su técnica, si estás cerca | Algo más de un segundo con el puño encendido, y el suelo marca por dónde va | Un paso a un lado. Si falla, se queda abierto |
+
+Los sin Nen saben las dos primeras.
+
+### Su aura se acaba
+
+Todo eso le cuesta, y su técnica también. Peleando recupera muy poco. **Cuando se queda a cero se tambalea dos segundos y medio:** no pega y todo le duele casi la mitad más. Después vuelve con media aura.
+
+Se le ve venir: el aura se le encoge y parpadea cuando le queda menos de una cuarta parte. Cubrirse y fallar un Ko es lo que más le gasta.
+
+### Las reglas
+
+- **No pega más que antes.** Entre un golpe suyo y el siguiente pasa siempre un segundo, haga lo que haga en medio. El Ko es en vez de su técnica y quita el 40 % de tu vida como mucho.
+- **Solo ve lo que se ve:** tu brazo al bajar, tu postura, el brillo de lo que cargas. Tarda entre 7 y 12 ticks en reaccionar. Quien da espadazos sin parar lleva un ritmo, y a ese lo coge antes.
+- **No atacan todos a la vez.** De los sueltos van dos de cerca y dos de lejos; los demás rodean. Y solo uno a la vez te hace algo que haya que esquivar.
+- **Lo suyo va primero.** Si tiene una costumbre que usar, la usa antes que esto.
+- **Te lo cuentan una vez.** La primera vez que te hacen cada cosa sale un consejo, y nunca dos seguidos.
+
+### Quién se queda fuera
+
+Los que ya tienen su propia regla, o que van con la historia: los siete jefes, los enormes, las Calamidades, los expedientes, los rivales del torneo, la gente de las tramas, los buscados, el Examen, los capítulos, las salas, los ecos y los soldados que llama un jefe. **Los instructores enfadados y el Coliseo tampoco,** de momento: eso es lo de la [maestría](PROPUESTA-MAESTRIA.md#3-los-rivales-que-también-saben).
+
+Quien tira de lejos no se te echa encima ni da un Ko. El del escudo no se cubre, que ya tiene el escudo. Quien te persigue no descansa: a ese se le pierde, no se le espera.
+
+### Un combate, antes y ahora
+
+*Contados siguiendo las reglas. No son de una partida.*
+
+**Un Mercenario de Élite, tú a nivel 45 y dando espadazos sin parar.**
+
+- **Antes:** viene recto. Cada espadazo lo echa atrás y le cuesta llegar. De vez en cuando se enfurece y pega más fuerte un rato. Cae sin que hayas mirado nada.
+- **Ahora:** el segundo espadazo le entra y se cubre. El tercero casi no le quita nada, y te devuelve uno. Sigues, y uno de los tuyos se queda corto: se agacha y se te echa encima. Aprieta el puño, tú sigues dando, y te comes el Ko.
+
+**El mismo, mirando.**
+
+- Le das dos y se cubre. Te apartas dos pasos. Él gasta aura para nada y se destapa.
+- Aprieta el puño. Sale la línea en el suelo, das un paso a un lado y falla. Se queda abierto un segundo y medio, y ahí le entran los dos mejores golpes de la pelea.
+- Ya le queda poca aura: la ves encogerse. Otro rato cubriéndose y se tambalea. Es tu momento de soltar el Hatsu.
+
+### Dárselo a un enemigo nuevo
+
+**Un enemigo nuevo ya lo sabe todo según su nivel.** No hay que tocar nada.
+
+Para que uno sepa otra cosa, se le pone **una línea** en `data/myhunterxh/data_maps/entity_type/foe_tactics.json`: qué, y desde qué nivel. `-1` es nunca. Lo que no se diga, sigue como en la tabla de arriba.
+
+Por ejemplo, una facción de cazadores furtivos, del novato a quien manda:
+
+```json
+{
+  "values": {
+    "myhunterxh:furtivo_novato": { "pasos": -1, "embestida": 12 },
+    "myhunterxh:furtivo_rastreador": { "gyo": 1, "zetsu": 10 },
+    "myhunterxh:furtivo_jefa": { "ken": 1, "ko": 1, "gyo": 1 }
+  }
+}
+```
+
+El novato no salta nunca, y no castiga un fallo hasta el nivel 12. Quien rastrea mira con Gyo desde el principio y descansa antes. La jefa lo sabe todo desde el primer día. *Los nombres son de ejemplo.*
+
+- Los nombres de cada cosa: `pasos`, `embestida`, `momento`, `ren`, `gyo`, `zetsu`, `ken` y `ko`.
+- **El nivel es el suyo**, no el de quien juega. Lo que crece cada uno lo dice `FoeGrowth`.
+- El tipo tiene que ser de los corrientes, con su línea en `ModWorldNpcs`. `TacticTests` lee el archivo y falla si una cosa está mal escrita o si le toca a alguien que no es de esos.
+- **Las costumbres van aparte:** qué corta, engaña o manda cada uno es una línea de `Habits`.
+- Vale también para un paquete de datos: se puede cambiar sin tocar el mod.
 
 ## Dos cosas más
 
@@ -91,8 +178,14 @@ Medido en la CI el 2027-01-01, con alguien que juega solo y siempre igual. **Sin
 
 ## Para probar
 
-`/hxh costumbre <corta|choca|se_aparta|engana|se_cansa|manda>` mirando a alguien que pelee.
+- `/hxh costumbre <corta|choca|se_aparta|engana|se_cansa|manda>` mirando a alguien que pelee.
+- `/hxh tactica <pasos|embestida|ren|gyo|zetsu|ken|ko>` mirando a un enemigo corriente: lo hace ya.
+- Para comparar con lo de antes, `minds.tactics.on` en `false`. Y `levels_later` retrasa o adelanta todo lo que saben.
 
 ## Por dentro
 
 Todo está en `foe/`. `Habits` dice quién sabe qué. `FoeMind` es la cabeza, y la lleva cualquiera que herede de `AbstractNenNpc`. Cada cosa que hace es un `Move`. `Minds` es lo común: qué se ve, a quién le toca y cómo se corta una carga. Los siete grandes usan de ahí los ojos (`Watch`) y la memoria (`Memory`) dentro de `BossBrain`.
+
+Lo de saber pelear es `Tactic`, qué hay y desde qué nivel, y `Tactics`, cuándo. Son otros `Move`: `Cover` (Ken), `Smash` (Ko), `Lunge`, `Skip`, `Breather` (Zetsu) y `Open`, que es quedarse abierto. El golpe de siempre lo da `FoeMeleeGoal`, que guarda el segundo entre uno y otro. Un `Move` de estos no gasta el turno de las costumbres.
+
+`TacticTests` prueba cada cosa por separado, y juega siete peleas de tres maneras, antes y ahora: quien solo pega, quien mira y quien se queda quieto. Son las líneas `TACTICA`. Falla si a quien solo pega le da igual que sepan, si mirar no compensa o si alguno le quita a quien está quieto un cuarto más que antes.

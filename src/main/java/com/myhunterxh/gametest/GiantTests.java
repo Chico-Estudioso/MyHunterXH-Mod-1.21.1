@@ -10,6 +10,7 @@ import com.myhunterxh.giant.GiantEntity;
 import com.myhunterxh.giant.GiantFight;
 import com.myhunterxh.giant.GiantFight.Guard;
 import com.myhunterxh.giant.GiantKind;
+import com.myhunterxh.giant.RootEntity;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.NenControl;
 import com.myhunterxh.nen.NenTechnique;
@@ -27,12 +28,14 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.Locale;
 
 /** Kolumflower y PilarDeath: que cada golpe caiga cuando lo da su animación, que quien se queda quieto pierda y que quien reacciona a tiempo gane. */
@@ -61,22 +64,30 @@ public final class GiantTests {
     @GameTest(template = FLOOR)
     public static void gesturesMatchTheModel(GameTestHelper helper) throws Exception {
         for (GiantKind kind : GiantKind.values()) {
-            for (String file : new String[] {"geo/entity/" + kind.id + ".geo.json", "textures/entity/" + kind.id + ".png", "textures/entity/" + kind.id + "_glowmask.png"}) {
-                check(helper, GiantTests.class.getResource("/assets/" + MyHunterXH.MOD_ID + "/" + file) != null, "Falta " + file);
-            }
-            JsonObject clips;
-            try (var in = GiantTests.class.getResourceAsStream("/assets/" + MyHunterXH.MOD_ID + "/animations/entity/" + kind.id + ".animation.json")) {
-                clips = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject().getAsJsonObject("animations");
-            }
+            JsonObject clips = clips(helper, kind.id);
             check(helper, clips.has("idle"), kind.id + " no respira");
             for (GiantKind.Act act : kind.acts()) {
                 JsonObject clip = clips.getAsJsonObject(act.gesture().clip);
                 check(helper, clip != null, kind.id + " no sabe hacer " + act.gesture());
-                long ticks = Math.round(clip.get("animation_length").getAsDouble() * 20);
+                long ticks = ticks(clip);
                 check(helper, act.length() == ticks && act.hit() < ticks, kind.id + ": " + act + " y en su animación dura " + ticks);
             }
         }
+        JsonObject root = clips(helper, RootEntity.ID);
+        check(helper, root.has("rise") && ticks(root.getAsJsonObject("rise")) == RootEntity.RISE && root.has("sink") && ticks(root.getAsJsonObject("sink")) == RootEntity.SINK, "La raíz no sale o no se mete en lo que dice");
         helper.succeed();
+    }
+
+    private static long ticks(JsonObject clip) { return Math.round(clip.get("animation_length").getAsDouble() * 20); }
+
+    /** Las animaciones de un modelo, que tiene que estar entero. */
+    private static JsonObject clips(GameTestHelper helper, String id) throws Exception {
+        for (String file : new String[] {"geo/entity/" + id + ".geo.json", "textures/entity/" + id + ".png", "textures/entity/" + id + "_glowmask.png"}) {
+            check(helper, GiantTests.class.getResource("/assets/" + MyHunterXH.MOD_ID + "/" + file) != null, "Falta " + file);
+        }
+        try (var in = GiantTests.class.getResourceAsStream("/assets/" + MyHunterXH.MOD_ID + "/animations/entity/" + id + ".animation.json")) {
+            return JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject().getAsJsonObject("animations");
+        }
     }
 
     @GameTest(template = FLOOR, batch = "gigante_flor", timeoutTicks = 12_000)
@@ -96,7 +107,7 @@ public final class GiantTests {
         final Vec3 middle;
         GiantFight fight;
         boolean good, done;
-        int ticks, hits, opened, swings;
+        int ticks, hits, opened, swings, roots;
         float last, low, life;
         double hard;
         Guard before = Guard.SHUT;
@@ -128,7 +139,7 @@ public final class GiantTests {
 
         void begin(boolean good) {
             this.good = good;
-            ticks = hits = opened = swings = 0;
+            ticks = hits = opened = swings = roots = 0;
             hard = 0;
             blows.setLength(0);
             p.removeAllEffects();
@@ -161,6 +172,11 @@ public final class GiantTests {
                 end(giant);
                 return;
             }
+            for (RootEntity root : roots()) {
+                if (root.tickCount != RootEntity.PEEKS) continue;
+                roots++;
+                check(helper, fight.field().isDanger(root.position(), REACT), "Sale una raíz donde no cae ningún golpe, o a destiempo");
+            }
             life = giant.getHealth() / GiantEntity.HEALTH;
             if (ticks == 5 && !good) rules(giant);
             if (before == Guard.SHUT && fight.guard() != Guard.SHUT) opened++;
@@ -173,6 +189,8 @@ public final class GiantTests {
             walk();
             strike(giant);
         }
+
+        List<RootEntity> roots() { return level.getEntitiesOfClass(RootEntity.class, AABB.ofSize(middle, GiantFight.REACH * 4, 20, GiantFight.REACH * 4)); }
 
         /** Lo que no se le puede hacer a quien pelea como un jefe. */
         void rules(GiantEntity giant) {
@@ -193,19 +211,19 @@ public final class GiantTests {
 
         /** Sale de lo que duele por el camino más corto que no cruce nada a punto de caer; si no hay nada, se arrima. */
         void walk() {
-            Vec3 from = new Vec3(p.getX(), middle.y, p.getZ()), to = from;
+            // Primero el tirón, que en un cliente lo suma él con lo que frena el suelo, y luego sus pasos: quien se queda en el borde tiene que seguir andando.
+            Vec3 from = new Vec3(p.getX(), middle.y, p.getZ()).add(fight.pulling().scale(2)), to = from;
             if (!p.hasEffect(ModEffects.BOUND)) {
-                if (fight.field().isDanger(from, REACT)) to = way(from);
+                if (fight.isDanger(from, REACT)) to = way(from);
                 else {
                     Vec3 in = middle.subtract(from);
                     double far = in.length() - 4.2;
                     if (far > 0.1) {
                         Vec3 near = from.add(in.normalize().scale(Math.min(RUN, far)));
-                        if (!fight.field().isDanger(near, REACT)) to = near;
+                        if (!fight.isDanger(near, REACT)) to = near;
                     }
                 }
             }
-            to = to.add(fight.pulling().scale(2)); // lo que en un cliente suma él, con lo que frena el suelo
             p.setPos(to.x, middle.y, to.z);
             p.setDeltaMovement(Vec3.ZERO);
         }
@@ -217,7 +235,7 @@ public final class GiantTests {
                 for (double d = 0.5; d < 12; d += 0.5) {
                     Vec3 to = from.add(step.scale(d));
                     if (to.distanceTo(middle) > GiantFight.REACH - 0.5) break;
-                    if (fight.field().isDanger(to, REACT) || !fight.field().isSafeWalk(from, step, d, RUN, REACT) || best != null && best.distanceTo(from) <= d) continue;
+                    if (fight.isDanger(to, REACT) || !fight.isSafeWalk(from, step, d, RUN, REACT) || best != null && best.distanceTo(from) <= d) continue;
                     best = to;
                     break;
                 }
@@ -238,6 +256,7 @@ public final class GiantTests {
         void end(GiantEntity giant) {
             boolean won = fight.isWon();
             check(helper, giant.isLeaving() && giant.isInvulnerable(), kind.id + " se queda ahí al acabar");
+            check(helper, (roots > 0) == (kind == GiantKind.KOLUMFLOWER) && roots().stream().allMatch(RootEntity::isSinking), kind.id + ": " + roots + " raíces, o alguna se queda fuera al acabar");
             MyHunterXH.LOGGER.info("GIGANTE {} nivel {} {}: {} en {} s, {} golpes, baja a {} % de vida; se abre {} veces, {} espadazos, {} % de su vida se la quita abierto", kind.id, hunter,
                     good ? "jugando" : "quieto", won ? "gana" : "pierde", ticks / 20, hits, Math.round(low * 100 / p.getMaxHealth()), opened, swings, Math.round(hard * 100 / GiantEntity.HEALTH));
             if (good && hits > 0) MyHunterXH.LOGGER.info("GIGANTE {} golpes:{}", kind.id, blows);
@@ -250,6 +269,8 @@ public final class GiantTests {
             check(helper, won, kind.id + ": no se le gana reaccionando a tiempo (le queda un " + Math.round(life * 100) + " %)");
             check(helper, hits <= DODGED, kind.id + " da " + hits + " golpes a quien los esquiva todos:" + blows);
             check(helper, ticks / 20 >= SHORT && ticks / 20 <= LONG, kind.id + " dura " + ticks / 20 + " s");
+            MyHunterXH.LOGGER.info("GIGANTE {} golpes letales: {} avisados, {} le dan", kind.id, fight.doom().warned(), fight.doom().taken());
+            check(helper, fight.doom().warned() > 0 && fight.doom().taken() == 0, kind.id + ": " + fight.doom().taken() + " de " + fight.doom().warned() + " golpes letales le dan a quien reacciona a tiempo");
             hold(at, false);
             p.server.getPlayerList().remove(p);
             helper.succeed();

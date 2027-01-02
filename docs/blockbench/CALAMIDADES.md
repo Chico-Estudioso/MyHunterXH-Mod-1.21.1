@@ -27,6 +27,7 @@ Son ocho y van después de las bestias. **Las ocho tienen modelo y salen en su c
   ve siempre y lo que ya no cabe no se hace. A Brion, a Caribdis y a Pap no les caben todos los golpes: el aviso sale igual, sin que ellas se muevan.
 - **Te mira**, cada una a su paso. Brion no mueve las raíces: se gira por la cintura. En el tañido y en el latido se quedan quietas.
 - **A mitad de camino grita**, en un hueco en el que no hay ningún aviso.
+- **El golpe que tumba** ([cuáles son](../DISENO-GOLPES-LETALES.md)) usa su `SWEEP`, y Tizne y el segundo de Hellbell, su `BLOW`, con el impulso estirado hasta 3 o 6 segundos. Un gesto propio para cada uno quedaría mucho mejor: está por pedir.
 - **Despierta** sale teñida del color de aura que te llevas si la aguantas, un poco más grande si sale del suelo, y grita al salir.
 
 Una nueva: su línea en `CalamityForm`, con los tics de su `_mueve.js`, y en `BreathEncounter`, `act(…)` donde avise de algo que no sean radios, anillos o una petición, que ya avisan solos. `CalamityTests` mira que las animaciones y los tics cuadren, y

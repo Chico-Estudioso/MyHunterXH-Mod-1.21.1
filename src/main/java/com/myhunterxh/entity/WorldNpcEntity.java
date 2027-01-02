@@ -6,6 +6,7 @@ import com.myhunterxh.caldera.Folk;
 import com.myhunterxh.caldera.Towns;
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.entity.ai.FleeGoal;
+import com.myhunterxh.entity.ai.FoeMeleeGoal;
 import com.myhunterxh.entity.ai.HeedGoal;
 import com.myhunterxh.entity.ai.NenCombatGoal;
 import com.myhunterxh.entity.ai.ReputationAllyGoal;
@@ -16,6 +17,7 @@ import com.myhunterxh.foe.Habits;
 import com.myhunterxh.foe.Knack;
 import com.myhunterxh.happening.HappeningKind;
 import com.myhunterxh.happening.Happenings;
+import com.myhunterxh.hunt.HuntEvents;
 import com.myhunterxh.story.StoryEncounters;
 import java.util.Set;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -28,13 +30,13 @@ import com.myhunterxh.squad.Band;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
@@ -55,6 +57,8 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
 
     /** Cada cuántos ticks pierde un punto de vida un Forzado en combate. */
     private static final int BURNOUT_TICKS = 30;
+    /** Cada cuánto tira quien pelea de lejos, y en qué tic de {@code cast} sale lo que tira. */
+    private static final int SHOOTS_EVERY = 30, LEAVES_HAND = 10;
 
     /** 0 = es quien parece; 1 = un eco de Lo Olvidado; 2 = un eco mayor. */
     private static final EntityDataAccessor<Byte> ECHO = SynchedEntityData.defineId(WorldNpcEntity.class, EntityDataSerializers.BYTE);
@@ -69,6 +73,8 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
     private Folk folk;
     /** Lo que solo sabe hacer él, si es de los que tienen algo así. */
     private final @Nullable Knack knack = Knack.of(this);
+    /** Cuándo tiró la última vez, a qué ritmo va y cuándo levantó el brazo. Solo para que el gesto vaya con la flecha. */
+    private int shotAt = -100, shotEvery = SHOOTS_EVERY, aimedAt = -100;
 
     public WorldNpcEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -99,7 +105,7 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
 
     /** Ni los ecos ni la gente de una Caldera se guardan con el mundo: si te alejas o cierras, se van. */
     @Override
-    public boolean shouldBeSaved() { return echo() == 0 && folk == null && super.shouldBeSaved(); }
+    public boolean shouldBeSaved() { return echo() == 0 && folk == null && !hasFallen() && super.shouldBeSaved(); }
 
     /** Ataca a los jugadores en cuanto los ve. */
     public boolean isHostile() {
@@ -119,7 +125,47 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
         super.customServerAiStep();
         if (knack() instanceof Knack own) own.tick();
         mind().tick();
+        if (tickCount == shotAt + shotEvery - LEAVES_HAND && getTarget() != null) aim();
     }
+
+    private void aim() {
+        aimedAt = tickCount;
+        strike("cast");
+    }
+
+    /** Con su propio cuerpo, el golpe se ve. */
+    @Override
+    public void swing(InteractionHand hand, boolean updateSelf) {
+        super.swing(hand, updateSelf);
+        if (!level().isClientSide()) strike("attack");
+    }
+
+    /** Quien se ha plantado no se mueve del sitio. */
+    @Override
+    public void knockback(double strength, double x, double z) { if (!mind().isPlanted()) super.knockback(strength, x, z); }
+
+    // ── Caer a su manera ──────────────────────────────────────────────────────
+
+    /** Quien tiene su manera de caer no desaparece: se arrodilla, habla y se va. Para el combate ya está vencido desde ahora. Quien deja cuerpo que despiezar cae como todos. */
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        if (level().isClientSide() || !dead || !wearsOwn() || NpcFeat.fall(body().id()) == 0 || !HuntEvents.leavesNothing(this)) return;
+        triggerAnim("neutral"); // suelta lo que estuviera haciendo
+        setPosture(Posture.FALLEN);
+    }
+
+    private boolean hasFallen() { return getPosture() == Posture.FALLEN; }
+
+    @Override
+    protected void tickDeath() {
+        if (hasFallen() && deathTime < NpcFeat.fall(body().id()) + NpcFeat.kneels(body().id())) deathTime++;
+        else super.tickDeath();
+    }
+
+    /** Ya no hay a quién pegar: que no se lleve los golpes de quien tenga delante. */
+    @Override
+    public boolean isPickable() { return !hasFallen() && super.isPickable(); }
 
     /** Lo suyo, o null si pelea como todos. Un doble solo lo parece. */
     public @Nullable Knack knack() { return isTwin() ? null : knack; }
@@ -184,9 +230,9 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
         if (def.hostile() || def.retaliates()) {
             this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
             if (def.ranged()) {
-                this.goalSelector.addGoal(3, new RangedAttackGoal(this, 1.0, 30, 15.0F));
+                this.goalSelector.addGoal(3, new RangedAttackGoal(this, 1.0, SHOOTS_EVERY, 15.0F));
             } else {
-                this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.1, false));
+                this.goalSelector.addGoal(3, new FoeMeleeGoal(this, 1.1));
             }
         }
         if (def.hostile()) {
@@ -244,9 +290,9 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
     @Override
     public void aiStep() {
         super.aiStep();
-        if (level() instanceof net.minecraft.server.level.ServerLevel level && getTarget() != null
+        if (level() instanceof net.minecraft.server.level.ServerLevel level && isAlive() && getTarget() != null
                 && tickCount % BURNOUT_TICKS == 0 && getType() == ModWorldNpcs.FORZADO.get()) {
-            level.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME,
+            level.sendParticles(wearsOwn() ? net.minecraft.core.particles.ParticleTypes.FLAME : net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, // su fuego es dorado
                     getX(), getY(0.6), getZ(), 6, 0.3, 0.5, 0.3, 0.02);
             if (getHealth() > 1.0F) setHealth(getHealth() - 1.0F);
             else kill();
@@ -300,5 +346,9 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
         double horiz = Math.sqrt(dx * dx + dz * dz);
         arrow.shoot(dx, dy + horiz * 0.2, dz, 1.6F, 10.0F);
         level().addFreshEntity(arrow);
+        if (tickCount - aimedAt > LEAVES_HAND * 2) aim(); // el primer tiro no avisa: el brazo sube con él
+        int gap = tickCount - shotAt;
+        if (gap > LEAVES_HAND * 2 && gap <= SHOOTS_EVERY * 2) shotEvery = gap;
+        shotAt = tickCount;
     }
 }

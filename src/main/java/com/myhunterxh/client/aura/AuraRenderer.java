@@ -7,6 +7,7 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.client.ClientNenData;
 import com.myhunterxh.client.render.NenRenderTypes;
 import com.myhunterxh.client.render.hatsu.HatsuRenderer;
+import com.myhunterxh.client.render.hatsu.Lookalikes;
 import com.myhunterxh.common.config.AuraDetail;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.nen.NenTechnique;
@@ -121,7 +122,7 @@ public final class AuraRenderer {
     /** Después de dibujar a un jugador, su modelo se queda en la postura en la que se le ha visto. */
     @SubscribeEvent
     public static void onDrawn(final RenderPlayerEvent.Post event) {
-        if (isOn()) LIMBS.put(event.getEntity().getId(), Limbs.of(event.getRenderer().getModel(), event.getEntity().isCrouching()));
+        if (isOn()) LIMBS.put(Lookalikes.drawn(event.getEntity()), Limbs.of(event.getRenderer().getModel(), event.getEntity().isCrouching()));
     }
 
     /** El salto que toca. La ligera se salta la mitad, y de lejos, tres de cada cuatro. */
@@ -131,11 +132,14 @@ public final class AuraRenderer {
     }
 
     /** El aura de {@code e}, puesta al día. */
-    static AuraBody follow(Minecraft mc, LivingEntity e, INenCapability cap, float partial, double far) {
-        AuraBody b = BODIES.computeIfAbsent(e.getId(), AuraBody::new);
+    static AuraBody follow(Minecraft mc, LivingEntity e, INenCapability cap, float partial, double far) { return follow(mc, e, e, cap, partial, far); }
+
+    /** @param body dónde se ve: en él, o en uno de sus clones */
+    private static AuraBody follow(Minecraft mc, LivingEntity e, LivingEntity body, INenCapability cap, float partial, double far) {
+        AuraBody b = BODIES.computeIfAbsent(body.getId(), AuraBody::new);
         b.seen = ticks;
         int beat = beat(mc, partial, far);
-        if (b.beat != beat) b.step(beat, e, cap, LIMBS.get(e.getId()), left(mc, e, cap), partial, size(mc, e, cap));
+        if (b.beat != beat) b.step(beat, e, cap, LIMBS.get(body.getId()), left(mc, e, cap), partial, size(mc, e, cap));
         return b;
     }
 
@@ -160,7 +164,10 @@ public final class AuraRenderer {
 
     // ── En el mundo ───────────────────────────────────────────────────────────
 
-    private record Seen(LivingEntity who, INenCapability cap, AuraBody aura, Vec3 at, double far) {}
+    /** @param copy el clon que la lleva, o null si es él */
+    private record Seen(LivingEntity who, Lookalikes.Copy copy, INenCapability cap, AuraBody aura, Vec3 at, double far) {
+        LivingEntity body() { return copy == null ? who : copy.body; }
+    }
 
     @SubscribeEvent
     public static void onRenderLevelStage(final RenderLevelStageEvent event) {
@@ -180,6 +187,7 @@ public final class AuraRenderer {
         for (int id : List.copyOf(TOLD.keySet())) {
             if (mc.level.getEntity(id) instanceof LivingEntity e && !(e instanceof Player)) look(mc, e, own, camera, event.getFrustum(), partial, dry, under, seen);
         }
+        for (Lookalikes.Copy k : Lookalikes.seen()) copy(mc, k, camera, partial, dry, under, seen);
         if (seen.isEmpty()) return;
         seen.sort(Comparator.comparingDouble(Seen::far).reversed());
         for (Seen s : seen) draw(mc, s, camera, partial);
@@ -204,7 +212,17 @@ public final class AuraRenderer {
             return;
         }
         if (e == camera.getEntity() && !camera.isDetached() || !frustum.isVisible(e.getBoundingBoxForCulling().inflate(2.5))) return;
-        out.add(new Seen(e, cap, aura, e.getPosition(partial), far));
+        out.add(new Seen(e, null, cap, aura, e.getPosition(partial), far));
+    }
+
+    /** La de quien se ha sacado un clon, también en él. Ya se sabe que se le ve: se acaba de dibujar. */
+    private static void copy(Minecraft mc, Lookalikes.Copy k, Camera camera, float partial, boolean dry, boolean under, List<Seen> out) {
+        INenCapability cap = NenCapabilityProvider.getOrNull(k.owner);
+        if (cap == null || !cap.isNenUnlocked() || k.owner.isInvisibleTo(mc.player) || (dry && k.body.isUnderWater()) != under) return;
+        double far = k.body.distanceToSqr(camera.getPosition());
+        AuraBody aura = follow(mc, k.owner, k.body, cap, partial, far);
+        if (aura.isGone()) aura.free();
+        else out.add(new Seen(k.owner, k, cap, aura, k.body.getPosition(partial), far));
     }
 
     private static void draw(Minecraft mc, Seen s, Camera camera, float partial) {
@@ -213,7 +231,7 @@ public final class AuraRenderer {
         float size = size(mc, e, s.cap);
         Vec3 cam = camera.getPosition(), feet = s.at.subtract(cam), mid = feet.add(0, 1.2 * size, 0), to = mid.scale(-1);
         double flat = Math.hypot(to.x, to.z), dist = Math.max(0.1, to.length());
-        double turn = a.led ? a.yaw : Math.toRadians(Mth.rotLerp(partial, e.yBodyRotO, e.yBodyRot)), cos = Math.cos(turn), sin = Math.sin(turn);
+        double turn = a.led ? a.yaw + (s.copy == null ? 0 : s.copy.twist(partial)) : Math.toRadians(Mth.rotLerp(partial, s.body().yBodyRotO, s.body().yBodyRot)), cos = Math.cos(turn), sin = Math.sin(turn);
         Vec3 right = flat < 0.02 ? new Vec3(camera.getLeftVector()).scale(-1) : new Vec3(to.z / flat, 0, -to.x / flat), away = mid.scale(1 / dist), up = right.cross(away);
         int rgb = s.cap.auraColor() & 0xFFFFFF;
 
@@ -232,13 +250,13 @@ public final class AuraRenderer {
         if (now.bare() && a.led) {
             Vec3 heart = HatsuRenderer.heart((Player) e, partial);
             if (heart == null) return;
-            from = heart.subtract(cam);
+            from = (s.copy == null ? heart : s.copy.moved(heart, partial)).subtract(cam);
             dist = Math.max(0.1, from.length());
             front = Math.min(0.4 * size + a.bulk, a.room);
             back = 0.3 * size + a.bulk;
         } else if (now.bare()) {
             // Todo en el puño: la lámina va pegada a la mano, esté donde esté ahora.
-            Limbs limbs = LIMBS.get(e.getId());
+            Limbs limbs = LIMBS.get(s.body().getId());
             if (limbs == null) return;
             Focus3 hand = Focus3.of(limbs.arm(e.getMainArm() == net.minecraft.world.entity.HumanoidArm.RIGHT), cos, sin, size);
             from = feet.add(hand.x, hand.y, hand.z);
@@ -310,7 +328,7 @@ public final class AuraRenderer {
         if (!a.isLit()) return;
         int age = a.beat - a.lit;
         if (a.litAt == null) {
-            BlockPos under = s.who.getOnPos();
+            BlockPos under = s.body().getOnPos();
             BlockHitResult hit = mc.level.clip(new ClipContext(s.at.add(0, 0.5, 0), s.at.add(0, -2.5, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, s.who));
             a.litAt = hit.getType() == HitResult.Type.MISS ? null : hit.getLocation();
             a.litOn = mc.level.getBlockState(under);

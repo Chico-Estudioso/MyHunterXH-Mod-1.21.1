@@ -16,7 +16,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * El que despierta contigo. Cuando quien tiene delante ya va por el nivel que toca ({@code foe_growth.awaken_level}), lleva el Nen dentro y sin encender:
+ * Yango Sergon, el que despierta contigo. Cuando quien tiene delante ya va por el nivel que toca ({@code foe_growth.awaken_level}), lleva el Nen dentro y sin encender:
  * al empezar la pelea se para, lo enciende a la vista y desde ahí pelea con él. Mientras se para no se defiende, y es cuando más le entra.
  */
 public final class Awakening extends Knack {

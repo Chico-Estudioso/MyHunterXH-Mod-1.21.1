@@ -7,6 +7,8 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModWorldNpcs;
+import com.myhunterxh.entity.AbstractNenNpc.Posture;
+import com.myhunterxh.entity.NpcFeat;
 import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.nen.system.AuraEye;
 import net.minecraft.core.BlockPos;
@@ -72,7 +74,10 @@ final class HeartEncounter extends UnderworldEncounter {
             if (heart.getHealth() <= heart.getMaxHealth() * NenConfig.COMMON.heartPhaseAt.get()) beginSecondPhase(p);
             return;
         }
-        if (ticks() >= switchAt) switchNodes(p, !open);
+        if (ticks() >= switchAt) {
+            switchNodes(p, !open);
+            heart.perform(open ? NpcFeat.NODES_OPEN : NpcFeat.NODES_SHUT);
+        }
         if (Lap.isSeed(p)) roots(p);
         if (open && ticks() % 4 == 0) {
             level.sendParticles(ParticleTypes.CRIMSON_SPORE, heart.getX(), heart.getY(0.5), heart.getZ(), 12, 0.5, 0.9, 0.5, 0.05);
@@ -87,6 +92,7 @@ final class HeartEncounter extends UnderworldEncounter {
         for (String line : Retold.of(p, "corazon_fase2", List.of(Voices.scene("Aprieta el talismán contra el pecho."),
                 Voices.corazon("Late. ¿Lo oyes? No es mío... ¿De quién es este latido?")))) Speech.tell(p, line);
         switchNodes(p, true);
+        heart.perform(NpcFeat.TALISMAN);
     }
 
     /** Con la semilla plantada en el pecho, le salen raíces: marcan el suelo bajo tus pies y un momento después brotan. */
@@ -101,11 +107,13 @@ final class HeartEncounter extends UnderworldEncounter {
                 each.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 3, false, false));
             }
             rooted = null;
+            heart.perform(NpcFeat.ROOTS);
         } else if (rooted == null && ticks() % c.rootEvery.get() == 0) {
             List<ServerPlayer> all = everyone(p);
             ServerPlayer at = all.get(level.random.nextInt(all.size()));
             rooted = CueArea.circle(new Vec3(at.getX(), Math.floor(at.getY() + 0.01), at.getZ()), 2.6);
             rootAt = ticks() + 26;
+            heart.perform(NpcFeat.ROOTS_WARN);
             for (ServerPlayer each : all) PacketDistributor.sendToPlayer(each, new BossCuePacket(rooted, 26, 0xFF3FBF6A, false));
         }
     }
@@ -115,6 +123,7 @@ final class HeartEncounter extends UnderworldEncounter {
         open = toOpen;
         int seconds = toOpen ? c.heartOpenSeconds.get() : c.heartClosedSeconds.get();
         switchAt = ticks() + seconds * 20;
+        heart.setPosture(toOpen ? Posture.OPEN : Posture.SHUT); // que se vea de lejos si toca aguantar o pegar
         if (toOpen) {
             title("§4Corazón Escarlata §c· NODOS ABIERTOS");
             color(BossEvent.BossBarColor.RED);

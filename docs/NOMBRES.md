@@ -67,6 +67,29 @@ Elegidos por el autor el 2027-01-01. Aún no están en el juego: antes va [su hi
 | **Sosta** | Curaba a los heridos de los dos lados. En una celda de la Caldera tomada |
 | **Ínfernal** | Dentro del horno de la Caldera apagada |
 
+## 3 ter. Los cinco enemigos con Nen
+
+Puestos por el autor el 2027-01-01. Así se llaman en el juego.
+
+| Nombre | Quién es | Archivo |
+|---|---|---|
+| **Yango Sergon** | El que despierta contigo: enciende el Nen delante de ti | `despierta_contigo` |
+| **Sargento Escarlata** | El veterano de la mafia. Da órdenes | `veterano_mafia` |
+| **Krust Goldon** | El del escudo. Hay que rodearlo o romperlo | `escudo_nen` |
+| **Denkonito** | El que te persigue. Solo te pierde el rastro con Zetsu | `perseguidor_nen` |
+| **Pirs Sitto** | El tirador. Pelea de lejos | `tirador_nen` |
+
+## 3 quater. Quien enseña los Hatsus de cada familia
+
+Puestos por el autor el 2027-01-01. Aún no están en el juego: van con [las tres familias](PROPUESTA-FAMILIAS.md#quién-enseña-en-cada-una).
+
+| Nombre | Quién es | Archivo |
+|---|---|---|
+| **Rebeka Blue** | Enseña los de los Blue | `blue_maestro` |
+| **Lepre BrisaDurmiente** | Enseña el de los Grin | `grin_maestro` |
+| **Ardion** | Enseña los del Corazón Carmesí | `carmesi_maestro` |
+| **Milo Lucifer** | Lleva el libro de los Yevia | `yevia_libro` |
+
 ## 4. Los demás de cada trama
 
 **El cartel en blanco** (Cazarrecompensas)

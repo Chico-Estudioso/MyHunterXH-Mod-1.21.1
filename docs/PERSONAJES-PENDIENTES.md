@@ -4,14 +4,15 @@
 
 | | Cuántos | Falta |
 |---|---|---|
-| [1. Instructores nuevos](#1-los-doce-instructores-nuevos) | 12 | La skin. Nombre ya tienen |
-| [2. Enemigos nuevos](#2-los-cinco-enemigos-nuevos) | 5 | El nombre. Skin tienen una provisional |
-| [3. Las tres familias](#3-las-tres-familias) | 4 | Nombre y skin |
-| [4. Las otras cinco aldeas](#4-las-otras-cinco-aldeas) | 40 | Nombre y skin. **Mejor las últimas:** aún no tienen guion |
+| [1. Instructores nuevos](#1-los-doce-instructores-nuevos) | 12 | La imagen de **Komonrra**. Los otros once tienen cuerpo (#368) y falta engancharlos |
+| [2. Enemigos nuevos](#2-los-cinco-enemigos-nuevos) | 5 | Su historia. Nombre y cuerpo ya tienen, y salen con ellos en el juego (#371) |
+| [3. Las tres familias](#3-las-tres-familias) | 4 | Nada tuyo. Nombre y cuerpo ya tienen (#368) |
+| [4. Las otras cinco aldeas](#4-las-otras-cinco-aldeas) | 55 | El nombre. Skin ya tienen. **Mejor las últimas:** aún no tienen guion |
 | [5. Lo que pide modelo 3D](#5-lo-que-pide-modelo-3d) | 4 | Lo hace la sesión de Blockbench. Tú eliges uno de los bocetos del Primero |
 | [6. Los que ya están en el juego](#6-los-que-ya-están-en-el-juego) | 82 | Nada. Solo si quieres cambiarles la cara |
+| [7. Las familias y el Cártel Ámbar](#7-las-familias-y-el-cártel-ámbar) | 44 | El nombre y quiénes son. Skin ya tienen |
 
-**Por orden:** los doce instructores son lo siguiente que se construye, así que son los que más prisa tienen. Luego, los cinco enemigos.
+**Por orden:** los doce instructores son lo siguiente que se construye, así que son los que más prisa tienen.
 
 Las tramas de los linajes traerán más gente. Cuando tengan guion, se añaden aquí.
 
@@ -34,18 +35,18 @@ Hay tres maneras, y puedes mezclarlas:
 
 | Papel o persona | Nombre | Cómo es | Archivo | Skin o 3D | Hecho |
 |---|---|---|---|---|---|
-| **Machi** | ✅ | Coleta alta, ropa de coser y una almohadilla de agujas en la muñeca. Hermana de Quilate | `machi.png` | ✏️ | ⬜ |
-| **Kalluto** | ✅ | Kimono oscuro, un abanico y papelitos pegados | `kalluto.png` | ✏️ | ⬜ |
-| **Melody** | ✅ | Bajita, con una flauta. Está siempre escuchando | `melody.png` | ✏️ | ⬜ |
-| **Nobunaga** | ✅ | Moño, kimono y una katana que no suelta | `nobunaga.png` | ✏️ | ⬜ |
+| **Machi** | ✅ | Coleta alta, ropa de coser y una almohadilla de agujas en la muñeca. Hermana de Quilate | `machi.png` | Skin, en el #368 | 🔨 |
+| **Kalluto** | ✅ | Kimono oscuro, un abanico y papelitos pegados | `kalluto.png` | Skin, en el #368 | 🔨 |
+| **Melody** | ✅ | Bajita, con una flauta. Está siempre escuchando | `melody.png` | Skin, en el #368 | 🔨 |
+| **Nobunaga** | ✅ | Moño, kimono y una katana que no suelta | `nobunaga.png` | Skin, en el #368 | 🔨 |
 | **Komonrra** | ✅ | No ve, y nunca ha visto. Siempre con una túnica **verde y negra**. Da masajes | `komonrra.png` | ✏️ | ⬜ |
-| **Kuin Lila** | ✅ | Ochenta años y una espalda rectísima. Leyenda entre los Potenciadores | `kuin_lila.png` | ✏️ | ⬜ |
-| **Porporoncho Sharp** | ✅ | Pinta encima de todo, también de su ropa | `porporoncho_sharp.png` | ✏️ | ⬜ |
-| **Quilate** | ✅ | Lleno de oro de los pies a la cabeza. Hermano de Machi: que se parezcan | `quilate.png` | ✏️ | ⬜ |
-| **Virsical** | ✅ | Cava. Tierra hasta en el pelo | `virsical.png` | ✏️ | ⬜ |
-| **Ronoban** | ✅ | Barre virutas de hierro, y las virutas le siguen | `ronoban.png` | ✏️ | ⬜ |
-| **Sosta** | ✅ | Curaba a los heridos de los dos lados. Lleva tiempo en una celda | `sosta.png` | ✏️ | ⬜ |
-| **Ínfernal** | ✅ | Vive dentro de un horno. Puños quemados | `infernal.png` | ✏️ | ⬜ |
+| **Kuin Lila** | ✅ | Ochenta años y una espalda rectísima. Leyenda entre los Potenciadores | `kuin_lila.png` | Imagen, en el #368 | 🔨 |
+| **Porporoncho Sharp** | ✅ | Pinta encima de todo, también de su ropa | `porporoncho_sharp.png` | Imagen, en el #368 | 🔨 |
+| **Quilate** | ✅ | Lleno de oro de los pies a la cabeza. Hermano de Machi: que se parezcan | `quilate.png` | Imagen, en el #368 | 🔨 |
+| **Virsical** | ✅ | Cava. Tierra hasta en el pelo | `virsical.png` | Imagen, en el #368 | 🔨 |
+| **Ronoban** | ✅ | Barre virutas de hierro, y las virutas le siguen | `ronoban.png` | Imagen, en el #368 | 🔨 |
+| **Sosta** | ✅ | Curaba a los heridos de los dos lados. Lleva tiempo en una celda | `sosta.png` | Imagen, en el #368 | 🔨 |
+| **Ínfernal** | ✅ | Vive dentro de un horno. Puños quemados | `infernal.png` | Imagen, en el #368 | 🔨 |
 
 Quiénes son y qué les pasa, en [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md). 🟨 Lo de cómo visten los cuatro primeros lo he puesto yo, por si te sirve de idea. «Ínfernal» lo tengo con esa tilde.
 
@@ -53,15 +54,15 @@ Quiénes son y qué les pasa, en [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md
 
 ![Los cinco, de frente y de espaldas](img/enemigos-sueltos.png)
 
-*Dibujo de sus skins provisionales, no una foto del juego. De izquierda a derecha, en el orden de la tabla.*
+*Dibujo de sus skins provisionales, no una foto del juego. De izquierda a derecha, en el orden de la tabla. Las de verdad salen de las imágenes del autor, y están en el #368.*
 
 | Papel o persona | Nombre | Cómo es | Archivo | Skin o 3D | Hecho |
 |---|---|---|---|---|---|
-| El que despierta contigo | ✏️ | Alguien como tú al empezar: despierta el Nen delante de ti | `despierta_contigo.png` | Provisional | ⬜ |
-| El veterano de la mafia | ✏️ | Traje de los buenos, y ya ha visto de todo. Da órdenes | `veterano_mafia.png` | Provisional | ⬜ |
-| El del escudo | ✏️ | Ancho, con un escudo de aura verde por delante | `escudo_nen.png` | Provisional | ⬜ |
-| El que te persigue | ✏️ | Ligero, polvo en las botas. No te suelta | `perseguidor_nen.png` | Provisional | ⬜ |
-| El tirador | ✏️ | Pelea de lejos. Un ojo mejor que el otro | `tirador_nen.png` | Provisional | ⬜ |
+| El que despierta contigo | **Yango Sergon** ✅ | Alguien como tú al empezar: despierta el Nen delante de ti. Medio pelo negro y medio morado | `despierta_contigo.png` | Imagen, en el juego (#371) | 🔀 |
+| El veterano de la mafia | **Sargento Escarlata** ✅ | Boina roja, sin camisa y con un fénix en la espalda. Ya ha visto de todo. Da órdenes | `veterano_mafia.png` | Imagen, en el juego (#371) | 🔀 |
+| El del escudo | **Krust Goldon** ✅ | Ancho, de casco con penacho y capa, con un escudo pintado | `escudo_nen.png` | Imagen, en el juego (#371) | 🔀 |
+| El que te persigue | **Denkonito** ✅ | Ligero, descalzo y con el pelo hecho de relámpagos. No te suelta | `perseguidor_nen.png` | Imagen, en el juego (#371) | 🔀 |
+| El tirador | **Pirs Sitto** ✅ | Pelea de lejos, con unas gafas de tiro enormes | `tirador_nen.png` | Skin, en el juego (#371) | 🔀 |
 
 Su historia también es tuya ([DF4](DECISIONES.md#2-el-bloque-grande)). Si me dejas una frase de cada uno, la uso para lo que dicen.
 
@@ -71,14 +72,16 @@ Salen con los renaceres tercero a quinto, que van más adelante. Sin prisa. Lo d
 
 | Papel o persona | Nombre | Cómo es | Archivo | Skin o 3D | Hecho |
 |---|---|---|---|---|---|
-| 🔵 Quien te enseña los Hatsus de los **Blue** | ✏️ | Mar abierto y Campo de niebla. Del guion que quedó aparcado saldría **Bernarda Blue**: sentada, con vendas limpias y llena de golpes que no le han dado | `blue_maestro.png` | ✏️ | ⬜ |
-| 🟢 Quien te enseña el de los **Grin** | ✏️ | Dos en uno. Del mismo guion: uno solo, cuando van siempre de dos en dos, y con medio lado de la ropa descosido | `grin_maestro.png` | ✏️ | ⬜ |
-| 🔴 Quien te enseña los del **Corazón Carmesí** | ✏️ | Ritual de sangre y Cinco corazones. De este no hay nada escrito | `carmesi_maestro.png` | ✏️ | ⬜ |
-| ⚪ Quien lleva el libro de los **Yevia** | ✏️ | Contable. Visera, tinta hasta el codo y el libro atado a la muñeca. Habla como un recibo | `yevia_libro.png` | ✏️ | ⬜ |
+| 🔵 Quien te enseña los Hatsus de los **Blue** | **Rebeka Blue** ✅ | Mar abierto y Campo de niebla. Peluca altísima con perlas y flores, vestido de gala y vendas por debajo | `blue_maestro.png` | Imagen, en el #368 | 🔨 |
+| 🟢 Quien te enseña el de los **Grin** | **Lepre BrisaDurmiente** ✅ | Dos en uno. Orejas de punta, el trébol con su hoja negra y zapatos de punta enroscada | `grin_maestro.png` | Imagen, en el #368 | 🔨 |
+| 🔴 Quien te enseña los del **Corazón Carmesí** | **Ardion** ✅ | Ritual de sangre y Cinco corazones. Cuernos, bigote blanco, frac granate, una mano de garras y el bastón | `carmesi_maestro.png` | Imagen, en el #368 | 🔨 |
+| ⚪ Quien lleva el libro de los **Yevia** | **Milo Lucifer** ✅ | Abrigo negro con cuello y puños de piel, la cruz en la frente y las yemas moradas | `yevia_libro.png` | Imagen, en el #368 | 🔨 |
 
 ## 4. Las otras cinco aldeas
 
 🟨 **Estos papeles son los de Cruelo,** la aldea humana. Con el guion de cada una pueden cambiar, y antes de construirla te lo enseño. Los nombres de las aldeas también son propuesta mía: cámbialos si quieres.
+
+**Las cuarenta tienen ya su skin,** la que mandaste (#371). [Así son](blockbench/SKINS.md). Faltan los nombres, y el guion de cada aldea. Los dos vecinos de Mesa Larga ya salen con la suya.
 
 ### 🧛 La Velada, los vampiros
 
@@ -86,14 +89,14 @@ Una ciudad colgada del techo de una cueva. Siempre es de noche.
 
 | Papel | Nombre | Archivo | Skin o 3D | Hecho |
 |---|---|---|---|---|
-| Vigila la puerta, y es tu primer rival | ✏️ | `colmillo_guardia.png` | ✏️ | ⬜ |
-| La persona mayor, que manda | ✏️ | `colmillo_mayor.png` | ✏️ | ⬜ |
-| Segundo rival | ✏️ | `colmillo_rival_2.png` | ✏️ | ⬜ |
-| Tercer rival | ✏️ | `colmillo_rival_3.png` | ✏️ | ⬜ |
-| **Huésped:** quien tiene la forma, y último rival | ✏️ | `colmillo_huesped.png` | ✏️ | ⬜ |
-| Una vecina | ✏️ | `colmillo_vecina.png` | ✏️ | ⬜ |
-| Un vecino | ✏️ | `colmillo_vecino.png` | ✏️ | ⬜ |
-| Una criatura | ✏️ | `colmillo_crio.png` | ✏️ | ⬜ |
+| Vigila la puerta, y es tu primer rival | ✏️ | `colmillo_guardia.png` | Skin, guardada | 🔨 |
+| La persona mayor, que manda | ✏️ | `colmillo_mayor.png` | Skin, guardada | 🔨 |
+| Segundo rival | ✏️ | `colmillo_rival_2.png` | Skin, guardada | 🔨 |
+| Tercer rival | ✏️ | `colmillo_rival_3.png` | Skin, guardada | 🔨 |
+| **Huésped:** quien tiene la forma, y último rival | ✏️ | `colmillo_huesped.png` | Skin, guardada | 🔨 |
+| Una vecina | ✏️ | `colmillo_vecina.png` | Skin, guardada | 🔨 |
+| Un vecino | ✏️ | `colmillo_vecino.png` | Skin, guardada | 🔨 |
+| Una criatura | ✏️ | `colmillo_crio.png` | Skin, guardada | 🔨 |
 
 ### ⚙️ La Maestranza, los autómatas
 
@@ -101,14 +104,14 @@ Un taller que no ha parado nunca.
 
 | Papel | Nombre | Archivo | Skin o 3D | Hecho |
 |---|---|---|---|---|
-| Vigila la puerta, y es tu primer rival | ✏️ | `engranaje_guardia.png` | ✏️ | ⬜ |
-| La persona mayor, que manda | ✏️ | `engranaje_mayor.png` | ✏️ | ⬜ |
-| Segundo rival | ✏️ | `engranaje_rival_2.png` | ✏️ | ⬜ |
-| Tercer rival | ✏️ | `engranaje_rival_3.png` | ✏️ | ⬜ |
-| **Huésped:** quien tiene la forma, y último rival | ✏️ | `engranaje_huesped.png` | ✏️ | ⬜ |
-| Una vecina | ✏️ | `engranaje_vecina.png` | ✏️ | ⬜ |
-| Un vecino | ✏️ | `engranaje_vecino.png` | ✏️ | ⬜ |
-| Una criatura | ✏️ | `engranaje_crio.png` | ✏️ | ⬜ |
+| Vigila la puerta, y es tu primer rival | ✏️ | `engranaje_guardia.png` | Skin, guardada | 🔨 |
+| La persona mayor, que manda | ✏️ | `engranaje_mayor.png` | Skin, guardada | 🔨 |
+| Segundo rival | ✏️ | `engranaje_rival_2.png` | Skin, guardada | 🔨 |
+| Tercer rival | ✏️ | `engranaje_rival_3.png` | Skin, guardada | 🔨 |
+| **Huésped:** quien tiene la forma, y último rival | ✏️ | `engranaje_huesped.png` | Skin, guardada | 🔨 |
+| Una vecina | ✏️ | `engranaje_vecina.png` | Skin, guardada | 🔨 |
+| Un vecino | ✏️ | `engranaje_vecino.png` | Skin, guardada | 🔨 |
+| Una criatura | ✏️ | `engranaje_crio.png` | Skin, guardada | 🔨 |
 
 ### 🌊 Bajamar, la gente del agua
 
@@ -116,14 +119,14 @@ Casas en el fondo de un lago, debajo de la sal.
 
 | Papel | Nombre | Archivo | Skin o 3D | Hecho |
 |---|---|---|---|---|
-| Vigila la puerta, y es tu primer rival | ✏️ | `ola_guardia.png` | ✏️ | ⬜ |
-| La persona mayor, que manda | ✏️ | `ola_mayor.png` | ✏️ | ⬜ |
-| Segundo rival | ✏️ | `ola_rival_2.png` | ✏️ | ⬜ |
-| Tercer rival | ✏️ | `ola_rival_3.png` | ✏️ | ⬜ |
-| **Huésped:** quien tiene la forma, y último rival | ✏️ | `ola_huesped.png` | ✏️ | ⬜ |
-| Una vecina | ✏️ | `ola_vecina.png` | ✏️ | ⬜ |
-| Un vecino | ✏️ | `ola_vecino.png` | ✏️ | ⬜ |
-| Una criatura | ✏️ | `ola_crio.png` | ✏️ | ⬜ |
+| Vigila la puerta, y es tu primer rival | ✏️ | `ola_guardia.png` | Skin, guardada | 🔨 |
+| La persona mayor, que manda | ✏️ | `ola_mayor.png` | Skin, guardada | 🔨 |
+| Segundo rival | ✏️ | `ola_rival_2.png` | Skin, guardada | 🔨 |
+| Tercer rival | ✏️ | `ola_rival_3.png` | Skin, guardada | 🔨 |
+| **Huésped:** quien tiene la forma, y último rival | ✏️ | `ola_huesped.png` | Skin, guardada | 🔨 |
+| Una vecina | ✏️ | `ola_vecina.png` | Skin, guardada | 🔨 |
+| Un vecino | ✏️ | `ola_vecino.png` | Skin, guardada | 🔨 |
+| Una criatura | ✏️ | `ola_crio.png` | Skin, guardada | 🔨 |
 
 ### 🐺 Lobera, los hombres lobo
 
@@ -131,14 +134,14 @@ Un bosque de noche, con la luna casi llena.
 
 | Papel | Nombre | Archivo | Skin o 3D | Hecho |
 |---|---|---|---|---|
-| Vigila la puerta, y es tu primer rival | ✏️ | `zarpa_guardia.png` | ✏️ | ⬜ |
-| La persona mayor, que manda | ✏️ | `zarpa_mayor.png` | ✏️ | ⬜ |
-| Segundo rival | ✏️ | `zarpa_rival_2.png` | ✏️ | ⬜ |
-| Tercer rival | ✏️ | `zarpa_rival_3.png` | ✏️ | ⬜ |
-| **Huésped:** quien tiene la forma, y último rival | ✏️ | `zarpa_huesped.png` | ✏️ | ⬜ |
-| Una vecina | ✏️ | `zarpa_vecina.png` | ✏️ | ⬜ |
-| Un vecino | ✏️ | `zarpa_vecino.png` | ✏️ | ⬜ |
-| Una criatura | ✏️ | `zarpa_crio.png` | ✏️ | ⬜ |
+| Vigila la puerta, y es tu primer rival | ✏️ | `zarpa_guardia.png` | Skin, guardada | 🔨 |
+| La persona mayor, que manda | ✏️ | `zarpa_mayor.png` | Skin, guardada | 🔨 |
+| Segundo rival | ✏️ | `zarpa_rival_2.png` | Skin, guardada | 🔨 |
+| Tercer rival | ✏️ | `zarpa_rival_3.png` | Skin, guardada | 🔨 |
+| **Huésped:** quien tiene la forma, y último rival | ✏️ | `zarpa_huesped.png` | Skin, guardada | 🔨 |
+| Una vecina | ✏️ | `zarpa_vecina.png` | Skin, guardada | 🔨 |
+| Un vecino | ✏️ | `zarpa_vecino.png` | Skin, guardada | 🔨 |
+| Una criatura | ✏️ | `zarpa_crio.png` | Skin, guardada | 🔨 |
 
 ### 🍖 Mesa Larga, los caníbales
 
@@ -146,16 +149,28 @@ Una mesa de cien metros. Cenan juntos y son encantadores.
 
 | Papel | Nombre | Archivo | Skin o 3D | Hecho |
 |---|---|---|---|---|
-| Vigila la puerta, y es tu primer rival | ✏️ | `boca_guardia.png` | ✏️ | ⬜ |
-| La persona mayor, que manda | ✏️ | `boca_mayor.png` | ✏️ | ⬜ |
-| Segundo rival | ✏️ | `boca_rival_2.png` | ✏️ | ⬜ |
-| Tercer rival | ✏️ | `boca_rival_3.png` | ✏️ | ⬜ |
-| **Huésped:** quien tiene la forma, y último rival | ✏️ | `boca_huesped.png` | ✏️ | ⬜ |
-| Una vecina | ✏️ | `boca_vecina.png` | Provisional, en camino | ⬜ |
-| Un vecino | ✏️ | `boca_vecino.png` | Provisional, en camino | ⬜ |
-| Una criatura | ✏️ | `boca_crio.png` | ✏️ | ⬜ |
+| Vigila la puerta, y es tu primer rival | ✏️ | `boca_guardia.png` | Skin, guardada | 🔨 |
+| La persona mayor, que manda | ✏️ | `boca_mayor.png` | Skin, guardada | 🔨 |
+| Segundo rival | ✏️ | `boca_rival_2.png` | Skin, guardada | 🔨 |
+| Tercer rival | ✏️ | `boca_rival_3.png` | Skin, guardada | 🔨 |
+| **Huésped:** quien tiene la forma, y último rival | ✏️ | `boca_huesped.png` | Skin, guardada | 🔨 |
+| Una vecina | ✏️ | `boca_vecina.png` | Skin, en el juego | 🔀 |
+| Un vecino | ✏️ | `boca_vecino.png` | Skin, en el juego | 🔀 |
+| Una criatura | ✏️ | `boca_crio.png` | Skin, guardada | 🔨 |
 
-Estas van dentro de la carpeta `personaje/`. Un rival puede ser una pareja, como los Grin: entonces son dos skins.
+### Los oficios de las cinco aldeas
+
+Mandaste además tres oficios por aldea. No estaban previstos: entrarán con su guion. Si tienen nombre, ponlo al lado.
+
+| Aldea | | | |
+|---|---|---|---|
+| **La Velada** | Escriba ✏️ | Boticaria ✏️ | Juglar ✏️ |
+| **La Maestranza** | Herrera ✏️ | Relojero ✏️ | Orfebre ✏️ |
+| **Bajamar** | Pescador ✏️ | Redera ✏️ | Salinero ✏️ |
+| **Lobera** | Cazadora ✏️ | Curtidor ✏️ | Leñador ✏️ |
+| **Mesa Larga** | Panadera ✏️ | Carnicero ✏️ | Cervecero ✏️ |
+
+Todas estas van dentro de la carpeta `personaje/`. Un rival puede ser una pareja, como los Grin: entonces son dos skins.
 
 ## 5. Lo que pide modelo 3D
 
@@ -164,10 +179,7 @@ Criaturas y cuerpos que no se arreglan con una skin. **Los hace la sesión de Bl
 | Qué | Cómo está | Hecho |
 |---|---|---|
 | **El Primero** | ✏️ **Elige tú uno de [los tres bocetos](blockbench/PRIMERO.md).** Yo haría el A | ⬜ |
-| **Cuervo, Armazón y Rampage** (formas de raza) | Modelados, en el PR #365. Me falta engancharlos | 🔨 |
-| **Murciélago** (vampiros) | Encargado | ⬜ |
-| **Orca** (gente del agua) | Encargado | ⬜ |
-| **Lobo enorme** (hombres lobo) | Encargado | ⬜ |
+| **Las seis formas de raza** | En el juego (#365 y #371). Falta verlas jugando | 🔀 |
 
 **No hace falta que hagas skin** de Gon, Killua, Leorio, Kurapika, Pairo, Biscuit, Shizuku, Kortopi, Silva, Morel, Ging, Netero, los cuatro del Corazón Carmesí, el Forzado, los Púrpura ni los seis de Pórpora: ya tienen cuerpo nuevo en el PR #363.
 
@@ -183,9 +195,39 @@ Lo que yo cambiaría primero:
 
 | Quién | Por qué | Skin o 3D | Hecho |
 |---|---|---|---|
-| **Los cinco de la paloma:** Comerciante Ambulante, Mercader Temático, Mercado Negro, Estudiante de Medicina y Periodista | Llevan la misma skin. Si es a propósito, se queda | ✏️ | ⬜ |
+| **Los tres de la paloma:** Estudiante de Medicina, Periodista y Candidato al Examen | Llevan la misma skin. Los tres mercaderes ya tienen la suya. Si es a propósito, se queda | ✏️ | ⬜ |
+| **Naipe**, que vende cartas en la isla | Lleva la cara de la mercadera, que está en su misma plaza | ✏️ | ⬜ |
+| **Jefe Mafioso** y **Cazador Experimentado** | Llevan la misma skin | ✏️ | ⬜ |
 | **La Caldera** | Cuatro caras para quince vecinos. Con otras cuatro o cinco ya no se repetirían tanto | ✏️ | ⬜ |
 | **Quien te enseña cada profesión:** Vispen, Mateo, Estrada, Luna Fall, Lance y Lázaro | Son los que más se ven | ✏️ | ⬜ |
 | **Pablo y Ruxiona** | Los dos que más pesan en Cruelo | ✏️ | ⬜ |
 
 Las de las tramas y las de Cruelo van en la carpeta `personaje/`. Hay gente con dos caras, la de ahora y la de joven: si cambias a Vispen, Mateo, Estrada o Lance, dímelo y adapto la otra.
+
+## 7. Las familias y el Cártel Ámbar
+
+Las skins las mandaste tú, y están [guardadas](blockbench/SKINS.md#una-por-una). **Nada de esto sale en el juego todavía:** falta que cuentes quiénes son. Si alguien tiene nombre, ponlo donde está el lápiz.
+
+| Papel | 🔵 Blue | 🟢 Grin | 🔴 Corazón Carmesí |
+|---|---|---|---|
+| Cabeza de familia | ✏️ | ✏️ | ✏️ |
+| Mano derecha | ✏️ | ✏️ | ✏️ |
+| Consejero | ✏️ | ✏️ | ✏️ |
+| Maestro | ✏️ | ✏️ | ✏️ |
+| Capitán | ✏️ | ✏️ | ✏️ |
+| Escolta | ✏️ | ✏️ | ✏️ |
+| Agente | ✏️ | ✏️ | ✏️ |
+| Aspirante | ✏️ | ✏️ | ✏️ |
+
+Dos de esos puestos del Corazón Carmesí y los tres de maestro ya los ocupa alguien: son las preguntas [SK1 y SK2](DECISIONES.md#8-las-skins-que-mandaste).
+
+**El Cártel Ámbar**, de más a menos:
+
+| Galones | Papel y nombre |
+|---|---|
+| Jefatura | La Regente ✏️ |
+| Lugartenientes | El Recaudador ✏️ · La Batida ✏️ |
+| Capitanes | Puerto ✏️ · Rutas ✏️ · Cantera ✏️ |
+| Élite | Tiradora ✏️ · Médico ✏️ · Duelista ✏️ · Sombra ✏️ |
+| Veteranos | Rastreador ✏️ · Vigía ✏️ · Sabueso ✏️ · Cobradora ✏️ · Escolta ✏️ |
+| Novatos | Correo ✏️ · Muelle ✏️ · Ojeador ✏️ · Guía ✏️ · Púgil ✏️ |

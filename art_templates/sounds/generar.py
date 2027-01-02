@@ -205,6 +205,14 @@ def prick(r):
     return room(r, 0.5 * pin + 0.35 * again + 1.1 * thump(t, 0.02, 120, 48, 0.35) + 0.8 * thump(t, 0.3, 105, 44, 0.35), 0.35, 0.25)
 
 
+def doom(r):
+    """Uno que tumba: una campana rota y muy grave, el aire que se va y dos latidos."""
+    t = time(2.2)
+    knell = sum(bell(t, 0, f, d) * g for f, d, g in ((73, 1.9, 1.0), (110, 1.5, 0.6), (116.5, 1.4, 0.55), (233, 0.9, 0.3), (311, 0.7, 0.2)))
+    gone = breath(r, t, curve(t, (0, 2600), (0.5, 700), (2.2, 160)), 0.8) * curve(t, (0, 0), (0.25, 1), (2.2, 0))
+    return room(r, 0.55 * knell + 0.55 * gone + 1.2 * thump(t, 0.0, 95, 34, 0.5) + 1.0 * thump(t, 0.62, 90, 34, 0.45) + 0.9 * thump(t, 1.05, 90, 34, 0.45), 0.9, 0.35)
+
+
 def veil_break(r):
     """Se rompe el engaño: un cristal fino y el aire que sale de golpe."""
     t = time(1.1)
@@ -425,6 +433,7 @@ SOUNDS = {
     "nen/ken_activate": (ken, 6, -18), "nen/ryu_activate": (ryu, 7, -19), "nen/stance_off": (stance_off, 8, -23),
     "nen/ko_ready": (ko_ready, 9, -18), "nen/ko_hit": (ko_hit, 10, -14), "nen/gyo": (gyo, 11, -22), "nen/en": (en, 12, -20),
     "nen/in_ready": (in_ready, 17, -23), "nen/prick": (prick, 18, -17), "nen/veil_break": (veil_break, 19, -18),
+    "boss/doom": (doom, 55, -14),
     "nen/collapse": (collapse, 13, -17), "foe/chase": (chase, 20, -18),
     "nen/exam_correct": (correct, 14, -20), "nen/exam_wrong": (wrong, 15, -20), "nen/reveal_type": (reveal, 16, -19),
     "hatsu/enhancer": (cast_enhancer, 21, -18), "hatsu/transmuter": (cast_transmuter, 22, -20), "hatsu/emitter": (cast_emitter, 23, -19),

@@ -1,6 +1,7 @@
 package com.myhunterxh.expedition;
 
 import com.myhunterxh.boss.fight.CueArea;
+import com.myhunterxh.boss.fight.Doom;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.common.registry.ModSounds;
@@ -55,6 +56,13 @@ public final class BreathEncounter extends StoryEncounter {
     private static final double STILL = 0.4;
     /** La nana: ticks que se ve cada técnica, los que hay para devolverla y lo que dura una estrofa sin contar la serie. */
     private static final int SHOW = 22, REPLY = 56, VERSE = 290;
+    /** Por dónde tiene que ir la prueba para que suelte cada golpe letal: dormida, y despierta. */
+    private static final double[] DOOMS = {0.5, 0.72}, AWAKE_DOOMS = {0.2, 0.45, 0.7, 0.9};
+    /** Lo que tira Pap mientras abraza de verdad, y lo que da Zobae para ponerse lo que pide mientras se busca el hueco. */
+    private static final double HUG = 0.055;
+    private static final int ALSO = 62;
+    /** Lo que espera Nana antes de la estrofa que mata, para que dé tiempo a leer el aviso. */
+    private static final int TO_READ = 50;
     /** Lo que se adelanta a cada nota para cantarla justo cuando se ve. */
     private static final int SING = 8;
 
@@ -95,6 +103,12 @@ public final class BreathEncounter extends StoryEncounter {
     private boolean roared;
     private int chantAt;
     private int shown;
+    /** Sus golpes letales, cuántos lleva, y si la serie de Nana de ahora es uno de ellos. */
+    private final Doom doom;
+    private int dooms;
+    private boolean deadly, hurried;
+    /** Lo que tira Pap de quien pelea en este tick. */
+    private double pull;
 
     BreathEncounter(ServerPlayer p, ContinentSite site, boolean awake) {
         super(p, new BlockPos(site.x, site.floor, site.z), "", BossEvent.BossBarColor.YELLOW);
@@ -105,6 +119,7 @@ public final class BreathEncounter extends StoryEncounter {
         this.middle = new Vec3(site.x + 0.5, site.floor, site.z + 0.5);
         this.ground = new BlockKeeper(level);
         this.random = level.getRandom();
+        this.doom = new Doom(level);
         this.goal = (int) (NenConfig.COMMON.trialSeconds[index].get() * (awake ? NenConfig.COMMON.awakeTime.get() : 1.0)) * 20;
     }
 
@@ -218,7 +233,7 @@ public final class BreathEncounter extends StoryEncounter {
     protected int fleeSeconds() { return 4; }
 
     @Override
-    protected int maxSeconds() { return goal / 20 + 60; }
+    protected int maxSeconds() { return goal / 20 + 100; }
 
     @Override
     protected float progress() { return began < 0 ? 1 : 1 - (ticks() - began) / (float) goal; }
@@ -230,6 +245,16 @@ public final class BreathEncounter extends StoryEncounter {
         if (body != null) body.keep();
         if (fallen && !stand(p)) return;
         if (began < 0) return;
+        if (doom.tick(p)) {
+            // Mientras viene uno letal no empieza nada más, ni corre el tiempo de la prueba.
+            began++;
+            ease(p);
+            for (Strike s : List.copyOf(strikes)) if (ticks() >= s.at) land(p, s);
+            judge(p);
+            if (realm == Realm.GRIETA) drag(p, HUG);
+            if (realm == Realm.BLANCO && doom.left() == ALSO) another(p, ALSO);
+            return;
+        }
         int t = ticks() - began;
         if (t >= goal) {
             win(p);
@@ -248,6 +273,9 @@ public final class BreathEncounter extends StoryEncounter {
         if (late && !roared && isPause(t)) {
             roared = true;
             if (body != null) body.roar();
+        } else if (realm != Realm.TIERRA_VIVA && isDue(t) && isPause(t)) {
+            doom(p);
+            return;
         }
         switch (realm) {
             case TIERRA_ROJA -> brion(p, t, late);
@@ -256,7 +284,7 @@ public final class BreathEncounter extends StoryEncounter {
             case GRIETA -> pap(p, t, late);
             case FRAGUAS -> tizne(p, t, late);
             case MAR_COLGANTE -> numa(p, t, late);
-            case TIERRA_VIVA -> nana(p, late);
+            case TIERRA_VIVA -> nana(p, t, late);
             default -> zobae(p, t, late);
         }
     }
@@ -273,6 +301,76 @@ public final class BreathEncounter extends StoryEncounter {
             case SELVA -> t % 300 == 296;
             default -> t % 100 == 96;
         };
+    }
+
+    // ── Los letales ───────────────────────────────────────────────────────────
+
+    private boolean isDue(int t) {
+        double[] at = awake ? AWAKE_DOOMS : DOOMS;
+        return Doom.isOn() && (hurried || dooms < at.length && t >= goal * at[dooms]);
+    }
+
+    /** El de cada una. Todos dejan tiempo de sobra para llegar andando deprisa a donde no caen. */
+    private void doom(ServerPlayer p) {
+        dooms++;
+        hurried = false;
+        doom.announce(p, realm.calamity);
+        double all = LairPlan.CLEAR + 1;
+        float yaw = (float) Math.toDegrees(Math.atan2(-(p.getX() - middle.x), p.getZ() - middle.z));
+        switch (realm) {
+            case TIERRA_ROJA -> { // seis raíces enormes: se cabe entre una y otra
+                act(Move.SWEEP, 70);
+                float turn = random.nextFloat() * 60;
+                for (int i = 0; i < 6; i++) doom.kill(p, CueArea.cone(middle, turn + i * 60, all, 42), 70);
+            }
+            case DUNAS -> { // primero, al centro; después, fuera
+                act(Move.SWEEP, 74);
+                sound(p, "block.bell.resonate", 2.0F, 0.5F);
+                doom.kill(p, CueArea.ring(middle, 5, 18), 74, () -> {
+                    act(Move.BLOW, 54);
+                    sound(p, "block.bell.use", 3.0F, 0.5F);
+                    doom.kill(p, CueArea.circle(middle, 8.5), 54);
+                });
+            }
+            case SELVA -> { // queda un solo hueco con aire, y solo se ve con Gyo
+                act(Move.SWEEP, 120);
+                doom.flood(p, CueArea.circle(middle, 18), near(p, 2.7, 4, 10), 120, Districts.Answer.GYO, null);
+            }
+            case GRIETA -> { // tira con todo y se cierra: hay que llegar al borde
+                act(Move.SWEEP, 84);
+                doom.kill(p, CueArea.circle(middle, 10), 84);
+            }
+            case FRAGUAS -> { // tres martillos, cada uno en medio círculo
+                act(Move.BLOW, 74);
+                doom.kill(p, CueArea.cone(middle, yaw, all, 180), 74, () -> {
+                    act(Move.BLOW, 52);
+                    doom.kill(p, CueArea.cone(middle, yaw + 180, all, 180), 52, () -> {
+                        act(Move.BLOW, 62);
+                        double side = Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(-(p.getX() - middle.x), p.getZ() - middle.z)) - yaw);
+                        doom.kill(p, CueArea.cone(middle, yaw + (side < 0 ? -90 : 90), all, 180), 62);
+                    });
+                });
+            }
+            case MAR_COLGANTE -> { // lo negro es el reflejo: cae en la otra mitad, que es donde estás
+                act(Move.SWEEP, 90);
+                sound(p, "block.conduit.ambient", 2.0F, 0.5F);
+                doom.mirror(p, CueArea.cone(middle, yaw, all, 180), CueArea.cone(middle, yaw + 180, all, 180), 90, Districts.Answer.EN);
+            }
+            default -> { // todo blanco menos un hueco, y a la vez pide lo suyo
+                act(Move.SWEEP, 100 - ALSO); // el suyo acaba donde empieza el de la técnica que pide: si no, no se le vería
+                doom.flood(p, CueArea.circle(middle, 18), near(p, 2.6, 4, 11), 100, null, null);
+            }
+        }
+    }
+
+    /** Un círculo a entre {@code least} y {@code most} bloques de quien juega: que haya que ir, y que se llegue. */
+    private CueArea near(ServerPlayer p, double radius, double least, double most) {
+        for (int i = 0; i < 200; i++) {
+            CueArea at = somewhere(radius);
+            double d = Math.hypot(at.x() - p.getX(), at.z() - p.getZ());
+            if (d >= least && d <= most) return at;
+        }
+        return under(p, radius);
     }
 
     /** Ha caído. Zobae lo levanta unas cuantas veces; los demás lo echan. */
@@ -341,9 +439,7 @@ public final class BreathEncounter extends StoryEncounter {
 
     /** Tira hacia el centro, que quema, y de vez en cuando abraza. */
     private void pap(ServerPlayer p, int t, boolean late) {
-        Vec3 in = middle.subtract(p.position());
-        double d = Math.hypot(in.x, in.z), push = late ? 0.042 : 0.032;
-        if (d > 0.8) PacketDistributor.sendToPlayer(p, new WindPacket((float) (in.x / d * push), (float) (in.z / d * push)));
+        drag(p, late ? 0.042 : 0.032);
         CueArea maw = CueArea.circle(middle, 3.4);
         if (t % 100 == 0) PacketDistributor.sendToPlayer(p, new BossCuePacket(maw, 100, 0xFFB85CFF, true));
         if (t % 12 == 0 && maw.contains(p.position())) hurt(p, 0.3F);
@@ -357,14 +453,16 @@ public final class BreathEncounter extends StoryEncounter {
         if (t % 220 == 120) ask(p, answer, 48, false);
     }
 
+    private void drag(ServerPlayer p, double push) {
+        pull = push;
+        Vec3 in = middle.subtract(p.position());
+        double d = Math.hypot(in.x, in.z);
+        if (d > 0.8) PacketDistributor.sendToPlayer(p, new WindPacket((float) (in.x / d * push), (float) (in.z / d * push)));
+    }
+
     /** Un poco de todas, y cada vez otra técnica. */
     private void zobae(ServerPlayer p, int t, boolean late) {
-        if (t % 100 == 15) {
-            Districts.Answer[] all = {Districts.Answer.RYU, Districts.Answer.TEN, Districts.Answer.REN, Districts.Answer.ZETSU, Districts.Answer.KEN};
-            Districts.Answer next = all[random.nextInt(all.length)];
-            if (next == asked || next.isHeld(NenCapabilityProvider.get(p))) next = all[(next.ordinal() + 1 + random.nextInt(3)) % all.length];
-            ask(p, next, 48, false);
-        }
+        if (t % 100 == 15) another(p, 48);
         if (t % 100 != 66) return;
         switch (random.nextInt(3)) {
             case 0 -> spokes(p, late ? 6 : 4, ParticleTypes.WHITE_ASH);
@@ -375,6 +473,14 @@ public final class BreathEncounter extends StoryEncounter {
                 for (int i = 0; i < (late ? 6 : 4); i++) mark(p, somewhere(2.6), 28, 0.5F, ParticleTypes.WHITE_ASH);
             }
         }
+    }
+
+    /** Pide otra técnica: ni la última ni la que ya se lleve. */
+    private void another(ServerPlayer p, int window) {
+        Districts.Answer[] all = {Districts.Answer.RYU, Districts.Answer.TEN, Districts.Answer.REN, Districts.Answer.ZETSU, Districts.Answer.KEN};
+        Districts.Answer next = all[random.nextInt(all.length)];
+        if (next == asked || next.isHeld(NenCapabilityProvider.get(p))) next = all[(next.ordinal() + 1 + random.nextInt(3)) % all.length];
+        ask(p, next, window, false);
     }
 
     // ── Las tres de detrás de la muralla ──────────────────────────────────────
@@ -415,7 +521,7 @@ public final class BreathEncounter extends StoryEncounter {
     }
 
     /** Juguetes que caen, el tiempo fuerte en el que no hay que moverse y, al final de cada estrofa, una serie que devolver. */
-    private void nana(ServerPlayer p, boolean late) {
+    private void nana(ServerPlayer p, int t, boolean late) {
         if (chant != null) {
             sing(p);
             return;
@@ -428,8 +534,14 @@ public final class BreathEncounter extends StoryEncounter {
             for (int i = 0; i < (late ? 4 : 2); i++) mark(p, somewhere(2.6), 24, 0.5F, ParticleTypes.NOTE);
         }
         if (c != VERSE - 40) return;
-        chant = Chant.of(late ? 4 : 3, random);
-        chantAt = ticks();
+        deadly = isDue(t);
+        if (deadly) {
+            dooms++;
+            hurried = false;
+            doom.announce(p, realm.calamity);
+        }
+        chant = Chant.of((late ? 4 : 3) + (deadly ? 1 : 0), random);
+        chantAt = ticks() + (deadly ? TO_READ : 0);
         shown = 0;
     }
 
@@ -438,6 +550,7 @@ public final class BreathEncounter extends StoryEncounter {
         INenCapability cap = NenCapabilityProvider.get(p);
         Chant.ease(cap);
         int t = ticks() - chantAt;
+        if (t <= 0) return;
         if (shown <= chant.size()) {
             if (t % SHOW == SHOW - SING && shown < chant.size()) act(Move.NOTE, SING);
             if (t % SHOW != 0) return;
@@ -467,6 +580,7 @@ public final class BreathEncounter extends StoryEncounter {
                 chant = null;
                 if (body != null) body.rest();
                 wrong(p, Component.translatable("expedition.myhunterxh.call.lost"));
+                if (deadly) doom.strike(p, level.damageSources().magic());
             }
             default -> { }
         }
@@ -503,12 +617,21 @@ public final class BreathEncounter extends StoryEncounter {
     public boolean wantsStillness() { return askedAt > 0 && still && askedAt - ticks() <= 14; }
 
     /** Cae gas y aún no se le ven los huecos. */
-    public boolean isGasUnseen() { return gasAt >= 0 && !seenPockets; }
+    public boolean isGasUnseen() { return gasAt >= 0 && !seenPockets || doom.isUnseen(); }
+
+    /** Sus golpes letales. */
+    public Doom doom() { return doom; }
+
+    /** Para probar: en cuanto tenga un hueco, el letal. */
+    public void doomSoon() { hurried = true; }
+
+    /** Lo que tira de quien pelea hacia el centro, por tick. */
+    public double pulling() { return pull; }
 
     /** ¿Dolería estar ahí? Solo cuenta lo que lleva a la vista al menos {@code react} ticks. */
     public boolean isDanger(Vec3 at, int react) {
         for (Strike s : strikes) if (s.made <= ticks() - react && s.area.contains(at)) return true;
-        if (realm == Realm.GRIETA && at.distanceTo(middle) < 4) return true;
+        if (doom.isDanger(at, react) || realm == Realm.GRIETA && at.distanceTo(middle) < 4) return true;
         return gasAt >= 0 && seenPockets && pockets.stream().noneMatch(h -> h.contains(at));
     }
 
@@ -517,7 +640,7 @@ public final class BreathEncounter extends StoryEncounter {
         for (Strike s : strikes) {
             if (s.made <= ticks() - react && s.area.contains(from.add(step.scale(Math.min(far, run * Math.max(0, s.at - ticks())))))) return false;
         }
-        return true;
+        return doom.isSafeWalk(from, step, far, run, react);
     }
 
     /** Su cuerpo, o null si aún no ha salido. */

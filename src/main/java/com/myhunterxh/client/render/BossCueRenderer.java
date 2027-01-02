@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.boss.fight.CueArea;
+import com.myhunterxh.boss.fight.Doom;
 import com.myhunterxh.client.InSight;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.nen.in.Prick;
@@ -30,6 +31,7 @@ public final class BossCueRenderer {
     private static final int FLASH = 6;
     private static final int STEPS = 48;
     private static final float EDGE = 0.13F;
+    private static final int EMBER = 0xFF2438;
 
     private static final class Live {
         final BossCuePacket cue;
@@ -64,7 +66,8 @@ public final class BossCueRenderer {
         }
         float now = mc.level.getGameTime() + mc.getTimer().getGameTimeDeltaPartialTick(false);
         LIVE.removeIf(l -> now - l.start > l.cue.ticks() + FLASH || now < l.start - 20);
-        if (LIVE.isEmpty() || !NenConfig.COMMON.bossCues.get()) return;
+        if (LIVE.isEmpty()) return;
+        boolean all = NenConfig.COMMON.bossCues.get(); // los que tumban se ven siempre
 
         Vec3 cam = event.getCamera().getPosition();
         PoseStack pose = event.getPoseStack();
@@ -76,7 +79,7 @@ public final class BossCueRenderer {
         for (int i = 0; i < LIVE.size(); i++) {
             Live l = LIVE.get(i);
             l.seen |= looks;
-            if (!l.seen) continue;
+            if (!l.seen || !all && l.cue.color() != Doom.COLOR && l.cue.color() != Doom.HOLE) continue;
             draw(new Pen(vc, pose.last(), l.cue, 0.05F + 0.006F * (i % 16)), l.cue, now - l.start);
         }
         pose.popPose();
@@ -85,6 +88,10 @@ public final class BossCueRenderer {
 
     private static void draw(Pen pen, BossCuePacket cue, float age) {
         float after = age - cue.ticks();
+        if (cue.color() == Doom.COLOR) {
+            doom(pen, cue, age, after);
+            return;
+        }
         if (after > 0) {
             // Ya ha caído: destello que se apaga.
             float fade = 1.0F - Math.min(1.0F, after / FLASH);
@@ -106,15 +113,35 @@ public final class BossCueRenderer {
         pen.border(0.95F);
     }
 
+    /** Uno que tumba: negro casi opaco, con el borde rojo que late cada vez más deprisa y un anillo rojo que se cierra sobre el borde según llega la hora. */
+    private static void doom(Pen pen, BossCuePacket cue, float age, float after) {
+        if (after > 0) {
+            float fade = 1.0F - Math.min(1.0F, after / FLASH);
+            pen.color = EMBER;
+            pen.white = 0.5F;
+            pen.fill(0, 1, 0.85F * fade);
+            return;
+        }
+        float t = Math.max(0.0F, Math.min(1.0F, age / Math.max(1, cue.ticks())));
+        pen.fill(0, 1, 0.55F + 0.25F * t);
+        pen.color = EMBER;
+        pen.fill(Math.max(0, t - 0.04F), t, 0.9F);
+        pen.fill(0, t, 0.10F + 0.20F * t);
+        float beat = 0.5F + 0.5F * (float) Math.sin(age * age * 0.6F / cue.ticks() + age * 0.25F);
+        pen.white = 0.35F * beat;
+        pen.edge = EDGE * (2.0F + 1.2F * beat);
+        pen.border(1.0F);
+    }
+
     /** Dibuja una figura sobre el suelo, entera o la parte que lleva llena. */
     private static final class Pen {
         private final VertexConsumer vc;
         private final PoseStack.Pose pose;
         private final CueArea area;
-        private final int color;
+        private int color;
         private final double y;
         private final double sin, cos;
-        private float white;
+        private float white, edge = EDGE;
 
         Pen(VertexConsumer vc, PoseStack.Pose pose, BossCuePacket cue, float lift) {
             this.vc = vc;
@@ -140,13 +167,13 @@ public final class BossCueRenderer {
         void border(float alpha) {
             float a = area.a(), b = area.b();
             switch (area.shape()) {
-                case CIRCLE -> arc(a - EDGE, a, 0, 360, alpha);
+                case CIRCLE -> arc(a - edge, a, 0, 360, alpha);
                 case RING -> {
-                    arc(a, a + EDGE, 0, 360, alpha);
-                    arc(b - EDGE, b, 0, 360, alpha);
+                    arc(a, a + edge, 0, 360, alpha);
+                    arc(b - edge, b, 0, 360, alpha);
                 }
                 case CONE -> {
-                    arc(a - EDGE, a, area.yaw() - b / 2, area.yaw() + b / 2, alpha);
+                    arc(a - edge, a, area.yaw() - b / 2, area.yaw() + b / 2, alpha);
                     if (b < 350) {
                         side(area.yaw() - b / 2, a, alpha);
                         side(area.yaw() + b / 2, a, alpha);
@@ -158,15 +185,15 @@ public final class BossCueRenderer {
         }
 
         private void box(float f0, float f1, float s0, float s1, float alpha) {
-            strip(f0, f0 + EDGE, s0, s1, alpha);
-            strip(f1 - EDGE, f1, s0, s1, alpha);
-            strip(f0 + EDGE, f1 - EDGE, s0, s0 + EDGE, alpha);
-            strip(f0 + EDGE, f1 - EDGE, s1 - EDGE, s1, alpha);
+            strip(f0, f0 + edge, s0, s1, alpha);
+            strip(f1 - edge, f1, s0, s1, alpha);
+            strip(f0 + edge, f1 - edge, s0, s0 + edge, alpha);
+            strip(f0 + edge, f1 - edge, s1 - edge, s1, alpha);
         }
 
         /** Canto recto de un cono, del centro al borde. */
         private void side(float yaw, float length, float alpha) {
-            double rad = Math.toRadians(yaw), s = Math.sin(rad), c = Math.cos(rad), half = EDGE / 2;
+            double rad = Math.toRadians(yaw), s = Math.sin(rad), c = Math.cos(rad), half = edge / 2;
             quad(c * half, s * half, -s * length + c * half, c * length + s * half,
                     -s * length - c * half, c * length - s * half, -c * half, -s * half, alpha);
         }

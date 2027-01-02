@@ -150,6 +150,8 @@ De cada 100 combates, los que gana el primero. **Hoy → con esto**, sin maestr�
 
 Pocos, y siempre avisando con lo mismo que una persona: la forma del aura y su sonido.
 
+> **Hecho en parte, de otra manera (2027-01-01).** El autor pidió después que supieran pelear todos, no unos pocos. Los enemigos corrientes con Nen ya se cubren en Ken y dan un Ko, según su nivel, y un Ko tuyo les rompe la guardia: [Saber pelear](DISENO-RIVALES.md#saber-pelear). **Siguen sin hacer** el Coliseo, los instructores en su duelo y tus paradas.
+
 | Quién | Qué hace | Cómo se le gana |
 |---|---|---|
 | **Mercenario de Élite** | Hoy se enfurece y pega más fuerte durante un rato. Pasa a cargar **un solo Ko**, igual de fuerte, tras un segundo con el puño encendido | Pégale mientras carga, o páralo |

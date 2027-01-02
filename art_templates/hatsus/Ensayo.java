@@ -69,6 +69,8 @@ public final class Ensayo {
         boolean bloque;
         /** Lo que tiembla la cámara con el golpe. */
         double temblor = 0.4;
+        /** Cuándo empieza a apartarse la cámara «lado»: más tarde, si lo primero que pasa hay que verlo de cerca. */
+        double aparta = -0.45;
         /** La cámara: ojo, a dónde mira y ángulo. «lado» empieza en el primero y se aparta hasta el segundo. */
         double[][] cerca = {{-5.3, 2.0, 1.4}, {-0.2, 1.15, -0.75}, {42}}, lado = {{-6.0, 1.9, 0.6}, {0, 1.15, -0.45}, {-9.8, 3.0, 0.3}, {0, 1.15, 2.2}, {40}};
     }
@@ -107,7 +109,7 @@ public final class Ensayo {
         Escena s = new Escena(w, h, place);
         s.skin = skin;
         s.models = models;
-        boolean mine = camera.equals("ojos");
+        boolean mine = camera.equals("ojos"), empty = camera.equals("nadie"); // sin nadie delante, ni suelo que se rompa
         aim(s, t, camera);
         Cast c = new Cast();
         c.t = t;
@@ -123,12 +125,12 @@ public final class Ensayo {
         c.beat = (int) Math.floor(t * AuraPainter.BEATS) + 400;
         c.mine = mine;
         c.stance = c.since < 0 ? AuraPainter.Shape.REN : t < 0 ? AuraPainter.Shape.REN : AuraPainter.Shape.TEN;
-        c.struck = new double[] {0, 0, papel.distancia};
+        c.struck = empty ? null : new double[] {0, 0, papel.distancia};
         c.again = papel.pulso > 0 ? t < 0 || t > papel.dura ? -1 : t % papel.pulso : papel.segundo < 0 || t < papel.segundo ? -1 : t - papel.segundo;
-        c.others = Arrays.stream(papel.otros).map(o -> new double[] {o[0], c.tall, o[1]}).toArray(double[][]::new);
+        c.others = Arrays.stream(empty ? new double[0][] : papel.otros).map(o -> new double[] {o[0], c.tall, o[1]}).toArray(double[][]::new);
         double middle = papel.propio ? 0 : (int) papel.distancia;
-        c.spot = new double[] {0.5, 0, Math.floor(middle) + 0.5};
-        c.crater = papel.crater == null ? 0 : (int) (papel.crater[0] + full * papel.crater[1]);
+        c.spot = empty ? null : new double[] {0.5, 0, Math.floor(middle) + 0.5};
+        c.crater = empty || papel.crater == null ? 0 : (int) (papel.crater[0] + full * papel.crater[1]);
         boolean open = c.crater > 0 && t >= papel.rompe;
         s.ground = (x, z) -> {
             double far = Math.hypot(x, z - middle) / (c.crater + 0.5);
@@ -138,6 +140,8 @@ public final class Ensayo {
 
         // Quien lo lanza
         c.feet = new double[] {0, fallen(s.ground.high(0, 0), t - papel.rompe) + arc(papel.vuela, t)[1], arc(papel.vuela, t)[0]};
+        c.run = scaled(sub(new double[] {0, 0, arc(papel.vuela, t)[0]}, new double[] {0, 0, arc(papel.vuela, t - 0.05)[0]}), 20);
+        c.swings = Arrays.stream(fx.swings()).mapToObj(when -> new double[] {c.feet[0], c.feet[1], c.feet[2], 0, 0}).toArray(double[][]::new);
         float[][] parts = Escena.stand();
         boolean second = c.again >= 0 && papel.gesto2 != null;
         PoseClip clip = second ? clips.get(papel.gesto2 + ".release") : clips.get(papel.gesto + (t < 0 ? ".charge" : papel.mantiene && t < papel.dura ? ".channel" : ".release"));
@@ -151,9 +155,10 @@ public final class Ensayo {
             c.body = Escena.placed(walk, c.feet[0], 0, c.feet[2], gone < 1 ? Math.atan2(papel.anda[1], papel.anda[2]) * (1 - gone) : 0);
         }
         if (t < papel.lleva) s.item(held(s, c), 0xFFFFFF);
-        if (!mine && t < papel.desaparece) { s.shadow(s.ground, c.feet[0], c.feet[2], 0.5); s.person(c.body, skin, 0xFFFFFF); }
+        if (!mine && t < papel.desaparece && !fx.hides(c)) { s.shadow(s.ground, c.feet[0], c.feet[2], 0.5); s.person(c.body, skin, 0xFFFFFF); }
 
         // Quien lo recibe
+        if (empty) return finish(s, c, t, mine);
         double after = papel.golpe < 0 ? -1 : t - papel.golpe, push = after < 0 ? 0 : (papel.empuje[0] + papel.empuje[1] * full) * (1 - Math.exp(-after * 4.5)), up = papel.alza[0] + papel.alza[1] * full;
         double[] pull = arc(papel.viene, t);
         if (papel.remate != null && t > papel.segundo + papel.remate[0]) { // el segundo golpe lo manda por los aires
@@ -175,6 +180,10 @@ public final class Ensayo {
             s.person(Escena.placed(his, x, y, z, Math.atan2(o[0], o[1]) + Math.PI), foe, after >= 0 && after < 0.4 && !papel.cura ? 0xFF9090 : 0xFFFFFF);
         }
 
+        return finish(s, c, t, mine);
+    }
+
+    private Escena finish(Escena s, Cast c, double t, boolean mine) {
         HatsuFx.Look look = mine || t >= papel.desaparece ? null : fx.aura(c);
         if (look != null) s.aura(look.feet()[0], look.feet()[1], look.feet()[2], 0, look.shape(), rgb, c.seed, c.beat, look.bulk(), look.focus());
         fx.draw(s, c);
@@ -213,7 +222,7 @@ public final class Ensayo {
                 s.camera(new double[] {0.06 * hit * Math.sin(t * 95), y - dip + 0.07 * hit * Math.cos(t * 83), z}, new double[] {0, y - 0.55 + 0.05 * hit * Math.sin(t * 71), z + 4.6}, 70);
             }
             default -> {
-                double k = smooth((t + 0.45) / 0.5), hit = papel.golpe >= 0 && t > papel.golpe ? papel.temblor * Math.max(0, 1 - Math.abs(t - when - 0.18) / 0.35) : 0;
+                double k = smooth((t - papel.aparta) / 0.5), hit = papel.golpe >= 0 && t > papel.golpe ? papel.temblor * Math.max(0, 1 - Math.abs(t - when - 0.18) / 0.35) : 0;
                 double[] jolt = {0, 0.14 * hit * Math.sin(t * 90), 0.10 * hit * Math.cos(t * 77)};
                 s.camera(add(lerp(papel.lado[0], papel.lado[2], k), jolt, 1), add(lerp(papel.lado[1], papel.lado[3], k), jolt, 1), papel.lado[4][0]);
             }
@@ -231,7 +240,7 @@ public final class Ensayo {
         return s;
     }
 
-    /** Uso: repositorio salida, y después, de diez en diez, tandas: id nombre ancho alto DAY|NIGHT color carga piel cámara tiempo,tiempo… Con la cámara «sola», los tiempos son grados; de mil en adelante, desde arriba. */
+    /** Uso: repositorio salida, y después, de diez en diez, tandas: id nombre ancho alto DAY|NIGHT color carga piel cámara tiempo,tiempo… Con la cámara «sola», los tiempos son grados; de mil en adelante, desde arriba. «nadie» es la de lado, sin quien lo reciba. */
     public static void main(String[] a) throws Exception {
         File repo = new File(a[0]), out = new File(a[1]);
         for (int n = 2; n < a.length; n += 10) {

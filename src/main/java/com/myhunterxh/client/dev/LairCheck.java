@@ -98,6 +98,7 @@ final class LairCheck {
             else body().roar();
         }));
         ClientCheck.then(form.gesture(CalamityForm.Move.ROAR).first() + 8, () -> ClientCheck.photo(mc, name + "mitad"));
+        if (form != CalamityForm.NANA) deadly(mc, form, lair, name); // el de ella es una estrofa: se canta, no se ve
         ClientCheck.then(30, () -> ClientCheck.server(p -> { if (body() != null) body().sleep(); }));
         ClientCheck.then(form.sleep - 4, () -> ClientCheck.photo(mc, name + "duerme"));
         // Y despierta, con su Aliento en la mano.
@@ -115,6 +116,21 @@ final class LairCheck {
             if (!p.serverLevel().getEntitiesOfClass(CalamityEntity.class, p.getBoundingBox().inflate(40)).isEmpty()) ClientCheck.error("Se queda " + form.id + " en su guarida");
         }));
         ClientCheck.then(50, () -> { });
+    }
+
+    /** El golpe que tumba, desde fuera y desde los ojos. Ai esconde el hueco: se le mira con el Gyo puesto, que es como se encuentra. */
+    private static void deadly(Minecraft mc, CalamityForm form, ContinentSite lair, String name) {
+        ClientCheck.then(5, () -> ClientCheck.server(p -> { if (now != null) now.doomSoon(); }));
+        ClientCheck.when(() -> now != null && now.doom().isComing(), 400, () -> {
+            if (now == null || !now.doom().isComing()) ClientCheck.error(form.id + " no lanza su golpe letal");
+            hold(form, lair);
+            far(mc, form, lair);
+        }, 1);
+        ClientCheck.then(46, () -> ClientCheck.photo(mc, name + "letal-fuera"));
+        ClientCheck.then(1, () -> eyes(mc, form));
+        ClientCheck.then(2, () -> ClientCheck.photo(mc, name + "letal-ojos"));
+        ClientCheck.then(1, () -> far(mc, form, lair));
+        ClientCheck.when(() -> now == null || !now.doom().isComing(), 400, () -> { }, 1);
     }
 
     private static CalamityEntity body() { return now == null ? null : now.body(); }

@@ -11,9 +11,11 @@ import com.myhunterxh.hatsu.HatsuImpact;
 import com.myhunterxh.hatsu.HatsuLook;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.NenImpact;
+import com.myhunterxh.hatsu.trick.Clones;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.in.Prick;
 import com.myhunterxh.nen.in.Unseen;
+import com.myhunterxh.network.HatsuHitPacket;
 import com.myhunterxh.particle.AuraParticleOptions;
 import com.myhunterxh.race.birth.RedMist;
 import net.minecraft.nbt.CompoundTag;
@@ -73,6 +75,9 @@ public class NenProjectile extends Projectile implements GeoEntity {
     private static final EntityDataAccessor<Boolean> DATA_HIDDEN =
             SynchedEntityData.defineId(NenProjectile.class, EntityDataSerializers.BOOLEAN);
 
+    /** De qué cuerpo ha salido: con los clones, puede no ser el de su dueño. */
+    private static final EntityDataAccessor<Integer> DATA_STAND = SynchedEntityData.defineId(NenProjectile.class, EntityDataSerializers.INT);
+
     /** El Hatsu que lo dibuja, si tiene su propio aspecto: ni bola ni estela para quien vea lo 3D. Vacío, ninguno. */
     private static final EntityDataAccessor<String> DATA_LOOK =
             SynchedEntityData.defineId(NenProjectile.class, EntityDataSerializers.STRING);
@@ -121,6 +126,7 @@ public class NenProjectile extends Projectile implements GeoEntity {
         super(type, level);
         this.noPhysics = false;
         if (!level.isClientSide && Unseen.owner() != null) this.entityData.set(DATA_HIDDEN, true);
+        volley = Clones.isTogether();
     }
 
     /** Crea y lanza un proyectil recto del tipo de Nen dado desde el ojo del lanzador. */
@@ -244,6 +250,8 @@ public class NenProjectile extends Projectile implements GeoEntity {
     public boolean isDrawn() { return !look().isEmpty(); }
     /** El Hatsu que lo dibuja, o vacío. */
     public String look() { return this.entityData.get(DATA_LOOK); }
+    /** El clon del que ha salido, o {@link HatsuHitPacket#HIMSELF}. */
+    public int stand() { return this.entityData.get(DATA_STAND); }
 
     /** Lo último al crearlo: desde aquí lo dibuja {@code technique}, y se avisa de que ha salido y de dónde da. */
     public NenProjectile drawnAs(String technique) { return drawnAs(technique, 1.0F, BURSTS); }
@@ -260,6 +268,7 @@ public class NenProjectile extends Projectile implements GeoEntity {
         this.charge = charge;
         this.bursts = bursts;
         this.entityData.set(DATA_LOOK, technique);
+        this.entityData.set(DATA_STAND, HatsuLook.stand());
         // Ya está en el mundo, y lo que cambie ahora no llegaría hasta el tic siguiente: hasta entonces se vería el proyectil de siempre, pegado a la cara de quien lo lanza.
         if (level() instanceof ServerLevel sl) sl.getChunkSource().broadcastAndSend(this, new ClientboundSetEntityDataPacket(getId(), entityData.getNonDefaultValues()));
         return this;
@@ -274,7 +283,10 @@ public class NenProjectile extends Projectile implements GeoEntity {
     /** Cambia de dueño y de rumbo: ya no puede dar a su nuevo dueño y sí a los demás. */
     public void redirect(Entity newOwner, Vec3 velocity) {
         if (isDrawn()) { // ya no es de quien lo dibujaba: vuelve a verse como una bola
-            if (!silent && getOwner() instanceof ServerPlayer owner) HatsuLook.over(owner, look());
+            if (!silent && getOwner() instanceof ServerPlayer owner) HatsuLook.from(stand(), () -> {
+                HatsuLook.over(owner, look());
+                return true;
+            });
             this.entityData.set(DATA_LOOK, "");
         }
         setOwner(newOwner);
@@ -373,6 +385,7 @@ public class NenProjectile extends Projectile implements GeoEntity {
         builder.define(DATA_RETURNABLE, false);
         builder.define(DATA_HIDDEN, false);
         builder.define(DATA_LOOK, "");
+        builder.define(DATA_STAND, HatsuHitPacket.HIMSELF);
     }
 
     @Override
@@ -597,6 +610,13 @@ public class NenProjectile extends Projectile implements GeoEntity {
 
     /** @param struck a quién le ha dado, o null si ha dado en un bloque */
     private void impact(Vec3 pos, LivingEntity struck) {
+        HatsuLook.from(stand(), () -> {
+            land(pos, struck);
+            return true;
+        });
+    }
+
+    private void land(Vec3 pos, LivingEntity struck) {
         if (level() instanceof ServerLevel sl) {
             ServerPlayer owner = getOwner() instanceof ServerPlayer sp ? sp : null;
             if (fromBoss || typeless) {

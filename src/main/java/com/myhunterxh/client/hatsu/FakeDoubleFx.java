@@ -12,7 +12,9 @@ import static com.myhunterxh.client.hatsu.Space.*;
 public final class FakeDoubleFx extends HatsuFx {
 
     /** Cuándo están las líneas, cuándo ha subido el aro y cuándo ha dado el paso. */
-    static final double LINES = 0.26, FILL = 0.62, STEP = 1.02, FADE = 0.7, ASIDE = 1.5;
+    static final double LINES = 0.26, STEP = 1.02, FADE = 0.7, ASIDE = 1.5;
+    /** Lo que tarda en parecerse a ti del todo. */
+    public static final double FILL = 0.62;
 
     @Override public boolean busy(Cast c) { return c.t < 0.6; }
     @Override public double ends(Cast c) { return c.alive ? STEP : c.lasts + FADE; }

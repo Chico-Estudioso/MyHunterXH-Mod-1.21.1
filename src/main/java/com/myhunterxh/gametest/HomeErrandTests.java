@@ -1,0 +1,617 @@
+package com.myhunterxh.gametest;
+
+import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.bounty.Bounties;
+import com.myhunterxh.common.config.NenConfig;
+import com.myhunterxh.entity.CastEntity;
+import com.myhunterxh.entity.NenMentor;
+import com.myhunterxh.entity.SmokeSoldierEntity;
+import com.myhunterxh.mentor.Bonds;
+import com.myhunterxh.mentor.Teacher;
+import com.myhunterxh.mentor.meet.BiscuitErrand;
+import com.myhunterxh.mentor.meet.GingErrand;
+import com.myhunterxh.mentor.meet.KortopiErrand;
+import com.myhunterxh.mentor.meet.MeetState;
+import com.myhunterxh.mentor.meet.Meeting;
+import com.myhunterxh.mentor.meet.Meetings;
+import com.myhunterxh.mentor.meet.MorelErrand;
+import com.myhunterxh.mentor.meet.ShizukuErrand;
+import com.myhunterxh.nen.HunterRank;
+import com.myhunterxh.nen.HunterRole;
+import com.myhunterxh.nen.NenType;
+import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.phone.Compass;
+import com.myhunterxh.plot.Cast;
+import com.myhunterxh.story.StoryChoices;
+import com.myhunterxh.story.StoryDialogue;
+import com.myhunterxh.worldgen.SitePiece;
+import com.myhunterxh.worldgen.site.Site;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+/** Los encargos de quienes tienen su sitio: cada uno de principio a fin, en su casa levantada de verdad y en campo abierto, jugado como una persona que al principio se equivoca. */
+@GameTestHolder(MyHunterXH.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class HomeErrandTests {
+
+    private static final String FLOOR = "test_floor", BATCH = "encargos_casa", NIGHTS = "encargos_casa_noche";
+    private static final int FAR = 53_000, APART = 1024, LONG = 6_000, NIGHT = 11_000;
+    /** Lo que se levanta una casa del suelo de las pruebas, que es muy fino. */
+    private static final int UP = 6;
+
+    private HomeErrandTests() {}
+
+    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = LONG)
+    public static void biscuitAtHome(GameTestHelper helper) { new Dojo(helper, 0, Site.DOJO).run(); }
+
+    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = LONG)
+    public static void biscuitOutside(GameTestHelper helper) { new Dojo(helper, 1, null).run(); }
+
+    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = LONG)
+    public static void kortopiAtHome(GameTestHelper helper) { new Vases(helper, 2, Site.THRONE).run(); }
+
+    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = LONG)
+    public static void kortopiOutside(GameTestHelper helper) { new Vases(helper, 3, null).run(); }
+
+    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = LONG)
+    public static void gingAtHome(GameTestHelper helper) { new Notes(helper, 4, Site.WIND_TOWER).run(); }
+
+    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = LONG)
+    public static void gingOutside(GameTestHelper helper) { new Notes(helper, 5, null).run(); }
+
+    /** Estas cambian la hora del mundo: van juntas y aparte. */
+    @GameTest(template = FLOOR, batch = NIGHTS, timeoutTicks = NIGHT)
+    public static void morelAtHome(GameTestHelper helper) { new Light(helper, 6, Site.FARO).run(); }
+
+    @GameTest(template = FLOOR, batch = NIGHTS, timeoutTicks = NIGHT)
+    public static void morelOutside(GameTestHelper helper) { new Light(helper, 7, null).run(); }
+
+    @GameTest(template = FLOOR, batch = NIGHTS, timeoutTicks = NIGHT)
+    public static void shizuku(GameTestHelper helper) { new Stranger(helper, 8).run(); }
+
+    // ── De principio a fin ────────────────────────────────────────────────────
+
+    /** Va, hace lo que le pide y se lo enseña. Lo que ponga se tiene que recoger, y lo que había tiene que seguir ahí. */
+    private abstract static class Task extends Walker {
+
+        private static final int AWAY = 140, GONE = 60;
+
+        final Teacher who;
+        final @Nullable SitePiece home;
+        final BoundingBox area;
+        private final Map<BlockPos, BlockState> before = new HashMap<>();
+        private final List<BlockPos> put = new ArrayList<>();
+        private @Nullable Meeting last;
+        int late, fails, over = -1;
+        boolean erred;
+
+        Task(GameTestHelper helper, int place, Teacher who, @Nullable Site site) {
+            super(helper, new BlockPos(FAR + place * APART, 0, FAR), 60, HunterRole.NONE);
+            this.who = who;
+            home = site == null ? null : raise(level, at.above(UP - 1), site, Rotation.values()[place % 4]);
+            area = home != null ? home.getBoundingBox() : BoundingBox.fromCorners(at.offset(-12, -3, -12), at.offset(12, 8, 18));
+        }
+
+        final MeetState state() { return cap().meet(); }
+
+        /** En qué punto del plano está quien vive allí, y desde dónde se le habla. */
+        abstract BlockPos lives();
+        abstract void work(@Nullable Meeting it);
+        /** Lo que contesta cuando le preguntan. */
+        int pick() { return 0; }
+        /** Lo que más puede tardar, en segundos. */
+        int most() { return 180; }
+        String note() { return ""; }
+
+        @Override
+        void begin() {
+            cap().setExamCompleted(true);
+            cap().setNenType(who.type());
+            cap().setHunterRank(HunterRank.STAR_3);
+            cap().markBossDefeated("meruem"); // con la isla abierta
+            cap().unlockUmbrella(Teacher.GON.umbrella().id()); // ya no empieza de cero
+            cap().learnHatsu(Teacher.GON.umbrella().rootTechniqueId());
+            p.setInvulnerable(true);
+            if (home != null) p.setPos(Vec3.atBottomCenterOf(lives()));
+            else {
+                stand(0, -12);
+                Bounties.pin(p, at);
+            }
+            for (BlockPos pos : BlockPos.betweenClosed(area.minX(), area.minY(), area.minZ(), area.maxX(), area.maxY(), area.maxZ())) before.put(pos.immutable(), level.getBlockState(pos));
+        }
+
+        @Override
+        void tick() {
+            if (ticks < 5 || over >= 0 && settle()) return;
+            if (ticks == 5) {
+                if (home != null) Meetings.go(p, who, lives());
+                else {
+                    Meetings.hear(p, cap(), who, "netero");
+                    Meetings.handle(p, who.id);
+                }
+                check(state().is(who) && Compass.goal(p) != null, "Yendo a ver a " + who + " se va a ver a " + state().current());
+                return;
+            }
+            check(ticks < most() * 20, "El encargo de " + who + " no se acaba en " + most() + " s: va por " + state().goal() + ", " + state().have() + " de " + state().need() + " y " + state().tries() + " fallos" + note());
+            if (cap().hasLearnedHatsu(who.umbrella().rootTechniqueId())) {
+                learned();
+                return;
+            }
+            fails = Math.max(fails, state().tries());
+            Meeting it = Meetings.of(p);
+            if (it != null) last = it;
+            if (StoryDialogue.isPlaying(p) || state().at(MeetState.Step.DONE)) return; // entre que acaba de hablar y le enseña puede pasar un tick
+            if (StoryChoices.openTicket(p) == 0) work(it);
+            else if (++late >= 20) { // lo lee
+                late = 0;
+                StoryChoices.answer(p, StoryChoices.openTicket(p), pick());
+            }
+        }
+
+        /** Hacia allí, a la altura que sea. */
+        final void walk(Vec3 to, double stop) {
+            Vec3 way = to.subtract(p.position()).multiply(1, 0, 1);
+            double far = way.length() - stop;
+            Vec3 next = far <= 0.05 ? p.position() : p.position().add(way.normalize().scale(Math.min(RUN, far)));
+            p.setPos(next.x, to.y, next.z);
+            p.setDeltaMovement(Vec3.ZERO);
+        }
+
+        final boolean near(Vec3 to, double far) { return p.position().subtract(to).horizontalDistance() < far; }
+
+        /** Se le acerca y le habla. */
+        final void greet(Meeting it) {
+            NenMentor host = it.host();
+            check(host != null, who + " no está en su sitio");
+            walk(host.position(), 1.6);
+            if (near(host.position(), 2)) p.interactOn(host, InteractionHand.MAIN_HAND);
+        }
+
+        final void click(BlockPos pos) {
+            check(p.getEyePosition().distanceTo(Vec3.atCenterOf(pos)) < 4.5, "No se llega a tocar lo que hay que tocar");
+            p.gameMode.useItemOn(p, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+        }
+
+        private void learned() {
+            over = ticks;
+            MyHunterXH.LOGGER.info(String.format(Locale.ROOT, "ENCARGO %s, %s: %.0f s sin leer nada; %d fallos%s", who.id, home != null ? "en su casa" : "en campo abierto", ticks / 20.0, fails, note()));
+            check(Bonds.knows(cap(), who) && Bonds.passed(cap(), who), "Le enseña y no le da su número");
+            check(state().current() == null && !state().hasHeard(who) && !Meetings.canGo(cap(), who), "Sigue pendiente de ir a ver a " + who);
+            check(Compass.goal(p) == null, "La brújula sigue puesta");
+            check(fails > 0 || who == Teacher.GING, "No ha salido mal ninguna vez: la prueba no prueba que se pueda repetir");
+            List<String> said = cap().speech().entries().stream().map(e -> Component.Serializer.fromJson(e.text(), p.registryAccess()).getString()).toList();
+            check(!said.isEmpty() && said.stream().noneMatch(t -> t.contains("myhunterxh.")), "Alguien dice algo sin escribir: " + said);
+            before.keySet().stream().filter(pos -> last != null && last.owns(pos)).forEach(put::add);
+            stand(0, AWAY);
+        }
+
+        private boolean settle() {
+            if (ticks - over < GONE || Meetings.of(p) != null) {
+                check(ticks - over < 900, "No se va");
+                return true;
+            }
+            for (BlockPos pos : put) {
+                BlockState was = before.get(pos), now = level.getBlockState(pos);
+                check(now == was || now.is(BlockTags.DIRT) && was.is(BlockTags.DIRT), "Al recoger queda " + now + " donde había " + was); // la hierba tapada se seca
+            }
+            gone();
+            Bounties.pin(p, null);
+            finish();
+            return true;
+        }
+
+        /** Lo demás que tiene que haber quedado como estaba. */
+        void gone() {
+            if (home == null) return;
+            check(residents().stream().noneMatch(NenMentor::isHidden), "Quien vivía allí se queda sin que se le vea");
+        }
+
+        final List<NenMentor> residents() { return level.getEntitiesOfClass(NenMentor.class, AABB.of(area).inflate(4), m -> m.isResident() && Teacher.of(m) == who); }
+    }
+
+    /** El edificio, con su gente, donde las pruebas puedan encontrarlo como si lo hubiera puesto el mundo. */
+    private static SitePiece raise(ServerLevel level, BlockPos at, Site site, Rotation turn) {
+        SitePiece piece = new SitePiece(site, at, turn);
+        int far = site.reach + 6;
+        for (int x = -far; x <= far; x++) for (int z = -far; z <= far; z++) level.setBlock(piece.at(x, 0, z), Blocks.GRASS_BLOCK.defaultBlockState(), Block.UPDATE_CLIENTS);
+        piece.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), RandomSource.create(7), piece.getBoundingBox(), new ChunkPos(at), at);
+        Structure what = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getOrThrow(ResourceKey.create(Registries.STRUCTURE, MyHunterXH.id(site.id))).value();
+        level.getChunkAt(at).setStartForStructure(what, new StructureStart(what, new ChunkPos(at), 0, new PiecesContainer(List.of(piece))));
+        return piece;
+    }
+
+    /** La hora del mundo, que es de todos: la devuelve quien acaba el último. */
+    private static final class Clock {
+        private static int using;
+        private static long was;
+
+        static void start(ServerLevel level) { if (using++ == 0) was = level.getDayTime(); }
+        static void stop(ServerLevel level) { if (--using == 0) level.setDayTime(was); }
+    }
+
+    // ── Biscuit ───────────────────────────────────────────────────────────────
+
+    /** Primero dice que manda quien grita; después mira, y ve que se mueven antes del grito. */
+    private static final class Dojo extends Task {
+
+        private int moves;
+        private boolean down, wrong;
+
+        Dojo(GameTestHelper helper, int place, @Nullable Site site) { super(helper, place, Teacher.BISCUIT, site); }
+
+        @Override
+        BlockPos lives() { return home.at(0, 2, 1); }
+
+        @Override
+        void work(@Nullable Meeting it) {
+            if (!(it instanceof BiscuitErrand dojo)) return;
+            CastEntity loud = dojo.one(Cast.GUARDIA);
+            check(loud != null && dojo.people().size() == 4, "En el dojo hay " + dojo.people().size());
+            if (!wrong && !state().isAsked()) { // alguien que entrena no sabe nada
+                wrong = true;
+                dojo.talk(p, dojo.one(Cast.MATON));
+                check(!state().isAsked() && StoryChoices.openTicket(p) == 0, "El encargo lo da cualquiera");
+            }
+            if (!state().isAsked() || !erred) {
+                erred |= state().tries() > 0;
+                if (erred) return;
+                walk(loud.position(), 1.5);
+                if (near(loud.position(), 2) && ticks % 20 == 0) dojo.talk(p, loud);
+                return;
+            }
+            if (dojo.isDown() != down) {
+                down = !down;
+                moves++;
+            }
+            if (moves >= 4) greet(dojo); // ya ha visto unas cuantas
+        }
+
+        @Override
+        String note() { return ", " + moves + " órdenes vistas"; }
+    }
+
+    // ── Shizuku ───────────────────────────────────────────────────────────────
+
+    /** Un día, otro y otro, con una visita a otra persona por medio. */
+    private static final class Stranger extends Task {
+
+        private boolean told, left;
+
+        Stranger(GameTestHelper helper, int place) {
+            super(helper, place, Teacher.SHIZUKU, null);
+            Clock.start(level);
+        }
+
+        @Override
+        void gone() { Clock.stop(level); }
+
+        @Override
+        BlockPos lives() { return at; }
+
+        @Override
+        int most() { return 400; }
+
+        /** La segunda vez le dice que ya se conocen. */
+        @Override
+        int pick() {
+            if (state().introduced() != 1 || told) return 0;
+            told = true;
+            return 1;
+        }
+
+        @Override
+        void work(@Nullable Meeting it) {
+            int times = state().introduced();
+            if (times == 1 && !left) {
+                left = true;
+                Meetings.hear(p, cap(), Teacher.HISOKA, "netero");
+                Meetings.handle(p, Teacher.HISOKA.id);
+                check(state().is(Teacher.HISOKA), "No se puede ir a ver a otro a medias");
+                Meetings.handle(p, who.id);
+                check(state().is(who) && state().introduced() == 1, "Por ir a ver a otro se olvida de que ya se habían visto");
+                return;
+            }
+            if (it == null || it.teacher != who) return;
+            if (state().introducedOn() != Bonds.today(p)) {
+                greet(it);
+                return;
+            }
+            check(times < ShizukuErrand.TIMES, "Con tres presentaciones no basta");
+            if (++late < 40) {
+                greet(it); // insiste: hoy ya no cuenta
+                check(state().introduced() == times, "Cuenta dos veces el mismo día");
+                return;
+            }
+            late = 0;
+            level.setDayTime(level.getDayTime() + 24000);
+        }
+
+        @Override
+        String note() { return ", " + state().introduced() + " presentaciones"; }
+    }
+
+    // ── Kortopi ───────────────────────────────────────────────────────────────
+
+    /** Toca una copia sabiendo que lo es, y luego las mira una a una hasta dar con la que no tiembla. */
+    private static final class Vases extends Task {
+
+        /** Lo que mira cada una antes de darla por buena. */
+        private static final int SURE = 25;
+
+        private int now, watched, seen;
+
+        Vases(GameTestHelper helper, int place, @Nullable Site site) { super(helper, place, Teacher.KORTOPI, site); }
+
+        @Override
+        BlockPos lives() { return home.at(0, 1, 2); }
+
+        @Override
+        void work(@Nullable Meeting it) {
+            if (!(it instanceof KortopiErrand all)) return;
+            if (!state().isAsked()) {
+                greet(it);
+                return;
+            }
+            List<BlockPos> vases = all.vases(p);
+            check(vases.size() == NenConfig.COMMON.meetCopies.get() - 6 * state().tries(), "Hay " + vases.size() + " vasijas con " + state().tries() + " fallos");
+            check(vases.stream().allMatch(v -> level.getBlockState(v).is(Blocks.DECORATED_POT)), "Falta alguna vasija");
+            check(now < vases.size(), "Ninguna es la de verdad");
+            BlockPos one = vases.get(now);
+            Vec3 by = Vec3.atBottomCenterOf(one.south());
+            if (!near(by, 0.1)) {
+                watched = 0;
+                walk(by, 0);
+                return;
+            }
+            check(level.noCollision(p), "No se cabe delante de la vasija " + one.subtract(at));
+            Vec3 to = Vec3.atCenterOf(one).subtract(p.getEyePosition());
+            p.setYRot((float) Math.toDegrees(Math.atan2(-to.x, to.z)));
+            p.setYHeadRot(p.getYRot());
+            p.setXRot((float) -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance())));
+            watched++;
+            if (all.trembles(p)) {
+                seen++;
+                watched = 0;
+                if (erred) now++;
+                else {
+                    erred = true;
+                    click(one);
+                    check(state().tries() == 1, "Una que tiembla no cuenta como fallo");
+                    now = 0;
+                }
+            } else if (watched > SURE) {
+                if (!erred) { // ha dado con ella a la primera: busca una copia, que quiere equivocarse
+                    now++;
+                    watched = 0;
+                    return;
+                }
+                click(one);
+                check(state().at(MeetState.Step.DONE), "La que no tiembla no es la de verdad");
+                watched = 0;
+            }
+        }
+
+        @Override
+        String note() { return ", " + seen + " copias miradas"; }
+    }
+
+    // ── Morel ─────────────────────────────────────────────────────────────────
+
+    /** Deja que se la apaguen una vez, la enciende y aguanta la noche, con un trozo de día en medio. */
+    private static final class Light extends Task {
+
+        private static final int DARK = 18_000, DAY = 6_000, WAIT = 80;
+
+        private int hits, day = -1;
+
+        Light(GameTestHelper helper, int place, @Nullable Site site) {
+            super(helper, place, Teacher.MOREL, site);
+            Clock.start(level);
+        }
+
+        @Override
+        BlockPos lives() { return home.at(0, 3, -6); }
+
+        @Override
+        int most() { return NenConfig.COMMON.meetHour.get() * NenConfig.COMMON.meetHours.get() + 120; }
+
+        private void hour(int to) { level.setDayTime(level.getDayTime() - level.getDayTime() % 24000 + to); }
+
+        @Override
+        void work(@Nullable Meeting it) {
+            if (ticks < 10) hour(DARK);
+            if (!(it instanceof MorelErrand faro)) return;
+            if (!state().isAsked()) {
+                greet(it);
+                return;
+            }
+            Vec3 light = faro.light();
+            if (!near(light, home != null ? 2.3 : 9) || Math.abs(p.getY() - light.y) > 1) { // sube
+                p.setPos(light.add(0, 0, 1.6));
+                check(level.noCollision(p), "Junto a la luz no se cabe");
+            }
+            if (home != null && state().have() == 3 && day < 0) {
+                day = ticks;
+                hour(DAY);
+            }
+            if (day >= 0 && ticks - day == WAIT) {
+                check(faro.smoke().isEmpty() && state().have() == 3, "Al hacerse de día " + (state().have() == 3 ? "sigue viniendo humo" : "se pierde lo que llevaba"));
+                hour(DARK);
+            }
+            if (faro.isOut()) {
+                check(level.getBlockState(faro.lamp()).is(Blocks.REDSTONE_LAMP), "Se apaga y sigue dando luz");
+                erred = true;
+                walk(light, 1.6);
+                if (++late < REACT * 3 || !near(light, 2)) return;
+                late = 0;
+                int have = state().have();
+                click(faro.lamp());
+                check(!faro.isOut() && state().have() == have, "Tocándola no se enciende");
+                return;
+            }
+            if (!erred) return; // no hace nada, y se la apagan
+            SmokeSoldierEntity one = faro.smoke().stream().filter(SmokeSoldierEntity::isAlive).min((a, b) -> Double.compare(a.position().distanceToSqr(light), b.position().distanceToSqr(light))).orElse(null);
+            if (one == null) return;
+            if (home == null && one.position().closerThan(light, 8)) walk(one.position(), 2);
+            if (!p.canInteractWithEntity(one, 0) || !ready()) return;
+            swing(one);
+            check(!one.isAlive(), "Un soldado aguanta más de un golpe");
+            hits++;
+        }
+
+        @Override
+        void gone() {
+            super.gone();
+            check(level.getEntitiesOfClass(SmokeSoldierEntity.class, AABB.of(area)).isEmpty(), "Queda humo suelto");
+            Clock.stop(level);
+        }
+
+        @Override
+        String note() { return ", " + hits + " soldados, " + state().have() + " horas"; }
+    }
+
+    // ── Ging ──────────────────────────────────────────────────────────────────
+
+    /** Lee las tres notas, vuelve, deja un duelo a medias y gana el siguiente. */
+    private static final class Notes extends Task {
+
+        private final List<BlockPos> lecterns = new ArrayList<>();
+        private int walked, duels, here, loose;
+
+        Notes(GameTestHelper helper, int place, @Nullable Site site) { super(helper, place, Teacher.GING, site); }
+
+        @Override
+        BlockPos lives() { return home.at(3, 42, 2); }
+
+        @Override
+        int most() { return 240; }
+
+        /** El suelo de ahí. Junto a la torre, el de su patio: encima tiene balcones y las aspas. */
+        private Vec3 onGround(BlockPos to) {
+            boolean yard = home != null && area.isInside(to.atY(area.minY()));
+            return new Vec3(to.getX() + 0.5, yard ? home.at(0, 1, 0).getY() : level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, to.getX(), to.getZ()), to.getZ() + 0.5);
+        }
+
+        @Override
+        void work(@Nullable Meeting it) {
+            if (!(it instanceof GingErrand camp)) {
+                walked++;
+                Vec3 to = onGround(state().spot());
+                walk(new Vec3(to.x, onGround(p.blockPosition()).y, to.z), 3);
+                return;
+            }
+            if (camp.note() == null) here = 0;
+            else if (++here > 40 && home != null && camp.center().closerThan(lives(), 60)) check(residents().stream().allMatch(NenMentor::isHidden), "Dice que no está, y está arriba");
+            BlockPos note = camp.note();
+            if (note != null) {
+                check(camp.host() == null, "Hay una nota, y él al lado");
+                walk(onGround(note.south()), 0.5);
+                if (!near(Vec3.atBottomCenterOf(note), 2)) return;
+                here = 0;
+                lecterns.add(note);
+                int read = state().have();
+                BlockPos was = state().spot();
+                click(note);
+                check(state().isAsked() && (state().goal().equals("find") ? read == GingErrand.NOTES - 1 && state().spot().equals(state().home()) : state().have() == read + 1 && !state().spot().equals(was)),
+                        "Tras la nota " + read + " toca " + state().goal() + " " + state().have() + ", en " + state().spot());
+                return;
+            }
+            NenMentor host = camp.host();
+            check(host != null, "Ha vuelto y no hay nadie");
+            check(lecterns.size() == GingErrand.NOTES, "Está tras leer " + lecterns.size() + " notas");
+            if (host.isSparring()) fight(host);
+            else {
+                if (!host.isNoAi()) {
+                    check(++loose < 40, "Tras el duelo no se vuelve a sentar");
+                    return;
+                }
+                loose = 0;
+                walk(new Vec3(host.getX(), camp.center().getY(), host.getZ()), 1.6);
+                if (!near(host.position(), 2) || ticks % 20 != 0) return;
+                cap().setSparCooldownTicks(0);
+                p.interactOn(host, InteractionHand.MAIN_HAND);
+                if (host.isSparring()) duels++;
+            }
+        }
+
+        /** El primero lo deja a medias. */
+        private void fight(NenMentor host) {
+            if (duels > 1) {
+                hit(host, 10_000);
+                return;
+            }
+            p.setPos(host.position().add(30, 0, 0));
+        }
+
+        @Override
+        void gone() {
+            super.gone();
+            check(duels == 2, "Ha peleado " + duels + " veces");
+            for (BlockPos one : lecterns) check(!level.getBlockState(one).is(Blocks.LECTERN), "Queda un atril en " + one.subtract(at));
+        }
+
+        @Override
+        String note() { return ", " + lecterns.size() + " notas, " + duels + " duelos, " + walked / 20 + " s andando"; }
+    }
+
+    // ── Reglas ────────────────────────────────────────────────────────────────
+
+    /** A quien aún no llega a su rango no le piden nada: le dicen por qué. Y a Ging, quien ya le conocía le gana como siempre. */
+    @GameTest(template = FLOOR)
+    public static void nobodyIsSentInVain(GameTestHelper helper) {
+        ServerPlayer p = HappeningTests.join(helper, 1);
+        INenCapability cap = NenCapabilityProvider.get(p);
+        cap.setExamCompleted(true);
+        cap.setNenType(NenType.SPECIALIST);
+        for (Teacher t : List.of(Teacher.BISCUIT, Teacher.SHIZUKU, Teacher.KORTOPI, Teacher.MOREL, Teacher.GING)) {
+            if (t.trial != Teacher.Trial.ERRAND || !Meetings.isBuilt(t)) helper.fail(t + " no tiene encargo");
+            if (Bonds.refusal(p, cap, t) == null) helper.fail("Recién aprobado, " + t + " ya enseña: la prueba no prueba nada");
+        }
+        cap.setHunterRank(HunterRank.STAR_3);
+        cap.markBossDefeated("meruem");
+        cap.addMentorContact(Teacher.GING.id);
+        Bonds.duelDone(p, cap, Teacher.GING, true);
+        if (!Bonds.passed(cap, Teacher.GING)) helper.fail("A quien ya conocía a Ging no le basta con ganarle");
+        cap.addMentorContact(Teacher.BISCUIT.id);
+        Bonds.duelDone(p, cap, Teacher.BISCUIT, true);
+        if (Bonds.passed(cap, Teacher.BISCUIT)) helper.fail("Ganando un duelo a Biscuit se pasa su prueba");
+        Bonds.lessonDone(p, Teacher.BISCUIT, 1);
+        if (!Bonds.passed(cap, Teacher.BISCUIT)) helper.fail("A quien ya conocía a Biscuit no le basta con una lección");
+        p.server.getPlayerList().remove(p);
+        helper.succeed();
+    }
+}

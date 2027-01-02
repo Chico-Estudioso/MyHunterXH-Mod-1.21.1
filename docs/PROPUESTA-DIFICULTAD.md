@@ -1,6 +1,6 @@
 # La dificultad de los enemigos corrientes: la curva D
 
-**Decidido el 2027-01-01 y construido (#366), sin jugar.** El autor vio cuatro curvas y eligió la **D**, los de siempre algo más duros y gente nueva, con los **cinco** nuevos. 🔀 Faltan la medida de la CI, jugarlo, y **los nombres y la historia de los cinco**, que los pone el autor.
+**Decidido el 2027-01-01 y construido (#366), sin jugar.** El autor vio cuatro curvas y eligió la **D**, los de siempre algo más duros y gente nueva, con los **cinco** nuevos. 🔀 Faltan la medida de la CI, jugarlo, y **la historia de los cinco**, que la pone el autor.
 
 ![Cuánta vida te cuesta un encuentro normal según tu nivel, con las cuatro curvas](img/dificultad-curvas.png)
 
@@ -18,15 +18,15 @@
 
 *Dibujo de sus aspectos, no una foto del juego. De izquierda a derecha, en el orden de la tabla.*
 
-🟨 **Van con el nombre de su papel.** El de verdad y su historia los decide el autor. Para cambiarlos: `entity.myhunterxh.<id>` y su huevo en `lang/`, y su ficha en `phone/Bestiary`. El aspecto también se puede repintar.
+🟦 **Los nombres son del autor** (2027-01-01). Su historia, pendiente. Para cambiar un nombre: `entity.myhunterxh.<id>` y su huevo en `lang/`, y su ficha en `phone/Bestiary`. El aspecto también se puede repintar.
 
-| Papel (`id`) | Cuándo sale | Lo que solo sabe hacer él | Cómo se le gana | Costumbres |
+| Quién (`id`) | Cuándo sale | Lo que solo sabe hacer él | Cómo se le gana | Costumbres |
 |---|---|---|---|---|
-| **El que despierta contigo** (`despierta_contigo`) | Con la licencia. Solo o en pareja | Lleva el Nen sin encender. Desde tu nivel 5, al verte se para algo más de un segundo y lo enciende | Pegándole mientras se para: no tiene defensa | Corta |
-| **Veterano de la mafia** (`veterano_mafia`) | ★1. Solo. Si la mafia se fía de ti, ni sale ni te ataca | Nada que no sepan otros | Quítale a la gente de alrededor antes de cargar | Manda, corta |
-| **El del escudo** (`escudo_nen`) | ★2. Solo | Levanta un escudo que para todo lo que le llega de frente. Son puntos de aura: se van perdiendo y pasan de verde a rojo | Gira despacio: por la espalda. O rompiéndolo a golpes, o de uno con un Ko. Roto, se queda parado y al descubierto | Engaña, choca |
-| **El que te persigue** (`perseguidor_nen`) | ★3. Solo | No te suelta por dejar de verte, y de lejos corre más. Se le oyen los pasos y deja polvo | De frente. O con Zetsu, lejos o a cubierto, tres segundos. Hasta tu casa no te sigue | Corta, se cansa |
-| **Tirador** (`tirador_nen`) | ★3. Solo o en pareja | Nada que no sepan otros: pelea de lejos | Encima, sin dejarle sitio | Choca, se aparta |
+| **Yango Sergon**, el que despierta contigo (`despierta_contigo`) | Con la licencia. Solo o en pareja | Lleva el Nen sin encender. Desde tu nivel 5, al verte se para algo más de un segundo y lo enciende | Pegándole mientras se para: no tiene defensa | Corta |
+| **Sargento Escarlata**, el veterano de la mafia (`veterano_mafia`) | ★1. Solo. Si la mafia se fía de ti, ni sale ni te ataca | Nada que no sepan otros | Quítale a la gente de alrededor antes de cargar | Manda, corta |
+| **Krust Goldon**, el del escudo (`escudo_nen`) | ★2. Solo | Levanta un escudo que para todo lo que le llega de frente. Son puntos de aura: se van perdiendo y pasan de verde a rojo | Gira despacio: por la espalda. O rompiéndolo a golpes, o de uno con un Ko. Roto, se queda parado y al descubierto | Engaña, choca |
+| **Denkonito**, el que te persigue (`perseguidor_nen`) | ★3. Solo | No te suelta por dejar de verte, y de lejos corre más. Se le oyen los pasos y deja polvo | De frente. O con Zetsu, lejos o a cubierto, tres segundos. Hasta tu casa no te sigue | Corta, se cansa |
+| **Pirs Sitto**, el tirador (`tirador_nen`) | ★3. Solo o en pareja | Nada que no sepan otros: pelea de lejos | Encima, sin dejarle sitio | Choca, se aparta |
 
 La primera vez que ves lo propio de uno, un consejo te dice cómo se le gana. Las costumbres son las de [`DISENO-RIVALES.md`](DISENO-RIVALES.md).
 
@@ -48,7 +48,7 @@ La primera vez que ves lo propio de uno, un consejo te dice cómo se le gana. La
 
 **Medio difícil** es que un encuentro normal te cueste entre el 15 y el 40 % de la vida, sin esquivar, sin Hatsus y sin curarte. Es lo que tu Tarjeta llama **Favorable**. Por debajo da igual pelear bien o mal; por encima, dos seguidos te dejan temblando.
 
-**La D queda un poco por debajo de la que se enseñó entre el ★2 y el ★3.** Aquellas cuentas le daban al del escudo la técnica de cualquier Conjurador, que le quita daño a todo. El escudo de verdad se puede rodear y romper, y la pelea sale más corta. Del 30 al 35 un encuentro cuesta un 12 %. Si al jugar se nota flojo, lo primero que subiría es lo que aguanta el escudo (`knacks.shield.holds`).
+**La D queda un poco por debajo de la que se enseñó entre el ★2 y el ★3.** Aquellas cuentas le daban a Krust Goldon la técnica de cualquier Conjurador, que le quita daño a todo. El escudo de verdad se puede rodear y romper, y la pelea sale más corta. Del 30 al 35 un encuentro cuesta un 12 %. Si al jugar se nota flojo, lo primero que subiría es lo que aguanta el escudo (`knacks.shield.holds`).
 
 **A nivel 13 sigue habiendo un pico:** uno de cada seis encuentros te quita más de tres cuartos de la vida, siempre una pareja. Dura dos niveles.
 
@@ -76,16 +76,16 @@ Los sueltos dan el doble por cada nivel suyo, para que curarse más no frene a n
 
 | | Vida | Golpe | Nivel al salir | Peso | Cuántos |
 |---|---|---|---|---|---|
-| El que despierta contigo | 30 | 5,5 | 10, sin Nen | 8 | 1-2 |
-| Veterano de la mafia | 28 | 5 | 15 | 6 | 1 |
-| El del escudo | 44 | 10 | 23 | 10 | 1 |
-| El que te persigue | 46 | 9 | 36 | 5 | 1 |
-| Tirador | 36 | 8 | 36 | 5 | 1-2 |
+| Yango Sergon | 30 | 5,5 | 10, sin Nen | 8 | 1-2 |
+| Sargento Escarlata | 28 | 5 | 15 | 6 | 1 |
+| Krust Goldon | 44 | 10 | 23 | 10 | 1 |
+| Denkonito | 46 | 9 | 36 | 5 | 1 |
+| Pirs Sitto | 36 | 8 | 36 | 5 | 1-2 |
 
 - **Quién sale suelto** lo apunta `FoeGrowth.appeared` al aparecer. También cuentan los huevos y `/summon`, para poder probarlos.
 - **Lo propio de cada uno** es una clase en `foe/`, que hereda de `Knack`: `Awakening`, `Bulwark` y `Pursuit`.
 - **Los aspectos** salen de `art_templates/foes/generar.py`.
-- **A nivel 100 los sueltos que nacen con Nen aguantan de 5 a 10 golpes**, como decidió el autor. Al que te persigue le salen 11 en la CI, que pega sin contar tu Fuerza; en el juego son 9.
+- **A nivel 100 los sueltos que nacen con Nen aguantan de 5 a 10 golpes**, como decidió el autor. A Denkonito le salen 11 en la CI, que pega sin contar tu Fuerza; en el juego son 9.
 
 ## Lo que falta por medir
 

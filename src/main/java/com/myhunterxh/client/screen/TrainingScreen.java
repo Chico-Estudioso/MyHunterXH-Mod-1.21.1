@@ -12,6 +12,7 @@ import com.myhunterxh.mentor.BondState;
 import com.myhunterxh.mentor.Bonds;
 import com.myhunterxh.mentor.Learning;
 import com.myhunterxh.mentor.Teacher;
+import com.myhunterxh.mentor.meet.Meetings;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.network.LearnUmbrellaNodePacket;
 import com.myhunterxh.network.MentorActionPacket;
@@ -239,15 +240,17 @@ public class TrainingScreen extends PickScreen {
         List<Act> out = new ArrayList<>();
         if (cap == null || refusal(cap) != null) return out;
         int lx = listX(), lw = listW(), ty = todayY() + 11;
-        out.add(new Act(tr("lesson", teacher.lesson.label()), lx, ty, lw, 18, left(cap, BondState.Daily.LESSON) && teacher.lesson.isWithin(cap), () -> {
+        boolean met = teacher.trial != Teacher.Trial.ERRAND || Bonds.knows(cap, teacher); // a quien pide algo, primero se le conoce
+        out.add(new Act(tr("lesson", teacher.lesson.label()), lx, ty, lw, 18, met && left(cap, BondState.Daily.LESSON) && teacher.lesson.isWithin(cap), () -> {
             ask(Action.LESSON);
             onClose();
         }));
-        out.add(new Act(tr("duel"), lx, ty + 30, lw, 18, cap.getSparCooldownTicks() <= 0, () -> {
+        out.add(new Act(tr("duel"), lx, ty + 30, lw, 18, met && cap.getSparCooldownTicks() <= 0, () -> {
             ask(Action.DUEL);
             onClose();
         }));
-        out.add(new Act(tr("gift"), lx, ty + 60, lw, 18, left(cap, BondState.Daily.GIFT) && Bonds.giftValue(teacher, me().getMainHandItem()) > 0, () -> ask(Action.GIFT)));
+        if (Meetings.owes(cap, teacher)) out.add(new Act(tr("pay", String.format("%,d", cap.meet().debt())), lx, ty + 60, lw, 18, cap.getJenny() >= cap.meet().debt(), () -> ask(Action.PAY)));
+        else out.add(new Act(tr("gift"), lx, ty + 60, lw, 18, met && left(cap, BondState.Daily.GIFT) && Bonds.giftValue(teacher, me().getMainHandItem()) > 0, () -> ask(Action.GIFT)));
 
         int x = detailX(), w = detailW(), y = top() + H - 26;
         if (isOpen(cap)) {
@@ -260,8 +263,11 @@ public class TrainingScreen extends PickScreen {
                 ask(Action.OPEN);
                 onClose();
             }));
-        } else if (teacher.trial == Teacher.Trial.PAY) {
-            out.add(new Act(tr("pay", String.format("%,d", Bonds.price())), x, y, w, 18, cap.getJenny() >= Bonds.price(), () -> ask(Action.PAY)));
+        } else if (teacher.trial == Teacher.Trial.ERRAND) {
+            out.add(new Act(tr("errand"), x, y, w, 18, true, () -> {
+                ask(Action.ERRAND);
+                onClose();
+            }));
         }
         return out;
     }

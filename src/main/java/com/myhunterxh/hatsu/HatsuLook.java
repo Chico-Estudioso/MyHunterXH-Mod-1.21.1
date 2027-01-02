@@ -25,6 +25,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.BooleanSupplier;
 import java.util.stream.Collectors;
 
 /**
@@ -95,6 +96,22 @@ public final class HatsuLook {
     public static void onStopping(final ServerStoppingEvent event) { PLAIN.clear(); }
 
     // ── A quién ha dado ───────────────────────────────────────────────────────
+
+    /** Desde qué clon se está lanzando ahora, o -1: desde quien lo lanza. */
+    private static int stand = HatsuHitPacket.HIMSELF;
+
+    public static int stand() { return stand; }
+
+    /** Lo que se dibuje mientras tanto sale de ese clon, y no de su dueño. */
+    public static boolean from(int body, BooleanSupplier what) {
+        int was = stand;
+        stand = body;
+        try {
+            return what.getAsBoolean();
+        } finally {
+            stand = was;
+        }
+    }
 
     /** Un golpe de {@code p}, para que se dibuje. Se manda con {@link Blow#send}: lo ve quien no lo tenga escondido. */
     public static Blow blow(ServerPlayer p, String technique) { return new Blow(p, technique); }
@@ -188,7 +205,7 @@ public final class HatsuLook {
             boolean opens = breaks && (told || HatsuImpact.digs(from.serverLevel(), hole, crater, deep));
             if (has(technique)) {
                 HatsuLook.send(from, new HatsuHitPacket(from.getId(), technique, NenCapabilityProvider.get(from).getNenType().getColor(), when, charge, target, at, others, reach,
-                        hole == null ? at : Vec3.atBottomCenterOf(hole), opens ? crater : 0, lasts, mode));
+                        hole == null ? at : Vec3.atBottomCenterOf(hole), opens ? crater : 0, lasts, mode, stand));
             }
             if (!breaks || told) return;
             later(later, () -> {
@@ -203,7 +220,7 @@ public final class HatsuLook {
 
     /** Se acaba antes de tiempo: se le pasó el segundo toque, o lo que volaba ya no es suyo. */
     public static void over(ServerPlayer p, String technique) {
-        if (has(technique)) send(p, new HatsuHitPacket(p.getId(), technique, 0, When.OVER, 0, HatsuHitPacket.NOBODY, p.position(), List.of(), 0, p.position(), 0, 0, 0));
+        if (has(technique)) send(p, new HatsuHitPacket(p.getId(), technique, 0, When.OVER, 0, HatsuHitPacket.NOBODY, p.position(), List.of(), 0, p.position(), 0, 0, 0, stand));
     }
 
     private static void send(ServerPlayer p, HatsuHitPacket packet) {

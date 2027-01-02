@@ -237,6 +237,14 @@ public final class ClientScreenOpener {
     /** Elegir cómo sale un Hatsu de los que tienen varias maneras. */
     public static void openTrick(com.myhunterxh.network.OpenTrickPacket said) { Minecraft.getInstance().setScreen(new com.myhunterxh.client.screen.TrickScreen(said)); }
 
+    /** Las letras de Nen, con el pincel en la mano. */
+    public static void openLetters(com.myhunterxh.network.OpenLetterPacket data) { Minecraft.getInstance().setScreen(new com.myhunterxh.client.screen.LetterScreen(data)); }
+
+    /** Cómo ha quedado la letra que se acaba de trazar o copiar. */
+    public static void letterResult(com.myhunterxh.network.LetterResultPacket result) {
+        if (Minecraft.getInstance().screen instanceof com.myhunterxh.client.screen.LetterScreen screen) screen.result(result);
+    }
+
     /** La mesa de su raza. */
     public static void openRaceTable() {
         Minecraft.getInstance().setScreen(new com.myhunterxh.client.screen.PieceScreen(null, true));
