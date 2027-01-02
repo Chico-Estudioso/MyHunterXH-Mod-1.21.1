@@ -35,6 +35,12 @@ A['flute.channel'] = loop(5.0, lambda u: P(waist=(4 + 3 * wave(u, 2), 7 * wave(u
 # Andando: más derecho, la flauta más baja y los codos sueltos, al paso. Las piernas son las de andar
 A['flute_walk.channel'] = loop(1.4, lambda u: P(waist=(2, 9 * wave(u), 3 * wave(u, 1, .25)), r=(-3.4, 4.6 + .6 * wave(u, 2), -9.4), l=(3.4, 5.2 + .6 * wave(u, 2, .25), -9.8), head=(6, -6 * wave(u), 0)), 8)
 
+# ── El corte del Ritual de sangre: la palma izquierda arriba, la otra mano la cruza en seco, y el puño cerrado delante ──
+ready = P(waist=(6, 16, 0), r=(1.5, 3.6, -9.6), l=(1.0, 5.6, -9.4), rl=(4, 0, 3), ll=(-4, 0, -3), head=(20, 0, 0))
+crossed = P(waist=(2, -20, 0), r=(-10.5, 4.4, -5.2), l=(2.6, 5.4, -9.6), rl=(6, 0, 4), ll=(-8, 0, -4), head=(14, 8, 0))
+fist = P(waist=(-4, -10, 0), r=(-9.0, 8.0, -4.0), l=(3.4, 2.6, -10.2), rl=(6, 0, 4), ll=(-8, 0, -4), head=(-4, 4, 0))
+A['cut.release'] = clip([(0, N, 'linear'), (.06, ready, 'easeOutSine'), (.11, crossed, 'easeOutCubic'), (.20, fist, 'easeOutBack'), (.46, fist, 'linear'), (.68, N, 'easeInOutSine')], .68)
+
 for v in A.values():
     unwrap(v)
 

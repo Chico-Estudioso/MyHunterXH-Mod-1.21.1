@@ -113,6 +113,9 @@ public final class Ensayo {
         double mira, pecho = 0.8, tam = 1, brillo = 0.8;
         /** Cuándo deja de estar entre los suyos: se ha roto, ha llegado o se le ha acabado el tiempo. Su último gesto se sigue viendo hasta {@code hasta}. */
         double cae = 1e9;
+        /** El hueso de la cabeza y dónde tiene los ojos, en píxeles del modelo: si es el cuerpo en el que va metido quien lo lanza. */
+        String cabeza;
+        double[][] ojos = {};
         String[] hace = {"0 idle"};
         /** Su color, si va teñida, y hasta cuándo está. */
         String tinte = "FFFFFF";
@@ -267,6 +270,7 @@ public final class Ensayo {
             c.body = Escena.placed(walk, c.feet[0], 0, c.feet[2], gone < 1 ? Math.atan2(papel.anda[1], papel.anda[2]) * (1 - gone) : 0);
         }
         if (!empty) for (Criatura b : papel.criaturas) b.draw(s, bichos.get(b.modelo), t, AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.25F));
+        for (Criatura b : papel.criaturas) if (b.cabeza != null && t <= b.hasta) c.eyes = Arrays.stream(b.ojos).map(p -> at(bichos.get(b.modelo).placed.get(b.cabeza), p)).toArray(double[][]::new);
         for (double[] b : papel.paredes) s.block(mul(move(b[0], b[1], b[2]), scale(b[3] / 2, b[4] / 2, b[5] / 2)), Escena.BRICKS, 0xFFFFFF);
         for (double[] b : fx.built(c)) if (t >= b[4] && t < b[5]) s.block(mul(mul(c.grid, move(b[0], b[1] + (b[3] > 0 ? 0.25 : 0.5), b[2])), scale(0.5, b[3] > 0 ? 0.25 : 0.5, 0.5)), switch (papel.material) { case "oro" -> Escena.GOLD; case "tronco" -> Escena.LOG; default -> Escena.BAMBOO; }, 0xFFFFFF);
         if (t < papel.lleva && !fx.lends(c) && (fx.makes() == null || t >= 0)) s.item(held(s, c), 0xFFFFFF);
@@ -276,7 +280,8 @@ public final class Ensayo {
         if (empty) return finish(s, c, t, mine);
         if (papel.punto != null) {
             c.wall = true;
-            c.target = c.struck = papel.punto;
+            c.target = papel.punto;
+            if (papel.llega == null || c.again < 0) c.struck = papel.punto;
             return finish(s, c, t, mine);
         }
         double after = papel.golpe < 0 ? -1 : t - papel.golpe, push = after < 0 ? 0 : (papel.empuje[0] + papel.empuje[1] * full) * (1 - Math.exp(-after * 4.5)), up = papel.alza[0] + papel.alza[1] * full;
