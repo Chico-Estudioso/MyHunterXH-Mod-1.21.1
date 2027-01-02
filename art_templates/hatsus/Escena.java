@@ -393,7 +393,11 @@ final class Escena implements Stage {
 
     /** @param stone el tinte de lo macizo; @param shine el de lo que brilla, y cuánto. */
     void model(Modelo model, String bone, double[] m, int stone, int shine, double glow) {
-        double[] full = mul(m, model.posed(bone));
+        faces(model, bone, mul(m, model.posed(bone)), stone, shine, glow);
+    }
+
+    /** Las caras de un hueso. {@code full}: de los píxeles del modelo a su sitio, con sus giros ya puestos. */
+    void faces(Modelo model, String bone, double[] full, int stone, int shine, double glow) {
         for (Modelo.Cara c : model.faces.get(bone)) {
             double[][] p = new double[4][];
             for (int i = 0; i < 4; i++) p[i] = at(full, c.at[i]);

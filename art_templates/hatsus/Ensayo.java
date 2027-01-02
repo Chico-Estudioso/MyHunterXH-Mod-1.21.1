@@ -44,6 +44,8 @@ public final class Ensayo {
         /** Los bloques que baja el centro del cráter, y si se abre bajo quien lo lanza en vez de bajo quien lo recibe. */
         int hondo = 1;
         boolean propio;
+        /** Desde cuándo se enseña, si lo de antes ya se ve en otra de sus maneras. Solo lo mira dibujar.py. */
+        double empieza;
         /** Cuándo da el segundo toque, en los que van en dos. */
         double segundo = -1;
         /** Quien lo lanza sale volando hacia delante, o quien lo recibe hacia él: cuándo, lo que tarda, cuántos bloques y lo alto que sube. */
@@ -71,6 +73,8 @@ public final class Ensayo {
         int modo;
         /** Quien lo recibe es de los suyos: ni se duele ni se enciende. */
         boolean cura;
+        /** Las criaturas que saca: en el juego son entidades y las dibuja su modelo. Están también entre los {@code otros}, por su pecho. */
+        Criatura[] criaturas = {};
         /** Cuándo deja de verse quien lo lanza, y hacia dónde se va andando: cuándo, y hasta qué x y qué z. */
         double desaparece = 1e9;
         double[] anda;
@@ -100,7 +104,44 @@ public final class Ensayo {
         double[][] cerca = {{-5.3, 2.0, 1.4}, {-0.2, 1.15, -0.75}, {42}}, lado = {{-6.0, 1.9, 0.6}, {0, 1.15, -0.45}, {-9.8, 3.0, 0.3}, {0, 1.15, 2.2}, {40}};
     }
 
+    /** Una criatura: su modelo, por dónde va (cuándo, x, y, z), hacia dónde mira parada, en grados (0, hacia delante), qué hace («cuándo animación») y dónde tiene el pecho. */
+    static final class Criatura {
+        String modelo;
+        double[][] va = {{0, 0, 0, 0}};
+        double mira, pecho = 0.8, tam = 1, brillo = 0.8;
+        String[] hace = {"0 idle"};
+        /** Su color, si va teñida, y hasta cuándo está. */
+        String tinte = "FFFFFF";
+        double hasta = 1e9;
+
+        /** Hacia dónde mira: adonde anda, y si no anda, adonde se le diga. Se gira en un cuarto de segundo. */
+        double yaw(double t) {
+            double x = 0, z = 0;
+            for (int k = 0; k < 6; k++) {
+                double[] d = sub(along(va, t - 0.05 * k + 0.05), along(va, t - 0.05 * k));
+                double l = Math.hypot(d[0], d[2]);
+                x += l > 0.02 ? d[0] / l : Math.sin(Math.toRadians(mira)) * 0.9;
+                z += l > 0.02 ? d[2] / l : Math.cos(Math.toRadians(mira)) * 0.9;
+            }
+            return Math.atan2(x, z);
+        }
+
+        void draw(Escena s, Bicho b, double t, int shine) {
+            String clip = null;
+            double since = 0;
+            for (String h : hace) {
+                String[] w = h.split(" ");
+                if (t >= Double.parseDouble(w[0])) { clip = w[1]; since = t - Double.parseDouble(w[0]); }
+            }
+            if (clip == null || t > hasta) return;
+            double[] at = along(va, t);
+            if (at[1] < 1.5) s.shadow(s.ground, at[0], at[2], 0.5 * tam);
+            b.draw(s, mul(mul(move(at), turn(0, yaw(t) + Math.PI, 0)), scale(tam / 16)), clip, since, Integer.parseInt(tinte, 16), shine, brillo);
+        }
+    }
+
     final Papel papel;
+    final Map<String, Bicho> bichos = new HashMap<>();
     final HatsuFx fx;
     final Escena.Tex skin, foe;
     final Map<String, Escena.Modelo> models = new HashMap<>();
@@ -124,6 +165,7 @@ public final class Ensayo {
         skin = Escena.Tex.read(new File(skins, who + ".png"));
         foe = Escena.Tex.read(new File(skins, "cazador_renegado.png"));
         for (String m : papel.modelos) models.put(m, new Escena.Modelo(new File(repo, "build/modelos"), m));
+        for (Criatura b : papel.criaturas) if (!bichos.containsKey(b.modelo)) bichos.put(b.modelo, new Bicho(new File(repo, "build/modelos"), b.modelo));
         // Los gestos del juego y, encima, los que aún están a prueba.
         for (File f : new File[] {new File(assets, "player_animations/nen_cast.animation.json"), new File(repo, "art_templates/hatsus/gestos.json")}) clips.putAll(PoseClip.parseAll(JsonParser.parseString(Files.readString(f.toPath())).getAsJsonObject()));
         this.place = place;
@@ -170,6 +212,7 @@ public final class Ensayo {
             c.others = Arrays.stream(c.others).filter(x -> !Arrays.equals(x, at)).toArray(double[][]::new);
             c.bites = java.util.stream.Stream.concat(Arrays.stream(c.bites), java.util.stream.Stream.of(new double[] {o[0], 0, o[1], p[0]})).toArray(double[][]::new);
         }
+        if (!empty && papel.criaturas.length > 0) c.others = java.util.stream.Stream.concat(Arrays.stream(c.others), Arrays.stream(papel.criaturas).filter(b -> t <= b.hasta).map(b -> add(along(b.va, t), new double[] {0, b.pecho, 0}, 1))).toArray(double[][]::new);
         double middle = papel.propio ? 0 : (int) papel.distancia;
         c.spot = empty ? null : new double[] {0.5, 0, Math.floor(middle) + 0.5};
         for (double hit : papel.pega) if (t >= hit && t < hit + 0.5) c.hurt = t - hit;
@@ -201,6 +244,11 @@ public final class Ensayo {
         PoseClip clip = second ? clips.get(each + ".release") : clips.get(papel.gesto + (t < 0 ? ".charge" : papel.mantiene && t < papel.dura ? ".channel" : ".release"));
         if (clip != null && c.since >= 0) PoseRig.solve(parts, clip.sample((float) (second ? c.again : t < 0 ? c.since : papel.mantiene && t >= papel.dura ? t - papel.dura : papel.otra ? c.t : t)), papel.mantiene && t < papel.dura ? (float) smooth(t / 0.12) : 1, 1, 0);
         double pace = Math.hypot(c.run[0], c.run[2]);
+        String kept = fx.poses(c); // el que mantiene mientras lo tenga puesto, cuando acaba el de lanzarlo
+        if (kept != null && !second && clip != null && t > clip.length() - 0.12) {
+            parts = Escena.stand();
+            PoseRig.solve(parts, clip.sample((float) t).blend(clips.get(kept + ".channel").sample((float) t), (float) smooth((t - clip.length() + 0.12) / 0.24)), 1, 1, 0);
+        }
         if (papel.camina.length > 0 && pace > 0.5) for (int k = 0; k < 4; k++) parts[2 + k][3] += (float) (Math.sin(t * 9) * 0.7 * (k == 0 || k == 3 ? 1 : -1) * (k < 2 ? 0.6 : 1));
         c.body = Escena.placed(parts, c.feet[0], c.feet[1], c.feet[2], 0);
         if (papel.anda != null && t > papel.anda[0]) { // se va andando de donde estaba
@@ -210,6 +258,7 @@ public final class Ensayo {
             c.feet = new double[] {papel.anda[1] * gone, 0, papel.anda[2] * gone};
             c.body = Escena.placed(walk, c.feet[0], 0, c.feet[2], gone < 1 ? Math.atan2(papel.anda[1], papel.anda[2]) * (1 - gone) : 0);
         }
+        if (!empty) for (Criatura b : papel.criaturas) b.draw(s, bichos.get(b.modelo), t, AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.25F));
         for (double[] b : papel.paredes) s.block(mul(move(b[0], b[1], b[2]), scale(b[3] / 2, b[4] / 2, b[5] / 2)), Escena.BRICKS, 0xFFFFFF);
         for (double[] b : fx.built(c)) if (t >= b[4] && t < b[5]) s.block(mul(mul(c.grid, move(b[0], b[1] + (b[3] > 0 ? 0.25 : 0.5), b[2])), scale(0.5, b[3] > 0 ? 0.25 : 0.5, 0.5)), switch (papel.material) { case "oro" -> Escena.GOLD; case "tronco" -> Escena.LOG; default -> Escena.BAMBOO; }, 0xFFFFFF);
         if (t < papel.lleva && !fx.lends(c) && (fx.makes() == null || t >= 0)) s.item(held(s, c), 0xFFFFFF);

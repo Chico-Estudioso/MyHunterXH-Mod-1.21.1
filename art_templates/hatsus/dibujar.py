@@ -73,6 +73,8 @@ def shoot(sets, folder="fotos"):
 
 def begins(who, charge=1):
     p = PLAYS[who]
+    if "empieza" in p:  # lo de antes ya se ha visto en otra de sus maneras
+        return p["empieza"]
     return -(charge * p.get("carga", 0) + (p.get("espera", 0) if charge >= 1 else 0))
 
 
@@ -263,8 +265,9 @@ def game_textures(models):
         list(pool.map(lambda i: subprocess.run([sys.executable, "hacer.py", *missing[i::5]], cwd=REPO / "art_templates/modelos", check=True, stdout=subprocess.DEVNULL) if missing[i::5] else None, range(5)))
     for m in models:
         for file in (f"{m}.png", f"{m}_glowmask.png"):
-            if (saved / file).exists():
-                shutil.copyfile(saved / file, made / file)
+            for own in (saved / file, saved.parent / "entity" / file):
+                if own.exists():
+                    shutil.copyfile(own, made / file)
 
 
 def iguales(*save):
@@ -274,7 +277,7 @@ def iguales(*save):
     names = [p for k, v in DATA["hatsus"].items() if v.get("estado") in ("dibujado", "aprobado", "juego") for p in plays(k)]
     if not names:
         raise SystemExit("No hay ninguno que comparar: mira los estados de hatsus.json")
-    game_textures(dict.fromkeys(m for k in names for m in PLAYS[k].get("modelos", [])))
+    game_textures(dict.fromkeys(m for k in names for m in PLAYS[k].get("modelos", []) + [b["modelo"] for b in PLAYS[k].get("criaturas", [])]))
     sets = [(k, f"{named(k)}_i", (320, 200), "DAY", type_of(k)[1], 1, type_of(k)[2], "lado", [begins(k) + (ends(k) - begins(k)) * i / 7 for i in range(8)]) for k in names]
     compiled()
     with ThreadPoolExecutor(4) as pool:  # en cuatro Java a la vez: tarda la tercera parte

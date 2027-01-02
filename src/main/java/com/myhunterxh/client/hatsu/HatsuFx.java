@@ -101,6 +101,9 @@ public abstract class HatsuFx {
     /** El gesto que hace con cada aviso de los que vienen después del primero, por el nombre que tiene en CastFocus, si el servidor no lo manda. Null, ninguno. */
     public String gesture(int mode) { return null; }
 
+    /** El gesto que mantiene mientras lo tiene puesto, cuando acaba el de lanzarlo: el que se llama así y acaba en {@code .channel}. Null, ninguno. */
+    public String poses(Cast c) { return null; }
+
     /** Si se sigue viendo aunque quien lo lanza se haya vuelto invisible. */
     public boolean stays() { return false; }
 
