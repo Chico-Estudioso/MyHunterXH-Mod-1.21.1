@@ -43,7 +43,7 @@ final class AuraSheet {
     private static final Deque<AuraSheet> FREE = new ArrayDeque<>();
     private static final IntBuffer STAGE = MemoryUtil.memAllocInt(WIDE * HIGH);
     private static final ExecutorService PAINTING = Executors.newSingleThreadExecutor(run -> {
-        Thread t = new Thread(run, "MyHunterXH aura");
+        Thread t = new Thread(run, "Nen Reborn aura");
         t.setDaemon(true);
         t.setPriority(Thread.NORM_PRIORITY - 2);
         return t;

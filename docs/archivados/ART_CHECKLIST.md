@@ -1,4 +1,4 @@
-# 🎨 Checklist de arte — MyHunterXH
+# 🎨 Checklist de arte — Nen Reborn
 
 Lista de todo lo que hay que dibujar, con **ruta exacta**, **tamaño en píxeles** y estado.
 Pensado para dibujar a mano como concepto y luego pasar a pixelart final en la medida correcta.
