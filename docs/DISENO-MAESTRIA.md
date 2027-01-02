@@ -229,11 +229,11 @@ Los treinta, uno por uno y a otros niveles, los saca `python3 -B art_templates/b
 | Líneas de la CI | Qué tiene que pasar |
 |---|---|
 | `JEFE`, `EXAMEN`, `CHOQUE`, `ALIENTO`, `MURALLA`, `TRAMA`, `HATSU` | **Iguales que antes.** Si se mueven, una regla se ha colado donde no debe |
-| `MAESTRIA` | Cada regla entre dos personas y contra quién vale; nueve duelos con instructores, pegando sin más y mirando. Falla si mirar no sale a cuenta, si uno dura más de minuto y medio o si un golpe quita más del 26 % |
+| `MAESTRIA` | Cada regla entre dos personas y contra quién vale; nueve duelos con instructores, cuatro veces cada uno, pegando sin más y mirando. Falla si mirar no sale a cuenta, si uno dura más de minuto y medio o si un golpe quita más del 26 % |
 | `COLISEO` | Hasta el piso 20, casi igual. Nuevos: 60, 100, 199, 200, del 210 al 213 y 251. Falla si, mirando, en los de Nen no se gana más de la mitad |
 | `LECCION` | La de posturas suma sus tres usos |
 
-Quien mira es [`gametest/Eyes`](../src/main/java/com/myhunterxh/gametest/Eyes.java): reacciona en lo que tarda una persona, falla de vez en cuando y usa las teclas del juego. **Nada de esto dice si es divertido:** eso, jugándolo (T709 a T724).
+Quien mira es [`gametest/Eyes`](../src/main/java/com/myhunterxh/gametest/Eyes.java): reacciona en lo que tarda una persona, falla de vez en cuando y usa las teclas del juego. **Mientras no pega, da un paso atrás**, que es lo que aconseja el juego: cada golpe echa atrás al otro, y quien deja de darlos y se queda a su lado recibe más que quien pega sin mirar. **Nada de esto dice si es divertido:** eso, jugándolo (T709 a T724).
 
 **Fotos:** `guardia-parada`, `guardia-abierta` y `gui-tarjeta-maestria` ([qué mirar](CAPTURAS-PENDIENTES.md#la-guardia-y-la-maestría)).
 

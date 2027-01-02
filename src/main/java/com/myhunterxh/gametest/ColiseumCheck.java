@@ -296,15 +296,15 @@ final class ColiseumCheck {
         p.getFoodData().setFoodLevel(eyes == null ? 20 : 17); // arriba se mide lo que cuesta: sin curarse solo
         p.setDeltaMovement(Vec3.ZERO);
         Eyes.Now now = eyes == null ? Eyes.Now.GO : eyes.look(foe, mine);
-        if (now == Eyes.Now.AWAY) return false;
+        if (now == Eyes.Now.HOLD) mine.shoot(foe);
+        if (now != Eyes.Now.GO) return false;
         Vec3 way = foe.position().subtract(p.position()).multiply(1, 0, 1);
         double step = Math.min(RUN * p.getSpeed() / 0.1F, way.length() - 2.2);
         if (step > 0) {
             Vec3 next = p.position().add(way.normalize().scale(step));
             p.setPos(next.x, site.getY() + ColiseumPlan.ringY(ColiseumTravel.ringOf(p)), next.z);
         }
-        if (now == Eyes.Now.HOLD) mine.shoot(foe);
-        else if (mine.play(foe)) swings++;
+        if (mine.play(foe)) swings++;
         return false;
     }
 
@@ -315,6 +315,8 @@ final class ColiseumCheck {
         steps.add(once(() -> {
             start(level, floor, at);
             eyes = new Eyes(p, looks ? 0.8 : 0);
+            Vec3 middle = Vec3.atBottomCenterOf(site);
+            eyes.room = to -> to.subtract(middle).horizontalDistance() < ColiseumPlan.RING - 1;
             MentorEntity foe = rival(level);
             if (foe != null) who[0] = foe.getDisplayName().getString();
         }));
@@ -324,8 +326,8 @@ final class ColiseumCheck {
         });
         steps.add(once(() -> {
             boolean won = cap().getArenaFloor() == floor, nen = floor >= NenConfig.COMMON.arenaNenFloor.get();
-            MyHunterXH.LOGGER.info("COLISEO piso {} a nivel {}, contra {}, {}: {} en {} s, recibe {} y el mayor quita el {} %, quedan {} % de vida; hace caso a {} avisos de {}; rival con {} de vida y {} de golpe", floor, at, who[0],
-                    looks ? "mirando" : "pegando sin más", won ? "gana" : "NO gana", ticks / 20, taken, (int) (worst * 100), (int) (left[0] * 100), eyes == null ? 0 : eyes.heeded, eyes == null ? 0 : eyes.told, (int) health, (int) (blow * 10) / 10.0);
+            MyHunterXH.LOGGER.info("COLISEO piso {} a nivel {}, contra {}, {}: {} en {} s, recibe {} y el mayor quita el {} %, quedan {} % de vida; hace caso a {} avisos de {} y para {} golpes de {}; rival con {} de vida y {} de golpe", floor, at, who[0],
+                    looks ? "mirando" : "pegando sin más", won ? "gana" : "NO gana", ticks / 20, taken, (int) (worst * 100), (int) (left[0] * 100), eyes == null ? 0 : eyes.heeded, eyes == null ? 0 : eyes.told, eyes == null ? 0 : eyes.parried, eyes == null ? 0 : eyes.raised, (int) health, (int) (blow * 10) / 10.0);
             if (nen && looks) {
                 topBouts++;
                 if (won) topWins++;

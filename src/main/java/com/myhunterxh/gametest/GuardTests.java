@@ -407,10 +407,10 @@ public final class GuardTests {
                     last = p.getHealth();
                     p.getFoodData().setFoodLevel(17); // sin curarse solo
                     Eyes.Now does = way == 0 ? Eyes.Now.GO : eyes.look(foe, hand);
-                    if (does == Eyes.Now.AWAY) return false;
-                    step(foe.position(), 2.2);
                     if (does == Eyes.Now.HOLD) hand.shoot(foe);
-                    else hand.play(foe);
+                    if (does != Eyes.Now.GO) return false;
+                    step(foe.position(), 2.2);
+                    hand.play(foe);
                     return false;
                 };
                 add(bout);
@@ -419,8 +419,8 @@ public final class GuardTests {
                     double left = won ? 0 : foe.getHealth() / foe.getMaxHealth();
                     hand.end();
                     String name = BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath();
-                    say("duelo con {} a nivel {}, {}: {} en {} s, pierde el {} % de la vida y el golpe mayor quita el {} %; {} golpes y {} Hatsus; hace caso a {} avisos de {}", name, hunter, way == 0 ? "pegando sin más" : "mirando",
-                            won ? "gana" : "NO gana", t / 20, Math.round(100 * lost / p.getMaxHealth()), Math.round(100 * worst), hand.blows, hand.casts, eyes.heeded, eyes.told);
+                    say("duelo con {} a nivel {}, {}: {} en {} s, pierde el {} % de la vida y el golpe mayor quita el {} %; {} golpes y {} Hatsus; hace caso a {} avisos de {} y para {} golpes de {}", name, hunter, way == 0 ? "pegando sin más" : "mirando",
+                            won ? "gana" : "NO gana", t / 20, Math.round(100 * lost / p.getMaxHealth()), Math.round(100 * worst), hand.blows, hand.casts, eyes.heeded, eyes.told, eyes.parried, eyes.raised);
                     cost[way] += won ? lost / p.getMaxHealth() : 1 + left;
                     longest = Math.max(longest, t);
                     check(t < 1_800, "El duelo con " + name + " dura " + t / 20 + " s");

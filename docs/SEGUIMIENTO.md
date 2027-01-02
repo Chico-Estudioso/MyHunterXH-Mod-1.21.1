@@ -1675,6 +1675,7 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - En la quinta, otra, y era un fallo del juego: las notas de **Ging** van cada una a 80 bloques de la anterior, y si la tercera tiraba justo al revés que la segunda acababa encima de la torre, donde no se llega. Ahora nunca vuelve a donde estaba la primera.
 - **Porporoncho Sharp, otro fallo del juego:** al volver a casa, el dibujo podía quedarse atascado para siempre. A los tres segundos sin avanzar se deshace y sale a tu lado. Lo mira `HomeErrandTests`, que ahora lo deja clavado adrede.
 - **Los duelos con instructores se miden cuatro veces y no una:** con una sola, la suerte pesaba más que mirar o no mirar, y la prueba fallaba una de cada doce.
+- **Quien mira, en las pruebas, ahora se retira cuando no pega.** Dejaba de dar golpes al rival cubierto, pero se quedaba a su lado y perdía más que quien pega sin mirar. El juego ya lo aconseja: «apártate y deja que se le vaya».
 
 ### 2027-01-01 — Las skins del autor, repasadas (#371)
 
