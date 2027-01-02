@@ -122,6 +122,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **Maestría de las nueve técnicas de aura:** Suelta, Firme y Dominada. Se gana usándolas bien en una pelea, y da soltura: gastan menos, vuelven antes y dejan más margen. No pegan más. Está en la Tarjeta, en Hazañas, y tiene su misión.
 - **Los instructores pelean de verdad,** cada uno a su manera, en un duelo o si los enfadas. Hisoka, Machi, Nobunaga, Melody y Ging te cogen el compás y te paran. Ya no caen en dos segundos, y ninguno te tumba de un golpe.
 - **Se puede subir el Coliseo entero.** Del piso 200 en adelante, cada rival soltaba sin avisar algo que quitaba la vida entera. Ahora avisan, y cada uno sabe una cosa: el Ko de Puño Sandía, la parada del Conde Dientón, el Ken de Rodillas de Oro y lo que esconde Ojo de Plato. Hasta el piso 20, casi igual.
+- **Un golpe enorme ya acaba el combate** contra un instructor o un rival con más vida de la que cabe en su barra. Antes lo dejaba casi entero.
 - Para probar: `/hxh maestria`, `/hxh coliseo 200` y, mirando a un instructor en un duelo, `/hxh tactica parada`.
 
 ## [0.168.0] — 2027-01-01 — Los carteles de «Se busca», con cara (#NUEVO)

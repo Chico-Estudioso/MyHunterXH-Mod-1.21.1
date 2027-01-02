@@ -86,6 +86,8 @@ public final class FoeMind {
     public boolean isSpent() { return move != null || tired > 0; }
     /** Está juntando lo suyo, y ya se puede chocar con él. */
     public boolean isGathering() { return move instanceof Answer a && a.isGathering(); }
+    /** Avisando de lo que le ha pedido su combate. */
+    public boolean isWarning() { return move instanceof Gather; }
     /** Escondido, curándose. */
     public boolean isHiding() { return move instanceof Retreat r && r.isHidden(); }
 
@@ -230,7 +232,7 @@ public final class FoeMind {
     // ── Su golpe y su técnica ─────────────────────────────────────────────────
 
     /** ¿Ha pasado ya lo que tiene que pasar entre un golpe y otro? */
-    public boolean mayStrike() { return !(move instanceof Gather) && (!tactics.isOn() || move == null && tactics.mayStrike()); }
+    public boolean mayStrike() { return !isWarning() && (!tactics.isOn() || move == null && tactics.mayStrike()); }
     /** Acaba de tirar uno. */
     public void strikes() { tactics.strikes(); }
     /** Y ha dado. */

@@ -237,7 +237,9 @@ public final class CombatNenEvents {
         if ((target instanceof com.myhunterxh.entity.NenMentor sm && !sm.isBoss()
                 && !event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY))
                 || (target instanceof Player sp && com.myhunterxh.nen.system.Sparring.isSparring(sp))) {
-            amount = com.myhunterxh.nen.system.Sparring.clampNonLethal(target, amount);
+            // Lo que no le cabe en la barra se resta después (BossEvents): si el tope no cuenta con ello, el golpe que lo tumbaba lo deja casi entero.
+            float tough = target instanceof com.myhunterxh.entity.NenMentor rival ? rival.toughness() : 1.0F;
+            amount = com.myhunterxh.nen.system.Sparring.clampNonLethal(target, amount / tough) * tough;
         }
 
         // XP de Cazador por el daño de Nen que de verdad entra: ni lo que sobra al rematar ni los golpes que no cuentan.

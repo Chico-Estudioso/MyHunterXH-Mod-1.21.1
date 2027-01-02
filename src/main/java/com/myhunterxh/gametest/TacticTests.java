@@ -535,12 +535,13 @@ public final class TacticTests {
                 int into = t - 20;
                 if (into == 4) at = foe.position(); // lo que tarda en frenar
                 if (into < NpcFeat.CHARGE.ticks) {
-                    check(foe.mind().isBusy(), "Deja de avisar a los " + into + " ticks");
+                    check(foe.mind().isWarning(), "Deja de avisar a los " + into + " ticks");
                     check(lost() == 0, "Pega mientras avisa");
                     if (at != null) check(foe.position().distanceTo(at) < 0.3, "Anda mientras avisa");
                     return;
                 }
-                if (into == NpcFeat.CHARGE.ticks + 1) check(!foe.mind().isBusy(), "Se queda parada para siempre");
+                // Puede estar ya con otra cosa de las que sabe: lo que no puede es seguir con el aviso.
+                if (into == NpcFeat.CHARGE.ticks + 1) check(!foe.mind().isWarning(), "Se queda parada para siempre");
                 check(into < 200, "Después de avisar ya no pelea");
                 if (lost() == 0) return;
                 say("La Vena avisa parada {} ticks, y después vuelve a pegar", NpcFeat.CHARGE.ticks);
