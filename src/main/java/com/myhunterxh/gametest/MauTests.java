@@ -436,7 +436,8 @@ public final class MauTests {
                 r.p.setPos(r.home);
                 r.p.getInventory().clearContent();
                 // El veneno no le hace nada a un muerto viviente.
-                r.foe(blow.element == ElementAffinity.VENENO ? EntityType.COW : EntityType.HUSK, 0, fists ? 2 : 4);
+                if (blow.element == ElementAffinity.VENENO) r.foe(EntityType.COW, 0, fists ? 2 : 4);
+                else r.foe(EntityType.HUSK, 0, fists ? 2 : 4);
             }
             r.look(near(r));
             if (tick == 10) {

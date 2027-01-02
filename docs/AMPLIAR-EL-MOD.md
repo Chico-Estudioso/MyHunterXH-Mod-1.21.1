@@ -29,6 +29,14 @@ python3 art_templates/plantillas/que-falta.py nuevo hatsu <id> --tipo EMITTER --
 
 La última enseña la plantilla con el nombre puesto y la línea de cada lista, para copiarlas. `--como` puede ser `instantaneo`, `cargado`, `proyectil` o `mantenido`.
 
+**Antes de subir,** lo que la CI tardaría diez minutos en decir, en dos segundos:
+
+```
+python3 art_templates/codigo/imports.py      clases usadas sin importar, en lo que has cambiado
+python3 art_templates/codigo/llamadas.py     llamadas a métodos que no existen o con otros datos
+python3 .github/registro_antes.py            lo que tumbaría el juego al arrancar
+```
+
 4. **Sube el PR en borrador.** Aquí no se puede compilar: lo hace la CI, que además pasa las pruebas ([`CI.md`](CI.md)).
 
 **Lo que diga `✔` está puesto, no probado.** Que funcione lo dice la CI, y que guste, el autor.
