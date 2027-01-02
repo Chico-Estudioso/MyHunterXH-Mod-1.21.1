@@ -195,7 +195,9 @@ public final class Bestiary {
             new Entry("kolumflower", "Kolumflower", Category.AMENAZA, null,
                     "Una flor cerrada sobre seis raíces. El talismán era su cebo. Cerrada, casi nada le entra: se abre para beber, y es entonces cuando hay que pegarle."),
             new Entry("pilardeath", "PilarDeath", Category.AMENAZA, null,
-                    "Alguien muy alto, cosido a un pilar. Te enseña una postura: haz la misma y se abre."));
+                    "Alguien muy alto, cosido a un pilar. Te enseña una postura: haz la misma y se abre."),
+            new Entry("furnadoom", "Furnadoom", Category.AMENAZA, null,
+                    "La máquina que vigila la Caldera apagada. Hierro macizo: casi nada le entra. Mírale el horno después de cada llamarada."));
 
     public static List<Entry> all() {
         return ENTRIES;

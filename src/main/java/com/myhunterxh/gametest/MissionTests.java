@@ -292,7 +292,7 @@ public final class MissionTests {
     }
 
     private static MissionLog.Live told(INenCapability cap) {
-        return new MissionLog.Live(FirstStep.isOver(cap) ? StoryGuide.current(cap) : null, null, HappeningKind.PREY, false, 75, Component.literal("Levanta la Sede"), true, 0, MissionLog.Bond.of(cap));
+        return new MissionLog.Live(FirstStep.isOver(cap) ? StoryGuide.current(cap) : null, null, HappeningKind.PREY, false, 75, Component.literal("Levanta la Sede"), true, true, 0, MissionLog.Bond.of(cap));
     }
 
     private static void listed(GameTestHelper helper, INenCapability cap, String when) {

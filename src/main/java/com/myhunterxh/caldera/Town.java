@@ -46,6 +46,8 @@ final class Town {
     private final Repair[] repairs = new Repair[Repair.MOST];
     @Nullable Occupation band;
     @Nullable Relight works;
+    /** La máquina que vigila la apagada. */
+    @Nullable FurnadoomEntity watch;
     private boolean open;
     /** Acaban de liberarlo: salen de uno en uno. */
     private boolean slowly;
@@ -99,7 +101,15 @@ final class Town {
                 works.second(level);
             }
             fill(level);
+            post(level);
         }
+    }
+
+    /** Furnadoom, en mitad de la nave: dormida hasta que alguien le gane, y de aliada desde entonces. Encendida la Caldera, ahí sigue. */
+    private void post(ServerLevel level) {
+        if (spot.kind() != Calderas.Kind.DARK || watch != null && !watch.isRemoved()) return;
+        BlockPos at = spot.at(CalderaPlans.WATCH[0], CalderaPlans.WATCH[1], CalderaPlans.WATCH[2]);
+        if (level.isPositionEntityTicking(at)) watch = FurnadoomEntity.place(level, at, 90.0F * spot.turn().ordinal(), fate(level).friend); // mirando al portón
     }
 
     /** Cada tick. */
@@ -275,5 +285,7 @@ final class Town {
             if (here[i] != null && !here[i].isRemoved()) here[i].discard();
             here[i] = null;
         }
+        if (watch != null) watch.discard();
+        watch = null;
     }
 }

@@ -304,6 +304,19 @@ public final class Towns {
         p.getPersistentData().put(ServerPlayer.PERSISTED_NBT_TAG, kept);
     }
 
+    /** ¿Ha estado en la apagada y Furnadoom sigue sin ser de los suyos? */
+    public static boolean isWatched(ServerPlayer p) {
+        return (kept(p).getInt(SEEN) >> Calderas.Kind.DARK.ordinal() & 1) != 0 && !Fates.of(p.server, Calderas.Kind.DARK).friend;
+    }
+
+    /** El pie del sendero de esa, o null si no está en pie. */
+    public static @Nullable BlockPos foot(ServerPlayer p, Calderas.Kind kind) {
+        Calderas.Spot spot = Calderas.spot(p.server.overworld(), kind);
+        return Calderas.standing(p.server.overworld(), spot) == null ? null : trail(spot);
+    }
+
+    private static BlockPos trail(Calderas.Spot spot) { return spot.at(CalderaShape.MOUTHS[0][0], spot.mouths()[0], CalderaShape.MOUTHS[0][1]); }
+
     /**
      * El pie del sendero de la que le toca: por orden, la primera en la que no ha estado; vistas todas, la más cercana. Null si no hay ninguna en pie:
      * en una partida de antes, ese terreno podía estar ya hecho.
@@ -315,7 +328,7 @@ public final class Towns {
             if (kind.site() == null) continue;
             Calderas.Spot spot = Calderas.spot(level, kind);
             if (Calderas.standing(level, spot) == null) continue;
-            BlockPos foot = spot.at(CalderaShape.MOUTHS[0][0], spot.mouths()[0], CalderaShape.MOUTHS[0][1]);
+            BlockPos foot = trail(spot);
             if ((kept(p).getInt(SEEN) >> kind.ordinal() & 1) == 0) return foot;
             if (best == null || foot.distSqr(p.blockPosition()) < best.distSqr(p.blockPosition())) best = foot;
         }
@@ -332,11 +345,35 @@ public final class Towns {
         return true;
     }
 
+    /** Furnadoom, otra vez en su sitio: como si nadie la hubiera tocado, o ya de aliada. */
+    public static void watch(ServerLevel level, boolean friend) {
+        Fates.of(level.getServer(), Calderas.Kind.DARK).friend = friend;
+        Fates.of(level.getServer()).setDirty();
+        FurnadoomEntity it = furnadoom();
+        if (it != null) it.discard(); // su pueblo la vuelve a poner
+    }
+
+    /** Furnadoom, si hay alguien cerca. */
+    public static @Nullable FurnadoomEntity furnadoom() {
+        Town town = TOWNS.get(Calderas.Kind.DARK);
+        return town == null ? null : town.watch;
+    }
+
+    /** ¿Le ha ganado ya alguien? */
+    public static boolean isFriend(ServerLevel level) { return Fates.of(level.getServer(), Calderas.Kind.DARK).friend; }
+
     /** Como si alguien acabara de llegar a una que nadie ha tocado, aunque no la haya hecho el terreno: la han puesto con una orden. */
     public static void open(ServerLevel level, Calderas.Spot spot) {
         Town had = TOWNS.put(spot.kind(), new Town(spot));
         if (had != null) had.close();
         Fates.of(level.getServer()).forget(spot.kind());
+    }
+
+    /** Como si se cerrara la partida y se volviera a abrir con alguien allí. */
+    public static void reload(ServerLevel level, Calderas.Spot spot) {
+        Town had = TOWNS.put(spot.kind(), new Town(spot));
+        if (had != null) had.close();
+        Fates.reload(level);
     }
 
     /** Deja de estar pendiente de ella. */
