@@ -103,6 +103,10 @@ public final class Ensayo {
         double[][] paredes = {};
         /** De qué son los bloques que pone el juego: bambú, oro o tronco. */
         String material = "bambu";
+        /** Otros dibujos suyos que saltan solos mientras el primero sigue: cuándo, con qué {@code mode}, dónde (x, y, z) y lo que dura cada uno. En el juego cada uno es un aviso aparte ({@link HatsuFx#springs}). */
+        double[][] sueltos = {};
+        /** Quien lo recibe llega andando: cuándo echa a andar, lo que tarda y cuántos bloques. */
+        double[] pasea;
         /** Lo que tiembla la cámara con el golpe. */
         double temblor = 0.4;
         /** Cuándo empieza a apartarse la cámara «lado»: más tarde, si lo primero que pasa hay que verlo de cerca. */
@@ -302,6 +306,11 @@ public final class Ensayo {
         }
         double fz = papel.distancia + push - pull[0], fy = papel.flota + pull[1] + (after < 0 ? 0 : Math.max(s.floor(0, fz), Pieces.fall(0, (float) up, (float) s.floor(0, fz), (float) after)[0]));
         float[][] his = Escena.stand();
+        if (papel.pasea != null) {
+            double left = 1 - span(t, papel.pasea[0], papel.pasea[0] + papel.pasea[1]);
+            fz += papel.pasea[2] * left;
+            if (left > 0 && left < 1) for (int k = 0; k < 4; k++) his[2 + k][3] += (float) (Math.sin(t * 9) * 0.7 * (k == 0 || k == 3 ? 1 : -1) * (k < 2 ? 0.6 : 1));
+        }
         if (after >= 0 && !papel.cura) PoseRig.solve(his, hurt(), (float) (Math.min(1, after / 0.05) * (1 - smooth((after - 0.9) / 0.5)) * (up > 0 ? 1 : 0.35)), 1, 0);
         if (papel.bloque) s.cube(new double[] {0.5, 0.5, Math.floor(papel.distancia) + 0.5}, new double[3], 1, Escena.BRICKS, 0xFFFFFF);
         else s.shadow(s.ground, 0, fz, 0.5);
@@ -328,6 +337,16 @@ public final class Ensayo {
         if (look != null) s.aura(look.feet()[0], look.feet()[1], look.feet()[2], 0, look.shape(), rgb, c.seed, c.beat, look.bulk(), look.focus());
         fx.carries(s, c);
         fx.draw(s, c);
+        for (double[] b : papel.sueltos) {
+            Cast own = c.dyed(c.rgb);
+            own.t = own.since = t - b[0];
+            own.mode = (int) b[1];
+            own.struck = own.target = new double[] {b[2], b[3], b[4]};
+            own.lasts = b[5];
+            own.again = -1;
+            own.bites = own.others = new double[0][];
+            if (own.t >= 0 && own.t <= fx.ends(own)) fx.draw(s, own);
+        }
         for (double[] b : papel.rebotes) { // llega de fuera, y se va por donde la manda
             double ago = t - b[0];
             if (ago < -0.45 || ago > 0.6) continue;

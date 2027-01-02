@@ -13,7 +13,11 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 ## [Blockbench] — 2027-01-02 — Las Maus, dibujadas (todavía fuera del juego)
 
-- **La Campana:** hierro forjado que sale al rojo del aura, cae encima del otro, retumba y se levanta ella sola.
+- **Conjurador, hierro forjado con un filo de luz verde.**
+  - **Pistola:** se monta pieza a pieza en la mano y se desmonta sin balas.
+  - **Campana:** sale encandecida, cae encima del otro, retumba y se levanta ella sola.
+  - **Cepo:** espera abierto y se cierra de golpe, con la cadena tensa.
+  - **Peldaños:** encajan en el aire con un golpe y caen a trozos al dejarlos.
 
 ## [Blockbench] — 2027-01-02 — El Arma con voluntad, en la mano
 

@@ -45,12 +45,27 @@ def literales(ref):
     return dicho
 
 
+def sin_registrar(ref):
+    """Los dibujos (client/hatsu/…Fx.java) que ninguna otra clase nombra: están hechos, pero el juego no los enseña, así que lo que piden no cuenta como usado."""
+    nombra = {}
+    for linea in git("grep", "--no-line-number", "-o", "-w", "-E", *(["-e", "[A-Z][A-Za-z]+Fx", ref] if ref else ["--untracked", "-e", "[A-Z][A-Za-z]+Fx"]), "--", JAVA).splitlines():
+        archivo, _, clase = (linea[len(ref) + 1:] if ref else linea).partition(":")
+        nombra.setdefault(clase, set()).add(archivo)
+    return [a for clase, donde in nombra.items() for a in donde if len(donde) == 1 and a.endswith(f"/client/hatsu/{clase}.java")]
+
+
 def sueltos(ref=None):
     """Los modelos y las skins que nadie pide."""
     dicho = literales(ref)
+    for archivo in sin_registrar(ref):
+        dicho.pop(archivo, None)
     todo = set().union(*dicho.values()) if dicho else set()
+    # Los de los Hatsus y las Maus se llaman como su técnica: solo cuenta lo que piden sus dibujos.
+    dibujos = set().union(*(d for a, d in dicho.items() if "/client/hatsu/" in a))
 
     def usado(carpeta, nombre):
+        if carpeta == "hatsu":
+            return nombre in dibujos
         if nombre in todo or f"geo/{carpeta}/{nombre}.geo.json" in todo:
             return True
         # Los que se llaman por partes: "cerbero" y "_fusion". Los cuerpos de la gente, solo si los dice el archivo que los engancha.

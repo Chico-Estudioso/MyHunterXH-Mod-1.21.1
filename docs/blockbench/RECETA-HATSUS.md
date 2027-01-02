@@ -403,7 +403,11 @@ Se hacen con los mismos pasos. Cambia esto:
 - `Forged.heat(edad, lo que queda)` dice cuánto quema. `Forged.bone` dibuja un hueso con ese calor, y `Forged.sparks`, las chispas del martillo.
 - En el modelo, el hierro va con `glow` entero y su luz la pone el calor. Lo que brilla siempre, en huesos aparte que empiezan por `rim_`.
 
-La primera es la Campana (`BellFx`): ![la Campana, en ensayo](../img/mau-campana.jpg)
+**Lo que pasa después va en otro dibujo.** El Cepo que se cierra o el peldaño que sale son el mismo `HatsuFx` con `mode` 1, su propio reloj y su sitio en `struck`: por eso dicen `springs(1)`. En el ensayo, `avisos` u `otra` si sustituye al primero, y `sueltos` si van a la vez.
+
+**Al acabar un tipo:** `python ensayos.py estado dibujado <ids>`, guardar sus modelos otra vez desde Blockbench (van a su sitio, y quedan apuntados en `esperan.json`) y `python dibujar.py lote <Tipo>`.
+
+![las cuatro del Conjurador, en ensayo](../img/maus-conjurador.jpg)
 
 ## Los que hay, por parecido
 
