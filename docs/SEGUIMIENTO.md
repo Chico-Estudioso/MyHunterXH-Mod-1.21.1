@@ -12,6 +12,7 @@
 | **Siguiente** | Por orden del autor (2027-01-01): **[el bloque grande](DISENO-BLOQUE-GRANDE.md)**, con la ficha única, los rivales que piensan, los 24 Hatsus y [el nuevo renacer](DISENO-RENACER.md) ya hechos: también [los instructores](GUION-INSTRUCTORES.md), viejos y nuevos, y [el Coliseo y cómo pelean](DISENO-MAESTRIA.md). **[Las Maus](DISENO-MAU.md) ya están en el código**, a falta de su dibujo. **Ahora, [las nueve familias](DISENO-LINAJES.md)** · en Blockbench, por orden del autor (2026-12-31), [los siete jefes](blockbench/JEFES.md): Uvogin, Meruem, Neferpitou, Pouf, Razor, Hisoka e Illumi ya tienen cuerpo (#354) y pelean con él (#371). En [los encargos](blockbench/ENCARGOS.md) esperan los seis Hatsus de la aldea. [Las seis alfas](blockbench/ALFAS.md) ya tienen cuerpo (#357) y pelean con él en su caza (#362) |
 | **Después** | **Hatsus de *My Hero Academia***: hay que hacerlos, pero apartados por orden del autor (2026-12-31), que tiene otro sitio de donde sacar más · [los tres últimos renaceres](GUION-LOS-TRES-ULTIMOS.md), con [las tres familias](PROPUESTA-FAMILIAS.md) dentro: es la siguiente fase del mod · las fases 8 a 11, después de tu origen. **No empezar lo que dependa de una decisión sin confirmar** · la escena de la R2 y el giro del primer renacer, con la flor en el sitio del Primero ([borrador](GUION-PRIMER-RENACER.md)) · otra túnica, otro dibujo · conectar la transformación al vínculo cuando se retome |
 | **Esperando al autor** | **[Todas las decisiones, en una página](DECISIONES.md).** No queda ninguna que frene el trabajo. Cuando quiera, **[la tabla de nombres](NOMBRES-POR-REPASAR.md)** (SK7): 78 propuestas para cambiar o dejar · **[los personajes que esperan nombre o skin](PERSONAJES-PENDIENTES.md)**, que va rellenando él · que avise para preparar el próximo ejecutable: hasta entonces se sigue en la 1.21.1 sin publicar (2026-12-26) · **probar la colección y el vínculo** (TB1–TB3) · **aguantar a las ocho Calamidades** (T425–T433) · probar T11, T13–T296, T300–T494, T500–T558, T570–T606, T611–T652, T654–T678, T690–T742, T746–T772 y T780–T809 |
+- 🎨 **La Campana, la primera de las veinticuatro Maus, está dibujada**, pendiente del visto bueno del autor (2027-01-02), en la rama `claude/blockbench-maus`: [cómo es](img/mau-campana.jpg). Es un ensayo, no una foto del juego.
 - 🎨 **El Arma con voluntad ya tiene modelo para la mano**, pendiente del visto bueno del autor (2027-01-02), en la rama `claude/blockbench-arma`: [cómo es](img/objeto-willful-blade.jpg).
 - 🔀 **Lote 11 de Hatsus (criaturas y rituales), el último de los nuevos, aprobado por el autor y en el juego** (2027-01-02, #375): Tinta viva, Papel,
   la Flauta con [sus](img/modelo-flute-drum.png) [tres](img/modelo-flute-horn.png) [bestias](img/modelo-flute-harp.png), Dos en uno, Ritual de sangre y Cinco corazones.
@@ -1651,6 +1652,17 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 
 - La ficha de Mods y el paquete de recursos llevan el nombre completo y el icono que eligió el autor. Los menús usan Nen Reborn en ambos idiomas.
 - El archivo distribuido se llama `NenReborn-<minecraft>-<versión>.jar`. Las partidas y la configuración siguen usando `myhunterxh`.
+
+### 2027-01-02 — La Campana, la primera Mau
+
+- **Hecho:** su modelo (`bell`) y su dibujo (`BellFx`). Sale encandecida encima del otro, se enfría al caer, se para un instante, retumba con tres aros y cabecea con los golpes de dentro. Al final se levanta ella sola y se consume.
+  Dura lo que diga el servidor, también el tercio que le dura a un jefe, y crece con lo que encierra.
+- **Hecho, para las otras tres del Conjurador:** el hierro (`forged`) y la clase `Forged`, con el calor y las chispas. El taller ya ensaya las Maus: [cómo](blockbench/RECETA-HATSUS.md#las-maus).
+- **Arreglado en el taller:** «iguales» decía a veces que Dos en uno había cambiado. Eran las fotos, que se pisaban; el dibujo es el mismo.
+- **Comprobado fuera del juego:** modelo, compilación y los 100 Hatsus, iguales. Nadie la ha visto jugando: está sin enganchar.
+- **La prueba completa del lote 11 (#375) falló en un combate del torneo**, los gemelos: saber su regla ayudó menos de lo normal (40 segundos contra 45; en las siete pruebas de antes, entre 30 y 34 contra 50 a 67). No lo tocan los modelos.
+  Se ha vuelto a lanzar con el último cambio de la rama base. Si se repite, hay que medirlo mejor.
+- **Sigue:** el visto bueno del autor, y después Pistola y las otras dos del Conjurador.
 
 ### 2027-01-02 — El Arma con voluntad, para la mano
 

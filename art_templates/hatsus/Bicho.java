@@ -17,7 +17,7 @@ final class Bicho {
     private final Map<String, String> parent = new LinkedHashMap<>();
     private final JsonObject clips;
     /** Dónde ha quedado cada hueso la última vez, de sus píxeles a su sitio. */
-    final Map<String, double[]> placed = new HashMap<>();
+    final ThreadLocal<Map<String, double[]>> placed = ThreadLocal.withInitial(HashMap::new); // de cada foto la suya: se dibujan varias a la vez
 
     Bicho(File dir, String id) throws IOException {
         model = new Escena.Modelo(dir, id);
@@ -39,7 +39,7 @@ final class Bicho {
             double[] p = model.pivot.get(name), r = model.rest.get(name), turn = track(b, "rotation", at, 0), off = track(b, "position", at, 0), big = track(b, "scale", at, 1);
             double[] own = mul(mul(move(p[0] + off[0], p[1] + off[1], p[2] + off[2]), turn(Math.toRadians(r[0] + turn[0]), Math.toRadians(r[1] + turn[1]), Math.toRadians(r[2] + turn[2]))), mul(scale(big[0], big[1], big[2]), move(-p[0], -p[1], -p[2])));
             full.put(name, mul(of == null ? m : full.get(of), own));
-            placed.put(name, full.get(name));
+            placed.get().put(name, full.get(name));
             if (Math.abs(big[0] * big[1] * big[2]) > 1e-6) s.faces(model, name, full.get(name), tint, shine, glow);
         });
     }

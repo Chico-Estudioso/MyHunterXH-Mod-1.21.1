@@ -82,7 +82,7 @@
         const base = fs.existsSync(REPO + 'art_templates/modelos/plantillas/' + id + '.js');
         const kinds = JSON.parse(fs.readFileSync(REPO + 'art_templates/modelos/tipos.json', 'utf8')), dir = (kinds.tipos[kinds.modelos[id]] || {}).carpeta || 'entity', hatsu = dir === 'hatsu';
         // Un modelo puede ser de varios Hatsus: lo dice "modelo" en hatsus.json.
-        const all = hatsu ? Object.entries(JSON.parse(fs.readFileSync(REPO + 'art_templates/hatsus/hatsus.json', 'utf8')).hatsus) : [], wait = base || kinds.guardados.includes(id) || hatsu && !all.some(([k, v]) => (v.modelo || k) === id && ['aprobado', 'juego'].includes(v.estado));
+        const all = hatsu ? ['hatsus', 'maus'].flatMap(n => Object.entries(JSON.parse(fs.readFileSync(REPO + `art_templates/hatsus/${n}.json`, 'utf8'))[n])) : [], wait = base || kinds.guardados.includes(id) || hatsu && !all.some(([k, v]) => (v.modelo || k) === id && ['aprobado', 'juego'].includes(v.estado));
         const assets = wait ? OUT + 'plantillas/' : REPO + 'src/main/resources/assets/myhunterxh/', bb = REPO + 'art/blockbench/' + (base ? 'plantillas/' : '') + id + '.bbmodel';
         T.undummy();
         T.pose();

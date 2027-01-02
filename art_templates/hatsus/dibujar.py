@@ -6,10 +6,11 @@
     python dibujar.py lamina jajanken_rock                                            la lámina para enseñar
     python dibujar.py video jajanken_rock                                             de lado, por sus ojos, y sin cargar y de noche
     python dibujar.py lote 1                                                          todos los de un lote en láminas y vídeos, para enseñarlos de una vez
+    python dibujar.py lote Conjurador                                                 las Maus de un tipo que ya tengan ensayo, juntas: se tiene que ver que son familia
     python dibujar.py plantillas                                                      las siete plantillas en una lámina
     python dibujar.py iguales [guardar]                                               ¿ha cambiado algún Hatsu ya aprobado al tocar una pieza común?
 
-Lo de cada uno está en hatsus.json, en «ensayos». El modelo se prepara antes: python ../modelos/hacer.py jajanken_rock
+Lo de cada uno está en hatsus.json, en «ensayos», y lo de las Maus, en maus.json. El modelo se prepara antes: python ../modelos/hacer.py jajanken_rock
 """
 import hashlib
 import json
@@ -30,7 +31,8 @@ BACK, INK, SOFT = (20, 22, 26), (235, 238, 242), (150, 156, 166)
 TYPES = (("Potenciador", "FFD700", "gon"), ("Transmutador", "1E90FF", "killua"), ("Emisor", "FF2020", "leorio"), ("Conjurador", "32CD32", "kurapika"), ("Manipulador", "9B30FF", "illumi"), ("Especialista", "FF69B4", "pairo"))
 FPS = 24
 DATA = json.loads((HERE / "hatsus.json").read_text(encoding="utf-8"))
-PLAYS = DATA["ensayos"]
+MAUS = json.loads((HERE / "maus.json").read_text(encoding="utf-8"))
+PLAYS = {**DATA["ensayos"], **MAUS["ensayos"]}
 for _k, _v in list(PLAYS.items()):  # las otras maneras de un mismo Hatsu: «aura_web/gancho», que solo dice lo que cambia
     PLAYS.update({f"{_k}/{n}": {**_v, **how} for n, how in _v.pop("otras", {}).items()})
 
@@ -186,14 +188,18 @@ def lamina(who):
     if eyes:
         rows.append(("Por tus ojos", len(sets), eyes))
         sets.append(one("ojos", (720, 405), "ojos", [t for t, _ in eyes]))
+    if "noche" in say:
+        rows.append(("De noche", len(sets), say["noche"]))
+        sets.append(one("noche", (720, 405), "lado", [t for t, _ in say["noche"]], place="NIGHT"))
     base = len(sets)
-    sets += [one(f"color{i}", (450, 400), say.get("color_camara", "cerca"), [say["color"]], 1, c[1:], "DAY" if i < 3 else "NIGHT") for i, c in enumerate(TYPES)]
+    sets += [] if "color" not in say else [one(f"color{i}", (450, 400), say.get("color_camara", "cerca"), [say["color"]], 1, c[1:], "DAY" if i < 3 else "NIGHT") for i, c in enumerate(TYPES)]
     photos = shoot(sets)
     page = []
     for text, k, cells in rows:
         cells = [(f, foot) for f, (_, foot) in zip(photos[k], cells)]
         page += [(text if i == 0 else "", cells[i:i + 3]) for i in range(0, len(cells), 3)] if len(cells) > 4 else [(text, cells)]
-    page.append(("Coge el color de quien lo lanza", [(photos[base + i][0], c[0] + ("" if i < 3 else ", de noche")) for i, c in enumerate(TYPES)]))
+    if "color" in say:
+        page.append(("Coge el color de quien lo lanza", [(photos[base + i][0], c[0] + ("" if i < 3 else ", de noche")) for i, c in enumerate(TYPES)]))
     sheet(say["titulo"], page, OUT / f"{who}.png")
 
 
@@ -217,7 +223,7 @@ def cut(who, t):
 def lote(number, *only):
     """Los del lote que tengan «momentos»: cinco de lado y uno por tus ojos. Hasta cinco Hatsus por lámina y por vídeo, todo a la vez. Con más números, solo esas láminas: «lote 9 3 4»."""
     names = json.loads((REPO / "src/main/resources/assets/myhunterxh/lang/es_es.json").read_text(encoding="utf-8"))
-    kinds = [plays(k) for k, v in DATA["hatsus"].items() if str(v["lote"]) == number and "momentos" in PLAYS.get(k, {})]
+    kinds = [plays(k) for k, v in DATA["hatsus"].items() if str(v["lote"]) == number and "momentos" in PLAYS.get(k, {})] or [[k] for k, v in MAUS["maus"].items() if v["tipo"] == number and "momentos" in PLAYS.get(k, {})]
     who, most = sum(kinds, []), 5 if max(map(len, kinds)) == 1 else 7
     each, halves = -(-len(who) // -(-len(who) // most)), [[]]  # seis van en dos de tres, no en una de cinco y otra de uno
     for kind in kinds:  # las maneras de un mismo Hatsu, siempre juntas
@@ -226,13 +232,13 @@ def lote(number, *only):
         halves[-1] += kind
     compiled()
     with ThreadPoolExecutor(2) as pool:
-        for made in pool.map(lambda job: half(number, *job, {k: names[f"hatsu.myhunterxh.{k.split('/')[0]}"] + (f", {PLAYS[k]['manera']}" if "manera" in PLAYS[k] else "") for k in who}), [h for h in enumerate(halves, 1) if not only or str(h[0]) in only]):
+        for made in pool.map(lambda job: half(number, *job, {k: names[f"{'mau' if k in MAUS['maus'] else 'hatsu'}.myhunterxh.{k.split('/')[0]}"] + (f", {PLAYS[k]['manera']}" if "manera" in PLAYS[k] else "") for k in who}), [h for h in enumerate(halves, 1) if not only or str(h[0]) in only]):
             print(*made, sep="\n")
 
 
 def half(number, part, who, names):
     look, known = lambda k: type_of(k)[1:], ficha.techniques()
-    codes = {k: ficha.rank(known[k.split('/')[0]][2])[0] for k in who}
+    codes = {k: f"Mau · {MAUS['maus'][k]['papel']}" if k in MAUS["maus"] else ficha.rank(known[k.split('/')[0]][2])[0] for k in who}
     stills = shoot([(k, f"{named(k)}_m", (640, 360), "DAY", look(k)[0], 1, look(k)[1], "lado", [t for t, _ in PLAYS[k]["momentos"]]) for k in who]
                    + [(k, f"{named(k)}_y", (640, 360), "DAY", look(k)[0], 1, look(k)[1], "ojos", [PLAYS[k]["ojo"]]) for k in who])
     title = lambda k: f"{names[k]} · de nacimiento · {PLAYS[k]['raza']}" if "raza" in PLAYS[k] else f"{names[k]} · {type_of(k)[0]} · {codes[k]}"
@@ -274,7 +280,7 @@ def iguales(*save):
     """Ocho momentos de cada Hatsu aprobado, en una huella. Si una pieza común cambia, dice cuáles se ven distintos."""
     file = HERE / "aprobados.json"
     known = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
-    names = [p for k, v in DATA["hatsus"].items() if v.get("estado") in ("dibujado", "aprobado", "juego") for p in plays(k)]
+    names = [p for k, v in [*DATA["hatsus"].items(), *MAUS["maus"].items()] if v.get("estado") in ("dibujado", "aprobado", "juego") for p in plays(k)]
     if not names:
         raise SystemExit("No hay ninguno que comparar: mira los estados de hatsus.json")
     game_textures(dict.fromkeys(m for k in names for m in PLAYS[k].get("modelos", []) + [b["modelo"] for b in PLAYS[k].get("criaturas", [])]))

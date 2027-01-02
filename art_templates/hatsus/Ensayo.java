@@ -13,7 +13,7 @@ import static com.myhunterxh.client.hatsu.Space.*;
 
 /**
  * Ensaya un Hatsu fuera del juego: pone a quien lo lanza con su gesto, a quien lo recibe con su sacudida, el suelo que se abre y la cámara, y llama al mismo dibujo que usará el juego.
- * Lo que necesita saber de cada uno está en hatsus.json, en «ensayos». Lo llama dibujar.py.
+ * Lo que necesita saber de cada uno está en hatsus.json, en «ensayos», y lo de las Maus, en maus.json. Lo llama dibujar.py.
  */
 public final class Ensayo {
 
@@ -163,9 +163,10 @@ public final class Ensayo {
     final double full;
 
     Ensayo(File repo, String id, Escena.Place place, int rgb, double full, String who) throws Exception {
-        JsonObject all = JsonParser.parseString(Files.readString(new File(repo, "art_templates/hatsus/hatsus.json").toPath())).getAsJsonObject().getAsJsonObject("ensayos");
+        JsonObject all = new JsonObject();
+        for (String from : new String[] {"hatsus", "maus"}) JsonParser.parseString(Files.readString(new File(repo, "art_templates/hatsus/" + from + ".json").toPath())).getAsJsonObject().getAsJsonObject("ensayos").entrySet().forEach(x -> all.add(x.getKey(), x.getValue()));
         String[] name = id.split("/"); // «aura_web/gancho»: otra de sus maneras, que solo dice lo que cambia
-        if (!all.has(name[0])) throw new IllegalArgumentException(id + " no tiene ensayo en hatsus.json");
+        if (!all.has(name[0])) throw new IllegalArgumentException(id + " no tiene ensayo en hatsus.json ni en maus.json");
         JsonObject how = all.getAsJsonObject(name[0]);
         if (name.length > 1) how.getAsJsonObject("otras").getAsJsonObject(name[1]).entrySet().forEach(x -> how.add(x.getKey(), x.getValue()));
         papel = new Gson().fromJson(how, Papel.class);
@@ -277,7 +278,7 @@ public final class Ensayo {
             c.body = Escena.placed(walk, c.feet[0], 0, c.feet[2], gone < 1 ? Math.atan2(papel.anda[1], papel.anda[2]) * (1 - gone) : 0);
         }
         if (!empty) for (Criatura b : papel.criaturas) b.draw(s, bichos.get(b.modelo), t, AuraPainter.mix(c.vivid(), 0xFFFFFF, 0.25F));
-        for (Criatura b : papel.criaturas) if (b.cabeza != null && t <= b.hasta) c.eyes = Arrays.stream(b.ojos).map(p -> at(bichos.get(b.modelo).placed.get(b.cabeza), p)).toArray(double[][]::new);
+        for (Criatura b : papel.criaturas) if (b.cabeza != null && t <= b.hasta) c.eyes = Arrays.stream(b.ojos).map(p -> at(bichos.get(b.modelo).placed.get().get(b.cabeza), p)).toArray(double[][]::new);
         for (double[] b : papel.paredes) s.block(mul(move(b[0], b[1], b[2]), scale(b[3] / 2, b[4] / 2, b[5] / 2)), Escena.BRICKS, 0xFFFFFF);
         for (double[] b : fx.built(c)) if (t >= b[4] && t < b[5]) s.block(mul(mul(c.grid, move(b[0], b[1] + (b[3] > 0 ? 0.25 : 0.5), b[2])), scale(0.5, b[3] > 0 ? 0.25 : 0.5, 0.5)), switch (papel.material) { case "oro" -> Escena.GOLD; case "tronco" -> Escena.LOG; default -> Escena.BAMBOO; }, 0xFFFFFF);
         if (t < papel.lleva && !fx.lends(c) && (fx.makes() == null || t >= 0)) s.item(held(s, c), 0xFFFFFF);
@@ -427,7 +428,8 @@ public final class Ensayo {
         s.camera(new double[] {-far * Math.sin(turn) * Math.cos(tilt), 1 + far * Math.sin(tilt), far * Math.cos(turn) * Math.cos(tilt)}, new double[] {0, 1, 0}, 40);
         s.models = models;
         double[] m = mul(move(0, 1, 0), mul(turn(0, Math.PI, 0), mul(scale(PX), move(-papel.centro[0], -papel.centro[1], -papel.centro[2]))));
-        s.bones(papel.modelos[0]).forEach((bone, p) -> s.bone(papel.modelos[0], bone, mul(m, move(p[0], p[1], p[2])), AuraPainter.mix(0xD6D0C8, rgb, 0.14F), AuraPainter.mix(AuraPainter.tone(rgb, true), 0xFFFFFF, 0.25F), 0.8));
+        boolean rims = s.bones(papel.modelos[0]).keySet().stream().anyMatch(b -> b.startsWith("rim_")); // los que llevan la luz en huesos aparte: lo demás, frío
+        s.bones(papel.modelos[0]).forEach((bone, p) -> s.bone(papel.modelos[0], bone, mul(m, move(p[0], p[1], p[2])), rims ? AuraPainter.mix(0xB9BECB, rgb, 0.10F) : AuraPainter.mix(0xD6D0C8, rgb, 0.14F), AuraPainter.mix(AuraPainter.tone(rgb, true), 0xFFFFFF, 0.25F), rims && !bone.startsWith("rim_") ? 0 : 0.8));
         return s;
     }
 

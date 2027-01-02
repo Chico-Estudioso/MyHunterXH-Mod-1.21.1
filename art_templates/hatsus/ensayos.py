@@ -1,4 +1,4 @@
-"""Mete en hatsus.json los ensayos de un lote, sin tocar los demás ni cómo está escrito el resto.
+"""Mete en hatsus.json, o en maus.json si es una Mau, los ensayos de un lote, sin tocar los demás ni cómo está escrito el resto.
 
     python ensayos.py datos.py      (datos.py llena E: E['mist_field'] = {"dibujo": "MistFieldFx", …})
 
@@ -7,10 +7,10 @@ Cada uno va en su línea. Los nuevos, al final.
 """
 import json, os, sys
 
-P = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hatsus.json')
+P, MAUS = [os.path.join(os.path.dirname(os.path.abspath(__file__)), n) for n in ('hatsus.json', 'maus.json')]
 
 
-def put(new):
+def put(new, P=P):
     raw = open(P, encoding='utf8', newline='').read()
     nl = '\r\n' if '\r\n' in raw else '\n'
     lines, left, last = raw.replace('\r\n', '\n').split('\n'), dict(new), None
@@ -30,6 +30,7 @@ def put(new):
 
 
 if __name__ == '__main__':
-    E, HAY = {}, json.load(open(P, encoding='utf8'))['ensayos']
+    E, maus = {}, json.load(open(MAUS, encoding='utf8'))
+    HAY = {**json.load(open(P, encoding='utf8'))['ensayos'], **maus['ensayos']}
     exec(open(sys.argv[1], encoding='utf8').read())
-    print('puestos:', ', '.join(put(E)))
+    print('puestos:', ', '.join(put({k: v for k, v in E.items() if k not in maus['maus']}) + put({k: v for k, v in E.items() if k in maus['maus']}, MAUS)))

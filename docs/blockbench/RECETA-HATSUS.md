@@ -156,6 +156,7 @@ Las pinta `pintar.py`, a 32 píxeles por bloque y en grises. El dibujo dice de q
 | `core` | Aura apretada, lo de dentro | Manchas claras con hilos casi blancos. Brilla entero |
 | `aura` | Una cosa hecha de aura: cadenas, agujas, cristal | Lisa, clara por los cantos y con alguna veta. Solo brillan los cantos |
 | `cloud` | Niebla y espuma: lo blando | Casi blanca y casi sin contraste, sin juntas ni cantos. Va en pocos cubos y grandes, con `glow: 1` |
+| `forged` | Hierro forjado | Oscuro, a martillazos redondos, con el canto gastado y claro. `rivets: n`: un remache cada n píxeles |
 | `mirror` | Espejo y cristal roto | Franjas en diagonal claras y oscuras, y un canto que brilla |
 
 - **Dos colores por hueso:** lo macizo, casi gris con un 14 % del color de quien lanza; lo que brilla, el color vivo tirando a blanco.
@@ -382,7 +383,27 @@ Un soldado, un doble o el Cristal son criaturas de verdad: andan, pegan y los pu
 | El hilo se le cosía a sí mismo | En el juego quien lo lanza también está entre los atados, y es el más cercano: le llega como objetivo | Quitar de la lista al que esté encima de él, y ensayarlo solo |
 | El Topo, al salir, se veía dos veces | El servidor lo daba por acabado antes de avisar de que salía | Primero el aviso y después gastarlo (`spend`) |
 | En las fotos de la nube, la púa no pinchaba a nadie | En creativo y sin dificultad no llega ningún golpe | En `ClientCheck`, una foto que se llame «pincha» avisa del golpe ella sola |
+| «Iguales» decía que Dos en uno había cambiado, y no | Las fotos se dibujan varias a la vez, y todas apuntaban en el mismo sitio dónde estaba la cabeza de la criatura | Lo que apunta cada foto, aparte (`ThreadLocal` en `Bicho`). Si uno sale distinto sin haberlo tocado, dibujarlo tres veces seguidas |
+| El hierro parecía madera | Los martillazos iban en filas | Golpes redondos, cada uno fuera de su fila (`forged`) |
+| Un destello al aparecer tapaba la Campana | Una estrella blanca encima de lo que hay que ver | Que salga ya hecha y encandecida: el brillo, en ella |
 | El hilo le tapaba la vista a quien lo lanza | El camino salía del pecho, pegado a los ojos | Por sus ojos no se dibuja lo que pase a menos de bloque y cuarto |
+
+## Las Maus
+
+Se hacen con los mismos pasos. Cambia esto:
+
+| | Hatsus | Maus |
+|---|---|---|
+| **Ficha y ensayo** | `hatsus.json` | `maus.json`, con los mismos campos. `dibujar.py` y el ensayo leen los dos |
+| **Todas juntas** | `python dibujar.py lote 11` | `python dibujar.py lote Conjurador`: las de ese tipo que ya tengan ensayo |
+| **Cuánto espectáculo** | Según su rango | Menos que un Principiante: una forma, un golpe con su pausa y se va. Entre medio segundo y uno de dibujo |
+| **Lámina** | Con los seis colores | Sin ellos, porque cada una es de un solo tipo. En su lugar, `noche` |
+
+**Cada tipo tiene su material, en una clase que comparten sus cuatro.** La del Conjurador es `Forged`: hierro que sale encandecido, se enfría mientras hace lo suyo y se vuelve a encender al irse.
+- `Forged.heat(edad, lo que queda)` dice cuánto quema. `Forged.bone` dibuja un hueso con ese calor, y `Forged.sparks`, las chispas del martillo.
+- En el modelo, el hierro va con `glow` entero y su luz la pone el calor. Lo que brilla siempre, en huesos aparte que empiezan por `rim_`.
+
+La primera es la Campana (`BellFx`): ![la Campana, en ensayo](../img/mau-campana.jpg)
 
 ## Los que hay, por parecido
 

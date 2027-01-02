@@ -501,6 +501,24 @@ def tone(cube, face, p, s, t):
         v = 0.42 + opt.get("shade", 0.0) + 0.30 * up + LIGHT[face] * 0.8 + 0.05 * (n - 0.5)
         if up > 0.6 and 0.25 < p[long] / size[long] < 0.55:
             v += 0.16
+    elif mat == "forged":  # hierro forjado: oscuro, a martillazos redondos que no siguen ninguna fila (la sombra arriba y la luz abajo, porque se hunden), con el canto gastado y claro. rivets: remaches a lo largo, cada tantos píxeles
+        a, b = [(p[i], size[i]) for i in range(3) if i != axis][::-1 if axis == 2 else 1]  # a, a lo alto en las caras de lado
+        near, step, best = edge(p, size, axis), 3.2, (9, 0, 0, 0)
+        for i in range(int(a[0] / step) - 1, int(a[0] / step) + 2):
+            for j in range(int(b[0] / step) - 1, int(b[0] / step) + 2):
+                da, db = a[0] - (i + 0.15 + 0.7 * noise(name, face, i, j, "a")) * step, b[0] - (j + 0.15 + 0.7 * noise(name, face, i, j, "b")) * step
+                best = min(best, (math.hypot(da, db), da, db, noise(name, face, i, j)))
+        far, da, db, one = best
+        v = 0.37 + opt.get("shade", 0.0) + LIGHT[face] * 1.1 + 0.07 * (one - 0.5) + ((-0.08 if da + db * 0.5 > 0.55 else 0.10 if da + db * 0.5 < -0.75 else 0.0) if far < 1.7 else 0.03)
+        v += 0.24 if near < 0.5 and n > 0.25 else 0.07 if near < 1 and min(a[1], b[1]) > 2 else 0.0
+        if axis != 1:
+            v += 0.10 * (p[1] / h - 0.5)
+        if opt.get("rivets") and axis != 1:
+            long, wide = (a, b) if a[1] >= b[1] else (b, a)
+            if wide[1] >= 2:
+                q, r = (long[0] - long[1] / 2 + opt["rivets"] * 50.5) % opt["rivets"] - opt["rivets"] / 2, wide[0] - wide[1] / 2
+                up, side = (q, r) if long is a else (r, q)
+                v = (0.92 if up > 0 else 0.70) if max(abs(up), abs(side)) < 0.5 else 0.12 if -1.0 < up < 0 and abs(side) < 0.5 or 0.5 < side < 1.0 and abs(up) < 0.5 else v
     elif mat == "edge":  # una hoja de aura: el lomo apagado y el filo, en +x, casi blanco, con vetas a lo largo
         near = p[0] / w if axis != 0 else (1.0 if face == "east" else 0.0)
         v = 0.40 + opt.get("shade", 0.0) + 0.48 * near ** 1.6 + LIGHT[face] * 0.8 + (0.09 if noise(name, "veta", int(p[0] * SCALE), int((p[2] + p[0]) / 5)) > 0.74 else 0.0)
