@@ -1651,6 +1651,15 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - La ficha de Mods y el paquete de recursos llevan el nombre completo y el icono que eligió el autor. Los menús usan Nen Reborn en ambos idiomas.
 - El archivo distribuido se llama `NenReborn-<minecraft>-<versión>.jar`. Las partidas y la configuración siguen usando `myhunterxh`.
 
+### 2027-01-02 — Lo que dijo la prueba completa del lote 11 (#375)
+
+- **Hecho, un fallo de verdad:** los Ocho nodos, al cerrarse sin nadie delante, se quedaban dibujados hasta que se acababa su tiempo. Ya se quitan en cuanto se cierran (`HatsuRenderer`).
+- **Hecho, cuatro de la propia prueba:** la Niebla, los Espejismos y el muñeco de papel duran más de lo que esperaba la foto, y los enemigos de la foto en Zetsu no los huelen los ratones de la Tinta ni se quedan dentro de un Espejismo. Ahora espera lo que dura cada uno.
+- **Queda, y es de la otra sesión:** tres avisos que no salen de los dibujos. Vienen de `claude/dreamy-fermi-vBH6i`, donde aún no se habían visto porque su prueba se paraba antes de llegar a ellos. En la última en verde, la del #371, los tres pasaban:
+  - `isla`: a Neferpitou potenciada, a nivel 75, no se le gana en cinco minutos (le queda el 34 %).
+  - `isla`: fundirse contra un jefe quita de más con Fénix, Kukulkán, Dragón y Pegaso. De media, 1,31 veces lo que se hace sin fundirse.
+  - `cliente (edificios)`: en la Sede hay ocho carteles colgados y su plano tiene diez.
+
 ### 2027-01-02 — El lote 11, en el juego (#375)
 
 - **Decidido por el autor:** el lote 11 vale. Se engancha, se pasa la prueba completa y se junta a la rama de la otra sesión; llega a `main` con la #371.
