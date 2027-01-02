@@ -4,9 +4,14 @@ import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.entity.WorldNpcEntity;
+import com.myhunterxh.expedition.Expedition;
+import com.myhunterxh.hunt.HuntState;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.network.HuntSyncPacket;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -33,6 +38,8 @@ public final class Poachers {
     private static final String LEADER = "furtivo_mando";
     /** En las de quien manda: los tres capitanes, los dos lugartenientes y la jefa. */
     private static final int SECOND = 3, BOSS = 5;
+    /** A cuántos bloques se cuenta que alguien ha estado en la pelea. */
+    private static final double SEES = 64;
 
     private static final Map<String, List<Face>> FACES = new LinkedHashMap<>();
 
@@ -80,6 +87,19 @@ public final class Poachers {
     }
 
     public static boolean isBoss(WorldNpcEntity e) { return e.kind().equals(LEADER) && e.face() == BOSS; }
+
+    /** Ha caído la jefa: quien estaba allí descubre para quién cazaban. La primera vez se dice; desde entonces, su misión lleva ese nombre. */
+    public static void unmask(WorldNpcEntity boss) {
+        if (!(boss.level() instanceof ServerLevel level)) return;
+        for (ServerPlayer p : level.players()) {
+            HuntState hunt = NenCapabilityProvider.get(p).hunt();
+            if (p.isSpectator() || p.distanceTo(boss) > SEES || hunt.knowsAmber()) continue;
+            hunt.learnAmber();
+            HuntSyncPacket.send(p);
+            Expedition.title(p, Band.tr("amber").withColor(0xFFB52E), Band.tr("amber.tag"));
+            p.sendSystemMessage(Band.tr("amber.text"));
+        }
+    }
 
     /** Quién manda depende de hasta dónde ha llegado quien llega: capitanes, luego lugartenientes y, donde ella esté, la jefa. */
     static void promote(WorldNpcEntity e, Player near, boolean boss) {

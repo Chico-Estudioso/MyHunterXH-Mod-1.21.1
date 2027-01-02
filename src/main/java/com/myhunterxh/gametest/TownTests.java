@@ -65,7 +65,7 @@ public final class TownTests {
     private static void check(GameTestHelper helper, boolean right, String wrong) { if (!right) helper.fail(wrong); }
 
     /** Una de verdad, puesta donde le toca, con alguien delante de la fábrica. */
-    private static final class Visit {
+    static final class Visit {
         final GameTestHelper helper;
         final ServerLevel level;
         final Calderas.Spot spot;

@@ -112,7 +112,7 @@ public final class FoeTests {
     }
 
     /** Los espadazos enteros que aguanta, sin contar lo que pesa un arma ({@code Weight}): es una medida de su vida, no de lo que dura la pelea. */
-    private static int blows(ServerPlayer p, WorldNpcEntity foe) {
+    static int blows(ServerPlayer p, WorldNpcEntity foe) {
         for (int n = 1; n <= 60; n++) {
             foe.invulnerableTime = 0;
             foe.hurt(p.damageSources().playerAttack(p), (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE));
@@ -122,7 +122,7 @@ public final class FoeTests {
     }
 
     /** Parte de la vida del jugador que quita uno de sus golpes. */
-    private static double bite(ServerPlayer p, WorldNpcEntity foe) {
+    static double bite(ServerPlayer p, WorldNpcEntity foe) {
         p.setHealth(p.getMaxHealth());
         p.invulnerableTime = 0;
         p.hurt(p.damageSources().mobAttack(foe), (float) foe.getAttributeValue(Attributes.ATTACK_DAMAGE));

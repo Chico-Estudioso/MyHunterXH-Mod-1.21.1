@@ -20,6 +20,7 @@ import com.myhunterxh.story.IntroSequence;
 import com.myhunterxh.story.underworld.UnderworldStory;
 import com.myhunterxh.tomb.Tombs;
 import com.myhunterxh.village.tale.Tales;
+import com.myhunterxh.worldgen.Calderas;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -122,8 +123,8 @@ public final class PhoneLogic {
             target = bed != null ? bed : level.getSharedSpawnPos();
         } else {
             TagKey<Structure> tag = PLACES.get(key);
-            boolean caldera = key.equals("caldera") && Towns.isTold(sp);
-            if (tag == null && !caldera) return;
+            boolean caldera = key.equals("caldera") && Towns.isTold(sp), watch = key.equals("furnadoom") && Towns.isWatched(sp);
+            if (tag == null && !caldera && !watch) return;
             if (!Visits.hasSignal(level)) {
                 sp.sendSystemMessage(gps("no_signal"));
                 return;
@@ -135,7 +136,7 @@ public final class PhoneLogic {
             }
             NEXT_SEARCH.put(sp.getUUID(), now + (long) (NenConfig.COMMON.gpsWaitSeconds.get() * 1000L * com.myhunterxh.profession.Professions.gps(NenCapabilityProvider.get(sp))));
             // Una Caldera está más lejos de lo que alcanza una búsqueda, pero ya se sabe dónde.
-            target = examiner ? IntroSequence.examPostPos(level, sp.blockPosition()) : caldera ? level.dimension() == Level.OVERWORLD ? Towns.next(sp) : null
+            target = examiner ? IntroSequence.examPostPos(level, sp.blockPosition()) : caldera || watch ? level.dimension() != Level.OVERWORLD ? null : watch ? Towns.foot(sp, Calderas.Kind.DARK) : Towns.next(sp)
                     : level.findNearestMapStructure(tag, sp.blockPosition(), NenConfig.COMMON.gpsSearchRadiusChunks.get(), false);
             if (target == null) {
                 sp.sendSystemMessage(gps(caldera ? "none.caldera" : "none", Component.translatable(name)));

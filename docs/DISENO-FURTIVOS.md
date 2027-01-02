@@ -24,6 +24,16 @@ Una facción enemiga más, con las veinte skins que mandó el autor para el «C�
 - **Cazan mirando.** A los que andan sueltos se les pierde con Zetsu a más de seis bloques, salvo que te hayan señalado o que el rastreador te oiga andar.
 - **No pegan más** que los de hoy de su mismo nivel, y crecen igual que ellos. Cuánto aguanta cada uno, en [`BALANCE.md`](../BALANCE.md) §45.
 
+## Quiénes son
+
+Lo ha decidido el autor (FU1 a FU3, 2027-01-02):
+
+- **Todo el mundo los llama cazadores furtivos.** Al vencer a la jefa descubres que son una sola banda: el **Cártel Ámbar**.
+- **Van por su cuenta.** Cazan bestias y Cazadores por dinero, y no le deben nada a nadie. No tienen que ver con los Yevia ni con ninguna familia.
+- **Ella es solo «la jefa».** Ni ella ni los suyos tienen nombre propio hasta que el autor quiera.
+
+**En el juego:** cuando cae, quien esté a menos de 64 bloques ve el nombre en grande y lee, una sola vez: «Entre sus cosas hay una lista de encargos, cada uno con su precio: bestias, y también Cazadores. La firma el Cártel Ámbar.» Desde entonces su misión se llama así. Antes, y desde el nivel 70, la misión dice que alguien los manda y dónde buscarla.
+
 ## Dónde salen
 
 - **Sueltos,** en bosques, taigas, sabanas y selvas. El médico y quien manda, solo con su gente.
@@ -59,8 +69,7 @@ El autor pidió la facción y dio las skins. Lo demás es mío, y se cambia con 
 - Los nombres de papel. Los motes de la ficha (La Regente, El Recaudador, La Batida) no salen en el juego.
 - Dónde salen y cuánto, desde qué nivel está cada mando, y los 2 y 5 puntos de reputación.
 - El negro y amarillo de sus tiendas, por los dibujos.
-
-**No se cuenta nada de ellos:** ni de dónde vienen, ni para quién trabajan, ni si tienen que ver con el Cartel Yevia. Son las preguntas [FU1 a FU3](DECISIONES.md#9-los-cazadores-furtivos).
+- Cómo se descubre quiénes son y la frase de la lista de encargos.
 
 ## Para probarlo
 

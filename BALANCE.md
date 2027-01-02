@@ -1307,20 +1307,42 @@ Cualquier enemigo corriente, según su nivel: [qué hace y cómo se le gana](doc
 | Castigar un fallo | 6 |
 | A cero | 2,5 s tambaleándose con un 45 % más de daño recibido. Vuelve con 50 |
 
-**Sin medir.** La CI todavía no lo ha jugado: saldrá en las líneas `TACTICA`, y cambiarán las `SUELTO` y las `ESCUADRON`. Lo que había antes, de las líneas `SUELTO`, con alguien que va de frente y da un espadazo cada 14 ticks:
+**Medido** en la CI, líneas `TACTICA`, el 2027-01-01. ⚠️ **Son de antes de la escala** ([§46](#46-lo-que-pesa-cada-cosa-en-una-pelea-nensystemweight-sección-weight-de-nenconfig)): quien juega va con espada, y ahora `TacticTests` lo juega a puño. Hay que repetirlos.
 
-| Quién, y a qué nivel juegas | Duraba | Te quitaba |
-|---|---|---|
-| Delincuente con Nen, 13 | 4,2 s | 13 % |
-| Cazador Renegado, 24 | 5,6 s | 32 % |
-| Mercenario de Élite, 24 | 6,1 s | 36 % |
-| Mercenario de Élite, 40 | 8,0 s | 32 % |
-| Guardia Real, 40 | 10,6 s | 48 % |
-| El que te persigue, 40 | 12,0 s | 8 % |
+Quien solo pega, sin mirar nada, y quien se aparta cuando avisan. Entre «antes» y «ahora» solo cambia `minds.tactics.on`:
+
+| Quién, y a qué nivel juegas | Solo pega: te quitaba → te quita | Mirando: te quitaba → te quita | Dura: antes → ahora |
+|---|---|---|---|
+| Delincuente con Nen, 13 | 13 → 20 % | 0 → 3 % | 4,2 → 4,2 s |
+| Cazador Renegado, 24 | 35 → 17 % | 21 → 3 % | 5,6 → 5,6 s |
+| Mercenario de Élite, 24 | 35 → 9 % | 30 → 2 % | 6,0 → 5,8 s |
+| Mercenario de Élite, 45 | 32 → 44 % | 32 → 11 % | 8,1 → 8,9 s |
+| Guardia Real, 45 | 53 → 47 % | 53 → 26 % | 10,2 → 11,2 s |
+| El que te persigue, 45 | 13 → 46 % | 0 → 14 % | 11,0 → 12,2 s |
+| Guardia Real, 62 | 40 → 34 % | 39 → 13 % | 7,9 → 9,1 s |
+| **De media** | **32 → 31 %** | **25 → 10 %** | |
+
+- **A quien no mira le cuesta lo mismo que antes. A quien mira, menos de la mitad.** Es lo que se buscaba.
+- **Sube sobre todo quien te persigue,** que antes casi no quitaba nada. De nivel 24 para abajo, menos el Delincuente, baja: saltan atrás y pegan menos veces.
+- **Después de esta prueba se arregló el salto.** A veces saltaban justo cuando les tocaba pegar y perdían el turno: por eso la media de quien solo pega no llegaba a la de antes, y `TacticTests` lo daba por malo. Ahora saltan a tiempo (`Tactics.leaves`), así que pegarán algo más que aquí.
+
+Quieto y cargando sin parar, lo que te quita por segundo, en el mismo orden: 19,1 → 20,2 % · 8,2 → 8,3 · 11,2 → 11,2 · 8,7 → 7,4 · 10,4 → 8,3 · 8,8 → 5,5 · 9,2 → 6,8.
+
+| Lo que hace | Medido |
+|---|---|
+| Quedarse sin aura | 50 ticks tambaleándose. Un golpe le quita 4,12 en vez de 2,84. Vuelve con el 50 % |
+| Cubrirse | Un golpe le quita 0,26 en vez de 1,28. Lo devuelve a los 8 ticks y te quita el 5 %. Si se le deja, aguanta 40 ticks y pasa del 100 al 60 % de aura |
+| Un Ko contra su guardia | Se la rompe: 40 ticks abierto |
+| Su golpe fuerte | Cae a los 24 ticks. Quieto, te quita el 12 %. Apartándote andando, falla y se queda abierto |
+| Castigar un fallo | Quieto, el 4 %. Apartándote, o pegándole mientras se agacha, nada |
+| Descansar en Zetsu | 48 ticks, y vuelve con el 80 %. Si lo pillas, tarda 11 en ponerse en guardia |
+| Apretar en Ren | 61 ticks |
+| Cinco sueltos a la vez | Pegan 2 como mucho |
 
 **Si sale demasiado duro,** lo primero que se toca es `minds.tactics`: `levels_later` retrasa todo, y `on` lo apaga. Si alguno tarda de más en caer, se le quita vida, no se le quita lo que sabe.
 
-**Encontrado de paso:** la técnica de un enemigo sale cada 160 a 280 ticks, de 8 a 14 s. El código dice de 80 a 140, pero Minecraft solo lo pregunta un tick sí y otro no. Las cuentas de `RivalSheets` y de `curva.py` usan 110, así que le suponen el doble de técnicas de las que lanza. No se ha tocado: arreglarlo sería subirles el daño.
+**Cada cuánto lanza su técnica un enemigo:** cada 160 a 280 ticks, de 8 a 14 s. El código decía de 80 a 140, pero Minecraft solo lo pregunta un tick sí y otro no. **El autor lo deja como está** (SP3, 2027-01-01): es lo que siempre se ha jugado, y ponerlo como decía sería darles el doble de técnicas.
+Lo que se ha corregido es el texto y las cuentas: `RivalSheets` y `curva.py` usan ya el intervalo de verdad (`NenCombatGoal.AVERAGE_INTERVAL`).
 
 ## 42. Clones (`hatsu/trick/Clones`, `trickClone*` en `NenConfig`)
 
@@ -1467,6 +1489,30 @@ Con la barra entera ya costaba lo mismo antes de esto. **Quien siga solo con la 
 
 **Medidas de este documento que son de antes**, jugadas con la espada o a puño y sin Hatsus: §6, §13, §14, §20, §25, §31, §37, §39 y §40. Las líneas `JEFE`, `GIGANTE`, `COLISEO`, `TORNEO`, `EXPEDIENTE`, `SUELTO`, `ESCUADRON`, `FUSION`, `PAREJA`, `FORMA` y
 `ORIGEN` se juegan ahora con `gametest/Hand`, que lanza los Hatsus que esa persona podría tener y pega entre medias. Las líneas `ENEMIGO`, `ALFA` y `EQUIPO` siguen contando **espadazos enteros**: dicen la vida que tienen, no lo que se tarda.
+
+## 49. Furnadoom (`caldera/FurnadoomFight`, `watch_*` en la sección `caldera` de `NenConfig`)
+
+Para el **nivel 40**, que es lo que dice la Tarjeta (`watch_level`). Es una elección mía 🟨: nada dice a qué nivel se llega a una Caldera. Crece contigo, así que también se le puede ganar antes y después.
+
+| Qué | Cuánto |
+|---|---|
+| Lo que aguanta | 600 y 18 más por cada nivel tuyo: 1320 al 40. Un 60 % más por cada persona que acompañe (`story_toughness`) |
+| Lo que le entra con el horno cerrado, o por detrás | El 45 % de cada golpe |
+| Con el horno abierto y por delante, a 60 grados a cada lado como mucho | El 150 % |
+| Lo que pierde como mucho cada vez que lo abre | El 22 % de su vida. Al llegar, lo cierra de golpe |
+| Lo que lo tiene abierto | 60 tics, después de cada llamarada |
+| El palazo | El 22 % de tu vida entera, antes de tu defensa. Alcanza 3,4 bloques, a 80 grados a cada lado. Avisa 18 tics, y 16 desde la media vida |
+| La llamarada | El 34 %. Alcanza 8 bloques, a 25 grados a cada lado. Avisa 26 tics, y 22 desde la media vida |
+| Lo que descansa | 14 tics entre golpe y golpe, y 8 desde la media vida |
+
+**El tope de cada vez que abre** está para que una barra entera de Hatsus guardada para ese momento no acabe la pelea en la primera llamarada. Obliga a verla abrirse unas cuatro veces.
+
+**Cuánto dura** 🔀 **son cuentas mías, sin medir.** A nivel 40 y en un minuto, «con todo» son 17,8 por segundo (§46). Por Ten y por el nivel quedan unos 38, y solo entra el 45 %: unos 17. Quitando lo que se pierde apartándose, cerca de **minuto y medio sin saber la regla**. Sabiéndola
+manda el tope: cuatro o cinco llamaradas, **de 45 a 60 segundos**. Lo dirán las líneas `FURNADOOM` de la CI, que juegan el mismo combate tres veces: quieto, pegando siempre por detrás y por delante con el horno abierto.
+
+Lo que pide la prueba: que quieto se pierda; que por detrás se gane, tarde lo que tarde hasta cinco minutos; y que por delante se gane en 20 a 150 segundos, con dos golpes como mucho. Y que por detrás cueste al menos 1,25 veces más.
+
+**No lleva golpe letal:** no es un jefe final (§44). **No da nada que pegue más fuerte:** ni objetos ni experiencia.
 
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).

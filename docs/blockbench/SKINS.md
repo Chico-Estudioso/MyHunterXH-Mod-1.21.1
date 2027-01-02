@@ -183,7 +183,6 @@ Mirado en el código y comparando los dibujos, no de memoria. Va con los dos lot
 
 | Quién | Qué pasa |
 |---|---|
-| **Cazador de Élite, Delincuente con Nen y Matón Callejero** | Su skin es de brazo fino y el cuerpo, de brazo ancho: por detrás del brazo queda una raya sin pintar |
 | **Las tramas, los expedientes y Cruelo** | Cincuenta y nueve caras hechas por un programa |
 | **Los que se buscan** | Quince caras, una por cada cartel del autor, con seis ropas y cuatro colores. Las hace un programa, y [los carteles](../archivados/DISENO-PROFESIONES.md#1-el-cartel) están pintados con ellas: cambiar una cara es cambiar su cartel |
 
@@ -199,7 +198,7 @@ Mirado en el código y comparando los dibujos, no de memoria. Va con los dos lot
 
 ## Lo que no cuadra
 
-No lo he resuelto yo. Son las preguntas [SK1 a SK8](../DECISIONES.md#8-las-skins-que-mandaste).
+No lo he resuelto yo. Son las preguntas [SK1 a SK7](../DECISIONES.md#8-las-skins-que-mandaste).
 
 ## Cómo se ponen
 
@@ -214,3 +213,11 @@ No lo he resuelto yo. Son las preguntas [SK1 a SK8](../DECISIONES.md#8-las-skins
 `python3 art_templates/personajes/revisar.py juego` dice quién comparte dibujo en el juego y a quién se le ve la raya del brazo fino. En la CI lo miran `SkinTests` (nadie con nombre lleva la cara de otro sin querer, y a nadie le falta la suya) y `BodyTests` (los dos lados, pintados).
 
 Fotos: `gente-skins-*`, `gente-ciudadanos-*`, `gente-coliseo-*` y `caldera-gente`, en [capturas pendientes](../CAPTURAS-PENDIENTES.md#la-gente-nueva).
+
+### Si no está hecha para este cuerpo
+
+`python3 art_templates/personajes/repintar.py <skin.png>` la arregla en su sitio, sin redibujarla y solo donde hace falta: pasa a cuatro píxeles el brazo de tres y, si todo el dibujo está en la segunda capa, pinta la de debajo y las caras que nadie pintó. Con `comparar <salida.png> <skins>` hace una lámina de cómo estaba y cómo queda.
+
+![El Cazador de Élite, el Delincuente con Nen y el Matón Callejero, antes y después, por delante, de lado y por detrás. En rosa, lo que se veía sin pintar. Dibujo, no foto del juego](../img/skins-repintadas.png)
+
+Así están arregladas las tres que quedaban, y las que llevan su mismo dibujo. A los dos primeros les faltaba la última columna del brazo por detrás. Al Matón Callejero, otra cosa: su skin solo tenía la segunda capa, y por los costados se veía hueco.

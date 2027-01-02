@@ -331,10 +331,13 @@ public final class NenCommand {
                                         .executes(ctx -> ground(ctx.getSource(), StringArgumentType.getString(ctx, "cual"), StringArgumentType.getString(ctx, "quien"))))))
                 // /hxh caldera [prensa|tomada|apagada]  → te lleva al pueblo; prensa → además, qué prensar y la Prensa como si hoy no la hubieras tocado
                 // /hxh caldera tomada|apagada nueva|arreglada  → como si nadie la hubiera tocado, o ya resuelta
+                // /hxh caldera vigia [aliada]  → a la apagada, con Furnadoom dormida en su sitio, o ya ganada
                 .then(Commands.literal("caldera")
                         .requires(s -> s.hasPermission(2))
                         .executes(ctx -> caldera(ctx.getSource(), com.myhunterxh.worldgen.Calderas.Kind.LIT, ""))
                         .then(Commands.literal("prensa").executes(ctx -> caldera(ctx.getSource(), com.myhunterxh.worldgen.Calderas.Kind.LIT, "prensa")))
+                        .then(Commands.literal("vigia").executes(ctx -> caldera(ctx.getSource(), com.myhunterxh.worldgen.Calderas.Kind.DARK, "vigia"))
+                                .then(Commands.literal("aliada").executes(ctx -> caldera(ctx.getSource(), com.myhunterxh.worldgen.Calderas.Kind.DARK, "aliada"))))
                         .then(caldera("tomada", com.myhunterxh.worldgen.Calderas.Kind.TAKEN))
                         .then(caldera("apagada", com.myhunterxh.worldgen.Calderas.Kind.DARK)))
                 // /hxh rumor bien|mal|nada  → lo que se dice de ti estos días
@@ -792,6 +795,7 @@ public final class NenCommand {
             return 0;
         }
         if (how.equals("prensa")) com.myhunterxh.caldera.Press.stock(player);
+        else if (how.equals("vigia") || how.equals("aliada")) com.myhunterxh.caldera.Towns.watch(player.server.overworld(), how.equals("aliada"));
         else if (!how.isEmpty()) com.myhunterxh.caldera.Towns.settle(player.server.overworld(), kind, how.equals("arreglada"));
         return 1;
     }

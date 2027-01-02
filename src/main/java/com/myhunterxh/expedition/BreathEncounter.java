@@ -356,7 +356,7 @@ public final class BreathEncounter extends StoryEncounter {
                 doom.mirror(p, CueArea.cone(middle, yaw, all, 180), CueArea.cone(middle, yaw + 180, all, 180), 90, Districts.Answer.EN);
             }
             default -> { // todo blanco menos un hueco, y a la vez pide lo suyo
-                act(Move.SWEEP, 100);
+                act(Move.SWEEP, 100 - ALSO); // el suyo acaba donde empieza el de la técnica que pide: si no, no se le vería
                 doom.flood(p, CueArea.circle(middle, 18), near(p, 2.6, 4, 11), 100, null, null);
             }
         }

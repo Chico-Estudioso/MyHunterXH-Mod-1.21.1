@@ -1,6 +1,7 @@
 package com.myhunterxh.client.hud;
 
 import com.myhunterxh.client.ClientNenData;
+import com.myhunterxh.client.speech.SpeechOverlay;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.foe.Habit;
 import com.myhunterxh.foe.Tactic;
@@ -18,7 +19,7 @@ import net.minecraft.network.chat.Component;
 
 /**
  * Con Gyo activo, junto a la mira: nombre y vida del rival, su hexágono con el tuyo encima y el veredicto. Lo que
- * no lees por falta de Percepción sale como «?».
+ * no lees por falta de Percepción sale como «?». Va a la derecha, y a la izquierda si ahí hay alguien hablando.
  */
 public final class GyoReadingOverlay implements LayeredDraw.Layer {
 
@@ -27,13 +28,26 @@ public final class GyoReadingOverlay implements LayeredDraw.Layer {
     /** Lo que ocupa el renglón de lo que sabe hacer. */
     private static final int KNOWS = 11;
     private static final int R = 24;
+    /** Lo que se separa de la mira. */
+    private static final int AWAY = 36;
 
     static boolean isShown(Minecraft mc) {
         INenCapability cap = ClientNenData.localPlayer();
         return mc.player != null && !mc.options.hideGui && mc.screen == null && cap != null && cap.getGyoActiveTicks() > 0 && ClientNenData.reading() != null;
     }
 
-    static int right(GuiGraphics g) { return g.guiWidth() / 2 + 36 + W; }
+    private static int left(Minecraft mc, GuiGraphics g, float partial) {
+        int right = g.guiWidth() / 2 + AWAY;
+        return SpeechOverlay.left(mc, top(g), top(g) + H + 2 * KNOWS, partial) < right + W + 2 ? g.guiWidth() / 2 - AWAY - W : right;
+    }
+
+    /** Si está entre esas dos {@code x}: lo que baje por ahí tiene que pararse antes. */
+    static boolean isOver(Minecraft mc, GuiGraphics g, int from, int to, float partial) {
+        if (!isShown(mc)) return false;
+        int x = left(mc, g, partial);
+        return x < to && x + W > from;
+    }
+
     static int top(GuiGraphics g) { return g.guiHeight() / 2 - H / 2; }
 
     @Override
@@ -44,7 +58,7 @@ public final class GyoReadingOverlay implements LayeredDraw.Layer {
         RivalSheet foe = ClientNenData.reading();
 
         Font font = mc.font;
-        int x = right(g) - W;
+        int x = left(mc, g, delta.getGameTimeDeltaPartialTick(false));
         int y = top(g);
         int foeColor = foe.type() == null ? 0xFFFF4650 : 0xFF000000 | foe.type().getColor();
         List<Habit> habits = Habit.read(foe.habits());

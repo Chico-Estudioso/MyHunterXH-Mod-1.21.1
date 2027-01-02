@@ -55,6 +55,8 @@ public final class CalderaPlans {
     public static final int[] CELL = {13, -9, -4}, OVEN = {12, 1, -11}, FREE = {12, 1, -6};
     /** Lo que ocupan la celda y ese horno: las de antes de que vivieran ahí no los tienen. */
     public static final int[] CELL_BOX = {11, -10, -7, 16, -4, -1}, OVEN_BOX = {11, 1, -12, 13, 3, -8};
+    /** Dónde está sentada Furnadoom en la apagada: en mitad de la vía, delante de la Prensa. Se la ve desde el portón. */
+    public static final int[] WATCH = {0, 1, 4};
     /** La casa que enterró Virsical: debajo mismo de la puerta de la fábrica. */
     public static final int[] BURIED = {2, 1, 17};
 

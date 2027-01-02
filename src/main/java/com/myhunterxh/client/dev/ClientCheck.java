@@ -1291,7 +1291,7 @@ public final class ClientCheck {
             schooled(mc, mend, Race.AUTOMATA);
             look(mc, mend, home, how, "canon_nucleo", 6, new double[] {-9.8, 3.6, 0.2}, new double[] {0, 1.1, 5.6}, Shot.of("apagado", 0.06), Shot.of("chorro", 0.3), Shot.of("vapor", 1.3), Shot.of("se-cierra", 5.9));
             schooled(mc, mend, Race.AGUA);
-            look(mc, mend, home, how, "burbuja", 7.5, dome, domeTo, Shot.of("sube", 0.34), Shot.of("se-cierra", 0.58), Shot.of("peces", 1.9), Shot.of("se-cae", 8.34));
+            look(mc, mend, home, how, "burbuja", 7.5, dome, domeTo, Shot.of("sube", 0.34), Shot.of("se-cierra", 0.58), Shot.of("peces", 1.9), Shot.of("se-cae", 8.34), Shot.again("golpe", 0.14));
             schooled(mc, mend, Race.LOBO);
             look(mc, mend, home, how, "desgarro", 2.8, new double[] {-5.4, 2.9, -1.3}, new double[] {0, 1.55, 2.0}, Shot.of("derecha", 0.23), Shot.of("izquierda", 0.47), Shot.of("arriba", 0.6), Shot.of("cae", 0.76), Shot.of("zanjas", 1.0));
             schooled(mc, mend, Race.CANIBAL);
@@ -1385,10 +1385,10 @@ public final class ClientCheck {
     private static final Set<String> WORN = Set.of("muscle_reinforce", "cookie_heal", "speed_burst", "needle_curse", "aura_reading", "mollogones");
     /** De esos, los que de lado se esperan enteros para ver que se quitan. */
     private static final Set<String> WAITED = Set.of("speed_burst", "mollogones");
-    /** Lo que hay que llevar en la mano para lanzarlos, y lo que hay que tener delante. */
-    private static final Map<String, Item> HELD = Map.of("copy_object", Items.DIAMOND_SWORD, "spiritual_message", Items.DIAMOND_SWORD, "ember_fists", Items.AIR, // con algo en la mano no arden
-            "blood_rite", ModItems.ARMS.get(Arm.GUADANA).get());
-    private static final Set<Item> LENT = Set.of(Items.DIAMOND_SWORD, Items.DIAMOND_PICKAXE, Items.BRICKS, Items.GOLDEN_SWORD, HELD.get("blood_rite"));
+    /** Lo que hay que llevar en la mano para lanzarlos, y lo que hay que tener delante. Se pide al usarlo: esta clase se carga antes de que existan los objetos del mod. */
+    private static final Map<String, Supplier<Item>> HELD = Map.of("copy_object", () -> Items.DIAMOND_SWORD, "spiritual_message", () -> Items.DIAMOND_SWORD, "ember_fists", () -> Items.AIR, // con algo en la mano no arden
+            "blood_rite", () -> ModItems.ARMS.get(Arm.GUADANA).get());
+    private static final Set<Item> LENT = Set.of(Items.DIAMOND_SWORD, Items.DIAMOND_PICKAXE, Items.BRICKS, Items.GOLDEN_SWORD);
 
     /** Sin recarga, con toda el aura y siendo de su tipo. */
     private static void refill(String id) {
@@ -1428,8 +1428,8 @@ public final class ClientCheck {
             refill(id);
             mc.player.setDeltaMovement(Vec3.ZERO);
             server(p -> {
-                p.getInventory().clearOrCountMatchingItems(s -> LENT.contains(s.getItem()), -1, p.inventoryMenu.getCraftSlots());
-                if (HELD.containsKey(id)) p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(block && id.equals("spiritual_message") ? Items.DIAMOND_PICKAXE : HELD.get(id)));
+                p.getInventory().clearOrCountMatchingItems(s -> LENT.contains(s.getItem()) || s.is(HELD.get("blood_rite").get()), -1, p.inventoryMenu.getCraftSlots());
+                if (HELD.containsKey(id)) p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(block && id.equals("spiritual_message") ? Items.DIAMOND_PICKAXE : HELD.get(id).get()));
                 if (id.equals("nen_copy")) NenCapabilityProvider.get(p).setLastHatsu("nen_ball");
                 if (block) p.serverLevel().setBlockAndUpdate(p.blockPosition().offset(0, 0, 4), Blocks.BRICKS.defaultBlockState());
                 if (!how.equals("solo-") && !how.equals("nadie-")) for (double[] at : AROUND.getOrDefault(id, new double[0][])) {
@@ -1492,9 +1492,9 @@ public final class ClientCheck {
         for (int i = 0; i < shots.length; i++) {
             Shot now = shots[i], next = i + 1 < shots.length ? shots[i + 1] : null, last = i == 0 ? null : shots[i - 1];
             // Lo que vuela tiene que haber llegado; lo que abre el suelo, que no lo haya abierto aún.
-            int wait = !drawn ? Math.max(1, (int) Math.round((now.at - (last == null || now.again && !last.again ? 0 : last.at)) * 20)) : live ? (int) Math.round((now.at - (last == null ? 0 : last.at)) * 20) : last == null ? Looks.of(id).flies() > 0 ? 18 : 7 : now.again && !last.again ? id.equals("aura_sense") || id.equals("control_sangre") ? 16 : 8 : 5;
-            boolean shot = now.name.equals("devuelve");
-            if (shot) then(wait - 3, () -> server(p -> { // una flecha, para que haya algo que devolver
+            int wait = !drawn ? Math.max(1, (int) Math.round((now.at - (last == null || now.again && !last.again ? 0 : last.at)) * 20)) : live ? (int) Math.round((now.at - (last == null ? 0 : last.at)) * 20) : last == null ? Looks.of(id).flies() > 0 ? 18 : 7 : now.again && !last.again ? id.equals("aura_sense") || id.equals("control_sangre") || id.equals("burbuja") ? 16 : 8 : 5;
+            int shot = now.name.equals("devuelve") ? 3 : id.equals("burbuja") && now.again ? 10 : 0;
+            if (shot > 0) then(wait - shot, () -> server(p -> { // una flecha, para que haya algo que devolver o que le dé a la cúpula
                 for (WorldNpcEntity e : p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(12))) {
                     Arrow arrow = new Arrow(p.serverLevel(), e, new ItemStack(Items.ARROW), null);
                     Vec3 way = p.getEyePosition().subtract(arrow.position());
@@ -1502,13 +1502,13 @@ public final class ClientCheck {
                     p.serverLevel().addFreshEntity(arrow);
                 }
             }));
-            then(shot ? 3 : wait, () -> {
+            then(shot > 0 ? shot : wait, () -> {
                 photo(mc, name + now.name);
                 if (drawn && HatsuRenderer.loosed() == 0 && (held || !live || last == null)) error("No se dibuja " + id + " (" + name + now.name + ")");
                 if (live) return;
                 if (drawn) HatsuRenderer.still(next == null ? Double.NaN : next.at);
                 if (next != null && next.again && !now.again && how.equals("latigo-")) server(p -> p.setShiftKeyDown(true));
-                if (next != null && next.again && !now.again) PacketDistributor.sendToServer(new ActivateHatsuPacket(id));
+                if (next != null && next.again && !now.again && !id.equals("burbuja")) PacketDistributor.sendToServer(new ActivateHatsuPacket(id));
             });
         }
         if (held) {
@@ -1683,6 +1683,11 @@ public final class ClientCheck {
             int knows = ClientNenData.reading() == null ? -1 : Habit.read(ClientNenData.reading().habits()).size();
             if (knows != Habits.of("guardia_real").size()) error("Con el Gyo se leen " + knows + " costumbres del Guardia Real");
             if (ClientNenData.reading() != null && Tactic.read(ClientNenData.reading().tactics()).isEmpty()) error("Con el Gyo no se lee qué sabe de pelear el Guardia Real");
+            server(p -> Speech.tell(p, "§a[Gon] §fMíralo con calma: el Gyo te dice cuánto le queda y qué sabe hacer."));
+        });
+        then(45, () -> {
+            photo(mc, "rival-gyo-llamada"); // el cuadro, a la izquierda: a la derecha está Gon
+            ClientSpeech.clear();
             server(p -> {
                 clear(p);
                 NenCapabilityProvider.get(p).setGyoActiveTicks(0);
@@ -1805,6 +1810,15 @@ public final class ClientCheck {
             photo(mc, "hud-cartel");
             if (TitleFit.last() >= 1.0F) error("un cartel largo no se encoge");
         });
+        // Lo que pide una Calamidad con alguien hablando: las dos cosas se leen enteras.
+        then(1, () -> { ClientSpeech.clear(); server(p -> Speech.tell(p, "§7[Voz de la isla] §fAguanta. Ya casi no le queda aire.")); });
+        then(20, () -> {
+            mc.gui.setTimes(0, 14, 0);
+            mc.gui.setSubtitle(Component.translatable("expedition.myhunterxh.ask"));
+            mc.gui.setTitle(Component.translatable(NenTechnique.ZETSU.getTranslationKey()));
+        });
+        then(8, () -> photo(mc, "hud-cartel-llamada"));
+        then(8, ClientSpeech::clear);
         then(10, () -> { });
         then(1, () -> server(p -> { // gastando, con dos cosas a la vez y un mensaje en el chat
             INenCapability cap = NenCapabilityProvider.get(p);
@@ -1985,7 +1999,9 @@ public final class ClientCheck {
         for (int i = 0; i < 16; i++) { // están quietos para la foto, y quien está quieto no piensa: se les da cuerda a mano
             then(1, () -> server(p -> p.serverLevel().getEntitiesOfClass(WorldNpcEntity.class, p.getBoundingBox().inflate(12), e -> e.knack() != null).forEach(e -> e.knack().tick())));
         }
+        then(0, () -> mc.options.hideGui = true); // los consejos y el chat los taparían
         then(1, () -> photo(mc, "enemigos-lo-suyo"));
+        then(1, () -> mc.options.hideGui = false);
         then(1, () -> server(ClientCheck::nobody));
         // Lo de cada furtivo que se ve: el cepo, la línea del tiro, el hilo de la cura, la guardia y la red.
         for (var type : List.of(ModWorldNpcs.FURTIVO_TRAMPERO, ModWorldNpcs.FURTIVO_TIRADOR, ModWorldNpcs.FURTIVO_MEDICO, ModWorldNpcs.FURTIVO_DUELISTA, ModWorldNpcs.FURTIVO_MANDO)) {
@@ -4240,6 +4256,11 @@ public final class ClientCheck {
                 if (form == Form.MURCIELAGO) server(p -> npc(p, ModWorldNpcs.MATON.get(), 1.5, 6, 180, AbstractNenNpc.Posture.NONE)); // a quien le llega el eco
             });
             then(form == Form.MURCIELAGO ? 70 : 20, () -> photo(mc, "forma-" + form.id + "-yo"));
+            if (form == Form.ORCA) { // la que más tiene que contar: quien habla se sube para no taparlo
+                then(1, () -> server(p -> Speech.tell(p, "§a[Gon] §f¡Qué grande eres! ¿Puedo subirme? Iré agarrado a la aleta.")));
+                then(22, () -> photo(mc, "forma-orca-llamada"));
+                then(1, ClientSpeech::clear);
+            }
             // Quieto: posado, flotando o, el lobo, oliendo el suelo.
             then(1, () -> {
                 mc.player.setYRot(20);

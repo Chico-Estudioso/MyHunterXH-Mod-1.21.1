@@ -41,6 +41,27 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.171.0] — 2027-01-01 — Cosas pequeñas que faltaban (#NUEVO)
+
+- **El Zetsu te esconde de verdad.** Antes, casi ningún enemigo del mod te perdía. Ahora los que andan sueltos dejan de verte si estás a más de cuatro bloques o detrás de algo, y no se fijan en ti al pasar. Si les pegas, te encuentran. Los grupos, los furtivos, los jefes y la gente de la historia siguen como estaban.
+- **Los seis Guardianes de Pórpora, explicados.** La primera vez que uno va a por ti, un consejo dice qué son. En su ficha pone cómo pelea cada uno y dónde está, y el Libro los cuenta en el capítulo de la isla.
+- **El Bestiario, también en inglés.** Las setenta y cinco fichas solo estaban en español. El Candidato al Examen y Shizuku Murasaki se llaman ya igual en la ficha que en el mundo.
+- **Quien habla ya no tapa lo que tienes que leer:** ni lo que dice el Gyo, ni la orden de una Calamidad, ni la ayuda de tu forma.
+- **El Cazador de Élite, el Delincuente con Nen y el Matón Callejero** ya no tienen trozos del cuerpo sin pintar. [Antes y después](docs/blockbench/SKINS.md#si-no-está-hecha-para-este-cuerpo).
+- **Los cazadores furtivos son el Cártel Ámbar,** y se descubre al vencer a la jefa. Desde el nivel 70 la misión dice que alguien los manda y dónde buscarla.
+- **Su misión ya cuenta en el momento** los campamentos y las presas. Antes, el número no cambiaba hasta volver a entrar en la partida.
+- **La pista de Luna Fall** en la foto del Examen dice ahora «Aprobó, y nadie recuerda su cara.»
+- **La Burbuja tiembla donde le da cada flecha,** y el vapor del Cañón del núcleo dura lo que dura el calor.
+
+## [0.170.0] — 2027-01-01 — Furnadoom, la máquina de la Caldera apagada (#NUEVO)
+
+- **Ahora hay alguien en la Caldera apagada.** Una máquina enorme sentada a oscuras en mitad de la fábrica, delante de la Prensa. Tócala y se levantará. [Cómo es](docs/DISENO-LA-CALDERA.md#furnadoom).
+- **Es hierro macizo,** y casi nada le entra. Pero tiene una costumbre: fíjate en su horno.
+- **Todo lo que hace avisa antes** en el suelo. Si te tumba, no mueres: vuelve a su sitio, se sienta y te deja intentarlo otra vez.
+- **Al ganarle no muere.** Hinca la rodilla, te habla y se queda allí de aliada, para siempre y para todo el mundo.
+- **Con su misión,** que te lleva hasta la montaña, su ficha en el Bestiario y su comparación en la Tarjeta.
+- Para probar: `/hxh caldera vigia`, y `/hxh caldera vigia aliada`.
+
 ## [0.168.0] — 2027-01-01 — Los carteles de «Se busca», con cara (#NUEVO)
 
 - **Los quince carteles del autor** son ya los del juego. La pantalla los cuelga en fila: se toca uno y debajo sale quién es, qué ha hecho y lo que pagan. [Cómo se ven](docs/archivados/DISENO-PROFESIONES.md#1-el-cartel).
@@ -77,6 +98,15 @@ Quién es cada cual, y qué falta todavía: [`SKINS.md`](docs/blockbench/SKINS.m
 
 - **Las otras seis caras de las tramas** salen ya de las nuevas: Vispen, Mateo y Estrada de jóvenes, Luna Fall con la cara al aire y Lance de ahora, sin gafas y con ellas. Mismos rasgos, mismos colores y misma ropa, y solo cambia lo que cuenta cada una. [Cada persona junto a sus otras versiones](docs/blockbench/GENTE.md#la-misma-persona-en-otra-versión).
 - **Con cuerpo propio,** como los demás, y con su skin normal para quien juega con los modelos 3D apagados.
+
+## [0.164.0] — 2027-01-01 — Lo que ha decidido el autor (#371)
+
+- **Las Calamidades se ven dormidas** en su guarida, antes de pelear. Al tocar el altar despiertan donde estaban, y al acabar se vuelven a dormir.
+- **Lo que sabe de pelear cada enemigo** sale al compararte con él en la Tarjeta y al mirarlo con Gyo, con cómo se le gana.
+- **La Vena se para** mientras avisa su carrera. Es el momento de pegarle.
+- **Los objetos en la mano** brillan lo que toca: las pantallas al máximo, las piedras y el agua bastante menos.
+- **Las frases de los caníbales** se leen en tu idioma, sin el japonés.
+- **Hellbell y Tizne** empiezan con una frase que cuadra con lo que se ve.
 
 ## [0.163.0] — 2027-01-01 — Hatsus, puños y armas, por ese orden (#371)
 
@@ -1910,7 +1940,7 @@ Los **"default mejorado"** de cada tipo (rareza 🔵 rara), reutilizando los efe
 
 ## [0.49.8] — 2026-07-09 — Mau (1ª tanda · A): infraestructura de rareza + UI de colección
 
-Primer paso de la ampliación de Maus (plan completo en `docs/archivados/DISENO-MAU.md`).
+Primer paso de la ampliación de Maus (plan completo en `docs/DISENO-MAU.md`).
 
 - **Enum `MauRarity`** (común 🟢 / rara 🔵 / épica 🟣) y registro con rareza en `MauRegistry`
   (`register(..., rarity, ...)` + `rarityOf(id)`), retrocompatible con lo existente.

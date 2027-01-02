@@ -165,7 +165,7 @@ Rama `claude/blockbench-hatsus-7`. Van al final de **`cliente (mente)`** (y `men
 | `hatsu-niebla-roja-*` | En `-roja` el cuerpo se pone rojo, y desde `-jirones` **no hay cuerpo**: ni brazos, ni ropa, ni lo que lleve en la mano. El nombre, sí. En `-vuelve` las tiras se le enrollan | ⬜ |
 | `hatsu-niebla-roja-cortada` | Se ha cortado antes de tiempo: se le ve entero, y las tiras cayendo | ⬜ |
 | `hatsu-canon-nucleo-*` | El pecho se abre al cargar. En `-chorro` atraviesa a los dos. En `-vapor`, los radiadores de la espalda al rojo, sin salirse del cuerpo del autómata. En `-se-cierra`, casi cerrado | ⬜ |
-| `hatsu-burbuja-*` | Cúpula entera, sin rayas entre trozos. En `-peces` hay tres. Por los ojos se ve lo de fuera a través | ⬜ |
+| `hatsu-burbuja-*` | Cúpula entera, sin rayas entre trozos. En `-peces` hay tres. En `-golpe`, la flecha rebota y el agua tiembla en corros justo ahí. Por los ojos se ve lo de fuera a través | ⬜ |
 | `hatsu-burbuja-noche-peces` | Se ve sin deslumbrar | ⬜ |
 | `hatsu-desgarro-*` | Cada zarpazo, cuatro cortes negros con el filo rojo. En `-zanjas`, las del suelo pegadas a los bloques, no flotando | ⬜ |
 | `hatsu-dentellada-*` | La mandíbula se cierra con el otro dentro, no delante. En `-tira`, el hilo llega hasta quien muerde | ⬜ |
@@ -531,6 +531,32 @@ Se sacan con `/hxh raza forma <cuál>`, y la CI hace las suyas: `forma-*`. Cómo
 | El murciélago, volando, junto a un jugador | Pequeño y rojo oscuro. Se le ven la cara, los ojos y los colmillos | ⬜ |
 | El murciélago, en el suelo y andando | Envuelto en las alas, con los pies en el suelo | ⬜ |
 | El murciélago, lanzando el eco en vuelo | Salen los anillos de la boca y no deja de volar | ⬜ |
+
+## Furnadoom
+
+En el trabajo `cliente (edificios)`, con la Caldera apagada. Cómo es: [la lámina de Blockbench](blockbench/CALDERA.md). Menos la primera, todas llevan visión nocturna: la nave está a oscuras, y lo que hay que mirar es el cuerpo.
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `furnadoom-dormida` | Sentada en la vía, sin meterse en los raíles ni en la Prensa. **Se la tiene que ver a oscuras:** si no, hará falta una luz en la nave | ⬜ |
+| `furnadoom-se-levanta`, `-alto` | Se enciende sin dar un salto. Enseña la mano del sello | ⬜ |
+| `furnadoom-palazo`, `-llamarada` | El golpe cae cuando la pala o la puerta llegan, y lo pintado en el suelo sale de sus pies | ⬜ |
+| `furnadoom-llamarada-aviso` | El triángulo del suelo se lee, y va hacia donde mira | ⬜ |
+| `furnadoom-horno-abierto` | La puerta, abierta del todo, con fuego dentro. Se ve de un vistazo que es distinto | ⬜ |
+| `furnadoom-rodilla`, `-aliada` | En el suelo y a oscuras; después, de pie y encendida | ⬜ |
+| `edificio-caldera-apagada-prensa` | La de siempre, ahora con ella en primer plano. No tapa la Prensa | ⬜ |
+
+## Quien habla, sin tapar nada
+
+Se hacen solas: la primera, en `cliente (guaridas)`; la del callejón, en `cliente (edificios)`; las demás, en `cliente (pantallas)`.
+
+| Foto | Está bien si… | Estado |
+|---|---|---|
+| `rival-gyo-llamada` | El panel del Gyo, a la izquierda de la mira, y el cuadro de Gon a la derecha. Ninguno tapa al otro | ⬜ |
+| `hud-cartel-llamada` | El título y «Póntelo antes de que acabe» se leen enteros, a la izquierda del cuadro | ⬜ |
+| `forma-orca-llamada` | La ayuda de la forma, abajo y entera, con el cuadro encima | ⬜ |
+| `enemigos-lo-suyo` | Ni chat ni consejos por medio | ⬜ |
+| `aldea-humana-callejon` | El callejón entero desde encima de la plaza: el puente, los faroles y la puerta al fondo | ⬜ |
 
 ## Lo que ha salido mal
 

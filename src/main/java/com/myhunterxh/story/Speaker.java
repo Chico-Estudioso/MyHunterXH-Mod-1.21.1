@@ -48,6 +48,7 @@ public record Speaker(String name, int color, String face, Kind kind, boolean ph
         person("El Primero", "el_primero", false);
         person(ActFour.IVEN, "el_primero", false);
         person("Forzado", "forzado", false);
+        person("Furnadoom", "furnadoom", false);
         person("La Vena", "carmesi_vena", false);
         person("Polo el Carmesí", "carmesi_sangrador", false);
         person("Arteria Carmesí", "carmesi_arteria", false);

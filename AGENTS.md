@@ -27,15 +27,17 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
    dedicado aunque en un jugador vaya bien. Desde un objeto o paquete se llama a un método de `client/`.
 10. **Icono por técnica**: cada `HatsuTechnique` nueva necesita `textures/gui/hatsu/<id>.png` o la CI falla.
 11. **Atributos del Cazador**: todas sus reglas viven en `nen/system/HunterAttributes`. Los rivales no tienen números a
-    mano: su hexágono sale de `RivalSheets`. Un enemigo nuevo se añade a `phone/Bestiary` para poder compararse con él.
+    mano: su hexágono sale de `RivalSheets`. Un enemigo nuevo se añade a `phone/Bestiary` para poder compararse con él, y su ficha va en
+    `bestiary.myhunterxh.<id>`, en los dos idiomas. Su nombre es el de su criatura.
 12. **Historia**: un combate de capítulo hereda de `story/StoryEncounter`, que crea, vigila y recoge a sus enemigos. Lo que
     se gana se guarda **antes** de hablar. Para probar un capítulo: `/hxh capitulo <n>`.
 
 13. **Isla de Pórpora**: su forma y sus planos viven en `dimension/island/`, sin clases de Minecraft. Se cambian ahí, no en el
     generador. Los habitantes de una estructura se colocan con `worldgen/StructureNpcs`, nunca con `addFreshEntity` directo.
+    Los seis Guardianes se miden en su isla, con `IslandCheck`: mirar sus líneas `ENEMIGO`.
 
 14. **Posturas de aura**: se entra y se sale solo por `nen/technique/Stances`. No llamar a `setActiveTechnique` desde otro sitio:
-    deja el Ren contando o la velocidad del Zetsu puesta.
+    deja el Ren contando o la velocidad del Zetsu puesta. **De quién esconde el Zetsu** lo dice solo `nen/technique/Hiding`: mirar sus líneas `ZETSU`.
 15. **La ficha de cada Hatsu** (`hatsu/HatsuSheets`): una línea por técnica con quién la enseña, su gesto, su elemento, la herida que deja, con qué choca, si solo te toca a ti y si ya tiene dibujo. Las listas de `CastFocus`, `Elements`, `Wounds`, `Clashing`, `InHandler`,
     `HatsuLook` y `HatsuUmbrellas` salen de ahí: **no se apunta nada en ellas**. Sin ficha, la CI falla.
 16. **Pantallas**: `renderBackground` al principio, `super.render` al final, y todo dentro de 480×270. Una pantalla nueva se añade
@@ -157,6 +159,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     `company/Flag` y lo cuelga `Works.hang`: un edificio nuevo dice en su plano de dónde, con `flag(x, y, z, cara)`, o `AdjustTests` falla.
 52. **Quién habla y cómo** (`docs/archivados/DISENO-LLAMADAS.md`): una frase de la historia se dice con `story/Speech.tell` o, si son varias, con `StoryDialogue.play`; nunca con `sendSystemMessage`. La línea empieza por su nombre, `§6[Netero] §f…`, y quien no
     esté en `story/Speaker` hace fallar a `SpeechTests`. Sin nombre es una acotación. Si después de hablar se abre una pantalla, va en el `after` de `play`: con una abierta, lo dicho espera. Los gritos de un jefe en combate siguen en el chat.
+    **Lo que se pinte en medio de la pantalla** pregunta a `client/speech/SpeechOverlay` (`left`, `center`) dónde cabe mientras alguien habla.
 53. **Edificios del mundo** (`docs/archivados/DISENO-ESTRUCTURAS.md`): uno nuevo es una línea en `worldgen/site/Site`, su plano en `*Plans` (la puerta hacia −z, el suelo en `y = 0` y con `Kit` para lo que se repite) y su JSON con `"type": "myhunterxh:site"`. `SiteTests` recorre el plano a pie y
     falla si alguien no cabe o no se llega. Donde pase un capítulo, la sala se apunta en `hall`: de ahí la saca `StoryPlaces`. Lo que se gira, siempre con `SitePiece.at`. Mirar las fotos `edificio-*` de la CI. Las texturas de los bloques salen de `art_templates/world_blocks/generar.py`.
 54. **Campamentos** (`squad/`, `docs/archivados/DISENO-ESCUADRONES.md`): un tamaño es una entrada en `SquadKind` y su plano en `CampPlans`, donde cada cosa va suelta: antes de dibujarla se dice con `Ground` en qué suelo se apoya. Quién pega y quién espera lo dice solo `Band.waits`. **A más gente,
@@ -177,6 +180,8 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     `Press`; lo gastado hoy, `PressLog`. **Prensar para vender no puede compensar** (`CalderaTests.nobodyLivesOffThePress`). El terreno ya explorado no tiene Caldera: quien la busque lo pregunta a `Calderas.standing`. Lo que ha pasado en cada una se guarda con el
     mundo en `Fates`, y arreglarla es cambiar lo que no es como en la encendida (`Repair`): **lo que se añada al plano de una se añade al de las tres**. Quien ocupa la tomada es `squad/Occupation`; encender la apagada, `Relight`. `TownTests` las juega enteras. Para probar: `/hxh caldera [prensa]` y
     `/hxh caldera tomada|apagada [nueva|arreglada]`. Mirar las líneas `CALDERA` y las fotos `edificio-caldera*` y `prensa*` de la CI.
+    **Furnadoom**, la máquina de la apagada, es siempre la misma `FurnadoomEntity`, dormida, peleando y de aliada: la pone `Town` en `CalderaPlans.WATCH`, su combate es `FurnadoomFight` y que ya le han ganado lo guarda `Fates`. **No muere nunca**, y lo que dice no cuenta nada de la fábrica. Un golpe suyo es un gesto de
+    `FurnadoomEntity.Act`, con los tiempos de su animación. `FurnadoomTests` la juega tres veces: mirar sus líneas `FURNADOOM` antes de tocar un número, y las fotos `furnadoom-*`. Para probar: `/hxh caldera vigia [aliada]`.
 60. **El aura** (`client/aura/`, `docs/archivados/DISENO-AURA.md`): el dibujo es solo de `AuraPainter`, sin clases de Minecraft y sin azar fuera de su semilla: se mira fuera del juego con `art_templates/aura/probar.py` y se enseña antes de cambiarlo. Una técnica nueva es una `Shape` y su rama
     en `AuraBody`. **Nunca se pinta en el hilo que dibuja el juego** (`AuraSheet`) ni se ve a través de una pared. Lo que se sepa de otro llega por `nen/system/AuraLook`, que vale para jugadores y enemigos: lo que tenga que estar escondido no se manda (el tipo de un enemigo, que es su color,
     solo va a quien lo ha mirado con Gyo: `AuraLook.knows`). Mirar las líneas `AURA` y las fotos `aura-*` de la CI.
@@ -266,7 +271,7 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
 90. **Golpes letales** (`boss/fight/Doom`, [`docs/DISENO-GOLPES-LETALES.md`](docs/DISENO-GOLPES-LETALES.md)): tumban aunque se tenga toda la vida. Solo los llevan los jefes finales, y los siete de las cartas, en su versión fuerte. Uno nuevo avisa con `Doom.announce` o `.doom(ticks)`, **siempre más de dos segundos y medio** (el segundo de una tanda, más de dos), deja siempre un sitio
     donde no cae y lleva sus dos textos (`doom.myhunterxh.<id>` y `.how`, que dice cómo librarse en 36 letras). El color negro es solo suyo. Mientras viene uno en una guarida no cae nada más. Mirar las líneas `golpes letales` y las fotos `*-letal*` de la CI.
 91. **Cazadores furtivos** (`squad/Poachers`, [`docs/DISENO-FURTIVOS.md`](docs/DISENO-FURTIVOS.md)): **un tipo de enemigo por papel, no uno por cara**. Una cara es una palabra en la lista de `Poachers` y su `cartel_<nombre>.png`; un papel, su línea en `ModWorldNpcs` y su clase, que hereda de `foe/Poacher` y se apunta en `Knack.of`.
-    **Hace una sola cosa, avisa y se puede evitar**: `PoacherTests` la juega con alguien que reacciona a tiempo. **Ninguno pega más que el de siempre de su nivel**, y no se cuenta nada de ellos hasta que lo diga el autor (FU1 a FU3). En las pruebas y las fotos, `id#n` pone la cara. Mirar las líneas `FURTIVO` y `ESCUADRON … de furtivos` y las fotos
+    **Hace una sola cosa, avisa y se puede evitar**: `PoacherTests` la juega con alguien que reacciona a tiempo. **Ninguno pega más que el de siempre de su nivel**, y al vencer a la jefa se descubre que son el Cártel Ámbar (`Poachers.unmask`); ni ella ni los suyos llevan nombre propio hasta que lo diga el autor. En las pruebas y las fotos, `id#n` pone la cara. Mirar las líneas `FURTIVO` y `ESCUADRON … de furtivos` y las fotos
     `gente-furtivos*`, `campamento-furtivos-*` y `furtivo-*` de la CI. Para probar: `/hxh furtivos <destacamento|escuadron|compania|jefa>`.
 92. **Lo que pesa cada cosa en una pelea** (`nen/system/Weight`, [`BALANCE.md`](BALANCE.md) §46): orden del autor (2027-01-01) y **regla fija: primero los Hatsus, después los puños con una postura y lo último las armas.** Contra quien domina el Nen, un arma apenas hace nada y de una vez nunca más que un puñetazo; cada golpe que llega devuelve aura.
     Contra quien no lo usa, y contra los de la calle (`FoeGrowth.isStreet`), un arma hace lo de siempre. Solo cuenta para lo que pega quien juega. Lo que pegue un arma sin ser un golpe de cerca (un corte que vuela, una flecha que salta) va dentro de `Weight.with(arma, …)`; lo que sea un puñetazo dado con otra forma, en `Weight.bare(…)`; lo demás cuenta como Hatsu.

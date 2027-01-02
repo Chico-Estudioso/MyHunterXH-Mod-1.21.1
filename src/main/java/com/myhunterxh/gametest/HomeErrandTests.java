@@ -260,7 +260,7 @@ public final class HomeErrandTests {
             fails = Math.max(fails, state().tries());
             Meeting it = Meetings.of(p);
             if (it != null) last = it;
-            if (StoryDialogue.isPlaying(p)) return;
+            if (StoryDialogue.isPlaying(p) || state().at(MeetState.Step.DONE)) return; // entre que acaba de hablar y le enseña puede pasar un tick
             if (StoryChoices.openTicket(p) == 0) work(it);
             else if (++late >= 20) { // lo lee
                 late = 0;

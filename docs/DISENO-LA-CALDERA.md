@@ -1,6 +1,6 @@
 # La Caldera: una montaña con una fábrica dentro
 
-✅ **Confirmada entera por el autor el 2026-12-27**, historia incluida. Pedida el 2026-12-26. **Las tres están hechas:** la encendida, la tomada y la apagada. Falta jugarlas, y enganchar a **Furnadoom**, la máquina que vigila la apagada, que [ya tiene su modelo](blockbench/CALDERA.md).
+✅ **Confirmada entera por el autor el 2026-12-27**, historia incluida. Pedida el 2026-12-26. **Las tres están hechas:** la encendida, la tomada y la apagada, con [**Furnadoom**](#furnadoom), la máquina que la vigila. Falta jugarlas.
 
 - 🟦 **Tuyo**: una montaña que se sube, con un valle en medio. Dentro, una aldea industrial con casas y una fábrica grande en el centro. Como mucho tres en todo el mundo.
 - 🟨 **Mío, y ya confirmado**: el nombre, la historia, qué pasa en cada una y qué da.
@@ -52,7 +52,7 @@ Es el mismo plano, pero cada una está en un momento diferente. Así, encontrar 
 
 ### La apagada, por dentro
 
-- **No hay nadie.** De noche, y dentro de las casas, salen monstruos como en cualquier sitio vacío. De vez en cuando algo se mueve solo en la fábrica.
+- **No hay nadie.** De noche, y dentro de las casas, salen monstruos como en cualquier sitio vacío. De vez en cuando algo se mueve solo en la fábrica, y en mitad de la nave hay [una máquina sentada](#furnadoom).
 - **El cuaderno** está en un atril de la estación, y cuenta por qué orden se enciende. Quien no lo lea también puede hacerlo: lo que falta se nota al tocarlo.
 
 | | Qué se hace | Qué pasa si te lo saltas |
@@ -64,6 +64,35 @@ Es el mismo plano, pero cada una está en un momento diferente. Así, encontrar 
 - **Con cada paso vuelve una parte:** el río, cada horno y, al final, las luces de todo el pueblo y la Prensa.
 - **El cofre del sótano** tiene un cierre de vapor. No se abre ni se rompe hasta que lo haya, y dentro están los minerales.
 - Lo que se arregla se guarda con el mundo: se puede hacer en varios días o entre varios.
+
+### Furnadoom
+
+🔀 La máquina que vigila la apagada. 🟦 El nombre y que se vuelva una aliada son del autor (2027-01-01). 🟨 Todo lo demás es mío.
+
+- **Está sentada a oscuras en la vía, delante de la Prensa** y de cara al portón. Si se la ve bien desde allí, lo dirá la foto. Se la toca, o se le pega, y se levanta ella misma. Hace falta haber aprobado el Examen.
+- **No estorba:** la Caldera se enciende igual sin despertarla, y encendida ella sigue ahí.
+- **Anda hacia ti, da dos palazos y suelta una llamarada.** A media vida, un palazo y una llamarada, y todo más seguido. Lo que va a caer se pinta en el suelo, y una pared lo para.
+
+**Su única regla: el horno.** Es hierro macizo y apenas le entra nada. Después de cada llamarada se le queda abierto tres segundos: por delante y mientras esté abierto, le entra más del triple. Si le duele mucho, lo cierra de golpe.
+
+| Lo que se nota | Con el horno cerrado, o por detrás | Con el horno abierto y por delante |
+|---|---|---|
+| Lo que se ve | Nada | La puerta abierta y las brasas |
+| Lo que se oye | Un yunque | Un golpe de los buenos |
+| La barra de vida | Roja | Amarilla |
+
+- **Se le gana sin saberlo,** tardando más. Desde encima de un andamio no le llega nada: lo dice.
+- **Nadie muere.** Si caes, te deja en paz, vuelve andando a su sitio y se sienta. Se puede volver a intentar en el momento.
+- **Al vencerla hinca la rodilla** y dice «Enhorabuena. Pronto tendrás noticias mías.» 🟨 Se levanta y se queda ahí, encendida y paseando por la nave. Es de todo el mundo y para siempre: se guarda con lo demás de esa Caldera.
+- **De aliada** no ataca a nadie ni se le puede hacer daño. Si le hablas: «Aquí sigo. Pronto tendrás noticias mías.» 🟨
+- **No da nada más**, de momento. Para qué servirá lo dirá el autor.
+- **En grupo** avisa y pega a todos, y aguanta un 60 % más por cada persona de más.
+- **Su misión** sale al pisar la apagada, con un botón que te lleva al pie del sendero.
+
+No cuenta nada de la fábrica: lo que dice son esas dos frases, y ninguna se sale de los cuatro hechos de arriba.
+
+**Por dentro:** `caldera/FurnadoomEntity` es ella, dormida, peleando y de aliada; `FurnadoomFight`, el combate. Los tiempos de sus gestos están en `FurnadoomEntity.Act` y son los de su animación. Quién la pone es `Town`, en `CalderaPlans.WATCH`. Sus números, en [`BALANCE.md`](../BALANCE.md), §49.
+`FurnadoomTests` la juega entera: mirar sus líneas `FURNADOOM` antes de tocar uno. Las fotos, `furnadoom-*`. Para probar: `/hxh caldera vigia`, y con `aliada` detrás, ya ganada.
 
 ### Cuatro que sí tienen nombre
 
@@ -98,13 +127,13 @@ Es la recompensa de verdad, y sirve a las seis razas.
 | **1** ✅ | La montaña, el valle, el pueblo y la fábrica, con la encendida entera y la Prensa | No |
 | **2** ✅ | La tomada, con la gente de los [sitios con guardia](archivados/DISENO-LUGARES.md), y la Prensa del clan | No |
 | **3** ✅ | La apagada, que se enciende por su orden | No |
-| **4** 🔨 | **Furnadoom**, la máquina que vigila la apagada: hecho [el modelo](blockbench/CALDERA.md), sin enganchar. Al ganarle se vuelve un aliado y se queda allí | Sí |
+| **4** ✅ | [**Furnadoom**](#furnadoom), la máquina que vigila la apagada, con [su modelo](blockbench/CALDERA.md) | Sí |
 
 - **Va después de las razas**, porque la Prensa trabaja con sus piezas. Y antes de tu origen, porque es una de sus pistas.
 - Es lo más grande que genera el mod en el mundo normal. Se levanta trozo a trozo según te acercas, así que no pesa más que cualquier otro terreno.
 - La gente del pueblo solo está cuando hay alguien cerca.
 
-**Para verlas:** `/hxh caldera`, `/hxh caldera tomada` y `/hxh caldera apagada`. Con `nueva` detrás, como si nadie la hubiera tocado; con `arreglada`, ya resuelta.
+**Para verlas:** `/hxh caldera`, `/hxh caldera tomada` y `/hxh caldera apagada`. Con `nueva` detrás, como si nadie la hubiera tocado; con `arreglada`, ya resuelta. `/hxh caldera vigia [aliada]`, a Furnadoom.
 
 ## Lo que se confirmó
 

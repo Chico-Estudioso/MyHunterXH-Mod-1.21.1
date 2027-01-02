@@ -65,7 +65,7 @@ public final class BeastTests {
             foe.hurt(p.damageSources().mobAttack(beast), 1000);
             h.assertTrue(book.victories() == 1 && cap.fusion().harmony(Pair.BLOOP) == 91, "Victoria conjunta");
             var live = new MissionLog.Live(null, null, null, false, 0, net.minecraft.network.chat.CommonComponents.EMPTY,
-                    false, 0, MissionLog.Bond.of(cap));
+                    false, false, 0, MissionLog.Bond.of(cap));
             cap.setFollowed(MissionLog.Kind.BEASTS.id());
             var pinned = MissionLog.followed(cap, live);
             h.assertTrue(pinned != null && pinned.have() == 1 && pinned.need() == BeastBook.GOAL, "No se sigue la prueba");
