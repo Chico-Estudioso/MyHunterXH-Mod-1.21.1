@@ -1,0 +1,71 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.eye_bud",
+				"texture_width": 128,
+				"texture_height": 64,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "rim_ball",
+					"parent": "root",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [-3.5, 12.5, -3.5], "size": [7, 7, 7], "uv": [0, 0]},
+						{"origin": [-4.5, 13.5, -2.5], "size": [9, 5, 5], "uv": [76, 0]},
+						{"origin": [-2.5, 11.5, -2.5], "size": [5, 9, 5], "uv": [56, 0]},
+						{"origin": [-2.5, 13.5, -4.5], "size": [5, 5, 9], "uv": [28, 0]}
+					]
+				},
+				{
+					"name": "iris",
+					"parent": "root",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [-2.5, 13.5, -5.1], "size": [5, 5, 1], "uv": [90, 10]},
+						{"origin": [-1, 14.5, -5.6], "size": [2, 3, 1], "uv": [122, 0]}
+					]
+				},
+				{
+					"name": "lid_top",
+					"parent": "root",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [-4.5, 15.331, -5.837], "size": [9, 4, 1], "pivot": [0, 17.331, -5.337], "rotation": [-14, 0, 0], "uv": [0, 14]},
+						{"origin": [-4.5, 17.956, -4.321], "size": [9, 4, 1], "pivot": [0, 19.956, -3.821], "rotation": [-46, 0, 0], "uv": [20, 14]},
+						{"origin": [-3.5, 19.38, -1.644], "size": [7, 4, 1], "pivot": [0, 21.38, -1.144], "rotation": [-78, 0, 0], "uv": [60, 14]}
+					]
+				},
+				{
+					"name": "lid_low",
+					"parent": "root",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [-4.5, 12.669, -5.837], "size": [9, 4, 1], "pivot": [0, 14.669, -5.337], "rotation": [14, 0, 0], "uv": [40, 14]},
+						{"origin": [-4.5, 10.044, -4.321], "size": [9, 4, 1], "pivot": [0, 12.044, -3.821], "rotation": [46, 0, 0], "uv": [102, 15]},
+						{"origin": [-3.5, 8.62, -1.644], "size": [7, 4, 1], "pivot": [0, 10.62, -1.144], "rotation": [78, 0, 0], "uv": [76, 17]}
+					]
+				},
+				{
+					"name": "lash",
+					"parent": "root",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [-1, 20.25, 0.25], "size": [2, 2, 6], "pivot": [0, 21.25, 3.25], "rotation": [45, -180, 0], "uv": [104, 0]},
+						{"origin": [-0.5, 22.3, -4.25], "size": [1, 1, 6], "pivot": [0, 22.8, -1.25], "rotation": [-4.16, -180, 0], "uv": [104, 8]},
+						{"origin": [-0.5, 20.5, -9], "size": [1, 1, 6], "pivot": [0, 21, -6], "rotation": [-38.66, -180, 0], "uv": [76, 10]}
+					]
+				}
+			]
+		}
+	]
+}

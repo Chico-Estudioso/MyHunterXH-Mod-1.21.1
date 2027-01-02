@@ -38,6 +38,11 @@ implementación definido en el mega-prompt del Sistema de Nen.
   - **Dominio:** una cama con dosel de doce bloques. Los paños caen uno a uno, respiran y se levantan a la vez.
   - **Ojo suelto:** un capullo que se abre en un ojo de pie sobre tres pestañas. Mientras está fuera, llevas los ojos vendados.
   - **Marca de vuelta:** tu huella, con un lazo y una cinta que te sigue. Al volver, la cinta se recoge contigo dentro.
+- **Transmutador, su elemento:** cada una sale de siete maneras, según el tuyo.
+  - **Tu elemento:** una sola pieza que vuela y estalla a su manera.
+  - **Manto elemental:** una capa de tu elemento. A quien te pega le salta un trozo.
+  - **Terreno elemental:** un octógono con su borde, que trabaja por dentro y se hunde al acabar.
+  - **Paso elemental:** unas sandalias, y una huella de tu elemento en cada pisada.
 
 ## [Blockbench] — 2027-01-02 — El Arma con voluntad, en la mano
 

@@ -4,6 +4,7 @@ import com.myhunterxh.client.aura.AuraPainter;
 
 import java.util.List;
 
+import static com.myhunterxh.client.hatsu.Essence.*;
 import static com.myhunterxh.client.hatsu.Pieces.*;
 import static com.myhunterxh.client.hatsu.Space.*;
 
@@ -13,17 +14,9 @@ import static com.myhunterxh.client.hatsu.Space.*;
  */
 public final class ElementLordFx extends HatsuFx {
 
-    static final String MODEL = "element_lord";
-    private static final int FIRE = 0, WATER = 1, ICE = 2, POISON = 3, BOLT = 4, WIND = 5, EARTH = 6;
-    /** El color de cada uno: el mismo que en Element. */
-    private static final int[] COLORS = {0xFF5A1E, 0x2E8BFF, 0x9FE8FF, 0x8BD12E, 0xFFE24A, 0xBFF7D0, 0x9A6B3A};
-    /** Las llamas pintadas van más al amarillo: un rojo avivado tira a rosa. */
-    private static final int TONGUE = 0xFFA21E;
     /** Lo que se aprieta en la mano antes de saltar. */
     static final double SQUEEZE = 0.12;
     private static final double[] LONG = {1.25, 1.3, 1.9, 2.1, 1.1, 1.3, 1.5};
-
-    private static int which(Cast c) { return Math.floorMod(c.mode, 7); }
 
     @Override public double ends(Cast c) { return Math.max(c.lasts + 0.4, SQUEEZE + LONG[which(c)]); }
     @Override public boolean busy(Cast c) { return c.t < 0.7; }
@@ -37,11 +30,9 @@ public final class ElementLordFx extends HatsuFx {
     private static final List<Cue> CUES = sounds();
 
     private static List<Cue> sounds() {
-        String[][] all = {{"item.firecharge.use", "entity.blaze.shoot"}, {"entity.player.splash.high_speed", "entity.generic.splash"}, {"block.glass.break", "entity.player.hurt_freeze"}, {"block.slime_block.break", "block.bubble_column.upwards_ambient"},
-                {"entity.lightning_bolt.impact", "item.trident.thunder"}, {"entity.breeze.wind_burst", "entity.breeze.slide"}, {"entity.generic.explode", "block.rooted_dirt.break"}};
         List<Cue> out = new java.util.ArrayList<>();
         out.add(new Cue(When.LOOSE, 0, "block.beacon.power_select", 0.7F, 1.6F));
-        for (int k = 0; k < 7; k++) for (int n = 0; n < 2; n++) out.add(new Cue(When.LOOSE, SQUEEZE, all[k][n], n == 0 ? 1.2F : 0.9F, n == 0 ? 0.8F : 0.7F));
+        for (int k = 0; k < 7; k++) for (int n = 0; n < 2; n++) out.add(new Cue(When.LOOSE, SQUEEZE, VOICES[k][n], n == 0 ? 1.2F : 0.9F, n == 0 ? 0.8F : 0.7F));
         return List.copyOf(out);
     }
 
@@ -49,9 +40,9 @@ public final class ElementLordFx extends HatsuFx {
 
     @Override public void draw(Stage s, Cast c) {
         if (c.t < 0 || c.t > ends(c)) return;
-        int is = which(c);
-        Cast e = c.dyed(is == FIRE ? TONGUE : COLORS[is]);
-        int tint = is == ICE ? AuraPainter.mix(0xF4FCFF, e.rgb, 0.45F) : is == WIND ? 0xE6FFF0 : is == BOLT ? 0xFFF07A : is == FIRE ? 0xFF8A2A : is == POISON ? 0xA9EA22 : AuraPainter.mix(e.rgb, 0xFFFFFF, 0.06F), shine = is == FIRE ? 0xFF9A30 : is == ICE ? 0xC4F0FF : is == POISON ? 0xC2F53C : is == WATER ? 0x6FB8FF : AuraPainter.mix(e.vivid(), 0xFFFFFF, 0.55F);
+        Kind own = of(c);
+        int is = own.is(), tint = own.tint(), shine = own.shine();
+        Cast e = own.dyed();
         double ago = c.t - SQUEEZE;
         if (ago < 0) { // el puñado
             double[] fist = c.hand(s, 1);
@@ -61,6 +52,16 @@ public final class ElementLordFx extends HatsuFx {
             return;
         }
         flash(s, e, add(c.feet, new double[] {0, is == POISON ? 0.3 : 0.9, 0}, 1), c.mine ? 1.0 : is == BOLT ? 2.8 : 2.0, 0.5, is, ago);
+        bursts(s, c, own, ago);
+        if (c.target != null) hit(s, c, e, is, c.target, 1, ago, tint, shine);
+        for (int k = 0; k < c.others.length; k++) hit(s, c, e, is, new double[] {c.others[k][0], c.others[k][1] - 1.0, c.others[k][2]}, 2 + k, ago, tint, shine);
+        orbit(s, c, e, is, tint, shine);
+    }
+
+    /** El estallido de los siete, desde los pies de {@code c} y hasta su alcance. Lo usa también la Mau «Tu elemento», en pequeño. */
+    static void bursts(Stage s, Cast c, Kind own, double ago) {
+        int is = own.is(), tint = own.tint(), shine = own.shine();
+        Cast e = own.dyed();
         switch (is) {
             case FIRE -> blaze(s, c, e, ago, tint, shine);
             case WATER -> splash(s, c, e, ago, tint, shine);
@@ -70,17 +71,12 @@ public final class ElementLordFx extends HatsuFx {
             case WIND -> blades(s, c, e, ago, tint, shine);
             default -> rise(s, c, e, ago, tint, shine);
         }
-        if (c.target != null) hit(s, c, e, is, c.target, 1, ago, tint, shine);
-        for (int k = 0; k < c.others.length; k++) hit(s, c, e, is, new double[] {c.others[k][0], c.others[k][1] - 1.0, c.others[k][2]}, 2 + k, ago, tint, shine);
-        orbit(s, c, e, is, tint, shine);
     }
 
     private static double[] rim(Stage s, Cast c, double a, double r) {
         double x = c.feet[0] + Math.cos(a) * r, z = c.feet[2] + Math.sin(a) * r, y = s.floor(x, z);
         return new double[] {x, Math.abs(y - c.feet[1]) > 2.5 ? c.feet[1] : y, z};
     }
-
-    private static double[] out(double a) { return new double[] {Math.cos(a), 0, Math.sin(a)}; }
 
     // ── Los siete ────────────────────────────────────────────────────────────
 
@@ -233,7 +229,7 @@ public final class ElementLordFx extends HatsuFx {
 
     // ── A quien pilla, y lo que le queda dando vueltas ───────────────────────
 
-    private static void hit(Stage s, Cast c, Cast e, int is, double[] feet, int key, double ago, int tint, int shine) {
+    static void hit(Stage s, Cast c, Cast e, int is, double[] feet, int key, double ago, int tint, int shine) {
         double own = ago - Math.hypot(feet[0] - c.feet[0], feet[2] - c.feet[2]) / 16, left = 1 - span(own, 0.45, 0.85);
         if (own < 0 || left <= 0) return;
         if (is != POISON && is != FIRE) flash(s, e, add(feet, new double[] {0, 1.0, 0}, 1), c.mine ? 0.6 : 1.2, c.mine ? 0.25 : 0.5, 40 + key, own);

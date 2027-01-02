@@ -156,7 +156,7 @@ Haz el modelo en la mano del Arma con voluntad (willful_blade), con docs/blockbe
 
 ## Las veinticuatro Maus
 
-Son cuatro por tipo. Qué hace cada una, con su silueta, en [`DISENO-MAU.md`](../DISENO-MAU.md). Ya están programadas, con partículas en vez de dibujo: `/hxh mau <tipo>` te da las cuatro de ese tipo. **Van después del lote 11.** **Dibujadas: las del Conjurador, las del Manipulador, las del Potenciador, las del Emisor y las del Especialista** (2027-01-02); la Campana, aprobada, y adelante con las demás. [Cómo se hacen](RECETA-HATSUS.md#las-maus). Las que esperan a engancharse, en `esperan.json`.
+Son cuatro por tipo. Qué hace cada una, con su silueta, en [`DISENO-MAU.md`](../DISENO-MAU.md). Ya están programadas, con partículas en vez de dibujo: `/hxh mau <tipo>` te da las cuatro de ese tipo. **Van después del lote 11.** **Dibujadas las veinticuatro** (2027-01-02); la Campana, aprobada, y adelante con las demás. [Cómo se hacen](RECETA-HATSUS.md#las-maus). Las que esperan a engancharse, en `esperan.json`.
 
 ```
 Te encargo el aspecto de las veinticuatro Maus del mod, cuatro por cada tipo de Nen. Una Mau es una técnica corta y barata, menos que un Hatsu. Hoy todas son partículas.

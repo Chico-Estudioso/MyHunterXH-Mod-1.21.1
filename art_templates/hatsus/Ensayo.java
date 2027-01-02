@@ -91,7 +91,7 @@ public final class Ensayo {
         double muere = 1e9;
         /** Por dónde va quien lo lanza: cuándo, y en qué x, y, z. Si anda, mueve las piernas. */
         double[][] camina = {};
-        /** Hacia dónde mira en cada golpe de los suyos: cuándo, giro e inclinación, en radianes. Para los que siguen la mirada. */
+        /** Hacia dónde mira en cada golpe de los suyos: cuándo, giro e inclinación, en radianes. Para los que siguen la mirada. Con un cuarto número, lo que se vuelve la cámara por tus ojos: lo que se deja atrás solo se ve así. */
         double[][] mira = {};
         /** Lo que mira hacia abajo al lanzarlo, en grados. */
         double apunta;
@@ -463,9 +463,10 @@ public final class Ensayo {
         switch (camera) {
             case "cerca" -> s.camera(papel.cerca[0], papel.cerca[1], papel.cerca[2][0]);
             case "ojos" -> { // por sus ojos: si se abre el suelo, cae con él. Si «mira» sube o baja la vista, la cámara también
-                double tilt = papel.mira.length > 0 ? along(papel.mira, t)[1] : 0;
+                double[] gaze = papel.mira.length > 0 ? along(papel.mira, t) : new double[2];
+                double tilt = gaze[1], back = gaze.length > 2 ? gaze[2] : 0;
                 double hit = papel.golpe >= 0 && t > papel.golpe ? papel.temblor * Math.max(0, 1 - (t - papel.golpe) / 0.5) : 0, y = 1.62 + (papel.propio ? fallen(-papel.hondo, t - papel.rompe) : 0) + stands(t)[1], z = stands(t)[2], dip = papel.carga > 0 ? 0.05 * smooth((t + 2) / 2) * (t < 0 ? 1 : 0) : 0;
-                s.camera(new double[] {0.06 * hit * Math.sin(t * 95), y - dip + 0.07 * hit * Math.cos(t * 83), z}, new double[] {0, y - 0.55 + 0.05 * hit * Math.sin(t * 71) + 4.6 * Math.tan(tilt), z + 4.6}, 70);
+                s.camera(new double[] {0.06 * hit * Math.sin(t * 95), y - dip + 0.07 * hit * Math.cos(t * 83), z}, new double[] {4.6 * Math.sin(back), y - 0.55 + 0.05 * hit * Math.sin(t * 71) + 4.6 * Math.tan(tilt), z + 4.6 * Math.cos(back)}, 70);
             }
             default -> {
                 double k = smooth((t - papel.aparta) / 0.5), hit = papel.golpe >= 0 && t > papel.golpe ? papel.temblor * Math.max(0, 1 - Math.abs(t - when - 0.18) / 0.35) : 0;

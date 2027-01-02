@@ -7,6 +7,7 @@
     python dibujar.py video jajanken_rock                                             de lado, por sus ojos, y sin cargar y de noche
     python dibujar.py lote 1                                                          todos los de un lote en láminas y vídeos, para enseñarlos de una vez
     python dibujar.py lote Conjurador                                                 las Maus de un tipo que ya tengan ensayo, juntas: se tiene que ver que son familia
+    python dibujar.py maneras Transmutador                                            cada uno con todas sus maneras en una fila: los siete elementos, en el mismo momento
     python dibujar.py plantillas                                                      las siete plantillas en una lámina
     python dibujar.py iguales [guardar]                                               ¿ha cambiado algún Hatsu ya aprobado al tocar una pieza común?
 
@@ -236,6 +237,15 @@ def lote(number, *only):
             print(*made, sep="\n")
 
 
+def maneras(*who):
+    """Cada uno en todas sus maneras, en una fila: el mismo momento («mejor», o el tercero) con cada elemento. Con el nombre de un tipo, sus cuatro Maus."""
+    who = [k for k, v in MAUS["maus"].items() if v["tipo"] == who[0]] if who[0] not in PLAYS else who
+    names = json.loads((REPO / "src/main/resources/assets/myhunterxh/lang/es_es.json").read_text(encoding="utf-8"))
+    best, all_ = lambda k: PLAYS[k].get("mejor", PLAYS[k]["momentos"][min(2, len(PLAYS[k]["momentos"]) - 1)][0]), {k: plays(k) for k in who}
+    photos = iter(shoot([(w, f"{named(w)}_n", (560, 400), "DAY", type_of(w)[1], 1, type_of(w)[2], "lado", [best(w)]) for k in who for w in all_[k]]))
+    sheet("", [(names[f"{'mau' if k in MAUS['maus'] else 'hatsu'}.myhunterxh.{k}"], [(next(photos)[0], PLAYS[w].get("manera", PLAYS[w].get("primera", ""))) for w in all_[k]]) for k in who], OUT / "maneras.jpg", 2040)
+
+
 def half(number, part, who, names):
     look, known = lambda k: type_of(k)[1:], ficha.techniques()
     codes = {k: f"Mau · {MAUS['maus'][k]['papel']}" if k in MAUS["maus"] else ficha.rank(known[k.split('/')[0]][2])[0] for k in who}
@@ -301,6 +311,6 @@ def iguales(*save):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in ("prueba", "varias", "golpe", "lamina", "video", "lote", "plantillas", "iguales"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("prueba", "varias", "golpe", "lamina", "video", "lote", "maneras", "plantillas", "iguales"):
         raise SystemExit(__doc__)
     globals()[sys.argv[1]](*sys.argv[2:])

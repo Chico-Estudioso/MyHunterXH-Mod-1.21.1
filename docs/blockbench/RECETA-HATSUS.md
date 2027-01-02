@@ -223,7 +223,7 @@ Cuando el autor diga que sí a uno:
 |---|---|
 | `"camina"` `[[segundo, x, y, z], …]` | Mueve a quien lanza: el gancho, subirse al tronco |
 | `"agua"` `[[segundo, radio, alto], …]` | El agua que pone el juego, para ensayar lo que va encima. Dentro, `s.isWet(sitio)` dice que sí |
-| `"mira"` `[[segundo, giro, altura], …]` | Mueve hacia dónde mira, en radianes: las Espinas siguen la mirada. Por tus ojos, la cámara sube y baja con ella: si lo que se ve está a tus pies, que mire abajo |
+| `"mira"` `[[segundo, giro, altura], …]` | Mueve hacia dónde mira, en radianes: las Espinas siguen la mirada. Por tus ojos, la cámara sube y baja con ella: si lo que se ve está a tus pies, que mire abajo. Con un cuarto número, `[segundo, giro, altura, vuelta]`, además se vuelve: lo que dejas atrás, como las huellas del Paso elemental, solo se ve así |
 | `"pierde"` `[[segundo, cuál], …]` | Cuándo se le va uno, y cuál de `otros`: para los que llevan `loses()` |
 | `"pega"` `[segundo, …]` | Cuándo le pegan a él. Llega en `c.hurt` |
 | `"punto"` `[x, y, z]` | El sitio al que da, cuando no es a alguien |
@@ -448,6 +448,14 @@ La del Especialista es `Gauze`: una tela que no pesa. Se ve a través, y al acab
 **Una criatura que se queda** (el Ojo suelto) va aparte, con su tipo en `tipos.json` y sus gestos. El dibujo solo la lleva hasta allí, y en el ensayo entra con `criaturas`.
 
 ![las cuatro del Especialista, en ensayo](../img/maus-especialista.jpg)
+
+La del Transmutador es `Essence`: las piezas y los colores de los siete elementos, las mismas que usa `element_lord`.
+- `Essence.of(c)` da el elemento, que va en `mode`; `Essence.piece`, su pieza; `Essence.pop`, un estallido pequeño a su manera; `Essence.cues`, sus sonidos. Al tocarla, `iguales`: la usa también el Hatsu.
+- Cada una se mira en los siete: `python dibujar.py maneras Transmutador` los pone en fila, en el segundo que diga `mejor` en su ensayo. `primera` es cómo se llama la que sale sin decir nada.
+
+![las cuatro del Transmutador, en ensayo](../img/maus-transmutador.jpg)
+
+![las cuatro, en los siete elementos](../img/maus-transmutador-elementos.jpg)
 
 ## Los que hay, por parecido
 

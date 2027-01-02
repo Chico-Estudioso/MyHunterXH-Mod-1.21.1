@@ -1,0 +1,67 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.borrowed_hand",
+				"texture_width": 128,
+				"texture_height": 64,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "glove",
+					"parent": "root",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [-5, 10, -5], "size": [10, 10, 10], "uv": [0, 0]},
+						{"origin": [-5.5, 19.5, -5.5], "size": [11, 2, 11], "uv": [40, 0]},
+						{"origin": [-4, 9, -4], "size": [8, 1, 8], "uv": [84, 0]}
+					]
+				},
+				{
+					"name": "petal",
+					"parent": "root",
+					"pivot": [0, 21.5, -5],
+					"cubes": [
+						{"origin": [-5, 21.5, -5.5], "size": [10, 5, 1], "uv": [98, 9]},
+						{"origin": [-3, 26.5, -5.5], "size": [6, 2, 1], "uv": [98, 15]},
+						{"origin": [-1, 28.5, -5.5], "size": [2, 1, 1], "uv": [120, 12]}
+					]
+				},
+				{
+					"name": "rim_ring",
+					"parent": "root",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [-3, 15, -8], "size": [6, 2, 2], "uv": [40, 13]}
+					]
+				},
+				{
+					"name": "bead",
+					"parent": "root",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [-1, 15, -9.5], "size": [2, 2, 2], "uv": [120, 8]}
+					]
+				},
+				{
+					"name": "gem",
+					"parent": "root",
+					"pivot": [0, 16, 0],
+					"cubes": [
+						{"origin": [-2.5, 13.5, -1], "size": [5, 5, 2], "uv": [84, 9]},
+						{"origin": [-3.5, 14.5, -0.5], "size": [7, 3, 1], "uv": [56, 13]},
+						{"origin": [-1.5, 12.5, -0.5], "size": [3, 7, 1], "uv": [116, 0]}
+					]
+				}
+			]
+		}
+	]
+}
