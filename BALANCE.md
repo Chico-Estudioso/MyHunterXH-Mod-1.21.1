@@ -981,7 +981,7 @@ Diseño: [`docs/archivados/DISENO-LUGARES.md`](docs/archivados/DISENO-LUGARES.md
 
 Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md). Los números, en `race`.
 
-**Ninguna toca el daño, la velocidad de golpe, la vida ni la armadura.** Lo comprueba `RaceTests.noRaceHitsHarder`.
+**Ninguna toca el daño, la velocidad de golpe, la vida ni la armadura.** Lo comprueba `RaceTests.noRaceHitsHarder`. Desde el §52, los atributos cambian un punto de vida, y solo con el Nen abierto.
 
 | | Lo mejor | Lo peor |
 |---|---|---|
@@ -1565,6 +1565,39 @@ manda el tope: cuatro o cinco llamaradas, **de 45 a 60 segundos**. Lo dirán las
 Lo que pide la prueba: que quieto se pierda; que por detrás se gane, tarde lo que tarde hasta cinco minutos; y que por delante se gane en 20 a 150 segundos, con dos golpes como mucho. Y que por detrás cueste al menos 1,25 veces más.
 
 **No lleva golpe letal:** no es un jefe final (§44). **No da nada que pegue más fuerte:** 300 de XP de Cazador, una vez por mundo. Hisoka, que es de ese nivel, da lo mismo.
+
+## 52. La ventaja de cada raza y sus atributos (`race/gift/`, sección `race` en `NenConfig`)
+
+Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md#la-ventaja-de-cada-raza). Los números son míos 🟨. **Son cuentas siguiendo el código: la CI aún no los ha medido.**
+
+**Los atributos.** Lo mejor, +10 puntos (`attribute_better`); lo peor, −10 (`attribute_worse`), entre 0 y 100.
+
+| Diez puntos de… | Más | Menos |
+|---|---|---|
+| Percepción (vampiros, lobos) | Gyo y En, +5 % de lo que valen sin entrenar | — |
+| Agilidad (vampiros, lobos, caníbales) | Correr +2 %. **Golpear, igual** | Correr −2 % y golpear un 1,5 % más despacio (autómatas) |
+| Resistencia (caníbales, autómatas) | 1 punto de vida, y Ten aprovecha 4,5 puntos más de cada 100 | Lo mismo, al revés (vampiros) |
+| Aura (gente del agua) | +3 % de aura máxima. **El daño de un Hatsu, igual** | — |
+| Control (gente del agua, autómatas) | Un 2 % más barato y +3 % de aura que vuelve | Lo mismo, al revés (lobos, caníbales) |
+| Fuerza | — | Un 3 % menos de daño a puño y de Ko (gente del agua) |
+
+**Por qué nadie pega más fuerte.** El daño se calcula con `HunterAttributes.blow`, que es lo entrenado o, si la raza lo baja, lo que quede. Lo que la raza sube no entra ahí. Vale para los puños, el Ko, la velocidad de golpe, el golpe tras esquivar y el aura máxima que escala un Hatsu.
+
+**Lo que sí cambia, y hay que vigilar:** con más Aura y Control se lanzan **más** Hatsus. En un minuto de pelea, contando el aura llena y la que vuelve, a la gente del agua le caben un **6 % más** que a una persona igual de entrenada. Entre 50 y 59 de Control, un **17 %**: con los
+diez de la raza llegan antes al premio de 60, que pone uno de cada cinco a mitad de precio. Con todo a 100, nada. Con el cuerpo mojado se suma lo que ya daba el agua (§33). La prueba falla si pasa del 20 %.
+
+**Las ventajas:**
+
+| | Cuánto |
+|---|---|
+| **Deuda de sangre** | 24 000 ticks (un día), 5 deudores, la gota a 48 bloques |
+| **De charco en charco** | 160 bloques entre los dos, 20 ticks agachado, 400 de espera, el 10 % del aura máxima |
+| **La luna manda** | Llena, golpes ×0,85 · casi llena, correr +8 % sobre su 8 % · media, olfato ×2 (64 bloques) · fina o nueva, lo notan a ×0,7 de distancia |
+| **Eres lo que comes** | De 120 s con una D a 300 con una SS. Aura que vuelve ×1,25, correr +10 %, explosiones ×0,5, hambre ×0,5 |
+
+Lo que más aguante da es la luna llena, uno de cada ocho días, y cae justo el que el lobo no puede usar ni Zetsu ni In. Ninguna ventaja toca lo que pegas.
+
+**Qué mirar en la CI:** las líneas `RAZA`. Con cada raza a 50, 85 y 100 puntos dicen lo que quita un golpe, lo que quita la Roca sin cargar, los golpes por segundo, la vida y el aura para un minuto. Y una por ventaja, con lo que se mide al usarla.
 
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).

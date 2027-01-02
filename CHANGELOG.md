@@ -42,6 +42,17 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.175.0] — 2027-01-02 — La ventaja de cada raza (#NUEVO)
+
+- **Vampiros: deuda de sangre.** A quien hieres le sabes el sitio durante un día, aunque se esconda. Agáchate y un hilo rojo te lleva hasta él. Solo lo ves tú, y a otra persona se le avisa.
+- **Gente del agua: de charco en charco.** Marca dos sitios con agua, agáchate dentro de uno y sales por el otro. Y andas por encima del agua: si te agachas, te hundes.
+- **Hombres lobo: la luna manda.** Cada luna te da una cosa: aguante, velocidad, olfato o sigilo.
+- **Caníbales: eres lo que comes.** La carne te presta unos minutos algo de quien era, como no quemarte, respirar bajo el agua o trepar. Cada trozo dice qué da.
+- **Cada raza tiene dos atributos mejores y uno peor,** diez puntos arriba o abajo. Lo que sube no hace pegar más fuerte. Se ve al crear el personaje, en el carnet y en la Tarjeta.
+- **Una misión** te dice cómo se usa la ventaja de tu raza.
+- **Al cambiar de raza**, con la orden de operador, se pierde lo de la anterior: deudas, charcos y lo prestado.
+- **Los autómatas** tienen ya sus atributos. Su ventaja espera [una decisión](docs/DECISIONES.md#los-autómatas-y-la-novena-ranura-au1).
+
 ## [0.172.0] — 2027-01-02 — Cada uno con su cara, hasta el carretero (#NUEVO)
 
 - **Ya nadie comparte cara sin querer.** El Cazador Renegado, el Delincuente con Nen, el Cazador de Élite, el Cazador Novel, el Guardia de Mafia y el Examinador llevan la que ha dibujado el autor para cada uno. [Cómo son](docs/blockbench/SKINS.md#el-tercer-lote).

@@ -559,6 +559,19 @@ Cómo va: [`DISENO-MAESTRIA.md`](DISENO-MAESTRIA.md). Las dos primeras, en el mi
 | `guardia-abierta` | El aura salta en trozos y se queda encogida. Se distingue de un vistazo de quien está en guardia | ⬜ |
 | `gui-tarjeta-maestria` | En Hazañas, tres puntos por cada una de las nueve, sin que nada se salga. La explicación del Ken se lee entera | ⬜ |
 
+## La ventaja de cada raza
+
+Cómo va: [`DISENO-RAZAS.md`](DISENO-RAZAS.md#la-ventaja-de-cada-raza). Las `raza-*` salen con las demás de las razas.
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `raza-vampiro-deuda` | Detrás de la pared, una gota roja sobre uno de los dos aldeanos y nada sobre el otro. El hilo sale de los pies y abajo se lee a cuántos bloques está | ⬜ |
+| `raza-agua-encima` | De pie encima del agua, sin hundirse ni flotar | ⬜ |
+| `raza-agua-charco` | Por sus ojos, dentro del agua, con el aro del charco marcado | ⬜ |
+| `gui-personaje-raza-*` | La línea con lo que sube y lo que baja, y los rasgos enteros, sin tapar el cuerpo ni los botones | ⬜ |
+| `gui-carnet-vampiro`, `-agua`, `-lobo`, `-canibal` | Quién te debe sangre, los charcos con su botón, lo que da la luna de hoy y lo prestado con su cuenta atrás. Nada se sale | ⬜ |
+| `gui-tarjeta-raza` | Con un hombre lobo, flecha arriba en Agilidad y Percepción y abajo en Control | ⬜ |
+
 ## Quien habla, sin tapar nada
 
 Se hacen solas: la primera, en `cliente (guaridas)`; la del callejón, en `cliente (edificios)`; las demás, en `cliente (pantallas)`.
