@@ -382,9 +382,9 @@ Llegar a nivel 100 pide 39.204 de experiencia; a ★1, 484.
 - **La estrella de misiones** da el 10 % del tramo de ★1 a ★3, no el 25 %.
 - **El ritmo del mundo** (`Pace`): Lento, experiencia ×0,7 y pruebas ×1,5. Rápido, ×1,6 y ×0,5.
 
-**Rivales del Coliseo** (`HeavensArena`, sección `arena`). Son un duelo de entrenamiento con vida ×2 y golpe ×0,3, y encima lo que suma el piso: +4 % de vida y +3 % de golpe por cada uno.
+**Rivales del Coliseo** (`HeavensArena`, sección `arena`). Son un duelo de entrenamiento con vida ×3,4 y golpe ×0,3, y encima lo que suma el piso: +4 % de vida y +2 % de golpe por cada uno. Desde el piso 20, cada piso cuenta 0,15 (§48).
 Aguantan el 70 % de los empujones (`knockback_resist`). Antes no aguantaban ninguno: con la espada salían volando a cada golpe, no llegaban a tocarte y caían en 4 a 7 segundos con tu vida
-intacta. Lo que pasa de 1.024 de vida, el tope de Minecraft, se resta de los golpes, como en los jefes. `ColiseumCheck` juega los pisos 1, 5, 10, 15 y 20: líneas `COLISEO` de la CI.
+intacta. Lo que pasa de 1.024 de vida, el tope de Minecraft, se resta de los golpes, como en los jefes. `ColiseumCheck` juega los pisos 1, 5, 10, 15 y 20, y nueve de los de arriba: líneas `COLISEO` de la CI.
 
 | Piso | Nivel de quien pelea | Dura | Su golpe mayor quita | Acabas con | Vida del rival | Jenny |
 |---|---|---|---|---|---|---|
@@ -394,7 +394,7 @@ intacta. Lo que pasa de 1.024 de vida, el tope de Minecraft, se resta de los gol
 | 15 | 30 | 12 s | 3 % | 95 % | 1.056 | 425 |
 | 20 | 39 | 13 s | 3 % | 86 % | 1.350 | 550 |
 
-Medido en la CI con un jugador simulado que no esquiva ni usa Hatsus. Los pisos cansan, pero no asustan: si jugando saben a poco, sube `dmg_base`.
+Medido en la CI con un jugador simulado que no esquiva ni usa Hatsus. ⚠️ **Es de antes de [la escala](#46-lo-que-pesa-cada-cosa-en-una-pelea-nensystemweight-sección-weight-de-nenconfig), con vida ×2:** hay que repetirlo. Los pisos cansan, pero no asustan: si jugando saben a poco, sube `dmg_base`.
 
 Son los topes que salen del código. **Cuánto se tarda de verdad está sin medir**: depende de cómo juegue cada uno (T69).
 
@@ -1307,6 +1307,8 @@ Cualquier enemigo corriente, según su nivel: [qué hace y cómo se le gana](doc
 | Castigar un fallo | 6 |
 | A cero | 2,5 s tambaleándose con un 45 % más de daño recibido. Vuelve con 50 |
 
+**Los instructores y el Coliseo** saben lo mismo, pero cada uno lo suyo y no según su nivel: [§48](#48-abrir-y-parar-guardias-los-instructores-y-el-coliseo-nenguard-foeschools-secciones-guard-stance_mastery-y-rivals).
+
 **Medido** en la CI, líneas `TACTICA`, el 2027-01-01. ⚠️ **Son de antes de la escala** ([§46](#46-lo-que-pesa-cada-cosa-en-una-pelea-nensystemweight-sección-weight-de-nenconfig)): quien juega va con espada, y ahora `TacticTests` lo juega a puño. Hay que repetirlos.
 
 Quien solo pega, sin mirar nada, y quien se aparta cuando avisan. Entre «antes» y «ahora» solo cambia `minds.tactics.on`:
@@ -1489,6 +1491,40 @@ Con la barra entera ya costaba lo mismo antes de esto. **Quien siga solo con la 
 
 **Medidas de este documento que son de antes**, jugadas con la espada o a puño y sin Hatsus: §6, §13, §14, §20, §25, §31, §37, §39 y §40. Las líneas `JEFE`, `GIGANTE`, `COLISEO`, `TORNEO`, `EXPEDIENTE`, `SUELTO`, `ESCUADRON`, `FUSION`, `PAREJA`, `FORMA` y
 `ORIGEN` se juegan ahora con `gametest/Hand`, que lanza los Hatsus que esa persona podría tener y pega entre medias. Las líneas `ENEMIGO`, `ALFA` y `EQUIPO` siguen contando **espadazos enteros**: dicen la vida que tienen, no lo que se tarda.
+
+## 48. Abrir y parar guardias, los instructores y el Coliseo (`nen/guard`, `foe/Schools`, secciones `guard`, `stance_mastery` y `rivals`)
+
+Qué se ve jugando, y quién sabe qué: [`DISENO-MAESTRIA.md`](docs/DISENO-MAESTRIA.md). 🔀 **Todo lo de aquí son cuentas** de [`maestria.py`](art_templates/balance/maestria.py), que lee los números del código. Sin medir: lo dirán las líneas `MAESTRIA`, `COLISEO` y `LECCION` de la CI.
+
+| Las guardias | |
+|---|---|
+| Parar | Cambiar de postura en los 6 ticks de antes, y hasta 3 más con mala conexión. Entra el 50 % y vuelve un 5 % del aura. Con Ten, entra el 75 % y no abre a nadie |
+| Entre una parada y otra | 10 ticks si aciertas, 20 si no. Desde Firme, 15 |
+| Quedar abierto | 30 ticks con dos niveles de Al descubierto: un 30 % más. Ken y Ryu valen como Ten, y se pega sin aura. Después, 60 sin poder volver a estarlo |
+| Ko que parte un Ken | Entre los ticks 8 y 40 desde que se carga. Devuelve la mitad de lo que costó |
+| Ko cargado | Sin defensa de aura, ante una persona, un instructor en serio o un rival del Coliseo |
+| Entre personas | La Resistencia que pase o falte de 50 cuenta un 33 %, y cargar un Hatsu suma la mitad. Sin tope de media vida (ME6) |
+
+| Instructores en serio y rivales del Coliseo | |
+|---|---|
+| Duelo con un instructor | La vida y el golpe de un piso del Coliseo: a nivel 12, el primero, y cada nivel cuenta como 0,7 pisos |
+| Enfadado | El 70 % de esa vida. Lo que tiene cada uno de especial cuenta un 40 % |
+| Lo que quita de un golpe, como mucho | El 20 % de tu vida máxima. Parado, el 10 % |
+| Sus Hatsus | Avisan 24 ticks, y 36 los grandes, que son uno de cada tres. Salen cada 120 ticks, el doble de espaciados que antes |
+| Ken | Para el 60 % de lo que les llega |
+| Ko | En vez de un Hatsu. Quien no los usa, cada 240 ticks |
+| Coliseo | Golpe, +2 % por piso (antes, +3 %). Desde el piso 20, cada piso cuenta 0,15. Se cubren desde el 30 y dan un Ko desde el 100 |
+
+**Por qué se toca el Coliseo.** Como estaba, un rival de los pisos de Nen soltaba cada 3 segundos, sin avisar, un Hatsu en área que quitaba el 105 % de la vida en el piso 200 y el 118 % en el 251. En todo el combate, unas cincuenta vidas enteras. Y sin Nen, el coste pasaba de una vida hacia el piso 60. Ahora, en el 200, quien solo pega pierde de 1,2 a 1,5 vidas; quien hace caso
+a siete de cada diez avisos y para la mitad de los golpes, de 0,4 a 0,8.
+
+**Por qué se tocan los instructores.** En un duelo caían en 2 segundos a nivel 60. Enfadados, en 2 a 4, y Uvogin y Meruem te quitaban casi tres vidas en ese rato. Ahora un duelo dura de 12 a 28 segundos, según su rango.
+
+**Nadie pega más que antes por golpe**, con una excepción: a partir de nivel 30 o así, los golpes corrientes de un instructor en un duelo no quitaban casi nada, y ahora quitan lo que los de un rival del Coliseo. Los que quitaban más del 20 % son los que bajan.
+
+**Entre personas.** De 60 contra 60, a quien solo pega, quien para 7 de cada 10 le gana 83 de cada 100 (antes, 69); de 45 contra 60, 69 (antes, 26); de 60 contra 100, 69 (antes, ninguna). De 30 contra 100 no se gana ni parando 9. La propuesta decía 89, pero sus cuentas eran de antes de §46.
+
+**Si sale duro o flojo:** la vida, `arena.hp_base`; cuánto pegan, `arena.dmg_base`; cuánto sube con los pisos, `arena.late`; cada cuánto lanzan, `rivals.hatsu_pace`; y lo más que quitan de un golpe, `rivals.most`. Todo sin tocar lo que sabe cada uno.
 
 ## 49. Furnadoom (`caldera/FurnadoomFight`, `watch_*` en la sección `caldera` de `NenConfig`)
 

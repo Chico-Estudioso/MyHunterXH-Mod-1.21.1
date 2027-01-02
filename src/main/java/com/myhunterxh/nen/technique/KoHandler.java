@@ -2,6 +2,7 @@ package com.myhunterxh.nen.technique;
 
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModSounds;
+import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.NenTier;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -35,11 +36,13 @@ public final class KoHandler {
         // Coste = fracción del aura MÁXIMA escalada por tier (no del aura actual): tensión de recurso
         // real que no decae con el uso. Requiere tener suficiente aura para activarlo.
         NenTier tier = NenTier.fromLevel(cap.getHunterLevel());
-        float cost = cap.getMaxAura() * tier.koAuraCost();
+        float cost = cap.getMaxAura() * tier.koAuraCost() * Mastery.KO.cost(cap);
         if (cap.getCurrentAura() < cost) return false;
+        // Toda el aura va al puño: se enciende si estaba apagada, y ni se puede estar cubierto ni escondido.
+        if (!cap.isNenActivated() || cap.getActiveTechnique() == NenTechnique.KEN) Stances.rest(entity, cap);
         cap.consumeAura(cost, false);
         arm(entity, cap, cost * NenConfig.COMMON.koRefund.get().floatValue());
-        cap.setKoCooldownTicks(NenConfig.COMMON.koCooldownTicks.get());
+        cap.setKoCooldownTicks(Math.round(NenConfig.COMMON.koCooldownTicks.get() * Mastery.KO.rest(cap)));
 
         return true;
     }

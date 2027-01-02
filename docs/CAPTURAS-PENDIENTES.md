@@ -549,6 +549,16 @@ En el trabajo `cliente (edificios)`, con la Caldera apagada. Cómo es: [la lámi
 | `furnadoom-rodilla`, `-aliada` | En el suelo y a oscuras; después, de pie y encendida | ⬜ |
 | `edificio-caldera-apagada-prensa` | La de siempre, ahora con ella en primer plano. No tapa la Prensa | ⬜ |
 
+## La guardia y la maestría
+
+Cómo va: [`DISENO-MAESTRIA.md`](DISENO-MAESTRIA.md). Las dos primeras, en el mismo sitio que `rival-*`, con Nobunaga delante.
+
+| Foto | Está bien si… | |
+|---|---|---|
+| `guardia-parada` | Se ve el aro en el sitio del golpe, entre los dos, y el fogonazo no tapa a nadie | ⬜ |
+| `guardia-abierta` | El aura salta en trozos y se queda encogida. Se distingue de un vistazo de quien está en guardia | ⬜ |
+| `gui-tarjeta-maestria` | En Hazañas, tres puntos por cada una de las nueve, sin que nada se salga. La explicación del Ken se lee entera | ⬜ |
+
 ## Quien habla, sin tapar nada
 
 Se hacen solas: la primera, en `cliente (guaridas)`; la del callejón, en `cliente (edificios)`; las demás, en `cliente (pantallas)`.

@@ -25,6 +25,7 @@ import com.myhunterxh.nen.system.HunterAttributes;
 import com.myhunterxh.nen.system.NenAchievements;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.system.StarTrials;
+import com.myhunterxh.nen.technique.Mastery;
 import com.myhunterxh.network.AttributeActionPacket;
 import com.myhunterxh.network.AppearancePacket;
 import com.myhunterxh.robe.Appearance;
@@ -125,7 +126,7 @@ public class HunterCardScreen extends NenScreen {
         return Component.translatable("screen.myhunterxh.card." + key, args).getString();
     }
 
-    private static Component label(String key) { return Component.translatable("screen.myhunterxh.card." + key); }
+    private static Component label(String key, Object... args) { return Component.translatable("screen.myhunterxh.card." + key, args); }
 
     private static String name(HunterAttribute a) {
         return Component.translatable(a.key()).getString();
@@ -614,10 +615,36 @@ public class HunterCardScreen extends NenScreen {
                 x, y, TEXT);
         y = pair(g, tr("bestiary"), ClientNenData.rivals().size() + "/" + Bestiary.all().size(), x, y, TEXT);
         if (cap.isDefeatedMeruem()) s(g, tr("meruem"), x, y, BAD);
+        renderMastery(g, cap, x, t + 154, mouseX, mouseY);
 
         chip(g, tr("open_achievements"), l + 6, t + 206, 112, mouseX, mouseY);
         if (Professions.canChoose(cap)) chip(g, tr(role == HunterRole.NONE ? "choose_role" : "change_role"), l + 124, t + 206, 112, mouseX, mouseY);
         if (StarTrials.next(cap) != null) chip(g, Component.translatable("trial.myhunterxh.open").getString(), l + 242, t + 206, 112, mouseX, mouseY);
+    }
+
+    /** Las nueve, con un punto por grado. Al pasar el ratón: cómo se usa bien cada una, los usos que lleva y lo que da. */
+    private void renderMastery(GuiGraphics g, INenCapability cap, int x, int y, int mouseX, int mouseY) {
+        s(g, tr("mastery"), x, y, GOLD);
+        for (Mastery m : Mastery.values()) {
+            int at = m.ordinal(), cx = x + at % 3 * 56, cy = y + 13 + at / 3 * 12, grade = m.grade(cap);
+            boolean known = m.skill.isUnlocked(cap), hover = in(mouseX, mouseY, cx - 2, cy - 2, 54, 12);
+            if (hover) g.fill(cx - 2, cy - 2, cx + 52, cy + 10, CELL_SEL);
+            s(g, m.title().getString(), cx, cy, known ? TEXT : 0xFF62626E);
+            for (int i = 0; i < Mastery.DOMINADA; i++) NenUI.disc(g, cx + 35 + i * 6, cy + 4, 2, i < grade ? 0xFFFFD65A : 0xFF3C384A);
+            if (hover || reads && m == Mastery.KEN) told = about(cap, m, grade, known);
+        }
+    }
+
+    private static Component about(INenCapability cap, Mastery m, int grade, boolean known) {
+        MutableComponent out = m.title().copy().withStyle(ChatFormatting.GOLD).append(" · ").append(Mastery.gradeName(grade));
+        out.append(Component.literal("\n").append(m.how()).withStyle(ChatFormatting.WHITE));
+        if (!known) return out.append(Component.literal("\n").append(label("mastery.shut", m.skill.getRequiredLevel())).withStyle(ChatFormatting.GRAY));
+        if (grade < Mastery.DOMINADA) out.append(Component.literal("\n").append(label("mastery.uses", cap.mastery().uses(m), m.needs(grade + 1))).withStyle(ChatFormatting.GRAY));
+        for (int i = 1; i <= Mastery.DOMINADA; i++) {
+            if (i > grade + 1) break;
+            out.append(Component.literal("\n").append(label(i <= grade ? "mastery.now" : "mastery.next")).append(" ").append(m.gives(i)).withStyle(i <= grade ? ChatFormatting.GREEN : ChatFormatting.GRAY));
+        }
+        return out;
     }
 
     // ── Comparar ──────────────────────────────────────────────────────────────

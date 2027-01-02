@@ -1,10 +1,13 @@
 package com.myhunterxh.events;
 
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.hatsu.CastAnim;
+import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.items.NenImbuedItem;
 import com.myhunterxh.nen.NenTier;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.guard.Guard;
 import com.myhunterxh.nen.system.NenCombat;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.common.config.NenConfig;
@@ -76,6 +79,9 @@ public final class CombatNenEvents {
         float amount = event.getAmount();
         boolean nenHit = false;
         boolean paysXp = false;
+        // Abrir y parar guardias (nen/guard/Guard): con el Ko cargado no hay cuerpo que valga, y un Ko a tiempo parte un Ken.
+        LivingEntity by = event.getSource().getEntity() instanceof LivingEntity it ? it : null;
+        boolean bare = Guard.isBare(target, by), splits = false, koLands = false;
 
         if (event.getSource().getEntity() instanceof LivingEntity attacker) {
             INenCapability attackerCap = NenCapabilityProvider.getOrNull(attacker);
@@ -92,6 +98,8 @@ public final class CombatNenEvents {
                 float channeling = NenImbuedItem.channelingFactor(weapon, gameTime);
                 float koDmg = tier.koMultiplier() * channeling;
                 amount = Math.max(koDmg, amount);
+                splits = Guard.splits(attackerCap);
+                koLands = true;
                 com.myhunterxh.nen.technique.KoHandler.strike(attacker, attackerCap);
                 nenHit = true;
                 koHit = true;
@@ -166,7 +174,7 @@ public final class CombatNenEvents {
 
             // Los golpes de Nen penetran más a objetivos sin aura o con aura baja.
             if (nenHit) {
-                amount = NenCombat.modifyOutgoingDamage(target, amount, true);
+                amount = bare ? amount * NenConfig.COMMON.combatDamageNoNen.get().floatValue() : NenCombat.modifyOutgoingDamage(target, amount, true);
                 // Progresion: a mayor nivel de Cazador, mas dano de Nen (encima de lo anterior).
                 if (attackerCap != null) {
                     amount *= NenProgression.nenDamageScale(attackerCap.getHunterLevel());
@@ -203,6 +211,13 @@ public final class CombatNenEvents {
                 }
             }
 
+            if (attacker instanceof ServerPlayer striker && striker != target && amount > 0 && target.invulnerableTime <= 10) {
+                if (melee || koHit) Guard.strikes(striker, target);
+                Guard.hides(striker, target);
+                // Entre personas, cargar un Hatsu suma la mitad.
+                if (target instanceof ServerPlayer && HatsuTechnique.isCasting()) amount *= Guard.charged(CastAnim.power(striker, HatsuTechnique.casting()));
+            }
+
             paysXp = nenHit && attacker instanceof ServerPlayer && attacker != target && target.invulnerableTime <= 10
                     && !com.myhunterxh.nameless.Echoes.isEcho(target); // un eco solo deja ceniza
         }
@@ -218,7 +233,7 @@ public final class CombatNenEvents {
         // portador y con su Resistencia (ver Stances.defense).
         INenCapability targetCap = NenCapabilityProvider.getOrNull(target);
         if (targetCap != null) {
-            float resist = com.myhunterxh.nen.technique.Stances.defense(target, targetCap);
+            float resist = bare ? 0.0F : com.myhunterxh.nen.technique.Stances.defense(target, targetCap, Guard.isBetweenPeople(by, target));
             if (NenControl.isSilenced(target)) resist *= NenConfig.COMMON.hatsuSilencedGuard.get().floatValue();
             if (resist > 0.0f) {
                 if (target instanceof ServerPlayer guard && amount >= 1.0F && target.invulnerableTime <= 10
@@ -228,6 +243,11 @@ public final class CombatNenEvents {
                 }
                 amount *= (1.0f - resist);
             }
+            // Parar: haberse puesto en guardia justo antes.
+            float share = target instanceof ServerPlayer guard ? Guard.parries(guard, targetCap, event.getSource(), amount) : 1.0F;
+            amount *= share;
+            if (koLands && by instanceof ServerPlayer fist) Guard.koLands(fist, target, splits, targetCap.getActiveTechnique(), share < 1.0F);
+            if (target instanceof ServerPlayer hit && amount >= 1.0F) Guard.hurt(hit, by);
         }
 
         // Pasiva defensiva del clan de la victima (Zoldyck mitiga veneno, Freecs caidas).

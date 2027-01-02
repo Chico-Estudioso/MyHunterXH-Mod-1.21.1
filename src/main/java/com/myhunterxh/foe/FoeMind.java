@@ -10,7 +10,10 @@ import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.fusion.Stillness;
 import com.myhunterxh.hatsu.NenControl;
 import com.myhunterxh.hatsu.clash.Clashes;
+import com.myhunterxh.nen.NenTechnique;
 import com.myhunterxh.nen.NenType;
+import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.guard.Guard;
 import com.myhunterxh.nen.in.Prick;
 import com.myhunterxh.nen.system.MobMinds;
 import com.myhunterxh.nen.technique.KoHandler;
@@ -39,8 +42,8 @@ public final class FoeMind {
     private final AbstractNenNpc foe;
     private final Watch watch = new Watch();
     private final Memory memory = new Memory();
-    /** Lo que sabe cualquiera. Los instructores, no: pelean a su manera. */
-    private final @Nullable Tactics tactics;
+    /** Lo que sabe cualquiera. Un instructor, lo suyo, y solo cuando va en serio. */
+    private final Tactics tactics;
     /** Para probar: lo único que sabe. */
     private @Nullable Set<Habit> only;
 
@@ -55,11 +58,24 @@ public final class FoeMind {
 
     public FoeMind(AbstractNenNpc foe) {
         this.foe = foe;
-        tactics = foe instanceof WorldNpcEntity npc ? new Tactics(npc, this) : null;
+        tactics = new Tactics(foe, this);
     }
 
-    /** Cómo pelea, aparte de sus costumbres; null si es un instructor. */
-    public @Nullable Tactics tactics() { return tactics; }
+    /** Cómo pelea, aparte de sus costumbres. */
+    public Tactics tactics() { return tactics; }
+
+    // ── Un instructor, o un rival del Coliseo ─────────────────────────────────
+
+    /** Va en serio y pelea así; con nada, se le ha pasado. */
+    public void learns(Set<Tactic> some) { tactics.learns(some); }
+    /** Sabe pelear, y vale con él todo lo de abrir y parar guardias. */
+    public boolean fightsBack() { return tactics.isOn(); }
+    /** En qué postura se le ve, o ninguna. */
+    public NenTechnique posture() { return tactics.posture(); }
+    /** Parte del aura que le queda. */
+    public double left() { return tactics.left(); }
+    /** Se le cae la guardia. False si no es de los que se abren, o si acaba de pasarle. */
+    public boolean opens(ServerPlayer p, int ticks) { return foe.isAlive() && tactics.breaks(p, ticks); }
 
     public Set<Habit> habits() { return only != null ? only : foe.habits(); }
     private boolean knows(Habit habit) { return habits().contains(habit); }
@@ -80,11 +96,11 @@ public final class FoeMind {
         if (!woken) {
             woken = true;
             Retreat.recover(foe);
-            if (tactics != null) tactics.recover();
+            tactics.recover();
         }
         if (tired > 0) tired--;
         if (Clashes.holds(foe) || Stillness.holds(foe)) return;
-        if (tactics != null) tactics.tick();
+        tactics.tick();
         if (isHindered()) {
             stop(false);
             return;
@@ -97,7 +113,7 @@ public final class FoeMind {
         if (fled && foe.getHealth() >= foe.getMaxHealth()) fled = false; // otra pelea
         if (!(foe.getTarget() instanceof ServerPlayer p)) return;
         if (!habits().isEmpty()) uses(p);
-        if (move == null && tactics != null) tactics.act(p);
+        if (move == null) tactics.act(p);
     }
 
     /** Sus costumbres, que van antes que lo que sabe todo el mundo. */
@@ -118,7 +134,7 @@ public final class FoeMind {
     }
 
     /** Son varios y aún no le toca a él. */
-    public boolean waits() { return foe instanceof WorldNpcEntity npc && (npc.squad() != null ? npc.squad().waits(npc) : tactics != null && tactics.waits()); }
+    public boolean waits() { return foe instanceof WorldNpcEntity npc && (npc.squad() != null ? npc.squad().waits(npc) : tactics.waits()); }
 
     /** Clavado, sin Nen o en manos de otro: no puede hacer nada de esto. */
     private boolean isHindered() { return !foe.isAlive() || Knack.holds(foe) || NenControl.isSilenced(foe) || MobMinds.isHeld(foe) || foe.hasEffect(ModEffects.BOUND); }
@@ -190,39 +206,41 @@ public final class FoeMind {
 
     /** Le han quitado esa parte de su vida. Quien cae ya no llega a su siguiente tick: lo que hubiera dejado a medias se recoge aquí. */
     void hurt(DamageSource source, double share) {
-        if (tactics != null) tactics.hurt(source);
+        tactics.hurt(source);
         if (move instanceof Cover guard && source.getEntity() instanceof ServerPlayer p) guard.takes(p, source.getDirectEntity() == p);
+        if (move instanceof Parry guard && source.getEntity() == guard.p) guard.takes(source.getDirectEntity() == guard.p);
         if (move != null && (foe.isDeadOrDying() || move.breaks(share))) stop(false);
     }
 
     /** Antes de contar nada de un golpe: un Ko le rompe la guardia, y entonces ya le entra como siempre. */
     public void braces(DamageSource source) {
         if (!(move instanceof Cover) || !(source.getEntity() instanceof ServerPlayer p) || !KoHandler.isBlow(p, source)) return;
+        if (Guard.splits(NenCapabilityProvider.get(p))) Guard.split(p); // en su momento justo, además, le vuelve aura
         does(Open.reels(foe, p, tactics, NenConfig.COMMON.tacticKenOpen.get()));
         p.displayClientMessage(Component.translatable("combat.myhunterxh.foe_ken_broken", foe.getDisplayName()), true);
     }
 
     /** Con los pies plantados no se le empuja. */
-    public boolean isPlanted() { return move instanceof Cover || move instanceof Smash; }
+    public boolean isPlanted() { return move instanceof Cover || move instanceof Smash || move instanceof Parry; }
     /** Está dando su golpe fuerte ahora mismo. */
     boolean isSmashing() { return move instanceof Smash it && it.isLanding(); }
     /** Ve también lo que se carga con In. */
-    boolean sees() { return tactics != null && tactics.sees(); }
+    boolean sees() { return tactics.sees(); }
 
     // ── Su golpe y su técnica ─────────────────────────────────────────────────
 
     /** ¿Ha pasado ya lo que tiene que pasar entre un golpe y otro? */
-    public boolean mayStrike() { return !(move instanceof Gather) && (tactics == null || !tactics.isOn() || move == null && tactics.mayStrike()); }
+    public boolean mayStrike() { return !(move instanceof Gather) && (!tactics.isOn() || move == null && tactics.mayStrike()); }
     /** Acaba de tirar uno. */
-    public void strikes() { if (tactics != null) tactics.strikes(); }
+    public void strikes() { tactics.strikes(); }
     /** Y ha dado. */
-    void landed() { if (tactics != null) tactics.landed(); }
+    void landed() { tactics.landed(); }
     /** Le toca su técnica y prefiere esperar un poco. */
-    public boolean bides(LivingEntity at, NenType type) { return tactics != null && at instanceof ServerPlayer p && tactics.bides(p, type); }
+    public boolean bides(LivingEntity at, NenType type) { return at instanceof ServerPlayer p && tactics.bides(p, type); }
     /** En su lugar da un golpe fuerte. */
-    public boolean smashes(ServerPlayer p, NenType type) { return tactics != null && tactics.smashes(p, type); }
+    public boolean smashes(ServerPlayer p, NenType type) { return tactics.smashes(p, type); }
     /** La ha usado: le cuesta aura. */
-    public void casts() { if (tactics != null) tactics.casts(); }
+    public void casts() { tactics.casts(); }
 
     // ── Engañar ───────────────────────────────────────────────────────────────
 
@@ -273,16 +291,17 @@ public final class FoeMind {
     boolean isTold() { return only != null; }
 
     /** Que pelee como cualquiera que sabe, o como antes de que supieran. */
-    public void trained(boolean so) { if (tactics != null) tactics.force(so); }
+    public void trained(boolean so) { tactics.force(so); }
 
     /** Lo hace ya. */
-    public boolean show(Tactic what, ServerPlayer p) { return tactics != null && tactics.show(what, p); }
+    public boolean show(Tactic what, ServerPlayer p) { return tactics.show(what, p); }
     /** Cuál de las cosas que sabe cualquiera está haciendo, o null. */
     public @Nullable Tactic doing() {
         return switch (move) {
             case Lunge it -> Tactic.LUNGE;
             case Cover it -> Tactic.KEN;
             case Smash it -> Tactic.KO;
+            case Parry it -> Tactic.PARRY;
             case Skip it -> Tactic.STEPS;
             case Breather it -> Tactic.ZETSU;
             case null, default -> null;

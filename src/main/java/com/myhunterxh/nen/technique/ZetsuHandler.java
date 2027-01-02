@@ -54,7 +54,7 @@ public final class ZetsuHandler {
             com.myhunterxh.items.NenImbuedItem.clearImbue(entity.getMainHandItem());
         }
 
-        ModSounds.play(entity, ModSounds.ZETSU, 0.6F, 1.0F);
+        if (!Mastery.isSilent(cap)) ModSounds.play(entity, ModSounds.ZETSU, 0.6F, 1.0F);
         return true;
     }
 
@@ -62,7 +62,7 @@ public final class ZetsuHandler {
     public static boolean deactivate(LivingEntity entity, INenCapability cap) {
         if (cap.getActiveTechnique() != NenTechnique.ZETSU) return false;
         Stances.rest(entity, cap);
-        ModSounds.play(entity, ModSounds.AURA_ON, 0.5F, 1.2F);
+        if (!Mastery.isSilent(cap)) ModSounds.play(entity, ModSounds.AURA_ON, 0.5F, 1.2F);
         return true;
     }
 

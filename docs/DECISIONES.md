@@ -4,7 +4,7 @@
 
 Con cada una va lo que haré si dices que sí. Para contestar basta con «sí a todo el grupo 1», o con los números que cambiarías.
 
-Última actualización: **2027-01-01**
+Última actualización: **2027-01-02**
 
 ## 1. Kolumflower, PilarDeath y la voz
 
@@ -33,6 +33,9 @@ Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres 
 | **BG5** | Las tramas de las nueve ramas del linaje. Son historia: van con guion y con tu ok | Empezar por los Kurta, que lleva a Kurapika |
 | **BG6** | Quién lleva el **Arma con voluntad** y cómo se consigue. Es historia | Está hecha y no sale de ningún sitio. Espera a que lo digas |
 | **IN8** | Lo que dicen los instructores: al pedirte lo suyo, en los mensajes y en los ocho asuntos. El [guion](GUION-INSTRUCTORES.md#qué-está-construido) trae algunas frases, y esas van tal cual. El resto es mío. Y quién pregunta por Kurapika: ahora son tres personas sin nombre ni motivo | Dejar las de relleno, que no cuentan historia nueva, hasta que las cambies |
+| **ME11** | [La maestría](DISENO-MAESTRIA.md#entre-personas-1): con nivel 30 no se le gana a un 100 ni parándolo casi todo. Sí de 45 contra 60, y de 60 contra 100 | Dejarlo así. Es lo que sale de que los Hatsus manden |
+| **ME12** | La lección de posturas iba a acabar parando tres golpes de tu instructor, y dijiste que lo suyo no se toca | No hacerlo. Lo enseña un consejo la primera vez que paras |
+| **ME13** | El duelo que pide Ging en su encargo ahora es de verdad: a nivel 60, unos 28 segundos y casi toda tu vida si solo pegas. Son cuentas | Dejarlo. Perder no cuesta nada |
 | **DF4** | La historia de Yango Sergon, Sargento Escarlata, Krust Goldon, Denkonito y Pirs Sitto | Una frase de cada uno basta para lo que dicen. ¿Yango Sergon es familia de **Sergon**, quien cerró la Segunda Muralla, y de **Lía Sergon**? |
 
 ## 3. La tercera opción al acabar una trama ✅
@@ -55,6 +58,7 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 | **N1** | El Hatsu de nacimiento se duerme durante el reto del tercer acto, como todos los que no elegiste al renacer | [Las razas](DISENO-RAZAS.md#los-seis-de-nacimiento-en-el-juego) |
 | **I1–I4** | El In es para todos, el Gyo dura 8 s y tarda 10, los enemigos corrientes también esconden, y el doble es de dos tipos | [In y Gyo](archivados/DISENO-IN-GYO.md) |
 | **Los Hatsus nuevos** | El octavo nodo cuesta tres días sin Nen, y la deuda espera en la historia, el Examen y los duelos. La niebla ciega también a tu grupo. La recarga de Mar abierto empieza cuando se acaba. Un corazón te levanta al morir cada cinco minutos. El Ritual vale con cualquier espada o hacha. Los tipos y rangos de los tres que eran natas | [Los veintiséis](HATSUS-NUEVOS.md) |
+| **Cómo pelea cada instructor y cada rival del Coliseo** | Qué sabe cada uno, las costumbres de los doce nuevos, quién para, que ningún golpe suyo quite más del 20 %, que avisen de todos sus Hatsus y que el Coliseo suba más despacio desde el piso 20 | [La maestría](DISENO-MAESTRIA.md#3-los-instructores) |
 | **Furnadoom** | Está en mitad de la nave de la Caldera apagada, se despierta al tocarla y solo le duele de verdad el horno, por delante y abierto. Al ganarle da 300 de XP de Cazador y nada más. Dice «Enhorabuena. Pronto tendrás noticias mías.» y, si le vuelves a hablar, «Aquí sigo. Pronto tendrás noticias mías.» | [La Caldera](DISENO-LA-CALDERA.md#furnadoom) |
 
 ## 5. Sueltas
@@ -107,7 +111,7 @@ El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que queda
 - ✅ **Las Maus** (2027-01-01): 24, cuatro por tipo; se llevan todas, se eligen con la rueda y se lanzan con la 9; una recarga para todas; un material por tipo; y se quitan las dos que podía llevar cualquiera. Los números son propuesta mía y se afinan jugando: [`DISENO-MAU.md`](DISENO-MAU.md). Sin hacer.
 - ✅ **FU1 a FU3** (2027-01-02): la gente los llama cazadores furtivos y, al vencer a la jefa, descubres que son el **Cártel Ámbar**. Van por su cuenta: cazan bestias y Cazadores por dinero, y no le deben nada a nadie. Ella es solo «la jefa», y los suyos se quedan con su papel hasta que les pongas nombre. Hecho: [`DISENO-FURTIVOS.md`](DISENO-FURTIVOS.md#quiénes-son).
 - ✅ **La pista de Luna Fall** (2027-01-02): «Aprobó, y nadie recuerda su cara.» Hecho.
-- ✅ **SP1 a SP4** (2027-01-01): [saber pelear](DISENO-RIVALES.md#saber-pelear) es para todos los enemigos corrientes, según su nivel. Los instructores y el Coliseo lo tendrán con el bloque del Coliseo; la historia de los instructores y sus misiones se quedan pase lo que pase. Su técnica sigue saliendo cada 8 a 14 segundos, y lo corregido es el texto. Y lo que sabe cada uno se ve en la Tarjeta y con el Gyo. Hecho.
+- ✅ **SP1 a SP4** (2027-01-01): [saber pelear](DISENO-RIVALES.md#saber-pelear) es para todos los enemigos corrientes, según su nivel. Los instructores y el Coliseo también, [cada uno con lo suyo](DISENO-MAESTRIA.md#3-los-instructores); la historia de los instructores y sus misiones se quedan pase lo que pase. Su técnica sigue saliendo cada 8 a 14 segundos, y lo corregido es el texto. Y lo que sabe cada uno se ve en la Tarjeta y con el Gyo. Hecho.
 - ✅ **V1** (2027-01-01): La Vena se para mientras avisa su carrera, y se le puede pegar. Hecho.
 - ✅ **GL1 y LE1 a LE3** (2027-01-01): los nombres de los golpes letales, desde cuándo se escriben letras, quién puede lanzar un Hatsu escrito y las seis letras se quedan como están.
 - ✅ **Las Calamidades** (2027-01-01): se las ve dormidas en su guarida antes de pelear, y el texto de la campana ya no dice que no haya ninguna. Hecho: [`CALAMIDADES.md`](blockbench/CALAMIDADES.md#cómo-están-en-el-juego-).

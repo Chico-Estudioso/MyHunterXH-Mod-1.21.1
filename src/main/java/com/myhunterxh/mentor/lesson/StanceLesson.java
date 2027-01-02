@@ -1,9 +1,11 @@
 package com.myhunterxh.mentor.lesson;
 
+import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.expedition.Districts.Answer;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.skills.SkillTree;
+import com.myhunterxh.nen.technique.Mastery;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -22,7 +24,7 @@ public final class StanceLesson extends Lesson {
     /** Ticks para la primera, y lo que se quita a cada una. Con solo dos cosas que pedir se sabe cuál viene: se aprieta más. */
     private static final int FIRST = 56, LESS = 3, LESS_OF_TWO = 5;
     private Order asked;
-    private int until, asks;
+    private int until, asks, practised;
 
     /** Lo que puede pedir: una postura o, si no la hay, el aura encendida o apagada. */
     public record Order(@Nullable Answer stance, boolean on) {
@@ -81,6 +83,8 @@ public final class StanceLesson extends Lesson {
         }
         INenCapability cap = cap();
         if (asked.isHeld(cap)) {
+            // Las primeras que acierta le cuentan como usadas en una pelea.
+            if (asked.stance != null && practised++ < NenConfig.COMMON.craftEach.get()) Mastery.valueOf(asked.stance.name()).gains(player, cap);
             asked = null;
             point();
         } else if (ticks >= until) {

@@ -27,6 +27,8 @@ Hatsus (aprendidos/equipados/cooldowns/custom), misiones, reputación, Jenny, lo
   De quién esconde el Zetsu lo dice `Hiding` 🔀: de los monstruos, siempre; de los enemigos del mod que andan sueltos, a más de cuatro bloques o si no te ven.
 - **In y Gyo** ✅ (`nen/in/`, sin confirmar en juego): `Unseen` dice quién ve lo escondido y quién no sabe de dónde viene; `InHandler` prepara y gasta el In; `Prick` es la punzada que avisa y el Gyo a tiempo.
   Lo usan Hisoka, Illumi, Pouf y tres enemigos corrientes. Cliente: `InSight`, `PrickOverlay` y `WatcherEyes`. Doc: `archivados/DISENO-IN-GYO.md`.
+- **Guardias y maestría** 🔀 (`nen/guard/`, `nen/technique/Mastery`, sin confirmar en juego): `Guard` dice contra quién vale parar y abrir, y lo hace; `Mastery`, los tres grados de las nueve técnicas, cuándo cuenta un uso y qué da. Se guarda en `MasteryState` y se pierde al renacer. Lo juega
+  `GuardTests`: líneas `MAESTRIA`. Números: `BALANCE.md` §48. Doc: `DISENO-MAESTRIA.md`.
 - **Choque de Hatsus** ✅ (`hatsu/clash/`, sin confirmar en juego): `Clashing` dice qué técnicas chocan y hasta dónde, `Clashes` cuándo, `Clash` lo lleva y `Rhythm` es el compás. Cada bando es un `Side`: persona,
   jefe o rival. Cliente: `client/clash/`. Doc: `archivados/DISENO-CHOQUE.md`.
 - **Elementos** ✅ (`hatsu/element/`, sin confirmar en juego): `Elements` dice de qué está hecho cada Hatsu y qué pasa al tocar a alguien; `Reaction`, qué casa con qué; `ElementEvents`, de dónde más sale un
@@ -148,7 +150,7 @@ Técnicas de firma por tipo (Shift+clic derecho con la mano vacía): `MauRegistr
 - **Rivales que piensan** 🔀 (`foe/`): `Habits` dice qué sabe cada cual (seis costumbres, en `Habit`) y `FoeMind`, que lleva todo `AbstractNenNpc`, decide. Lo que hace es un `Move`: `Cut`, `Answer` o `Retreat`. Engañar son
   `Twin` y `Ambush`. `Watch` son los ojos y `Memory`, lo que le han lanzado; los siete grandes usan los dos dentro de `BossBrain`. `Minds` corta la carga (`ChargeCutPacket`) y dice a quién le toca contestar y quién se ha quitado de algo. Aparte, `Reflex` (a quien saca mucho
   nivel casi no le tocan) y `HeadShot` (lo que vuela y da en la cabeza). No se guarda nada con el mundo. Los juega `RivalTests`, y a los siete, `ClashCheck`; números en `BALANCE.md` §41. Doc: `DISENO-RIVALES.md`.
-- **Saber pelear** 🔀 (`foe/Tactic` y `Tactics`): lo que sabe cualquier enemigo corriente según su nivel, del salto atrás al Ko, y su aura, que se gasta. Se cambia por tipo en `data_maps/entity_type/foe_tactics.json`. Fuera: escenas, historia, salas, ecos, Examen, jefes e instructores. Se ve en la Tarjeta y con el Gyo. Lo juega
+- **Saber pelear** 🔀 (`foe/Tactic` y `Tactics`): lo que sabe cualquier enemigo corriente según su nivel, del salto atrás al Ko, y su aura, que se gasta. Se cambia por tipo en `data_maps/entity_type/foe_tactics.json`. Fuera: escenas, historia, salas, ecos, Examen y jefes. Los instructores y el Coliseo lo llevan aparte, cada uno con lo suyo (`foe/Schools`), y la parada (`Parry`) es solo de ellos. Se ve en la Tarjeta y con el Gyo. Lo juega
   `TacticTests`; números en `BALANCE.md` §41, de antes de la escala. Doc: `DISENO-RIVALES.md`.
 - **3D/criaturas** 🟡: las 9 bestias tienen modelo de Blockbench, sin jugar (E3 en el seguimiento). Las ocho Calamidades duermen en su guarida y despiertan para su combate, sin jugar: `expedition/Sleepers`, `entity/CalamityEntity`, `blockbench/CALAMIDADES.md`. Kolumflower y PilarDeath, quienes te hacen renacer, salen en su combate con su cuerpo acabado; los gestos de la escena (dormir, despertar, coger, tragar) esperan a la historia: `blockbench/RENACER.md`.
 
@@ -235,6 +237,7 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
     Illumi. Están veintitrés; Hisoka, Silva y los cinco de Greed Island conservan su prueba de antes. Quien tiene casa hereda de `HomeErrand`, y quien vive en una Caldera, de `TownErrand`. Cómo se añade uno, en `AMPLIAR-EL-MOD.md`. Líneas `ENCARGO` de la CI.
   - `post/` (#NUEVO): lo que te escriben. `Post`, quién escribe y cuándo; `Affair`, los ocho asuntos entre dos; `PostState`, lo que se guarda, y de ahí solo lo arreglado aguanta al renacer. Quien espera un recado sin casa es `meet/Handover`, y la escena final, `meet/Reunion`. Líneas `ASUNTO` de la CI.
   - `lesson/`: siete lecciones (`Lesson` y una clase por cada una). Quien la da es un `Coach`: un instructor o alguien del clan. Las seis primeras las juega la CI con alguien recién salido del Examen.
+  - Cómo pelean en un duelo, en el Coliseo o enfadados 🔀: `foe/Schools`, lo que sabe cada uno, y `foe/Habits`, sus costumbres. Su vida y su golpe, en `NenMentor`; los números, en la sección `rivals`.
   - `hatsu/Loadout`: aprender un Hatsu y ponerlo en la barra, se aprenda como se aprenda. `story/FirstStep.Stage`: por dónde va el primero, de la llamada de Gon a lanzarlo.
 - **Tu clan** 🟡 (`company/`): **sin confirmar en juego**. Diseño en `archivados/DISENO-CLAN.md`. Su estandarte es `Flag`: lo cuelga `Works.hang` donde dice cada plano, y se elige en `ClanFlagScreen`.
   - `Clans` guarda los del mundo (fichero `myhunterxh_clanes`) y cuenta los segundos; `Clan` es uno: gente, caja, Arca, edificios, encargos y libro.
@@ -247,8 +250,8 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
     `HuntmasterScreen`.
   - Lo que pide el cliente llega siempre por `ClanActions`. Pantallas: `ClanScreen`, `ClanNameScreen` y `PlotPlacer`, que enseña el edificio en su sitio.
 - **Coliseo del Cielo** 🟡 (`coliseum/`): una sola torre en todo el mundo, **sin confirmar en juego**. `Coliseum` le busca sitio y la levanta poco a poco, también en mundos viejos;
-  `ColiseumPlan` es su plano, `ColiseumTravel` el viaje rápido y qué arena está libre, `ColiseumCrowd` la gente. Los combates y lo que pagan siguen en `nen/system/HeavensArena`. Lo juega
-  `ColiseumCheck` en la CI: líneas `COLISEO`.
+  `ColiseumPlan` es su plano, `ColiseumTravel` el viaje rápido y qué arena está libre, `ColiseumCrowd` la gente. Los combates y lo que pagan siguen en `nen/system/HeavensArena`, y lo que sabe cada rival, en `foe/Schools`. Lo juega
+  `ColiseumCheck` en la CI, hasta el piso 251: líneas `COLISEO`.
 - **Lo Olvidado** 🟡 (`nameless/`, `dimension/nameless/`): la dimensión de después del final, **sin confirmar en juego**. Diseño en `archivados/DISENO-SIN-NOMBRE.md`, cifras en `BALANCE.md` §20.
   - `NamelessShape` y `NamelessPaint` son la forma y lo que se construye, sin clases de Minecraft; comparten `Terrain` con el Continente. La semilla sale de la partida.
   - `NamelessState` es lo de cada jugador (ceniza, racha, anclas, marcas, títulos) y se conserva al renacer. `NamelessTrip` lleva entrar, salir y caer; `NamelessSyncPacket` se lo cuenta al cliente.
@@ -332,7 +335,7 @@ Inframundo. Doc: `archivados/DISENO-GACHA.md`.
 - `DISENO-RIVALES.md` — qué sabe hacer cada rival y cómo se le gana.
 - `DISENO-LETRAS.md` — las seis letras de Nen: cómo se trazan, qué hace cada una y los dos pergaminos.
 - `DISENO-LA-CALDERA.md` — la montaña con la fábrica dentro, sus tres versiones y la Prensa.
-- `PROPUESTA-MAESTRIA.md` — guardias, parada, Ko que parte y maestría de las técnicas base. Sin construir: espera al autor.
+- `DISENO-MAESTRIA.md` — abrir y parar guardias, la maestría de las técnicas base, y cómo pelean los instructores y el Coliseo.
 - `AMPLIAR-EL-MOD.md` — cómo añadir un Hatsu, un uso de Shu, un gesto, una carta o un sonido, con plantillas.
 - `HATSU_MECHANICS.md` — qué hace, cuánto cuesta y cuánto daña cada Hatsu, medido.
 - `archivados/README.md` — los de lo que ya está acabado, cada uno con de qué va. Se sacan cuando hay algo sin resolver y se vuelven a meter al acabar, con `art_templates/documentos/archivar.py`.

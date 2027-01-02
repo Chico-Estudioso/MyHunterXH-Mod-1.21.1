@@ -43,6 +43,7 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.nen.system.HunterAttributes;
 import com.myhunterxh.nen.system.StarTrials;
+import com.myhunterxh.nen.technique.Mastery;
 import com.myhunterxh.plot.Plot;
 import com.myhunterxh.plot.PlotState;
 import com.myhunterxh.plot.caja.SiempreLlegaAntes;
@@ -93,7 +94,7 @@ public final class MissionLog {
     public enum Kind {
         STORY(Group.STORY), STEP(Group.STORY), AHEAD(Group.STORY),
         JOB(Group.OPEN), NO_JOB(Group.OPEN), PLOT(Group.OPEN), DOSSIER(Group.OPEN), LOST(Group.OPEN), HEIST(Group.OPEN), TOMB(Group.OPEN), CONSULT(Group.OPEN), ORIGIN(Group.OPEN), TECHNIQUE(Group.OPEN), BOUNTY(Group.OPEN), HAPPENING(Group.OPEN), STAR(Group.OPEN), CLAN(Group.OPEN), MEET(Group.OPEN), DEBT(Group.OPEN), FAVOUR(Group.OPEN),
-        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), CALLS(Group.FREE), HEISTS(Group.FREE), TOMBS(Group.FREE), CONSULTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE), FURNADOOM(Group.FREE), PEOPLE(Group.FREE), LETTERS(Group.FREE), ARMS(Group.FREE), VENOMS(Group.FREE), POACHERS(Group.FREE), AFFAIRS(Group.FREE),
+        POINTS(Group.FREE), PROFESSION(Group.FREE), POSTERS(Group.FREE), DOSSIERS(Group.FREE), CALLS(Group.FREE), HEISTS(Group.FREE), TOMBS(Group.FREE), CONSULTS(Group.FREE), LESSONS(Group.FREE), FOUND(Group.FREE), HUNT(Group.FREE), COLISEUM(Group.FREE), CARDS(Group.FREE), CALDERA(Group.FREE), FURNADOOM(Group.FREE), PEOPLE(Group.FREE), LETTERS(Group.FREE), MASTERY(Group.FREE), ARMS(Group.FREE), VENOMS(Group.FREE), POACHERS(Group.FREE), AFFAIRS(Group.FREE),
         BEASTS(Group.OPEN), PAST(Group.DONE);
 
         public final Group group;
@@ -469,6 +470,19 @@ public final class MissionLog {
         }
     }
 
+    /** La postura o la técnica de aura que tiene más cerca de subir de grado, y qué es usarla bien. */
+    private static void mastery(INenCapability cap, boolean over, List<Entry> out) {
+        boolean begun = Arrays.stream(Mastery.values()).anyMatch(m -> cap.mastery().uses(m) > 0);
+        if (!over && !begun || Arrays.stream(Mastery.values()).noneMatch(m -> m.skill.isUnlocked(cap))) return;
+        Mastery next = Mastery.next(cap);
+        Supplier<ItemStack> icon = () -> new ItemStack(ModItems.HUNTER_CARD.get());
+        if (next == null) {
+            if (Arrays.stream(Mastery.values()).allMatch(m -> m.grade(cap) == Mastery.DOMINADA)) out.add(line(Kind.MASTERY, tr("mastery"), tr("mastery.done"), 1, 1, CYAN, icon));
+            return;
+        }
+        out.add(line(Kind.MASTERY, tr("mastery"), tr(begun ? "mastery.text" : "mastery.first", next.title(), next.how()), cap.mastery().uses(next), next.needs(next.grade(cap) + 1), CYAN, icon));
+    }
+
     /** Las cuatro armas y, cuando ya sabe usar una, los venenos. Dice cuáles faltan. */
     private static void arms(INenCapability cap, boolean over, List<Entry> out) {
         List<Component> left = Arrays.stream(Arm.values()).filter(a -> !a.isUsed(cap)).map(Arm::label).toList();
@@ -528,6 +542,7 @@ public final class MissionLog {
         }
         int species = cap.hunt().species(), prey = PreyBook.all().size();
         if (over || species > 0) out.add(line(Kind.HUNT, tr("hunt"), tr(species < prey ? "hunt.text" : "hunt.done"), species, prey, HUNT, () -> new ItemStack(ModItems.HUNTING_KNIFE.get())));
+        mastery(cap, over, out);
         arms(cap, over, out);
         int chased = cap.hunt().driven() + cap.hunt().freed(), goal = NenConfig.COMMON.poachGoal.get();
         boolean amber = cap.hunt().knowsAmber(), led = !amber && cap.getHunterLevel() >= NenConfig.COMMON.poachBossLevel.get(); // a su nivel ya puede salir la jefa: se le dice

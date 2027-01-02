@@ -41,6 +41,8 @@ import com.myhunterxh.dimension.Landing;
 import com.myhunterxh.dimension.continent.Hollow;
 import com.myhunterxh.hatsu.trick.Clones;
 import com.myhunterxh.mentor.post.Affair;
+import com.myhunterxh.nen.guard.Guard;
+import com.myhunterxh.nen.technique.Mastery;
 import com.myhunterxh.village.Passers;
 import com.myhunterxh.village.Round;
 import com.myhunterxh.village.Saying;
@@ -1694,7 +1696,24 @@ public final class ClientCheck {
                 NenCapabilityProvider.sync(p);
             });
         });
-        then(6, () -> { });
+        // Parar un golpe, y que se te caiga la guardia: por sus ojos.
+        LivingEntity[] foe = {null};
+        then(20, () -> server(p -> {
+            foe[0] = lit(p, ModEntities.NOBUNAGA.get(), 0, 2.6, NenTechnique.TEN);
+            Stances.enter(p, NenCapabilityProvider.get(p), NenTechnique.KEN);
+            NenCapabilityProvider.sync(p);
+        }));
+        then(30, () -> server(p -> Guard.ring(p, foe[0])));
+        then(3, () -> photo(mc, "guardia-parada"));
+        then(20, () -> server(p -> { if (!Guard.opens(p, foe[0], 60)) error("guardia: no se le abre"); }));
+        then(4, () -> photo(mc, "guardia-abierta"));
+        then(6, () -> server(p -> {
+            clear(p);
+            p.removeAllEffects();
+            Stances.rest(p, NenCapabilityProvider.get(p));
+            NenCapabilityProvider.sync(p);
+        }));
+        then(6, ClientSpeech::clear);
     }
 
     /** Las posturas, las pantallas, la túnica y los jefes en su arena. */
@@ -3200,6 +3219,7 @@ public final class ClientCheck {
         pretend(mc, "prueba-tercera", second, () -> new StarTrialScreen(null));
         pretend(mc, "prueba-segunda-vida", again, () -> new StarTrialScreen(null));
         pretend(mc, "tarjeta-prueba", first, () -> new HunterCardScreen().at(2));
+        pretend(mc, "tarjeta-maestria", first.andThen(cap -> { cap.setHunterLevel(40); for (Mastery m : Mastery.values()) cap.mastery().set(m, m == Mastery.KEN ? 74 : m.needs(1 + m.ordinal() % 3) - m.ordinal() % 2); }), () -> new HunterCardScreen().at(2).reading());
         then(1, () -> new HunterCardScreen().at(0));
 
         Consumer<INenCapability> hunter = cap -> {

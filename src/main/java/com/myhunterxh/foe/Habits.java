@@ -85,6 +85,19 @@ public final class Habits {
         know("neferpitou", CUTS, LEARNS);
         know("morel", TRICKS, CLASHES);
         know("ging", TRICKS, CLASHES, LEARNS);
+        // Los doce que llegaron después.
+        know("machi", CUTS, LEARNS);
+        know("kalluto", TRICKS, RETREATS);
+        know("melody", LEARNS);
+        know("nobunaga", CUTS);
+        know("komonrra", CLASHES);
+        know("kuin_lila", CUTS);
+        know("porporoncho_sharp", TRICKS);
+        know("quilate", TRICKS, CLASHES);
+        know("virsical", TRICKS, CUTS);
+        know("ronoban", CUTS, LEARNS);
+        know("sosta", RETREATS);
+        know("infernal", CLASHES, LEARNS);
     }
 
     private Habits() {}

@@ -279,6 +279,9 @@ Guía mínima para que cualquier agente entienda el proyecto al instante.
     `ENEMIGO`, `ALFA` y `EQUIPO` cuentan espadazos enteros: son vida, no tiempo. Mirar las líneas `PESO` de la CI.
 93. **Caras y skins** (`entity/Citizen`, [`docs/blockbench/SKINS.md`](docs/blockbench/SKINS.md#cómo-se-ponen)): las skins del autor se guardan y se ponen con `art_templates/personajes/poner.py`, nunca a mano. Un vecino es una línea en `Citizen` y su texto; en el juego solo es una cara, y **una cara no cambia cómo pelea nadie**. Quien tenga
     nombre lleva la suya: si dos personas acaban con el mismo dibujo, `SkinTests` falla. En las pruebas y las fotos, `id#nombre` pone la cara. Mirar las fotos `gente-ciudadanos-*`, `gente-coliseo-*` y `caldera-gente` de la CI.
+94. **Abrir y parar guardias, y cómo pelean los instructores y el Coliseo** (`nen/guard/Guard`, `nen/technique/Mastery`, `foe/Schools`, [`docs/DISENO-MAESTRIA.md`](docs/DISENO-MAESTRIA.md)): contra quién vale parar y abrir lo dice solo `Guard.between`: entre personas y contra quien va en serio, todo; contra un enemigo corriente, solo parar; **contra
+    jefes, el Examen, los capítulos y los expedientes, nada**. Quien vea a alguien usar bien una técnica llama a `Mastery.X.well(p, rival)`, y lo que da cada grado se pregunta ahí. **La maestría no pega más fuerte** y se pierde al renacer. Un instructor o un rival nuevo es una línea en `Schools` y otra en `Habits`: solo cuenta cuando va en serio, **avisa siempre**
+    y de un golpe no quita más del 20 % (`rivals.most`). Su historia, sus encargos y sus lecciones van aparte. Antes de tocar un número, `maestria.py` ([cómo](docs/AMPLIAR-EL-MOD.md#6-la-dificultad-de-los-enemigos)). En las pruebas, quien mira es `gametest/Eyes`. Mirar las líneas `MAESTRIA` y `COLISEO` y las fotos `guardia-*` y `gui-tarjeta-maestria` de la CI. Para probar: `/hxh maestria [técnica] [grado]`.
 
 ## Estado del proyecto (traspaso de sesión)
 

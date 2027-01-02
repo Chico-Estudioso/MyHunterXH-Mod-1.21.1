@@ -40,11 +40,13 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * El Coliseo en un mundo de verdad, cada vez con otra semilla: que se le encuentre sitio, quede como en el plano y sin escalones
  * alrededor, el viaje de ida y vuelta, y un combate en los pisos que piden las pruebas de estrella, con el nivel con el que se llega.
- * Quien pelea va en Ten, con los Hatsus que puede tener a ese nivel y los puños, y sin esquivar nada. Parte de {@link IslandCheck}.
+ * Quien pelea va en Ten, con los Hatsus que puede tener a ese nivel y los puños, y sin esquivar nada. Arriba del todo se juega además mirando ({@link Eyes}): así
+ * tiene que poderse. Parte de {@link IslandCheck}.
  */
 final class ColiseumCheck {
 
@@ -52,6 +54,8 @@ final class ColiseumCheck {
     private static final int[][] BOUTS = {{1, 12}, {5, 18}, {10, 23}, {15, 30}, {20, 39}};
     /** Las veces que se juega cada piso. El rival da de cero a siete golpes en uno solo, así que con uno no se sabe si llega. */
     private static final int TIMES = 4;
+    /** Y los de después, con el nivel con el que se llega. Desde los de Nen se juegan dos veces: pegando sin más, y mirando lo que avisan. */
+    private static final int[][] LATE = {{60, 48}, {100, 56}, {199, 78}, {200, 78}, {210, 80}, {211, 80}, {212, 81}, {213, 81}, {251, 92}};
     private static final double RUN = 0.26;
 
     private static ServerPlayer p;
@@ -59,7 +63,8 @@ final class ColiseumCheck {
     private static Vec3 home;
     private static BiConsumer<Boolean, String> expect;
     private static Hand mine;
-    private static int ticks, swings, taken, landed, onFloor;
+    private static @Nullable Eyes eyes;
+    private static int ticks, swings, taken, landed, onFloor, topWins, topBouts;
     private static float health, blow, last, worst;
 
     private ColiseumCheck() {}
@@ -128,6 +133,12 @@ final class ColiseumCheck {
         }
         // Lo normal son entre tres y cuatro por combate.
         steps.add(once(() -> expect.accept(landed >= BOUTS.length * TIMES * 2, "Coliseo: en " + BOUTS.length * TIMES + " combates los rivales solo dan " + landed + " golpes")));
+        steps.add(once(() -> topWins = topBouts = 0));
+        for (int[] bout : LATE) {
+            if (bout[0] >= NenConfig.COMMON.arenaNenFloor.get()) climb(steps, level, bout[0], bout[1], false);
+            climb(steps, level, bout[0], bout[1], true);
+        }
+        steps.add(once(() -> expect.accept(topWins * 2 > topBouts, "Coliseo: mirando lo que avisan, en los pisos de Nen solo se ganan " + topWins + " de " + topBouts)));
         lose(steps, level);
         steps.add(once(() -> {
             hold(level, false);
@@ -228,7 +239,8 @@ final class ColiseumCheck {
         p.setGameMode(GameType.SURVIVAL);
         MockPlayers.ready(p);
         p.removeAllEffects();
-        Item[] gear = level >= 23 ? new Item[] {Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS, Items.DIAMOND_SWORD}
+        Item[] gear = level >= 62 ? new Item[] {Items.NETHERITE_HELMET, Items.NETHERITE_CHESTPLATE, Items.NETHERITE_LEGGINGS, Items.NETHERITE_BOOTS, Items.NETHERITE_SWORD}
+                : level >= 23 ? new Item[] {Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS, Items.DIAMOND_SWORD}
                 : new Item[] {Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS, Items.IRON_SWORD};
         EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.MAINHAND};
         for (int i = 0; i < gear.length; i++) p.setItemSlot(slots[i], new ItemStack(gear[i]));
@@ -260,6 +272,7 @@ final class ColiseumCheck {
         cap().setSparCooldownTicks(0);
         HeavensArena.requestBout(p);
         mine = Hand.fighting(p);
+        eyes = null;
         ticks = swings = taken = 0;
         health = blow = worst = 0;
         last = p.getHealth();
@@ -280,16 +293,47 @@ final class ColiseumCheck {
             worst = Math.max(worst, (last - p.getHealth()) / p.getMaxHealth());
         }
         last = p.getHealth();
-        p.getFoodData().setFoodLevel(20);
+        p.getFoodData().setFoodLevel(eyes == null ? 20 : 17); // arriba se mide lo que cuesta: sin curarse solo
         p.setDeltaMovement(Vec3.ZERO);
+        Eyes.Now now = eyes == null ? Eyes.Now.GO : eyes.look(foe, mine);
+        if (now == Eyes.Now.AWAY) return false;
         Vec3 way = foe.position().subtract(p.position()).multiply(1, 0, 1);
         double step = Math.min(RUN * p.getSpeed() / 0.1F, way.length() - 2.2);
         if (step > 0) {
             Vec3 next = p.position().add(way.normalize().scale(step));
             p.setPos(next.x, site.getY() + ColiseumPlan.ringY(ColiseumTravel.ringOf(p)), next.z);
         }
-        if (mine.play(foe)) swings++;
+        if (now == Eyes.Now.HOLD) mine.shoot(foe);
+        else if (mine.play(foe)) swings++;
         return false;
+    }
+
+    /** Un piso de los de arriba. Lo que tiene que cumplir quien pega sin más es que se acabe; lo de ganar se le pide a quien mira. */
+    private static void climb(List<BooleanSupplier> steps, ServerLevel level, int floor, int at, boolean looks) {
+        float[] left = {0};
+        String[] who = {""};
+        steps.add(once(() -> {
+            start(level, floor, at);
+            eyes = new Eyes(p, looks ? 0.8 : 0);
+            MentorEntity foe = rival(level);
+            if (foe != null) who[0] = foe.getDisplayName().getString();
+        }));
+        steps.add(() -> {
+            left[0] = Sparring.isSparring(p) ? p.getHealth() / p.getMaxHealth() : left[0];
+            return fight(level);
+        });
+        steps.add(once(() -> {
+            boolean won = cap().getArenaFloor() == floor, nen = floor >= NenConfig.COMMON.arenaNenFloor.get();
+            MyHunterXH.LOGGER.info("COLISEO piso {} a nivel {}, contra {}, {}: {} en {} s, recibe {} y el mayor quita el {} %, quedan {} % de vida; hace caso a {} avisos de {}; rival con {} de vida y {} de golpe", floor, at, who[0],
+                    looks ? "mirando" : "pegando sin más", won ? "gana" : "NO gana", ticks / 20, taken, (int) (worst * 100), (int) (left[0] * 100), eyes == null ? 0 : eyes.heeded, eyes == null ? 0 : eyes.told, (int) health, (int) (blow * 10) / 10.0);
+            if (nen && looks) {
+                topBouts++;
+                if (won) topWins++;
+            } else if (!nen) expect.accept(won, "Coliseo: a nivel " + at + " no se gana en el piso " + floor);
+            expect.accept(ticks < 1_800, "Coliseo: el combate del piso " + floor + " dura " + ticks / 20 + " s");
+            expect.accept(worst < NenConfig.COMMON.rivalMost.get() + 0.06, "Coliseo: en el piso " + floor + " un golpe quita el " + (int) (worst * 100) + " %");
+        }));
+        steps.add(until("nadie baja de la pista", 10, () -> p.getY() < site.getY() + 5));
     }
 
     private static void bout(List<BooleanSupplier> steps, ServerLevel level, int floor, int at) {

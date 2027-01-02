@@ -88,7 +88,7 @@ Haría los dos primeros, en ese orden, y dejaría el tercero.
 
 ## 4. Que gane quien mejor lo usa
 
-**Desarrollado, con cuentas y un combate contado, en [`PROPUESTA-MAESTRIA.md`](PROPUESTA-MAESTRIA.md).** Contestadas de la ME6 a la ME10 (2026-12-31).
+**Construido: [`DISENO-MAESTRIA.md`](DISENO-MAESTRIA.md), con las cuentas de después de la escala del combate.** Contestadas de la ME6 a la ME10 (2026-12-31).
 
 **Hoy el nivel pesa poco, y la Resistencia, muchísimo.** Entre dos personas iguales de entrenadas, nivel 30 contra 100 es una ventaja de ×1,9. Pero con la Resistencia al máximo, la de nivel 30 le gana a la de 100 sin entrenar por ×3,6. Eso no es saber usar el Nen: es un número.
 

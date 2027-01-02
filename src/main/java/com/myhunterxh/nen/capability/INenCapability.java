@@ -467,6 +467,9 @@ public interface INenCapability {
     /** Lo que lleva hecho para sus pruebas de estrella en esta vida. */
     com.myhunterxh.nen.StarState stars();
 
+    /** Lo bien que usa cada postura y cada técnica de aura en esta vida. */
+    com.myhunterxh.nen.technique.MasteryState mastery();
+
     /** Lo que lleva a medias en su profesión. */
     com.myhunterxh.profession.ProfessionState profession();
 

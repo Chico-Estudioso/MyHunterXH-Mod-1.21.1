@@ -42,7 +42,9 @@ public enum Tactic implements StringRepresentable {
     /** Se cubre cuando le caen varios golpes seguidos o ve venir uno cargado, y contesta. */
     KEN("ken"),
     /** Un golpe muy fuerte que se ve venir. */
-    KO("ko");
+    KO("ko"),
+    /** Le coge el compás a quien pega siempre igual y para el golpe justo cuando llega. Solo unos pocos instructores y luchadores ({@link Schools}): los corrientes, no. */
+    PARRY("parada");
 
     /** En el archivo, que ese no lo sabe nunca. */
     public static final int NEVER = -1;
@@ -63,7 +65,7 @@ public enum Tactic implements StringRepresentable {
     public Component about() { return Component.translatable("tactic.myhunterxh." + id + ".text"); }
 
     /** Postura o golpe de aura de los que se ven en mitad de la pelea. */
-    public boolean isStance() { return this == REN || this == KEN || this == KO; }
+    public boolean isStance() { return this == REN || this == KEN || this == KO || this == PARRY; }
 
     public static Tactic byId(String id) {
         for (Tactic t : values()) if (t.id.equals(id)) return t;
@@ -85,6 +87,7 @@ public enum Tactic implements StringRepresentable {
             case ZETSU -> SkillTree.ZETSU.getRequiredLevel();
             case KEN -> SkillTree.KEN.getRequiredLevel();
             case KO -> SkillTree.KO.getRequiredLevel();
+            case PARRY -> NEVER;
         };
     }
 
@@ -93,6 +96,7 @@ public enum Tactic implements StringRepresentable {
         Map<Tactic, Integer> own = BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(type).getData(KNOWN);
         Integer at = own == null ? null : own.get(this);
         if (at != null) return at;
+        if (usual() == NEVER) return NEVER;
         return Math.max(0, usual() + NenConfig.COMMON.tacticLater.get());
     }
 

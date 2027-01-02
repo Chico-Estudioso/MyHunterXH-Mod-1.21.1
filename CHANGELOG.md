@@ -72,6 +72,16 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **Con su misión,** que te lleva hasta la montaña, su ficha en el Bestiario y su comparación en la Tarjeta.
 - Para probar: `/hxh caldera vigia`, y `/hxh caldera vigia aliada`.
 
+## [0.169.0] — 2027-01-02 — Abrir y parar guardias, y el Coliseo de verdad (#NUEVO)
+
+- **Ahora se puede parar.** Ponte en Ken o en Ryu justo antes de un golpe: solo entra la mitad y te vuelve algo de aura. Si te lo daban de cerca, quien lo daba puede quedarse abierto, y todo le duele más. Con Ten también se para, pero menos. [Cómo va](docs/DISENO-MAESTRIA.md).
+- **Un Ko a tiempo parte un Ken.** El puño da un destello cuando ya puede. Pero ojo: con el Ko cargado, entre personas y contra quien sabe, tu cuerpo se queda sin defensa.
+- **Entre personas,** la Resistencia pesa menos y cargar un Hatsu a tope suma la mitad.
+- **Maestría de las nueve técnicas de aura:** Suelta, Firme y Dominada. Se gana usándolas bien en una pelea, y da soltura: gastan menos, vuelven antes y dejan más margen. No pegan más. Está en la Tarjeta, en Hazañas, y tiene su misión.
+- **Los instructores pelean de verdad,** cada uno a su manera, en un duelo o si los enfadas. Hisoka, Machi, Nobunaga, Melody y Ging te cogen el compás y te paran. Ya no caen en dos segundos, y ninguno te tumba de un golpe.
+- **Se puede subir el Coliseo entero.** Del piso 200 en adelante, cada rival soltaba sin avisar algo que quitaba la vida entera. Ahora avisan, y cada uno sabe una cosa: el Ko de Puño Sandía, la parada del Conde Dientón, el Ken de Rodillas de Oro y lo que esconde Ojo de Plato. Hasta el piso 20, casi igual.
+- Para probar: `/hxh maestria`, `/hxh coliseo 200` y, mirando a un instructor en un duelo, `/hxh tactica parada`.
+
 ## [0.168.0] — 2027-01-01 — Los carteles de «Se busca», con cara (#NUEVO)
 
 - **Los quince carteles del autor** son ya los del juego. La pantalla los cuelga en fila: se toca uno y debajo sale quién es, qué ha hecho y lo que pagan. [Cómo se ven](docs/archivados/DISENO-PROFESIONES.md#1-el-cartel).

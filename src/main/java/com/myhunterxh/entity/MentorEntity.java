@@ -62,7 +62,7 @@ public class MentorEntity extends NenMentor {
 
     /** Lo que sabe cuando va en serio. En el Coliseo no hay adónde irse. */
     @Override
-    public Set<Habit> habits() { return isSparring() ? Habits.staying(mentorName()) : Habits.of(mentorName()); }
+    public Set<Habit> habits() { return ownHabits() != null ? ownHabits() : isSparring() ? Habits.staying(mentorName()) : Habits.of(mentorName()); }
 
     @Override
     public void beTwinOf(AbstractNenNpc real) {
