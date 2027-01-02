@@ -1,6 +1,6 @@
 # Las skins que mandó el autor
 
-El 2027-01-01 mandó dos lotes: [102 skins](#qué-hay) y, después de ver [lo que faltaba](#qué-falta), [otras 85](#el-segundo-lote). Aquí está de quién es cada una, cuáles están puestas y qué falta. Quien tiene cuerpo en 3D está en [`GENTE.md`](GENTE.md).
+Ha mandado tres lotes: [102 skins](#qué-hay), [otras 85](#el-segundo-lote) y [67 más](#el-tercer-lote) para quien aún compartía cara o la tenía hecha por un programa. Aquí está de quién es cada una, cuáles están puestas y qué falta. Quien tiene cuerpo en 3D está en [`GENTE.md`](GENTE.md).
 
 ![Las 102 skins, cada una con su papel y su archivo](../img/skins-nuevas.jpg)
 
@@ -32,9 +32,9 @@ Están en `art_templates/personajes/skins/`, en una carpeta por grupo y tal como
 
 | Archivo | En la ficha | En el juego |
 |---|---|---|
-| `mercader_ambulante` | Ambulante | **Comerciante Ambulante** (`comerciante_ambulante`). También el Carretero |
+| `mercader_ambulante` | Ambulante | **Comerciante Ambulante** (`comerciante_ambulante`) |
 | `mercader_tematico` | Mercadera de telas | **Mercader Temático** (`mercader_tematico`). Naipe ya tiene [la suya](#el-segundo-lote) |
-| `mercader_mercado_negro` | Mercado negro | **Mercader del Mercado Negro** (`mercado_negro`). También el Subastador |
+| `mercader_mercado_negro` | Mercado negro | **Mercader del Mercado Negro** (`mercado_negro`) |
 
 ### Las cinco aldeas
 
@@ -165,25 +165,106 @@ Cada oficio lleva siempre la misma cara en las tres Calderas, y nunca salen dos 
 | **Chiquillería** | Aprendiz y pregonera |
 | **Quien cuida la apagada y la Prensa** | El obrero y el autómata de antes |
 
+## El tercer lote
+
+![Las 67 skins: de quién es cada una, con la que llevaba antes en pequeño, y las que aún no son de nadie](../img/skins-tercer-lote.jpg)
+
+*Dibujo de las skins, no una foto del juego.*
+
+| Grupo | Cuántas | Cómo está |
+|---|---|---|
+| **Quienes compartían cara** | 8 | 🔀 En el juego |
+| **Secundarios**, para las caras hechas por un programa | 59 | 🔀 24 en el juego. [Las otras 35](#quién-se-queda-como-estaba) no le iban a nadie y se guardan |
+
+**Valen las 67.** Los nombres de los secundarios son solo de archivo, como decía su ficha: **en el juego nadie ha cambiado de nombre.** Cuidado al buscarlos, porque algunos coinciden: `03_celia` es de Clara, no de Celia.
+
+### Quienes compartían cara
+
+| Archivo | En el juego |
+|---|---|
+| `cazador_renegado`, `delincuente_nen` | Los dos, y también su eco en [Lo Olvidado](../archivados/DISENO-SIN-NOMBRE.md) |
+| `cazador_elite`, `cazador_novel`, `guardia_mafia` | Los tres, sin cambiar nada más |
+| `examinador` | El del Examen: en su mesa, en las preguntas, en las misiones y en el Bestiario |
+| `carretero` | El de la caravana de los Yevia. Ya no es el Comerciante Ambulante |
+| `subastador` | El de la casa de subastas, también cuando pregunta. Ya no es el del Mercado Negro |
+
+### Los secundarios, uno por uno
+
+Repartidos por lo que dice de cada cual el guion o el juego. Donde un texto cuenta algo que se ve, la skin lo lleva.
+
+| Quién | Skin | Por qué |
+|---|---|---|
+| **Rusa Norton** | `20_tania` | La bandolera, para las cartas |
+| **De la Imprenta** | `53_brais` | Las ojeras de tinta |
+| **Nora Yostar** | `48_wanda` | Las manos manchadas |
+| **Elvira Yostar**, su madre | `52_abril` | El pelo gris |
+| **Fermín** | `14_nelo` | 87 años, y las cejas de nieve |
+| **Clara** | `03_celia` | Las gafas: lee andando |
+| **Julio** | `24_xenia` | Lleva una flor, y pregunta si está bien |
+| **Basaltar** | `27_amaro` | Bigote fino y corbata: vende |
+| **Bravinio Trote** | `10_jairo` | Algo en cada muñeca, por sus dos relojes |
+| **Guardia** | `55_doro` | De azul marino y con hombrera |
+| **Funcionario** | `16_pablo` | Gafas y manguitos |
+| **Ladrón** | `18_rita` | El antifaz |
+| **Su dueño** | `17_quim` | La perilla |
+| **Dorian Pell**, «Dos Veces» | `43_roi` | La barba de dos tonos |
+| **Mirta Oscos**, «Apagón» | `42_pia` | La más oscura |
+| **Corvin Geits** | `06_felix` | El parche y la chaqueta granate: asalta caravanas |
+| **Bruno, Blas y Benito Blue** | `37_koldo`, `19_saul`, `31_enzo` | Los tres de pelo negro y la misma piel: son hermanos. A Blas le cruza la nariz una cicatriz, y se la rompieron |
+| **Iris Bronze**, «La Estatua» | `40_nora` | La piel a manchas, como el mármol, y ropa de bronce |
+| **Lucio Merk**, «El Usurero» | `23_waldo` | El diente de oro |
+| **Bi Dueto** | `11_kaia` | Un ojo de cada color |
+| **Superviviente** | `41_otto` | La tirita |
+| **Matón** | `51_zaid` | La cicatriz en cruz |
+
+### Quién se queda como estaba
+
+Treinta y cinco. De cada uno el juego o su guion cuenta algo que se ve, y ninguna de las que sobran lo lleva. **No se ha forzado a nadie.** Si prefieres cambiarlos igual, es la pregunta [SK9](../DECISIONES.md#8-las-skins-que-mandaste).
+
+| Quién | Lo que se perdería | La que más se le acerca |
+|---|---|---|
+| **Nero** | La rebeca, las gafas y la tinta en los dedos | `39_milo` |
+| **Masup** | El delantal | |
+| **Reinycap** | El sombrero | |
+| **Quien lleva el sobre** | La bolsa roja, que la nombra el juego | |
+| **Tinta** | El chaleco manchado y los dedos negros | |
+| **El 201** | La ropa de aspirante y la chapa, que son la pista | |
+| **Kit Amber** | Los prismáticos | `13_mara` |
+| **Kasimir Holt** | El guante de cuero | `08_hugo` |
+| **Lía Sergon** | La ropa del color de las piedras | |
+| **Odile Maryetto** | Unas gafas puestas y otras en el pelo | |
+| **Risotto Vidal** | El pelo blanco y la venda del brazo, que salen en la foto | |
+| **Nico** | El cubo en la cabeza, y que tiene seis años | |
+| **Lila** | La capa de mantel, y que tiene seis años | |
+| **Tino Luky** | La ganzúa detrás de la oreja | `35_ivan` |
+| **Magna Cantimplora** | El vestido de gala | `38_lara` |
+| **Kams Cepeda** | Las tres llaves al cuello | `29_ciro` |
+| **Cabeza de familia** | El sombrero, que se quita | `02_berto` |
+| **Perseguidor** | La gabardina y el bigote postizo | |
+| **YaporAky y Simón Alba** | El mismo delantal. Es la misma persona | |
+| **Mina** | Que es una niña con un abrigo grande | |
+| **Crimson** | El casco con lámpara | |
+| **Tomasa** | El delantal | |
+| **Rita** | Las coletas y la mochila | |
+| **Celia** | El gorro de agua | |
+| **Bartolo** | La servilleta | `12_lino` |
+| **Pura** | El chal rosa. Tiene 91 años | |
+| **Eusebio** | La gorra de cartero | `04_dante` |
+| **Cruelo:** Bilina, los dos Grin, Kibara, la vecina, el vecino y la criatura | La pluma negra que llevan todos y las botas de Bilina. Los dos Grin van vestidos igual, del revés | |
+
+**Las que sobran** están en `art_templates/personajes/skins/secundarios/` y en la lámina, al final. Un sitio donde harían falta: el Matón, el Ladrón, De la Imprenta y la Cabeza de familia salen varias veces a la vez en sus tramas, todos con la misma cara.
+
 ## Qué falta
 
-Mirado en el código y comparando los dibujos, no de memoria. Va con los dos lotes puestos.
+Mirado en el código y comparando los dibujos, no de memoria. Va con los tres lotes puestos.
 
-### Comparten cara sin tener por qué
-
-| Quién | Con quién |
-|---|---|
-| **Cazador Renegado** | Con Arteria Carmesí, Corazón Escarlata y el Centinela de Pórpora. Él se ve siempre; los otros tres, solo con el 3D apagado |
-| **Delincuente con Nen** | Con dos Púrpura del Corazón Carmesí. Igual: solo se nota el suyo |
-| **Cazador de Élite, Cazador Novel, Guardia de Mafia y Examinador** | Cada uno, con uno de Pórpora que ya tiene cuerpo. Igual |
-| **Carretero**, el de la caravana | Con el Comerciante Ambulante |
-| **Subastador** | Con el Mercader del Mercado Negro. 🟨 Le iría bien el `perista`, que no tiene sitio |
+**Nadie que se vea comparte ya cara sin querer.** Quedan dos grupos con el mismo dibujo, y solo se nota con los modelos en 3D apagados, porque todos tienen cuerpo propio: Arteria Carmesí, Corazón Escarlata y el Centinela de Pórpora; y los dos Púrpura del Corazón Carmesí.
 
 ### Con su cara, pero vieja
 
 | Quién | Qué pasa |
 |---|---|
-| **Las tramas, los expedientes y Cruelo** | Cincuenta y nueve caras hechas por un programa |
+| **Treinta y cinco de las tramas y de Cruelo** | Hechas por un programa. [Por qué no han cambiado](#quién-se-queda-como-estaba) |
 | **Los que se buscan** | Quince caras, una por cada cartel del autor, con seis ropas y cuatro colores. Las hace un programa, y [los carteles](../archivados/DISENO-PROFESIONES.md#1-el-cartel) están pintados con ellas: cambiar una cara es cambiar su cartel |
 
 ### Con skin y esperando otra cosa
@@ -195,24 +276,26 @@ Mirado en el código y comparando los dibujos, no de memoria. Va con los dos lot
 | **Las familias** | Los renaceres tercero a quinto |
 | **Milo Lucifer** | La skin `yevia_libro` no se parece a la suya: túnica gris lila cerrada, diadema y el libro a la espalda, y él lleva abrigo negro abierto con piel. Su cuerpo está hecho sobre la de antes, así que no basta con repintarlo. 🟨 Falta saber si es él o es otra persona |
 | **El timador y el perista** | Un sitio. Nadie del juego lo es todavía |
+| **Treinta y cinco secundarios** | Alguien a quien le vayan |
 
 ## Lo que no cuadra
 
-No lo he resuelto yo. Son las preguntas [SK1 a SK7](../DECISIONES.md#8-las-skins-que-mandaste).
+No lo he resuelto yo. Son las preguntas [SK1 a SK9](../DECISIONES.md#8-las-skins-que-mandaste).
 
 ## Cómo se ponen
 
 1. **Mirar si valen:** `python3 art_templates/personajes/revisar.py <skin.png o carpeta>`. Dice si mide lo que tiene que medir, si le falta un trozo, si es de brazo fino, si lleva cada lado distinto y si ya la tiene alguien.
-2. **Guardarlas:** `python3 art_templates/personajes/poner.py guardar <carpeta> <grupo>`. Van a `art_templates/personajes/skins/<grupo>/`, y no pisa ninguna que ya esté. Los generadores tampoco pisan a quien tenga ahí la suya.
+2. **Guardarlas:** `python3 art_templates/personajes/poner.py guardar <carpeta> <grupo>`. Van a `art_templates/personajes/skins/<grupo>/`, y no pisa ninguna que ya esté. Los generadores tampoco pisan a quien tenga la suya, ahí o en el archivo del punto 3.
 3. **Decir de quién es cada una,** en `art_templates/personajes/en-el-juego.json`: la skin y su archivo dentro de `textures/entity/`. Vale con un grupo entero (`"coliseo/coliseo_*": "coliseo/*"`).
 4. **Ponerlas:** `python3 art_templates/personajes/poner.py`, que las copia a su sitio. Con `mirar`, solo dice si alguna no coincide.
-5. **Si es un vecino,** una línea en `entity/Citizen` y su texto `citizen.myhunterxh.<id>` en los dos idiomas. Los de La Caldera, además, en `caldera/Folk`; un luchador del Coliseo, en `HeavensArena`, con su texto `arena.myhunterxh.fighter.<id>`.
+5. **Si es un vecino,** una línea en `entity/Citizen` y su texto `citizen.myhunterxh.<id>` en los dos idiomas. Los de La Caldera, además, en `caldera/Folk`; un luchador del Coliseo, en `HeavensArena`, con su texto `arena.myhunterxh.fighter.<id>`. Quien solo sale en la historia con la criatura de otro, como el carretero, también es una línea de `Citizen`, y en un plano se pone con `tipo#cara`.
 6. **Si lleva cada lado distinto** y su dueño no sale en una trama ni tiene cuerpo propio, su archivo va en `NpcBody.SIDED`. Las carpetas `ciudadano/`, `caldera/` y `coliseo/` ya cuentan enteras. Sin eso, el brazo y la pierna izquierdos salen copiados de los derechos.
-7. **La lámina:** apuntarlas en un archivo como `segundo_lote.json` y pasar `python3 art_templates/personajes/lamina.py art_templates/personajes/segundo_lote.json docs/img/skins-segundo-lote.jpg 11`. La del primer lote es `nuevas.json` con `skins-nuevas.jpg`.
+7. **La lámina:** apuntarlas en un archivo como `segundo_lote.json` y pasar `python3 art_templates/personajes/lamina.py art_templates/personajes/segundo_lote.json docs/img/skins-segundo-lote.jpg 11`. La del primer lote es `nuevas.json` con `skins-nuevas.jpg`. Para enseñar al lado la de antes, cada una lleva un tercer dato, su sitio en el juego, y la orden acaba en un commit anterior: `… tercer_lote.json docs/img/skins-tercer-lote.jpg 12 8355a047`.
+8. **Si es de un tipo con eco** (los de `textures/entity/echo`), rehacer el suyo: `python3 art_templates/personajes/eco.py <tipo>:<fila de los ojos>`. Sin decirle nada, dice a quién ya no se le parece.
 
 `python3 art_templates/personajes/revisar.py juego` dice quién comparte dibujo en el juego y a quién se le ve la raya del brazo fino. En la CI lo miran `SkinTests` (nadie con nombre lleva la cara de otro sin querer, y a nadie le falta la suya) y `BodyTests` (los dos lados, pintados).
 
-Fotos: `gente-skins-*`, `gente-ciudadanos-*`, `gente-coliseo-*` y `caldera-gente`, en [capturas pendientes](../CAPTURAS-PENDIENTES.md#la-gente-nueva).
+Fotos: `gente-skins-*`, `gente-con-la-suya-*`, `gente-secundarios-*`, `gente-ciudadanos-*`, `gente-coliseo-*` y `caldera-gente`, en [capturas pendientes](../CAPTURAS-PENDIENTES.md#la-gente-nueva).
 
 ### Si no está hecha para este cuerpo
 
@@ -220,4 +303,4 @@ Fotos: `gente-skins-*`, `gente-ciudadanos-*`, `gente-coliseo-*` y `caldera-gente
 
 ![El Cazador de Élite, el Delincuente con Nen y el Matón Callejero, antes y después, por delante, de lado y por detrás. En rosa, lo que se veía sin pintar. Dibujo, no foto del juego](../img/skins-repintadas.png)
 
-Así están arregladas las tres que quedaban, y las que llevan su mismo dibujo. A los dos primeros les faltaba la última columna del brazo por detrás. Al Matón Callejero, otra cosa: su skin solo tenía la segunda capa, y por los costados se veía hueco.
+Así se arreglaron las tres que quedaban, y las que llevan su mismo dibujo. El Cazador de Élite y el Delincuente con Nen ya tienen [otra, la del autor](#quienes-compartían-cara), pero lo repintado sigue en uno de Pórpora y en dos Púrpura, con el 3D apagado. A los dos primeros les faltaba la última columna del brazo por detrás. Al Matón Callejero, otra cosa: su skin solo tenía la segunda capa, y por los costados se veía hueco.

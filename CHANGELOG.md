@@ -41,6 +41,13 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.172.0] — 2027-01-02 — Cada uno con su cara, hasta el carretero (#NUEVO)
+
+- **Ya nadie comparte cara sin querer.** El Cazador Renegado, el Delincuente con Nen, el Cazador de Élite, el Cazador Novel, el Guardia de Mafia y el Examinador llevan la que ha dibujado el autor para cada uno. [Cómo son](docs/blockbench/SKINS.md#el-tercer-lote).
+- **El carretero de la caravana y el subastador** dejan de ser dos mercaderes vestidos igual. Al subastador se le ve también cuando pregunta quién puja, y en mundos ya empezados cambia solo.
+- **Veinticuatro personajes de las tramas y los expedientes** estrenan skin del autor: los Yostar, Fermín, los hermanos Blue, Dorian Pell o Rusa Norton, entre otros. Se llaman igual y dicen lo mismo.
+- **Los ecos** del Cazador Renegado y del Delincuente con Nen, en Lo Olvidado, se parecen a los nuevos.
+
 ## [0.171.0] — 2027-01-01 — Cosas pequeñas que faltaban (#NUEVO)
 
 - **El Zetsu te esconde de verdad.** Antes, casi ningún enemigo del mod te perdía. Ahora los que andan sueltos dejan de verte si estás a más de cuatro bloques o detrás de algo, y no se fijan en ti al pasar. Si les pegas, te encuentran. Los grupos, los furtivos, los jefes y la gente de la historia siguen como estaban.

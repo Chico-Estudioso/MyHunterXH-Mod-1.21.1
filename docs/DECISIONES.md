@@ -86,7 +86,7 @@ Los argumentos los confirmaste tú; esto son detalles que puse yo. **Ya están e
 
 ## 8. Las skins que mandaste
 
-Las 102 están [guardadas y miradas](blockbench/SKINS.md). Veinticinco ya salen en el juego. Lo que no sé:
+Los tres lotes están [guardados y mirados](blockbench/SKINS.md): ahí dice quién lleva cada una. Lo que no sé:
 
 | | Pregunta | Lo que haría |
 |---|---|---|
@@ -95,6 +95,7 @@ Las 102 están [guardadas y miradas](blockbench/SKINS.md). Veinticinco ya salen 
 | **SK3** | La ficha dice «Familia Carmín». ¿Es otro nombre del Corazón Carmesí? | Dejarlo en Corazón Carmesí |
 | **SK5** | La ficha llama «Mercadera de telas» a quien en el juego es «Mercader Temático». Vende talismanes, sedas y estatuas. ¿Le cambio el nombre? | «Mercadera Temática» |
 | **SK7** | Ninguna de las nuevas trae nombre propio. ¿Quién lo lleva? | Al menos quien manda en cada aldea, su Huésped y las cabezas de familia. Se apuntan en [`PERSONAJES-PENDIENTES.md`](PERSONAJES-PENDIENTES.md) |
+| **SK9** | De las 59 de secundarios he puesto 24. A los otros 35 no les va ninguna: el juego dice algo que se ve de ellos (el cubo de Nico, las tres llaves de Kams, la pluma negra de Cruelo) y la skin no lo lleva. [Quiénes son y qué se perdería](blockbench/SKINS.md#quién-se-queda-como-estaba). ¿Los cambio igual? | Dejarlos, y usar las que sobran para que los matones, los ladrones y los de la Imprenta no salgan todos con la misma cara |
 
 ## 9. Los cazadores furtivos
 

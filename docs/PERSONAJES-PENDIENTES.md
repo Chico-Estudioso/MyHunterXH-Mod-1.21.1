@@ -187,7 +187,7 @@ Criaturas y cuerpos que no se arreglan con una skin. **Los hace la sesión de Bl
 
 ## 6. Los que ya están en el juego
 
-Tienen nombre y cara. **Las caras las dibuja un programa,** así que puedes cambiar cualquiera: el archivo es lo que pone debajo, en azul.
+Tienen nombre y cara. Puedes cambiar cualquiera: el archivo es lo que pone debajo, en azul.
 
 ![Las caras de ahora, con su archivo debajo](img/personajes-caras.jpg)
 
@@ -201,9 +201,10 @@ Lo que yo cambiaría primero:
 | **La Caldera** | Las quince que mandaste, una por oficio | Skin, en el juego (#371) | 🔀 |
 | **Los quince del Coliseo y los vecinos** | Llevaban la cara de otro | Skin, en el juego (#371) | 🔀 |
 | **Quien te enseña cada profesión, Pablo y Ruxiona** | Ya llevan la que mandaste, con cuerpo | Imagen, en el juego (#371) | 🔀 |
-| **Cazador Renegado** y **Delincuente con Nen** | Llevan la cara de dos del Corazón Carmesí | ✏️ | ⬜ |
-| **Carretero** y **Subastador** | Llevan la cara de dos mercaderes. Al Subastador le pondría el `perista` que mandaste, que no tiene sitio | ✏️ | ⬜ |
-| **Las otras 59 de las tramas** | Siguen siendo las del programa | ✏️ | ⬜ |
+| **Cazador Renegado, Delincuente con Nen, Cazador de Élite, Cazador Novel, Guardia de Mafia y Examinador** | Compartían cara. Ya tienen [la que mandaste](blockbench/SKINS.md#el-tercer-lote) | Skin, en el juego (#NUEVO) | 🔀 |
+| **Carretero** y **Subastador** | Llevaban la de dos mercaderes. Ya tienen la suya | Skin, en el juego (#NUEVO) | 🔀 |
+| **Veinticuatro de las tramas y los expedientes** | Llevan [la que mandaste que mejor les va](blockbench/SKINS.md#los-secundarios-uno-por-uno) | Skin, en el juego (#NUEVO) | 🔀 |
+| **Las otras treinta y cinco** | Siguen siendo las del programa: [el juego cuenta algo de ellas que ninguna de las que sobran lleva](blockbench/SKINS.md#quién-se-queda-como-estaba). Si las quieres cambiar, hazlas con eso puesto | ✏️ | ⬜ |
 
 Las de las tramas y las de Cruelo van en la carpeta `personaje/`. Vispen, Mateo, Estrada, Luna Fall y Lance tienen más de una cara, de jóvenes o de ahora: ya están [sacadas de las que mandaste](blockbench/GENTE.md#la-misma-persona-en-otra-versión). Si algún día cambias una, dímelo y adapto las otras.
 
