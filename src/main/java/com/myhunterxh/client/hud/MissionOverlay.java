@@ -112,6 +112,7 @@ public final class MissionOverlay implements LayeredDraw.Layer {
         if (goal == null && view == null && signal == null && alarm == null && tomb == null) return;
 
         int x = onLeft ? MARGIN : g.guiWidth() - W - MARGIN, y = onLeft ? LEFT_TOP : RIGHT_TOP, room = floor(mc, g, delta, x) - y;
+        if (TitleFit.covers(mc, g, x, x + W, delta.getGameTimeDeltaPartialTick(false))) return; // el cartel grande, un momento, va antes
         // Lo que se busca va lo primero: sin las rayas no se encuentra a nadie.
         List<FormattedText> notes = signal == null && tomb == null ? List.of() : mc.font.getSplitter().splitLines(tomb != null ? tomb.line() : Lost.notes(Lost.of(cap)), W - 14, Style.EMPTY);
         int told = signal == null && alarm == null && tomb == null || room < SIGNAL + PAD ? 0 : SIGNAL + LINE * Math.min(Math.min(tomb != null ? WALL : MOST_NOTES, notes.size()), (room - SIGNAL - PAD) / LINE);

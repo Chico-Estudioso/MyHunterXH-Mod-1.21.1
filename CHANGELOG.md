@@ -63,7 +63,7 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **El Zetsu te esconde de verdad.** Antes, casi ningún enemigo del mod te perdía. Ahora los que andan sueltos dejan de verte si estás a más de cuatro bloques o detrás de algo, y no se fijan en ti al pasar. Si les pegas, te encuentran. Los grupos, los furtivos, los jefes y la gente de la historia siguen como estaban.
 - **Los seis Guardianes de Pórpora, explicados.** La primera vez que uno va a por ti, un consejo dice qué son. En su ficha pone cómo pelea cada uno y dónde está, y el Libro los cuenta en el capítulo de la isla.
 - **El Bestiario, también en inglés.** Las setenta y cinco fichas solo estaban en español. El Candidato al Examen y Shizuku Murasaki se llaman ya igual en la ficha que en el mundo.
-- **Quien habla ya no tapa lo que tienes que leer:** ni lo que dice el Gyo, ni la orden de una Calamidad, ni la ayuda de tu forma.
+- **Quien habla ya no tapa lo que tienes que leer:** ni lo que dice el Gyo, ni la orden de una Calamidad, ni la ayuda de tu forma. El panel de misiones también se quita mientras hay un cartel grande en medio.
 - **El Cazador de Élite, el Delincuente con Nen y el Matón Callejero** ya no tienen trozos del cuerpo sin pintar. [Antes y después](docs/blockbench/SKINS.md#si-no-está-hecha-para-este-cuerpo).
 - **Los cazadores furtivos son el Cártel Ámbar,** y se descubre al vencer a la jefa. Desde el nivel 70 la misión dice que alguien los manda y dónde buscarla.
 - **Su misión ya cuenta en el momento** los campamentos y las presas. Antes, el número no cambiaba hasta volver a entrar en la partida.

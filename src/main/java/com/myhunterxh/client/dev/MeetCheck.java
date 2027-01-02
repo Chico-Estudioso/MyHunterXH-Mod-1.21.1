@@ -68,7 +68,7 @@ final class MeetCheck {
         shot(mc, Teacher.PAIRO, 13_200, 5.4, 6.4, -5.6);
         shot(mc, Teacher.ILLUMI, 18_000, 1.6, 0.6, 5.4);
         ask(mc, Teacher.ILLUMI, () -> { }); // habla él
-        shot(mc, Teacher.SHIZUKU, 13_200, 5.4, 3.4, 5.4);
+        shot(mc, Teacher.SHIZUKU, 13_200, -5.6, 2.8, 2.6);
         shot(mc, Teacher.BISCUIT, "", 6_000, s -> { }, new Vec3(4, 3.2, 6.5), new Vec3(4.5, 0.8, -1), 20);
         shot(mc, Teacher.KORTOPI, "", 6_000, s -> asked(s, "real", 1), new Vec3(4.5, 4.8, -4), new Vec3(0, 0.4, 5), 20);
         shot(mc, Teacher.MOREL, "", 18_000, s -> asked(s, "light", 10), new Vec3(7.5, 3.4, 1), new Vec3(0, 1.3, 4.6), 130); // que les dé tiempo a salir
@@ -124,8 +124,9 @@ final class MeetCheck {
         ClientCheck.server(p -> {
             Meeting it = Meetings.of(p);
             Vec3 at = it == null ? null : it.host() != null ? it.host().position() : it instanceof GingErrand camp && camp.note() != null ? Vec3.atBottomCenterOf(camp.note()) : null;
-            if (at != null) there = at;
-            now = at != null ? it.teacher.id : "";
+            boolean here = at != null && at.closerThan(spot, APART / 2); // y no donde estaba el de antes
+            if (here) there = at;
+            now = here ? it.teacher.id : "";
         });
         return now;
     }
