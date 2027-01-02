@@ -28,6 +28,8 @@ import com.myhunterxh.nen.technique.KoHandler;
 import com.myhunterxh.nen.technique.Stances;
 import com.myhunterxh.phone.Bestiary;
 import com.myhunterxh.squad.Poachers;
+import com.myhunterxh.story.Speech;
+import com.myhunterxh.story.SpeechLog;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -188,6 +190,33 @@ public final class LooseTests {
                 MyHunterXH.LOGGER.info("DESPIERTA a nivel {}: se para {} ticks; un golpe igual le quita {} antes y {} después", FoeGrowth.level(foe), stood, asleep, awake);
                 check(asleep > awake * 1.1F, "Despertando le entra lo mismo que después: " + asleep + " y " + awake);
                 next();
+            }
+        }.run();
+    }
+
+    /** Lo de su casa lo dice una sola vez a cada cual, y nunca encima de otra cosa que le estén diciendo. */
+    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = LONG)
+    public static void hisHomeIsToldOnce(GameTestHelper helper) {
+        new Scene(helper, 6, 30) {
+            @Override
+            void play() {
+                if (t != 0) {
+                    foe.discard();
+                    finish();
+                    return;
+                }
+                for (round = 0; round < 3; round++) {
+                    bring("despierta_contigo", 11);
+                    if (round == 0) Speech.tell(p, "§6[Netero] §fHola.");
+                    else Speech.hurry(p);
+                    foe.knack().hurry();
+                    check(its().isNenActivated(), "No despierta");
+                    long told = cap().speech().entries().stream().filter(e -> e.text().contains(Awakening.HOME)).count();
+                    check(told == (round == 0 ? 0 : 1), round == 0 ? "Habla encima de otra persona" : "En la vuelta " + round + " lo ha dicho " + told + " veces");
+                    if (round == 2) check(!Speech.isListening(p), "Lo repite");
+                }
+                SpeechLog.Entry said = cap().speech().entries().stream().filter(e -> e.text().contains(Awakening.HOME)).findFirst().orElseThrow();
+                check(said.name().equals("Yango Sergon") && said.face().equals("despierta_contigo") && !said.call(), "No se sabe quién lo dice: " + said);
             }
         }.run();
     }

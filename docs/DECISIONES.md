@@ -36,7 +36,7 @@ Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres 
 | **ME11** | [La maestría](DISENO-MAESTRIA.md#entre-personas-1): con nivel 30 no se le gana a un 100 ni parándolo casi todo. Sí de 45 contra 60, y de 60 contra 100 | Dejarlo así. Es lo que sale de que los Hatsus manden |
 | **ME12** | La lección de posturas iba a acabar parando tres golpes de tu instructor, y dijiste que lo suyo no se toca | No hacerlo. Lo enseña un consejo la primera vez que paras |
 | **ME13** | El duelo que pide Ging en su encargo ahora es de verdad: a nivel 60, unos 28 segundos y casi toda tu vida si solo pegas. Son cuentas | Dejarlo. Perder no cuesta nada |
-| **DF4** | La historia de Yango Sergon, Sargento Escarlata, Krust Goldon, Denkonito y Pirs Sitto | Una frase de cada uno basta para lo que dicen. ¿Yango Sergon es familia de **Sergon**, quien cerró la Segunda Muralla, y de **Lía Sergon**? |
+| **DF4** | La historia de Sargento Escarlata, Krust Goldon, Denkonito y Pirs Sitto. Y si **Lía Sergon** también es de la familia de Yango y de Sergon | Una frase de cada uno basta para lo que dicen |
 
 ## 3. La tercera opción al acabar una trama ✅
 
@@ -109,6 +109,7 @@ Los tres lotes están [guardados y mirados](blockbench/SKINS.md): ahí dice qui�
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
 
 - ✅ **Quién pregunta por Kurapika,** de la IN8 (2027-01-02): compran ojos para quien colecciona los de los Kurta. Sirve luego para la trama de ese linaje. Hecho: [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md#quién-pregunta-por-kurapika).
+- ✅ **Yango Sergon,** de la DF4 (2027-01-02): es familia de Sergon, y nadie lo dice claro. Él cree que Sergon murió allí. Una frase cada uno, sobre la misma silla: [`GUION-HISTORIA.md`](GUION-HISTORIA.md#arco-10--las-caras-mar-colgante).
 - ✅ **Las Maus** (2027-01-01): 24, cuatro por tipo; se llevan todas, se eligen con la rueda y se lanzan con la 9; una recarga para todas; un material por tipo; y se quitan las dos que podía llevar cualquiera. Los números son propuesta mía y se afinan jugando: [`DISENO-MAU.md`](DISENO-MAU.md). Sin hacer.
 - ✅ **FU1 a FU3** (2027-01-02): la gente los llama cazadores furtivos y, al vencer a la jefa, descubres que son el **Cártel Ámbar**. Van por su cuenta: cazan bestias y Cazadores por dinero, y no le deben nada a nadie. Ella es solo «la jefa», y los suyos se quedan con su papel hasta que les pongas nombre. Hecho: [`DISENO-FURTIVOS.md`](DISENO-FURTIVOS.md#quiénes-son).
 - ✅ **La pista de Luna Fall** (2027-01-02): «Aprobó, y nadie recuerda su cara.» Hecho.

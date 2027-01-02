@@ -679,6 +679,16 @@ Empieza **al renacer por tercera vez** y termina cuando se puede **renacer por c
 | Ofelia Marr | Miraba atrás en cada loma, por si alguien se quedaba. Al final se quedó ella |
 | Tarn | Tiene los ojos cerrados. Parece que está contando |
 
+**La silla.** Con la tercera cara, Sergon se acuerda de su casa. Es nuevo y la frase es mía 🟨; lo demás de esta escena no cambia.
+
+> **Sergon:** En mi casa yo tenía una silla junto a la ventana. Ya será de otra persona.
+
+Se lo cruza quien haya oído a **Yango Sergon**, el enemigo que enciende su Nen delante de ti. La suya también es mía 🟨 y la dice una sola vez a cada cual, al encenderlo:
+
+> **Yango:** En mi casa hay una silla vacía desde hace cincuenta años. No va a haber dos.
+
+🟦 Son familia y nadie lo dice claro. Yango cree que Sergon murió allí. Lo decidió el autor el 2027-01-02.
+
 **Caribdis**
 
 > *(El agua no se mueve. Tú sí te mueves, y tu reflejo llega tarde.)*

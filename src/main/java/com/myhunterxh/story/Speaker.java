@@ -45,6 +45,7 @@ public record Speaker(String name, int color, String face, Kind kind, boolean ph
         person("Cartel Yevia", Cast.YEVIA_AGENTE.actor(), true);
         person("Examinador", "examiner", false);
         person("Meruem", "meruem", false);
+        person("Yango Sergon", "despierta_contigo", false);
         person("El Primero", "el_primero", false);
         person(ActFour.IVEN, "el_primero", false);
         person("Forzado", "forzado", false);

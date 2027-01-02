@@ -210,7 +210,10 @@ final class WallCheck {
         steps.add(once(() -> {
             for (int i = 0; i < Districts.MEMORIES; i++) {
                 expect.accept(!Districts.isLairOpen(state(), realm), "Muralla: la guarida de " + realm.id + " se abre con " + i + " recuerdos");
+                StoryDialogue.clear(p());
                 Expedition.remember(p(), memories.get(i));
+                boolean speaks = realm == Realm.FRAGUAS && i == 0 || realm == Realm.MAR_COLGANTE && i + 1 == ActFour.CHAIR;
+                expect.accept(StoryDialogue.isPlaying(p()) == speaks, "Muralla: con el recuerdo " + (i + 1) + " de " + realm.id + (speaks ? " Sergon no dice nada" : " se oye algo que no toca"));
             }
             expect.accept(Districts.isLairOpen(state(), realm), "Muralla: con " + Districts.MEMORIES + " recuerdos no se abre la guarida de " + realm.id);
             int jenny = cap().getJenny();

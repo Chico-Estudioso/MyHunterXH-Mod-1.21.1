@@ -44,6 +44,9 @@ public final class ActFour {
     /** Ticks que pasan, como poco, entre una visita y la siguiente. */
     private static final int VISIT = 12_000;
 
+    /** Con cuántas caras del Mar Colgante se acuerda Sergon de su casa: es la misma silla de la que habla Yango ({@code foe/Awakening}). */
+    public static final int CHAIR = 3;
+
     /** Hasta qué tick no se le vuelve a preguntar. */
     private static final Map<UUID, Integer> QUIET = new HashMap<>();
 
@@ -136,6 +139,7 @@ public final class ActFour {
 
     /** Ha encontrado un recuerdo. */
     static void onMemory(ServerPlayer p, INenCapability cap, Realm realm, int have) {
+        if (realm == Realm.MAR_COLGANTE && have == CHAIR) StoryDialogue.speak(p, List.of(Component.translatable("expedition.myhunterxh.sergon_chair")), null);
         if (realm != Realm.FRAGUAS || have != 1) return;
         StoryDialogue.play(p, List.of(
                 scene("Es una chapa de latón. La ceniza se cae sola al tocarla."),
