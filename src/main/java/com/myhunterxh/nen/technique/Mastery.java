@@ -100,7 +100,11 @@ public enum Mastery {
         INenCapability cap = NenCapabilityProvider.get(p);
         if (!skill.isUnlocked(cap) || rival == p || !(rival instanceof Player) && !canHurt(rival)) return;
         Map<String, Integer> seen = COUNTED.computeIfAbsent(p.getUUID(), k -> new HashMap<>());
-        if (seen.merge(id() + rival.getUUID(), 1, Integer::sum) > NenConfig.COMMON.craftEach.get()) return;
+        if (seen.merge(id() + rival.getUUID(), 1, Integer::sum) <= NenConfig.COMMON.craftEach.get()) gains(p, cap);
+    }
+
+    /** Un uso bueno más, sea de una pelea o de la clase de un instructor. */
+    public void gains(ServerPlayer p, INenCapability cap) {
         int before = grade(cap);
         cap.mastery().add(this);
         int now = grade(cap);

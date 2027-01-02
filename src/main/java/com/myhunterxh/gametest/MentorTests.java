@@ -39,6 +39,7 @@ import com.myhunterxh.nen.skills.AuraActivation;
 import com.myhunterxh.nen.skills.SkillTree;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.technique.GyoHandler;
+import com.myhunterxh.nen.technique.Mastery;
 import com.myhunterxh.nen.technique.RenHandler;
 import com.myhunterxh.nen.technique.Stances;
 import com.myhunterxh.nen.technique.TenHandler;
@@ -725,6 +726,9 @@ public final class MentorTests {
                     if (plays) y.check(score[0] >= kind.marks()[1].get(), kind + ": jugándola bien solo da " + score[0]);
                     else y.check(score[0] < kind.marks()[0].get() && bond == 0, kind + ": se aprueba sin hacer nada, con " + score[0]);
                     y.check(!y.teacher.isBusy(), kind + ": su instructor se queda ocupado");
+                    int practised = java.util.Arrays.stream(Mastery.values()).mapToInt(y.cap.mastery()::uses).sum();
+                    if (kind == LessonKind.POSTURAS) y.check(practised == (plays ? NenConfig.COMMON.craftEach.get() : 0), "La lección de posturas " + (plays ? "jugada" : "sin hacer nada") + " cuenta " + practised + " usos");
+                    for (Mastery m : Mastery.values()) y.cap.mastery().set(m, 0);
                 }));
             }
         }
