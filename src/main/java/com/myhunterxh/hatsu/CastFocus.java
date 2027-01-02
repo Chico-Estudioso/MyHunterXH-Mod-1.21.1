@@ -4,12 +4,9 @@ import com.myhunterxh.hatsu.custom.CustomEffect;
 import com.myhunterxh.hatsu.custom.CustomHatsuTechnique;
 import com.myhunterxh.nen.NenType;
 
-import java.util.HashMap;
-import java.util.Map;
-
 /**
  * Dónde concentra la energía cada técnica: decide la postura del cuerpo y el punto en el que se junta el aura.
- * El de cada Hatsu está en su ficha, {@link HatsuSheets}; el de cada Mau, aquí.
+ * El de cada Hatsu está en su ficha, {@link HatsuSheets}; el de cada Mau, en su línea de {@link com.myhunterxh.nen.mau.MauRegistry}.
  */
 public enum CastFocus {
     /** El puño, atrás en la cadera. Sale en un directo. */
@@ -56,25 +53,6 @@ public enum CastFocus {
     /** Cuándo empieza la palma a recorrer el arma, en ticks. Acaba en {@code EDGE.peak}. */
     public static final float EDGE_FROM = 2.4F;
 
-    private static final Map<String, CastFocus> BY_MAU = new HashMap<>();
-
-    static {
-        mau(LEAP, "enhancer", "enhancer_quimera");
-        mau(BODY, "enhancer_furia", "aura_nova");
-        mau(FIST, "enhancer_puno_certero");
-        mau(PALM, "transmuter", "manipulator_fundir");
-        mau(PALMS, "transmuter_quimera", "emitter", "emitter_quimera");
-        mau(GROUND, "transmuter_terreno");
-        mau(GUARD, "transmuter_manto", "vacuum_step");
-        mau(THROW, "emitter_granada");
-        mau(FINGER, "emitter_perforante", "manipulator_aguja");
-        mau(DRAW, "conjurer", "conjurer_quimera", "conjurer_hoja");
-        mau(RAISE, "conjurer_muro", "specialist_cupula");
-        mau(STRINGS, "manipulator", "manipulator_quimera");
-        mau(CLASP, "specialist", "specialist_quimera");
-        mau(MIND, "specialist_campo");
-    }
-
     /** Nombre de sus animaciones en {@code player_animations/}: {@code <id>.charge}, {@code .release} y {@code .channel}. */
     public final String id;
 
@@ -93,15 +71,6 @@ public enum CastFocus {
 
     /** El segundo toque, si no se hace como el primero: las esporas se saltan desde el suelo y se tiran con la mano; la sangre se llama con las dos y se lanza con una. */
     public static CastFocus again(HatsuTechnique tech) { return HatsuSheets.get(tech.id()) instanceof HatsuSheets.Sheet sheet ? sheet.gestureAgain() : of(tech); }
-
-    private static void mau(CastFocus focus, String... ids) {
-        for (String id : ids) BY_MAU.put(id, focus);
-    }
-
-    /** El gesto de una Mau. */
-    public static CastFocus ofMau(String mau, NenType type) { return BY_MAU.getOrDefault(mau, of(type)); }
-
-    public static boolean isMauMapped(String mau) { return BY_MAU.containsKey(mau); }
 
     /** True si la técnica tiene su punto elegido a mano. */
     public static boolean isMapped(String techniqueId) { return HatsuSheets.get(techniqueId) != null; }

@@ -70,6 +70,13 @@ public final class ModEffects {
                     .addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, MyHunterXH.id("sea_legs"), 0.3,
                             net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
+    /** Paso elemental, una Mau del Transmutador: con la tierra se sube un bloque sin saltar, y con el veneno se trepa ({@code hunt/Instincts}). */
+    public static final DeferredHolder<MobEffect, MobEffect> STONE_STEP =
+            EFFECTS.register("stone_step", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0x9A6B3A) {}
+                    .addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.STEP_HEIGHT, MyHunterXH.id("stone_step"), 0.5,
+                            net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+    public static final DeferredHolder<MobEffect, MobEffect> CLINGING = boon("clinging", 0x8BD12E);
+
     /** Lo que dura de tres Hatsus: el elemento prestado, los latidos en la mira y el hilo que sujeta. Lo que hacen está en hatsu/inner. */
     public static final DeferredHolder<MobEffect, MobEffect> ELEMENT_LORD = boon("element_lord", 0x5FC8FF);
     public static final DeferredHolder<MobEffect, MobEffect> PERFECT_PULSE = boon("perfect_pulse", 0xFFD23C);

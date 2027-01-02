@@ -55,7 +55,6 @@ public class MyHunterXH {
 
     private void commonSetup(final FMLCommonSetupEvent event) {
         com.myhunterxh.hatsu.Hatsus.init();
-        com.myhunterxh.nen.mau.Maus.init();
         LOGGER.info("[MyHunterXH] Setup comun completado. Nen listo.");
     }
 

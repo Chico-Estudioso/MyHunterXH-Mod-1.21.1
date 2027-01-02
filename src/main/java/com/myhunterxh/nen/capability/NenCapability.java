@@ -33,7 +33,8 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     private float bonusMaxAura = 0.0F;
     private String attunedTalisman = "";
     private String equippedRelic = "";
-    private String equippedMau = ""; // id de la Mau equipada ("" = la de tu tipo por defecto)
+    private String equippedMau = ""; // la Mau elegida en la barra ("" = la que viene con el tipo)
+    private String quickMau = "";
     private int hunterXP = 0;
     private HunterRank hunterRank = HunterRank.NONE;
     private int hunterLevel = 1;
@@ -187,6 +188,8 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     @Override public void setEquippedMau(String mauId) {
         this.equippedMau = mauId == null ? "" : mauId;
     }
+    @Override public String getQuickMau() { return quickMau; }
+    @Override public void setQuickMau(String mauId) { this.quickMau = mauId == null ? "" : mauId; }
     @Override public Set<String> getUnlockedMaus() { return unlockedMaus; }
     @Override public void unlockMau(String mauId) {
         if (mauId != null && !mauId.isEmpty()) unlockedMaus.add(mauId);
@@ -379,14 +382,6 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
     @Override public java.util.UUID getPrimedTarget() { return primedTarget; }
     @Override public void setPrimedTarget(java.util.UUID target) { this.primedTarget = target; }
 
-    // Ventanas transitorias de Maus con enganche de combate (no se guardan ni se sincronizan).
-    private int punoCerteroUntilTick = 0;
-    private int mantoUntilTick = 0;
-    @Override public int getPunoCerteroUntilTick() { return punoCerteroUntilTick; }
-    @Override public void setPunoCerteroUntilTick(int tick) { this.punoCerteroUntilTick = tick; }
-    @Override public int getMantoUntilTick() { return mantoUntilTick; }
-    @Override public void setMantoUntilTick(int tick) { this.mantoUntilTick = tick; }
-
     @Override public Map<String, Integer> getHatsuCooldowns() { return hatsuCooldowns; }
     @Override public int getHatsuCooldown(String id) { return hatsuCooldowns.getOrDefault(id, 0); }
     @Override public void setHatsuCooldown(String id, int ticks) {
@@ -568,6 +563,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         this.attunedTalisman = other.getAttunedTalisman();
         this.equippedRelic = other.getEquippedRelic();
         this.equippedMau = other.getEquippedMau();
+        this.quickMau = other.getQuickMau();
         this.hunterXP = other.getHunterXP();
         this.hunterRank = other.getHunterRank();
         this.hunterLevel = other.getHunterLevel();
@@ -710,6 +706,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         tag.putString("attunedTalisman", attunedTalisman);
         tag.putString("equippedRelic", equippedRelic);
         tag.putString("equippedMau", equippedMau);
+        tag.putString("quickMau", quickMau);
         tag.putInt("hunterXP", hunterXP);
         tag.putString("hunterRank", hunterRank.getSerialName());
         tag.putInt("hunterLevel", hunterLevel);
@@ -909,6 +906,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         attunedTalisman = tag.getString("attunedTalisman");
         equippedRelic = tag.getString("equippedRelic");
         equippedMau = tag.getString("equippedMau");
+        quickMau = tag.getString("quickMau");
         currentAura = Mth.clamp(tag.getFloat("currentAura"), 0.0F, maxAura);
         hunterXP = tag.getInt("hunterXP");
         hunterRank = HunterRank.byName(tag.getString("hunterRank"));
@@ -959,6 +957,7 @@ public class NenCapability implements INenCapability, INBTSerializable<CompoundT
         for (int i = 0; i < mausTag.size(); i++) {
             unlockedMaus.add(mausTag.getString(i));
         }
+        com.myhunterxh.nen.mau.MauUnlocks.settle(this); // las partidas de antes de la 0.173 guardan otras
 
         shuApps.clear();
         CompoundTag shuAppsTag = tag.getCompound("shuApps");
