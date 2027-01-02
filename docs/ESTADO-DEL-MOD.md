@@ -1,10 +1,12 @@
-# Estado del mod — MyHunterXH (NeoForge 1.21.1)
+# Estado del mod — Hunter x Hunter – Nen Reborn (NeoForge 1.21.1)
 
 Mapa maestro y **estado al día** de todos los subsistemas. Índice de los docs de diseño/seguimiento.
 Leyenda: ✅ implementado · 🟡 parcial / en curso · 🎨 diseñado (sin cablear) · ⬜ por hacer.
 
 > **Qué está en curso y qué falta por probar: [`SEGUIMIENTO.md`](SEGUIMIENTO.md).** Este documento explica qué hay y
 > cómo funciona. Última revisión: 2026-12-24.
+
+La ficha de Mods usa **Hunter x Hunter – Nen Reborn** y el [icono NR](../src/main/resources/pack.png). Los menús muestran **Nen Reborn**. El identificador técnico sigue siendo `myhunterxh`.
 
 ## Estructura (paquetes, aprox.)
 

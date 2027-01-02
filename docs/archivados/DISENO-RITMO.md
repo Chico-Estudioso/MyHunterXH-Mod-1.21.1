@@ -117,7 +117,7 @@ Gon te la regala al llegar a ★1. En blanco, para que la pintes. Tres pegatinas
 
 ## A tu ritmo (W7)
 
-Un ajuste para todo el mundo, en **Mods → MyHunterXH → Configuración** o con `/hxh ritmo`:
+Un ajuste para todo el mundo, en **Mods → Hunter x Hunter – Nen Reborn → Configuración** o con `/hxh ritmo`:
 
 | Ritmo | Experiencia | Lo que piden las pruebas |
 |---|---|---|

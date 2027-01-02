@@ -47,5 +47,11 @@ jobs:
         run: |
           mc=$(sed -n 's/^minecraft_version=//p' gradle.properties)
           mod=$(sed -n 's/^mod_version=//p' gradle.properties)
-          cp "build/libs/myhunterxh-$mod.jar" "MyHunterXH-$mc-$mod.jar"
-          gh release upload "$TAG" "MyHunterXH-$mc-$mod.jar" --clobber
+          marca=$(sed -n 's/^mod_archive=//p' gradle.properties)
+          archivo="build/libs/$marca-$mc-$mod.jar"
+          # Permite volver a publicar desde etiquetas anteriores al cambio de nombre.
+          if [ -z "$marca" ]; then
+            archivo="MyHunterXH-$mc-$mod.jar"
+            cp "build/libs/myhunterxh-$mod.jar" "$archivo"
+          fi
+          gh release upload "$TAG" "$archivo" --clobber

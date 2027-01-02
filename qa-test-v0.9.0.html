@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MyHunterXH · Guía de pruebas (QA) v0.9.0</title>
+<title>Nen Reborn · Guía de pruebas (QA) v0.9.0</title>
 <style>
   :root{
     --bg:#0e1116; --panel:#161b22; --panel2:#1c2230; --border:#2b3340;
@@ -77,7 +77,7 @@
 </head>
 <body>
 <header>
-  <h1>🧪 MyHunterXH — Guía de pruebas</h1>
+  <h1>🧪 Nen Reborn — Guía de pruebas</h1>
   <span class="tag">v0.9.0 · NeoForge 1.21.4</span>
   <div class="spacer"></div>
   <span class="progress" id="progress">0 / 0 probados</span>
@@ -122,7 +122,7 @@ const LS = "myhunterxh_qa_v090";
 const DATA = [
  ["⚙️ Instalación y arranque", [
    ["El juego arranca con el mod sin crash y sin errores en el log","Mira el log si ves WARN/ERROR de myhunterxh"],
-   ["Aparece la pestaña creativa de MyHunterXH con todos los items","Item: <code>nen_tab</code>"],
+   ["Aparece la pestaña creativa de Nen Reborn con todos los items","Item: <code>nen_tab</code>"],
    ["Las texturas/modelos de items y bloques cargan (sin cubos morados)",""],
  ]],
  ["🌀 Despertar del Nen", [
@@ -140,7 +140,7 @@ const DATA = [
    ["En revela entidades/aura en un radio","Tecla <code>N</code>"],
    ["Gyo enfoca la vista (ver In / detalles ocultos)","Tecla <code>C</code>"],
    ["Ryu reparte el aura dinámicamente (ataque/defensa)","Tecla <code>Y</code>"],
-   ["Las teclas no chocan con acciones vanilla y son rebindeables","Categoría 'MyHunterXH' en Controles"],
+   ["Las teclas no chocan con acciones vanilla y son rebindeables","Categoría 'Nen Reborn' en Controles"],
  ]],
  ["📊 HUD y feedback", [
    ["La barra de aura se muestra y se vacía/llena correctamente","NenHudRenderer"],
@@ -292,7 +292,7 @@ function updateCounts(){
 // ---- Generar informe ----
 function buildReport(){
   const sym={ok:'✅',fail:'❌',na:'➖'};
-  let out=`# Informe de pruebas — MyHunterXH v0.9.0\n\n`;
+  let out=`# Informe de pruebas — Nen Reborn v0.9.0\n\n`;
   const m=id=>document.getElementById(id).value.trim();
   if(m('m_tester'))out+=`- **Tester:** ${m('m_tester')}\n`;
   if(m('m_mc'))out+=`- **MC/NeoForge:** ${m('m_mc')}\n`;
