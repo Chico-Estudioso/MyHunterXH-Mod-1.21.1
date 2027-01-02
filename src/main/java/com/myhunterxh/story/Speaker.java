@@ -46,6 +46,10 @@ public record Speaker(String name, int color, String face, Kind kind, boolean ph
         person("Examinador", "examiner", false);
         person("Meruem", "meruem", false);
         person("Yango Sergon", "despierta_contigo", false);
+        person("Sargento Escarlata", "veterano_mafia", false);
+        person("Krust Goldon", "escudo_nen", false);
+        person("Denkonito", "perseguidor_nen", false);
+        person("Pirs Sitto", "tirador_nen", false);
         person("El Primero", "el_primero", false);
         person(ActFour.IVEN, "el_primero", false);
         person("Forzado", "forzado", false);

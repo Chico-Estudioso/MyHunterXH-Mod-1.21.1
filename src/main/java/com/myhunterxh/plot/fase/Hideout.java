@@ -208,6 +208,6 @@ public final class Hideout extends Scene {
         LaFaseQueQuitaron.say(p, q -> {
             LaFaseQueQuitaron.state(q).note(told(beat), 1);
             NenCapabilityProvider.sync(q);
-        }, "2." + beat + "#2", "2." + beat + ".clue");
+        }, "2." + beat + (beat.equals(LaFaseQueQuitaron.LIA) ? "#3" : "#2"), "2." + beat + ".clue"); // Lía dice una frase más, la de la silla
     }
 }

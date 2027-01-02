@@ -2,7 +2,7 @@
 
 Son 23 de [los que pidió el autor](DISENO-BLOQUE-GRANDE.md#2--veinticuatro-hatsus) y tres que antes eran [habilidades natas](DISENO-RENACER.md#dónde-acaba-cada-nata). El que falta para los 24, el Arma con voluntad, es un objeto: está [al final](#arma-con-voluntad).
 
-**Veinte ya se consiguen jugando,** con los [doce instructores nuevos](GUION-INSTRUCTORES.md#cómo-han-quedado-los-doce). Cinco esperan a la aldea de su familia: Campo de niebla, Mar abierto, Dos en uno, Ritual de sangre y Cinco corazones. Y Señor del elemento, a alguien de los linajes. Para probarlos: `/hxh hatsu learn <id>`, con el nombre que lleva cada uno en [`HATSU_MECHANICS.md`](HATSU_MECHANICS.md#los-veintiséis-nuevos).
+**Veinte ya se consiguen jugando,** con los [doce instructores nuevos](GUION-INSTRUCTORES.md#cómo-han-quedado-los-doce). Cinco esperan a la aldea de su familia: Campo de niebla, Mar abierto, Dos en uno, Ritual de sangre y Cinco corazones. Y Señor del elemento, a Chrollo, en la trama de los Lucilfer. Para probarlos: `/hxh hatsu learn <id>`, con el nombre que lleva cada uno en [`HATSU_MECHANICS.md`](HATSU_MECHANICS.md#los-veintiséis-nuevos).
 
 ![Los veintiséis iconos, por tipo de Nen](img/hatsus-nuevos.jpg)
 
@@ -41,7 +41,7 @@ Qué pediste y qué cambió por el camino. ✅ **Visto bueno del autor el 2027-0
 | **Dos en uno** | Pegarte a una criatura y compartir vida | Ni jefes, ni personas, ni mascotas de otros, ni quien tenga más vida que tú | |
 | **Ritual de sangre** | Sellos en el suelo, muñeco vudú y guadaña | Con la guadaña de guerra, y solo con ella (#371). Sin inmortalidad | |
 | **Cinco corazones** | Robar corazones y tener más vidas | Cada corazón se usa una vez. No se le quita a un jugador | |
-| **Señor del elemento** | No es de Naruto: era una habilidad nata | Ahora es un Hatsu de Especialista | |
+| **Señor del elemento** | No es de Naruto: era una habilidad nata | Ahora es un Hatsu de Especialista | 🟦 **Chrollo,** al acabar la trama de los Lucilfer |
 
 ## Cuántos hay de cada tipo
 

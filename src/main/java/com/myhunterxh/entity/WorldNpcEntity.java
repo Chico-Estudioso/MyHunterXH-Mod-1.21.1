@@ -15,6 +15,7 @@ import com.myhunterxh.foe.FoeMind;
 import com.myhunterxh.foe.Habit;
 import com.myhunterxh.foe.Habits;
 import com.myhunterxh.foe.Knack;
+import com.myhunterxh.foe.Words;
 import com.myhunterxh.happening.HappeningKind;
 import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.hunt.HuntEvents;
@@ -162,6 +163,7 @@ public class WorldNpcEntity extends AbstractNenNpc implements RangedAttackMob {
     protected void customServerAiStep() {
         super.customServerAiStep();
         if (knack() instanceof Knack own) own.tick();
+        Words.tick(this);
         mind().tick();
         if (tickCount == shotAt + shotEvery - LEAVES_HAND && getTarget() != null) aim();
     }

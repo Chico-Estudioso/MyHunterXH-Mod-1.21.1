@@ -260,7 +260,7 @@ Rehacen el Doble Falso y el Clon de Humo. 🟨 El daño se reparte entre los que
 
 | Linaje | Qué despierta |
 |---|---|
-| **Krueger (Kurta)** | [Emperor Time](#6--emperor-time). Su trama, 🟦 con el argumento decidido: [«Un queso en la puerta»](GUION-LOS-KURTA.md) |
+| **Kurta** | [Emperor Time](#6--emperor-time). Su trama, 🟦 con el argumento decidido: [«Un queso en la puerta»](GUION-LOS-KURTA.md) |
 | **Zoldyck** | 🟦 **Manos de asesino:** se endurecen, y agachado nadie te nota si no usa Gyo o En. Por la espalda, golpe crítico |
 | **Freecs** | 🟦 **Amigo de las bestias:** ninguna presa te ataca primero, algunas te siguen y las alfas te dejan acercarte |
 | **Nostrade** | 🟦 **El jackpot:** 5 % de que salga una ficha de la gacha, y 95 % de que salga algo malo |
@@ -268,7 +268,7 @@ Rehacen el Doble Falso y el Clon de Humo. 🟨 El daño se reparte entre los que
 | **Hui Guo Rou** | 🟦 **Su bestia:** al final de la trama despierta una al azar de las nueve bestias de Nen |
 | **Netero** | 🟦 **Las cien manos:** juntas las manos y una mano enorme de aura para el golpe que venga. Si te adelantas, te quedas vendido |
 | **Pariston** | 🟦 **Nadie sabe qué tramas:** tu tipo, tu nivel y tu aura son mentira para los demás, y el Gyo tarda el triple en descubrirte |
-| **Krueger (Biscuit)** | 🟦 **Cuerpo de verdad:** por un rato eres enorme. Nadie te mueve, atraviesas paredes finas y partes la guardia. No pega más: abre |
+| **Krueger**, la de Biscuit | 🟦 **Cuerpo de verdad:** por un rato eres enorme. Nadie te mueve, atraviesas paredes finas y partes la guardia. No pega más: abre |
 
 ### Si la trama no es de tu linaje
 

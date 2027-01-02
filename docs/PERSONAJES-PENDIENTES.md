@@ -67,7 +67,17 @@ Quiénes son y qué les pasa, en [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md
 | El que te persigue | **Denkonito** ✅ | Ligero, descalzo y con el pelo hecho de relámpagos. No te suelta | `perseguidor_nen.png` | Imagen, en el juego (#371) | 🔀 |
 | El tirador | **Pirs Sitto** ✅ | Pelea de lejos, con unas gafas de tiro enormes | `tirador_nen.png` | Skin, en el juego (#371) | 🔀 |
 
-Su historia también es tuya ([DF4](DECISIONES.md#2-el-bloque-grande)). Si me dejas una frase de cada uno, la uso para lo que dicen.
+**Lo que dicen.** Una frase cada uno, una sola vez a cada cual, al empezar a pelear. Las cuatro primeras son mías 🟨: dijiste que fueran directas y que las cambias al jugarlo.
+
+> **Sargento Escarlata:** En mi primera guerra me dieron una camisa y un plan. No volvió ninguno de los dos.
+
+> **Krust Goldon:** El escudo era de mi abuela. Paraba golpes peores que los tuyos, y con la otra mano hacía la cena.
+
+> **Denkonito:** Salí a correr hace tres años. Aún no he encontrado a nadie que me canse.
+
+> **Pirs Sitto:** Con estas gafas veo mi casa desde aquí. Dice mi madre que comas algo.
+
+Yango Sergon tiene dos, y son de la historia: [la silla](GUION-HISTORIA.md#arco-10--las-caras-mar-colgante).
 
 ## 3. Las tres familias
 

@@ -31,11 +31,6 @@ Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres 
 | | Pregunta | Lo que haría |
 |---|---|---|
 | **[AU1](#los-autómatas-y-la-novena-ranura-au1)** | **Los autómatas:** su noveno hueco choca con el de las Maus. ¿Cómo lo arreglamos? | La **A**: la 9 para el Hatsu, y la Mau con el gesto |
-| **IN8** | Lo que dicen los instructores: al pedirte lo suyo, en los mensajes y en los ocho asuntos. El [guion](GUION-INSTRUCTORES.md#qué-está-construido) trae algunas frases, y esas van tal cual. El resto es mío | Dejar las de relleno, que no cuentan historia nueva, hasta que las cambies |
-| **ME11** | [La maestría](DISENO-MAESTRIA.md#entre-personas-1): con nivel 30 no se le gana a un 100 ni parándolo casi todo. Sí de 45 contra 60, y de 60 contra 100 | Dejarlo así. Es lo que sale de que los Hatsus manden |
-| **ME12** | La lección de posturas iba a acabar parando tres golpes de tu instructor, y dijiste que lo suyo no se toca | No hacerlo. Lo enseña un consejo la primera vez que paras |
-| **ME13** | El duelo que pide Ging en su encargo ahora es de verdad: a nivel 60, unos 28 segundos y casi toda tu vida si solo pegas. Son cuentas | Dejarlo. Perder no cuesta nada |
-| **DF4** | La historia de Sargento Escarlata, Krust Goldon, Denkonito y Pirs Sitto. Y si **Lía Sergon** también es de la familia de Yango y de Sergon | Una frase de cada uno basta para lo que dicen |
 
 ### Los autómatas y la novena ranura (AU1)
 
@@ -78,7 +73,6 @@ Se construyó con la opción por defecto. **No hace falta contestar**, solo deci
 
 | Qué | Por qué importa |
 |---|---|
-| **Archivo de licencia** | Ahora pone «todos los derechos reservados». Hace falta decidirlo antes de publicar |
 | **Las nueve bestias** | Están en el juego y nadie las ha jugado. Al probarlas, decir si se pueden elegir ya al renacer. Hasta entonces, no |
 | **Próximo ejecutable** | Espera a que lo digas |
 | **Sonidos** | Dime cuáles no te gustan al oírlos |
@@ -103,30 +97,22 @@ Los tres lotes están [guardados y mirados](blockbench/SKINS.md): ahí dice qui�
 
 | | Pregunta | Lo que haría |
 |---|---|---|
-| **SK5** | La ficha llama «Mercadera de telas» a quien en el juego es «Mercader Temático». Vende talismanes, sedas y estatuas. ¿Le cambio el nombre? | «Mercadera Temática» |
-| **SK7** | Ninguna de las nuevas trae nombre propio. ¿Quién lo lleva? | Al menos quien manda en cada aldea, su Huésped y las cabezas de familia. Se apuntan en [`PERSONAJES-PENDIENTES.md`](PERSONAJES-PENDIENTES.md) |
-
-## 9. Las Maus
-
-Están hechas, sin jugar: [`DISENO-MAU.md`](DISENO-MAU.md#cómo-han-quedado).
-
-| | Pregunta | Lo que haría |
-|---|---|---|
-| **MU1** | Al renacer se pierden las Maus de la Mesa y del Gacha, y hay que volver a sacarlas. Ya era así con las viejas, y no lo he tocado. ¿Se quedan? | Que se queden: son tu instinto, y las fichas del Gacha cuestan |
-| **MU2** | La silueta que enseñan la Baliza y el Ojo suelto la ve cualquiera que esté cerca, como la del En. ¿Solo tú y tu grupo? | Dejarlo hasta que se juegue con gente |
-
-## 10. Lo que pesa cada cosa en una pelea
-
-✅ **Decidido el 2027-01-01, y es regla fija del mod: primero los Hatsus, después los puños con una postura, y lo último las armas.** Está hecho, sin jugar: [`BALANCE.md`](../BALANCE.md) §46. De hacerlo queda una pregunta:
-
-| | Pregunta | Lo que haría |
-|---|---|---|
-| **PE1** | Con la barra de Hatsus entera, un enemigo suelto te cuesta un 5 % de la vida, en cuentas. Ya era así: la dificultad se eligió contando solo la espada. ¿Los subo? | Nada hasta que lo juegues. Con un solo Hatsu cuesta entre el 9 y el 17 % |
+| **SK7** | Ninguna de las nuevas trae nombre propio, y a las tramas de las familias les faltan los suyos | Te paso una tabla con un nombre propuesto para cada uno, y cambias los que quieras: ya lo has decidido así. Va cuando estén todas las caras apuntadas |
 
 ## Cerradas hace poco
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
 
+- ✅ **MU1, las Maus al renacer** (2027-01-02): se quedan todas, con la elegida y la del gesto. Hecho. Y la **MU2**, quién ve las siluetas de la Baliza y del Ojo suelto, se mira jugando con gente.
+- ✅ **DF4** (2027-01-02): Sargento Escarlata, Krust Goldon, Denkonito y Pirs Sitto dicen una frase cada uno, escritas por mí y puestas directamente: [cuáles](PERSONAJES-PENDIENTES.md#2-los-cinco-enemigos-nuevos). **Lía Sergon** sí es de la familia de Yango, y nadie lo dice claro: [la silla](GUION-HISTORIA.md#arco-10--las-caras-mar-colgante). Hecho.
+- ✅ **PE1** (2027-01-02): los enemigos sueltos suben un poco. Con la barra de Hatsus entera tienen que costar alrededor de un 10 % de la vida, no un 5 %.
+- ✅ **ME11 a ME13** (2027-01-02): de 30 contra 100 se queda como está, y el duelo de Ging también. La lección de posturas **sí** acaba parando tres golpes de tu instructor.
+- ✅ **IN8** (2027-01-02): las frases de relleno de los instructores se quedan.
+- ✅ **Cómo se llaman las ramas** (2027-01-02): la de Kurapika es solo «Kurta», y Krueger es la de Biscuit. Hecho.
+- ✅ **Señor del elemento** (2027-01-02): lo enseña Chrollo, al acabar [la trama de los Lucilfer](DISENO-LINAJES.md#lucilfer--se-ruega-devolver).
+- ✅ **SK5** (2027-01-02): se llama «Mercadera Temática». Hecho.
+- ✅ **La licencia** (2027-01-02): todos los derechos reservados, y se puede meter en paquetes de mods citando el original. Está en [`LICENSE`](../LICENSE).
+- ✅ **Dos cosas que se quedan** (2027-01-02): Furnadoom a partir del nivel 40, y Ramas, que es de Conjurador, enseñado por Virsical.
 - ✅ **Las otras ocho familias,** de la BG5 (2027-01-02): «me fío totalmente de tus decisiones». Se escriben y se construyen sin esperar un visto bueno de cada una, con las mismas reglas y más difíciles para quien no es de la familia. La idea de cada una: [`DISENO-LINAJES.md`](DISENO-LINAJES.md).
 - ✅ **Los Kurta,** de la BG5 (2027-01-02): los ojos los colecciona alguien de su aldea, para devolvérselos a sus dueños; están todos vivos; la quesera es la madre de Kurapika y el juego no lo dice nunca; y quien no es Kurta juega la trama entera. El guion: [«Un queso en la puerta»](GUION-LOS-KURTA.md).
 - ✅ **Jugar la trama de un linaje que no es el tuyo** (2027-01-02), para las nueve: siempre con sus textos adaptados y más difícil, porque se juega en otro momento. [La regla](DISENO-BLOQUE-GRANDE.md#si-la-trama-no-es-de-tu-linaje).
@@ -145,7 +131,7 @@ El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que queda
 - ✅ **El brillo de los objetos en la mano** (2027-01-01): bajan las piedras y el agua, y las pantallas se quedan al máximo. Hecho.
 - ✅ **Las frases de los caníbales** (2027-01-01): en el juego se leen en español, o en inglés si juegas en inglés. Hecho: [las quince](GUION-ORIGEN.md#lo-que-dicen-los-caníbales-).
 - ✅ **Porporoncho Sharp y Komonrra** (2027-01-02): sí estaban cambiados. Komonrra lleva la túnica verde y negra con su cuerpo, y Porporoncho Sharp, la rosa. Hecho. [El cuerpo que falta](blockbench/ENCARGOS.md#porporoncho-sharp-otra-vez).
-- ✅ **IN9** (2027-01-02): Hilo de vida lo enseña Sosta, y Pulso perfecto, Ínfernal. Hecho. Señor del elemento espera a alguien de los linajes.
+- ✅ **IN9** (2027-01-02): Hilo de vida lo enseña Sosta, y Pulso perfecto, Ínfernal. Hecho. De Señor del elemento se encarga Chrollo.
 - ✅ **Furnadoom** (2027-01-02): sus dos frases se quedan y ganarle da experiencia de Cazador. Hecho. Para qué sirve de aliada, más adelante.
 - ✅ **SK9** (2027-01-02): los treinta y cinco que llevan algo que nombra el juego se quedan como están. Las skins que sobraban dan variedad a quien sale varias veces a la vez con la misma cara. Hecho, sin que sobre ninguna: [quién lleva cada una](blockbench/SKINS.md#más-caras-para-quien-sale-varias-veces).
 - ✅ **SK1, SK2, SK3 y el libro de los Yevia** (2027-01-02): los «Maestros» nuevos son más gente de su familia, y siguen Rebeka Blue, Lepre BrisaDurmiente y Ardion. La Cabeza de familia y la Mano derecha del Corazón Carmesí mandan en su aldea del Continente. La «Familia Carmín» es el Corazón Carmesí y se queda con ese nombre. `yevia_libro` es otra persona, que guarda el libro en la aldea; Milo Lucifer se queda como está.

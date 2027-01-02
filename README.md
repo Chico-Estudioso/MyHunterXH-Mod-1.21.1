@@ -67,6 +67,10 @@ El mod está en desarrollo activo. El **mapa completo y el estado al día** de t
 - **GeckoLib** 4.8.x (modelos/animaciones — obligatoria).
 - **JEI** (opcional, visor de recetas).
 
+## Licencia
+
+Todos los derechos reservados. **Se puede meter en paquetes de mods** sin preguntar, sin modificarlo, citando el mod con un enlace y sin cobrar por él. Lo que se puede y lo que no, en [`LICENSE`](LICENSE).
+
 ## Atribuciones
 
 El sistema de casteo de Hatsu (modos de casteo: instantáneo, carga, canalizado y tiempo de

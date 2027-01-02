@@ -33,7 +33,7 @@ Están en `art_templates/personajes/skins/`, en una carpeta por grupo y tal como
 | Archivo | En la ficha | En el juego |
 |---|---|---|
 | `mercader_ambulante` | Ambulante | **Comerciante Ambulante** (`comerciante_ambulante`) |
-| `mercader_tematico` | Mercadera de telas | **Mercader Temático** (`mercader_tematico`). Naipe ya tiene [la suya](#el-segundo-lote) |
+| `mercader_tematico` | Mercadera de telas | **Mercadera Temática** (`mercader_tematico`). Naipe ya tiene [la suya](#el-segundo-lote) |
 | `mercader_mercado_negro` | Mercado negro | **Mercader del Mercado Negro** (`mercado_negro`) |
 
 ### Las cinco aldeas

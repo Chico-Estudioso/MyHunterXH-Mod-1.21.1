@@ -66,7 +66,9 @@ public final class Rebirth {
             // Cómo le gusta jugar
             "quickOff", "followed", "shapes", "tricks",
             // Lo que ha aprendido con la mano
-            "letters");
+            "letters",
+            // Su instinto: las Maus que tenga, la elegida y la del gesto
+            "unlockedMaus", "equippedMau", "quickMau");
 
     private static final String FOLDER = "myhunterxh_renacer";
     /** En la copia: si llevaba el Ojo de Aura, que es un objeto y no está en sus datos. */

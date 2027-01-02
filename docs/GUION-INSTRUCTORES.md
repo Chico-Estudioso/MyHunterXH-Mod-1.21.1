@@ -24,7 +24,7 @@
 | Los doce instructores nuevos, cada uno en su sitio y con su encargo | 🔀 |
 | Los mensajes y los ocho asuntos | 🔀 |
 
-**Casi todo lo que dicen es de relleno.** Este guion cuenta qué pide cada uno y cómo acaba cada asunto, y solo trae algunas frases: esas están tal cual. Las demás, en los encargos, los recados y los mensajes, dicen qué hacer o hablan de lo que ya cuenta el guion, sin añadir historia. Se cambian cuando el autor quiera ([IN8](DECISIONES.md#2-el-bloque-grande)).
+**Casi todo lo que dicen es de relleno.** Este guion cuenta qué pide cada uno y cómo acaba cada asunto, y solo trae algunas frases: esas están tal cual. Las demás, en los encargos, los recados y los mensajes, dicen qué hacer o hablan de lo que ya cuenta el guion, sin añadir historia. 🟦 El autor las da por buenas (2027-01-02).
 
 ### Quién pregunta por Kurapika
 
@@ -75,7 +75,7 @@ Siete tienen casa nueva en el mundo, cuatro viven en las Calderas y Quilate no t
 - **Rango:** Melody, Quilate e Ínfernal son Maestros. Los otros nueve, Avanzados.
 - **Salir mal no cuesta nada.** Y si en tu mundo no hay esa casa, esa aldea o esa Caldera, espera en otro sitio y pide algo parecido: a Sosta se le abre una jaula con el aura, y a Ínfernal se le encienden tres bocas de horno.
 - **En las Calderas** no se cuenta nada fuera de sus [cuatro hechos](DISENO-LA-CALDERA.md#quiénes-son).
-- **No los enseña nadie todavía:** Señor del elemento, que espera a alguien de los linajes, y los cinco de las familias, que esperan a su aldea. Hilo de vida lo enseña Sosta, y Pulso perfecto, Ínfernal: lo decidió el autor el 2027-01-02.
+- **No los enseña nadie todavía:** Señor del elemento, que lo enseñará Chrollo al acabar [la trama de los Lucilfer](DISENO-LINAJES.md#lucilfer--se-ruega-devolver) 🟦, y los cinco de las familias, que esperan a su aldea. Hilo de vida lo enseña Sosta, y Pulso perfecto, Ínfernal: lo decidió el autor el 2027-01-02.
 - **Komonrra** lleva la túnica verde y negra, con su cuerpo. **Porporoncho Sharp**, la skin rosa y el cuerpo de todos hasta que tenga el suyo. Sus dos skins llegaron con el nombre cambiado.
 
 ### Cómo han quedado los mensajes y los asuntos

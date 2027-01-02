@@ -95,6 +95,9 @@ Al cuello lleva **una chapa con un número, el 201**. Las bestias no se ponen ch
 
 > **Lía:** A mí no me ve nadie. Es lo único que sé hacer. Y me dijo: «Buenas noches».
 > **Lía:** Miró mi número y se puso triste. **«Tampoco es usted»,** dijo. Y me devolvió la chapa. La Tarjeta, no: «Eso es de aprobados».
+> **Lía:** En mi casa hay una silla que no se toca. Estuve un año sentada en ella. Siguen diciendo que está vacía.
+
+*La tercera frase es de 2027-01-02: Lía es de la familia de Yango y de Sergon, y nadie lo dice claro.*
 
 > **Mateo** *(llama)***:** ¿Tampoco es usted? ¿Eso dijo?
 > *Se oyen cascabeles. Cuelga.*

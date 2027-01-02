@@ -186,7 +186,7 @@ Lo que hacen es lo de [saber pelear](DISENO-RIVALES.md#saber-pelear), con una co
 | 30 contra un 60 que se esconde en Ken | 0 → 0 | 0 → 28 | 0 → 26 | 0 → 26 |
 
 - **La idea se sostiene entre iguales y con cierta distancia:** un 45 que sabe le gana a un 60 que no, y un 60, a un 100.
-- **Lo que prometía la propuesta de 30 contra 100 ya no sale.** Decía 27 de cada 100 acertando 7, y 89 acertando 9. Con la escala del combate, los Hatsus mandan, y a nivel 30 hay pocos y de Principiante. **No lo he forzado:** sería dar daño a quien tiene menos nivel. Está entre las [preguntas](#7-lo-que-queda-por-decidir).
+- **Lo que prometía la propuesta de 30 contra 100 ya no sale.** Decía 27 de cada 100 acertando 7, y 89 acertando 9. Con la escala del combate, los Hatsus mandan, y a nivel 30 hay pocos y de Principiante. **No lo he forzado:** sería dar daño a quien tiene menos nivel. Está entre las [preguntas](#7-lo-que-quedaba-por-decidir).
 - **Dos que no se cubren se quedan igual que antes.** Solo cambia quien mira.
 
 ### El Coliseo
@@ -237,13 +237,15 @@ Quien mira es [`gametest/Eyes`](../src/main/java/com/myhunterxh/gametest/Eyes.ja
 
 **Fotos:** `guardia-parada`, `guardia-abierta` y `gui-tarjeta-maestria` ([qué mirar](CAPTURAS-PENDIENTES.md#la-guardia-y-la-maestría)).
 
-## 7. Lo que queda por decidir
+## 7. Lo que quedaba por decidir
 
-| | Pregunta | Mientras no digas nada |
+🟦 Contestado por el autor el 2027-01-02.
+
+| | Pregunta | Qué dijo |
 |---|---|---|
-| **ME11** | De 30 contra 100 no se gana ni sabiendo. ¿Lo quieres así? | Se queda: desde unos 15 niveles por debajo, o de 60 contra 100, sí se puede |
-| **ME12** | La lección de posturas iba a acabar parando tres golpes de tu instructor. Dijiste que lo de los instructores no se toca | No se hace. Lo enseña un consejo la primera vez que paras |
-| **ME13** | El duelo que pide Ging en su encargo ahora es de verdad: a nivel 60, unos 28 segundos y casi toda la vida si solo pegas. ¿Vale como prueba, o lo prefieres más corto? | Se queda. Perderlo no cuesta nada |
+| **ME11** | De 30 contra 100 no se gana ni sabiendo. ¿Lo quieres así? | Sí, así. Desde unos 15 niveles por debajo, o de 60 contra 100, se puede |
+| **ME12** | La lección de posturas iba a acabar parando tres golpes de tu instructor. ¿Lo hacemos? | Sí: la lección acaba parando tres golpes de verdad. De los instructores no cambia nada más |
+| **ME13** | El duelo que pide Ging en su encargo ahora es de verdad: a nivel 60, unos 28 segundos y casi toda la vida si solo pegas. ¿Vale como prueba, o lo prefieres más corto? | Así está bien. Perderlo no cuesta nada |
 
 ## 8. Por dentro
 

@@ -42,6 +42,15 @@ implementación definido en el mega-prompt del Sistema de Nen.
 
 Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ahora, las Calamidades del Continente; después, las personas.
 
+## [0.175.1] — 2027-01-02 — Las dudas, contestadas (#NUEVO)
+
+- **Las Maus se quedan al renacer,** con la que tengas elegida y la del gesto.
+- **Sargento Escarlata, Krust Goldon, Denkonito y Pirs Sitto hablan.** Una frase cada uno, la primera vez que peleas con ellos.
+- **La silla de los Sergon.** Yango dice algo más la segunda vez, y Lía también sabe algo de ella.
+- El Mercader Temático se llama ahora **Mercadera Temática**.
+- En los linajes, la rama de Kurapika es **Kurta**, y la de Biscuit, **Krueger**.
+- **Licencia:** todos los derechos reservados, y se puede meter en paquetes de mods citando el original.
+
 ## [0.175.0] — 2027-01-02 — La ventaja de cada raza (#NUEVO)
 
 - **Vampiros: deuda de sangre.** A quien hieres le sabes el sitio durante un día, aunque se esconda. Agáchate y un hilo rojo te lleva hasta él. Solo lo ves tú, y a otra persona se le avisa.

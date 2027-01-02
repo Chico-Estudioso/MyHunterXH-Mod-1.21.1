@@ -409,7 +409,7 @@ Y Netero, al volver a la vida:
 | Nivel, XP y rango de estrellas | Nombre, clan y Tarjeta (con marca de prestigio) |
 | Atributos y puntos de la ficha | Bestiario, logros y récords |
 | Hatsus, mejoras, árbol y mentores | **Un** Hatsu creado por ti, dormido hasta ★2 |
-| Maus y maestría de Shu | Colección de cartas (los jefes se pueden repetir) |
+| Maestría de Shu | Colección de cartas (los jefes se pueden repetir) y las Maus 🟦 |
 | Reputaciones y contratos | Objetos, casa y mundo |
 | Talismán, talismanes sintonizados y reliquias | La mitad del Jenny |
 
@@ -687,7 +687,15 @@ Se lo cruza quien haya oído a **Yango Sergon**, el enemigo que enciende su Nen 
 
 > **Yango:** En mi casa hay una silla vacía desde hace cincuenta años. No va a haber dos.
 
-🟦 Son familia y nadie lo dice claro. Yango cree que Sergon murió allí. Lo decidió el autor el 2027-01-02.
+La segunda vez que te lo encuentras dice otra cosa, y ya no habla más de ella 🟨:
+
+> **Yango:** Dicen que esa silla lleva cincuenta años vacía. Pues hubo un año en que estaba siempre caliente.
+
+Y quien haya jugado [«La fase que quitaron»](archivados/GUION-LA-FASE-QUE-QUITARON.md) se acuerda de **Lía Sergon**, a quien no ve nadie 🟨:
+
+> **Lía:** En mi casa hay una silla que no se toca. Estuve un año sentada en ella. Siguen diciendo que está vacía.
+
+🟦 Los tres son familia y nadie lo dice claro. Yango cree que Sergon murió allí. Lo decidió el autor el 2027-01-02.
 
 **Caribdis**
 

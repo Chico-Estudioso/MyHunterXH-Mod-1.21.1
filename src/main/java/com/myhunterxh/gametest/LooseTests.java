@@ -12,6 +12,7 @@ import com.myhunterxh.foe.Awakening;
 import com.myhunterxh.foe.Bulwark;
 import com.myhunterxh.foe.Habits;
 import com.myhunterxh.foe.Pursuit;
+import com.myhunterxh.foe.Words;
 import com.myhunterxh.hunt.PreyBook;
 import com.myhunterxh.island.IslandFoes;
 import com.myhunterxh.nen.HunterRank;
@@ -35,6 +36,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.locale.Language;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -48,6 +50,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Deque;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
@@ -194,7 +197,7 @@ public final class LooseTests {
         }.run();
     }
 
-    /** Lo de su casa lo dice una sola vez a cada cual, y nunca encima de otra cosa que le estén diciendo. */
+    /** Lo de su casa lo dice una sola vez a cada cual, y nunca encima de otra cosa que le estén diciendo. La siguiente vez cuenta otra cosa, y ya está. */
     @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = LONG)
     public static void hisHomeIsToldOnce(GameTestHelper helper) {
         new Scene(helper, 6, 30) {
@@ -205,18 +208,58 @@ public final class LooseTests {
                     finish();
                     return;
                 }
-                for (round = 0; round < 3; round++) {
+                for (round = 0; round < 4; round++) {
                     bring("despierta_contigo", 11);
                     if (round == 0) Speech.tell(p, "§6[Netero] §fHola.");
                     else Speech.hurry(p);
                     foe.knack().hurry();
                     check(its().isNenActivated(), "No despierta");
-                    long told = cap().speech().entries().stream().filter(e -> e.text().contains(Awakening.HOME)).count();
+                    long told = times(p, "\"" + Awakening.HOME + "\""), warm = times(p, "\"" + Awakening.WARM + "\"");
                     check(told == (round == 0 ? 0 : 1), round == 0 ? "Habla encima de otra persona" : "En la vuelta " + round + " lo ha dicho " + told + " veces");
-                    if (round == 2) check(!Speech.isListening(p), "Lo repite");
+                    check(warm == (round < 2 ? 0 : 1), "En la vuelta " + round + " ha dicho " + warm + " veces lo de que estaba caliente");
+                    if (round == 3) check(!Speech.isListening(p), "Lo repite");
                 }
                 SpeechLog.Entry said = cap().speech().entries().stream().filter(e -> e.text().contains(Awakening.HOME)).findFirst().orElseThrow();
                 check(said.name().equals("Yango Sergon") && said.face().equals("despierta_contigo") && !said.call(), "No se sabe quién lo dice: " + said);
+            }
+        }.run();
+    }
+
+    private static long times(ServerPlayer p, String text) {
+        return NenCapabilityProvider.get(p).speech().entries().stream().filter(e -> e.text().contains(text)).count();
+    }
+
+    /** Los otros cuatro cuentan algo de sí al empezar a pelear: una vez, con su nombre y su cara, y nunca encima de otra persona. */
+    @GameTest(template = FLOOR, batch = BATCH, timeoutTicks = LONG)
+    public static void theOthersSayWhoTheyAre(GameTestHelper helper) {
+        new Scene(helper, 7, 45) {
+            @Override
+            void play() {
+                if (t != 0) {
+                    foe.discard();
+                    finish();
+                    return;
+                }
+                Set<String> left = new HashSet<>(five());
+                left.remove("despierta_contigo");
+                check(left.equals(Words.OF.keySet()), "Hablan " + Words.OF.keySet());
+                stand(0, 0);
+                for (var who : Words.OF.entrySet()) {
+                    String key = "\"tutorial.myhunterxh." + who.getValue() + "\"";
+                    for (round = 0; round < 3; round++) {
+                        bring(who.getKey(), 8);
+                        if (round == 0) Speech.tell(p, "§6[Netero] §fHola.");
+                        else Speech.hurry(p);
+                        for (int i = 0; i < 20; i++) {
+                            foe.tickCount++;
+                            Words.tick(foe);
+                        }
+                        check(times(p, key) == (round == 0 ? 0 : 1), who.getKey() + ": en la vuelta " + round + " lo ha dicho " + times(p, key) + " veces");
+                        if (round == 2) check(!Speech.isListening(p), who.getKey() + " lo repite");
+                    }
+                    SpeechLog.Entry said = cap().speech().entries().stream().filter(e -> e.text().contains(key)).findFirst().orElseThrow();
+                    check(said.name().equals(foe.getType().getDescription().getString()) && said.face().equals(who.getKey()) && !said.call(), "No se sabe quién lo dice: " + said);
+                }
             }
         }.run();
     }
