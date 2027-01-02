@@ -1384,7 +1384,22 @@ Pedido por el autor: que los jefes finales tengan algo que tumbe de un golpe y c
 
 **Cómo se comprueba.** `DoomTests`: tumba con Ken, netherita, Resistencia IV y absorción. `ExpeditionCheck` y `GiantTests` los juegan con su fuerza de verdad: si uno le da a quien reacciona a tiempo, la CI falla. `BossCheck` cura a quien juega cada tic, así que ahí quitan un 90 %, se cuentan, y solo se perdona uno de cada cuatro.
 
-**Sin medir:** cuánto dura ahora cada combate y en cuántos golpes cae quien se queda quieto. Con los golpes normales un tercio más fuertes, deberían ser de 5 a 11 en vez de 7 a 16, y 20 los de Zobae.
+**Medido en la CI** (líneas `ALIENTO` y `GIGANTE`, 2027-01-02). Quien reacciona a tiempo no se lleva ni un golpe, letal o no:
+
+| | Quieto cae en | Jugando dura | Despierta dura |
+|---|---|---|---|
+| Brion | 33 s, 12 golpes | 86 s | 121 s |
+| Hellbell | 48 s, 10 golpes | 97 s | 133 s |
+| Ai | 37 s, 9 golpes | 99 s | 143 s |
+| Pap | 22 s, 9 golpes | 101 s | 142 s |
+| Caribdis | 23 s, 6 golpes | 109 s | 153 s |
+| Nana | 43 s, 7 golpes | 112 s | 152 s |
+| Tizne | 20 s, 7 golpes | 113 s | 192 s |
+| Zobae | 79 s, 22 golpes | 114 s | 162 s |
+| Kolumflower, nivel 60 | 26 s, 9 golpes | 58 s | — |
+| PilarDeath, nivel 75 | 38 s, 9 golpes | 74 s | — |
+
+Quien se queda quieto cae casi siempre antes de que llegue el primer letal: a esos los tumban los golpes de siempre, que ahora quitan un tercio más.
 
 ## 45. Los cazadores furtivos (`foe/Poacher`, sección `poachers` de `NenConfig`)
 

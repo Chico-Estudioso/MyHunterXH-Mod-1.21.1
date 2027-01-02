@@ -4228,6 +4228,7 @@ public final class ClientCheck {
         Vec3[] home = new Vec3[1];
         then(1, () -> server(p -> {
             clearStage(p);
+            level(p);
             home[0] = p.position();
             p.setGameMode(GameType.SURVIVAL); // en creativo se vuela de otra manera
             Races.become(p, Race.LOBO, HunterClan.NONE);
@@ -4286,10 +4287,12 @@ public final class ClientCheck {
                 mc.player.setYRot(20);
                 mc.player.setXRot(0);
                 mc.player.input.shiftKeyDown = form == Form.LOBO;
+            });
+            then(45, () -> { // ya posado: el cuervo viene de arriba
                 Vec3 at = mc.player.position();
                 view(mc, at.add(-1.0 * far, swims ? 4.4 : 0.9 * far, 1.8 * far), at.add(0, form.size().height() / 2, 0));
             });
-            then(50, () -> {
+            then(5, () -> {
                 photo(mc, "forma-" + form.id + "-quieto");
                 mc.player.input.shiftKeyDown = false;
             });
@@ -4331,6 +4334,7 @@ public final class ClientCheck {
         List<String> had = new ArrayList<>();
         then(1, () -> server(p -> {
             clearStage(p);
+            level(p);
             nobody(p);
             p.setGameMode(GameType.SURVIVAL);
             INenCapability cap = NenCapabilityProvider.get(p);
@@ -4464,6 +4468,16 @@ public final class ClientCheck {
     /** Deja libre el sitio de delante. */
     private static void clearStage(ServerPlayer p) {
         for (BlockPos at : BlockPos.betweenClosed(p.blockPosition().offset(-6, 0, 3), p.blockPosition().offset(6, 4, 9))) p.level().removeBlock(at, false);
+    }
+
+    /** El suelo liso otra vez: lo que han cavado las técnicas de antes, relleno, y sin el agua que se haya colado. */
+    private static void level(ServerPlayer p) {
+        for (BlockPos at : BlockPos.betweenClosed(p.blockPosition().offset(-10, -3, -10), p.blockPosition().offset(10, -1, 10))) {
+            BlockState was = p.level().getBlockState(at);
+            if (at.getY() == p.getBlockY() - 1 ? !was.is(Blocks.GRASS_BLOCK) : !was.is(Blocks.DIRT)) p.level().setBlock(at, (at.getY() == p.getBlockY() - 1 ? Blocks.GRASS_BLOCK : Blocks.DIRT).defaultBlockState(), 2);
+        }
+        for (BlockPos at : BlockPos.betweenClosed(p.blockPosition().offset(-10, 0, -10), p.blockPosition().offset(10, 1, 10))) if (p.level().getBlockState(at).is(Blocks.WATER)) p.level().setBlock(at, Blocks.AIR.defaultBlockState(), 2);
+        p.serverLevel().getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(16)).forEach(Entity::discard);
     }
 
     /** Un estandarte hecho en el telar. */

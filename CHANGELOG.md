@@ -165,7 +165,7 @@ Cualquier enemigo corriente con Nen pelea ahora como alguien de su nivel. [Qué 
 
 - **Las ocho Calamidades, Kolumflower y PilarDeath** tienen un golpe que te tumba aunque estés a tope, y ninguna defensa lo para. Cada uno es distinto y se esquiva de una manera: un hueco con aire que solo se ve con Gyo, un reflejo que miente, tres martillos seguidos… [Los diecisiete](docs/DISENO-GOLPES-LETALES.md).
 - **Los siete jefes de las cartas,** solo en su versión fuerte de Pórpora. La primera vez que te enfrentas a ellos, no.
-- **Se ven venir siempre:** suelo negro con el borde rojo, campana rota, latido que se acelera y, en la pantalla, cómo librarse.
+- **Se ven venir siempre:** suelo negro con el borde rojo, campana rota, latido que se acelera y, en la pantalla, cómo librarse El cartel grande queda ahora por encima del chat, que tapaba esa línea.
 - **Las guaridas y los dos gigantes** quitan además un tercio más con cada golpe normal.
 - **Razor** ataca más a menudo: era el más flojo de los siete.
 - Se apagan en `doom.enabled`.
