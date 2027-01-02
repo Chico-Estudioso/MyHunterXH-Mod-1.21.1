@@ -266,6 +266,10 @@ public final class RivalSheets {
         // Con Hatsus: el aura que se trae y la que va entrando.
         double perAura = aura * cfg.weightCardHatsu.get() * HatsuTechnique.auraScale(cap) * Math.min(1.0, (double) me.hatsus / FULL_BAR);
         double pool = opens ? cap.getMaxAura() * perAura : 0, steady = blows + perAura * (cfg.weightAura.get() * back * pace + cap.getMaxAura() / cfg.regenRefillSeconds.get());
+        if (foe.castTicks == ALPHA_MOVE) { // a una alfa, los Hatsus no le quitan más de una parte de su vida por segundo
+            double most = foe.maxHealth * cfg.alphaHatsuMost.get();
+            return Math.min(withKo, foe.health / Math.max(0.01, Math.min(steady + pool / SPENDING, blows + most)));
+        }
         double quick = foe.health / Math.max(0.01, steady + pool / SPENDING);
         return Math.min(withKo, quick <= SPENDING ? quick : (foe.health - pool) / Math.max(0.01, steady));
     }

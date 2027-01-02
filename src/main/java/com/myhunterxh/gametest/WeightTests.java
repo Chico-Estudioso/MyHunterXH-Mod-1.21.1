@@ -5,10 +5,13 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
 import com.myhunterxh.common.registry.ModEntities;
 import com.myhunterxh.common.registry.ModItems;
+import com.myhunterxh.common.registry.ModWorldNpcs;
 import com.myhunterxh.gametest.Hand.Plan;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hunt.Grade;
 import com.myhunterxh.hunt.HuntForge;
+import com.myhunterxh.hunt.Prey;
+import com.myhunterxh.hunt.PreyBook;
 import com.myhunterxh.hunt.alpha.AlphaEntity;
 import com.myhunterxh.hunt.alpha.AlphaKind;
 import com.myhunterxh.nen.HunterClan;
@@ -172,8 +175,10 @@ public final class WeightTests {
     }
 
     /** No se mueve ni se defiende. Con nivel, lleva el aura encendida y está en Ten; con 0, no sabe lo que es. */
-    private static Mob dummy(ServerLevel level, Vec3 at, int nen) {
-        Mob mob = Objects.requireNonNull(EntityType.HUSK.create(level));
+    private static Mob dummy(ServerLevel level, Vec3 at, int nen) { return dummy(level, at, nen, EntityType.HUSK); }
+
+    private static Mob dummy(ServerLevel level, Vec3 at, int nen, EntityType<? extends Mob> who) {
+        Mob mob = Objects.requireNonNull(who.create(level));
         mob.setPos(at);
         level.addFreshEntity(mob);
         mob.setNoAi(true);
@@ -368,7 +373,9 @@ public final class WeightTests {
     @GameTest(template = FLOOR, batch = "peso_reglas", timeoutTicks = 200)
     public static void huntingWeaponsAreForHunting(GameTestHelper helper) {
         ServerPlayer p = HappeningTests.join(helper, 60);
-        Mob master = dummy(helper.getLevel(), p.position().add(0, 0, 2), 60);
+        // Una persona: un zombi del desierto se caza, y a él un arma de caza también le entra entera.
+        Mob master = dummy(helper.getLevel(), p.position().add(0, 0, 2), 60, ModWorldNpcs.GUARDIA_REAL.get());
+        check(helper, PreyBook.of(master) instanceof Prey it && it.kind() == Prey.Kind.PERSON, "El de la prueba no es una persona");
         AlphaEntity alpha = Objects.requireNonNull(ModEntities.ALPHAS.get(AlphaKind.WOLF).get().create(helper.getLevel()));
         alpha.setPos(p.position().add(3, 0, 2));
         alpha.setNoAi(true);
@@ -402,8 +409,10 @@ public final class WeightTests {
         helper.getLevel().addFreshEntity(cow);
         float whole = NenConfig.COMMON.weightAura.get().floatValue();
         float[] fist = {0};
+        ready(p); // al entrar le dan la Mesa de Alquimia, y con la mano vacía se le quedaría en ella
         hold(p, ItemStack.EMPTY);
         ready(p);
+        check(helper, p.getMainHandItem().isEmpty(), "No va a puño: lleva " + p.getMainHandItem());
         helper.startSequence()
                 .thenExecute(() -> {
                     fist[0] = back(p, master);

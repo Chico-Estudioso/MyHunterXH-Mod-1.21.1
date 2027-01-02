@@ -35,7 +35,7 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Lo que pesa cada cosa en una pelea contra quien domina el Nen: <b>primero los Hatsus, después el puño con aura y al final las armas</b>. Un arma apenas le hace
  * nada; con Shu, algo más; el puño, más que las dos, y cada golpe que llega devuelve aura para el siguiente Hatsu. Un Hatsu hace siempre lo suyo. Y de una vez, un
- * arma nunca le quita más que un puñetazo: ni con Filo V, ni cayéndole encima con una maza.
+ * arma nunca le quita más que un puñetazo: ni con Filo V, ni cayéndole encima con una maza. Sin Shu se queda algo antes, para que el Shu se note también ahí.
  *
  * <p>Contra quien no usa el Nen no cambia nada, y contra quien lo está aprendiendo, casi nada. Un arma de caza, contra lo que se caza, entra entera: para eso se hace.
  * Solo cuenta para lo que pega quien juega.</p>
@@ -150,11 +150,12 @@ public final class Weight {
         return (float) lands(with, whole, NenAttributes.punch(p, NenCapabilityProvider.get(p)), mastery(target));
     }
 
-    /** {@code punch}: lo que pega quien da el golpe de un puñetazo con aura. Es el tope de un arma. */
+    /** {@code punch}: lo que pega quien da el golpe de un puñetazo con aura. Es el tope de un arma con Shu; sin él, la misma parte menos que le falta a su golpe. */
     public static double lands(Kind kind, double whole, double punch, float mastery) {
         double in = whole * factor(kind, mastery);
         if (kind == Kind.HATSU || kind == Kind.FIST) return in;
-        return Math.min(in, Math.max(punch * factor(Kind.FIST, mastery), whole * (1 - mastery)));
+        double shu = factor(Kind.SHU, mastery), most = punch * factor(Kind.FIST, mastery) * (shu > 0 ? Math.min(1, factor(kind, mastery) / shu) : 1);
+        return Math.min(in, Math.max(most, whole * (1 - mastery)));
     }
 
     // ── El puño ───────────────────────────────────────────────────────────────

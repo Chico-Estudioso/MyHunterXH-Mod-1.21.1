@@ -306,7 +306,8 @@ public final class DossierTests {
 
         void fight(Ambush it, Duel duel) {
             CastEntity foe = duel.foes().stream().min(Comparator.comparingDouble(f -> f.distanceToSqr(p))).orElseThrow();
-            boolean pays = knows && who == Rogue.MERK && ((DebtDuel) duel).debt() == 0; // le deja cobrar la primera, que es la barata
+            boolean pays = knows && who == Rogue.MERK && ((DebtDuel) duel).owed() < 0.4; // le deja cobrar pronto, que es cuando sale barato
+            boolean waits = pays && it.field().isDanger(p.position(), 0); // y le espera ahí quieto: si va tras él, falla, y cada fallo encarece el siguiente
             boolean stays = !knows && who == Rogue.SEGUNDA && swings % 4 < 2; // no cae en que lo que vuelve es su golpe: se come la mitad
             if (!pays && !stays && it.field().isDanger(p.position(), REACT)) {
                 step(way(it.field()), 0);
@@ -318,7 +319,7 @@ public final class DossierTests {
             } else if (knows && who == Rogue.OSCOS && duel.phase().equals("dark")) { // la lleva a la luz
                 step(mid, 0);
                 return;
-            } else close(it.field(), foe.position(), 2);
+            } else if (!waits) close(it.field(), foe.position(), 2);
             p.setSprinting(knows && who == Rogue.ROEN);
             if (!hand.play(foe)) return;
             swings++;

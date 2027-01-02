@@ -91,6 +91,7 @@ public final class NenConfig {
     public final ModConfigSpec.IntValue alphaRest;
     public final ModConfigSpec.IntValue alphaBackMinutes;
     public final ModConfigSpec.DoubleValue alphaXpPerLevel;
+    public final ModConfigSpec.DoubleValue alphaHatsuMost;
     // Equipo de caza: lo que da cada armadura entera en SS, y la parte que da cada letra.
     public final ModConfigSpec.DoubleValue huntBeastDamage;
     public final ModConfigSpec.DoubleValue huntScaleKnockback;
@@ -3110,6 +3111,7 @@ public final class NenConfig {
         alphaRest = b.comment("Ticks entre dos golpes (dos tercios por debajo de media vida)").defineInRange("rest_ticks", 26, 4, 400);
         alphaBackMinutes = b.comment("Minutos de juego hasta que vuelve una alfa vencida").defineInRange("back_minutes", 20, 0, 10000);
         alphaXpPerLevel = b.comment("XP de Cazador al vencer a una, por nivel suyo").defineInRange("xp_per_level", 1.5, 0.0, 1000.0);
+        alphaHatsuMost = b.comment("Parte de su vida que le quitan como mucho entre todos los Hatsus en un segundo (1: sin tope)").defineInRange("hatsu_per_second", 0.08, 0.01, 1.0);
         b.pop();
         b.comment("Lo que da cada armadura de caza entera, con las cuatro piezas en SS").push("gear");
         huntBeastDamage = b.comment("Fiera: dano de los golpes").defineInRange("beast_damage", 0.16, 0.0, 5.0);
@@ -3300,7 +3302,7 @@ public final class NenConfig {
         b.comment("Lo que pesa cada cosa contra quien domina el Nen: primero los Hatsus, despues el puno con aura y al final las armas. Contra quien no lo usa no cambia nada")
                 .push("weight");
         weightFrom = b.comment("Nivel de Nen hasta el que las armas y los punos hacen lo de siempre.").defineInRange("from_level", 12, 0, 100);
-        weightFull = b.comment("Nivel desde el que se nota entero.").defineInRange("full_level", 30, 1, 100);
+        weightFull = b.comment("Nivel desde el que se nota entero.").defineInRange("full_level", 22, 1, 100);
         weightArm = b.comment("Parte del dano que le hace un arma sin Shu.").defineInRange("arm", 0.28, 0.0, 10.0);
         weightShu = b.comment("Parte del dano que le hace un arma con Shu.").defineInRange("arm_shu", 0.33, 0.0, 10.0);
         weightFist = b.comment("Parte del dano que le hace un puno con aura.").defineInRange("fist", 0.42, 0.0, 10.0);

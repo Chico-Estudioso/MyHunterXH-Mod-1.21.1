@@ -6,6 +6,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
 import com.myhunterxh.entity.CarcassEntity;
 import com.myhunterxh.happening.Happenings;
+import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hunt.alpha.AlphaEntity;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -76,6 +77,12 @@ public final class HuntEvents {
         boolean unseen = unseen(p, prey);
         Wounds.open(prey, p, unseen);
         if (unseen) event.setAmount(event.getAmount() * Instincts.firstBlow(p));
+    }
+
+    /** A una alfa, los Hatsus le quitan como mucho una parte de su vida por segundo. Lo último de todo: aquí ya es lo que le quita de verdad. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onLanding(final LivingDamageEvent.Pre event) {
+        if (event.getEntity() instanceof AlphaEntity alpha && HatsuTechnique.isCasting()) event.setNewDamage(alpha.fromHatsu(event.getNewDamage()));
     }
 
     @SubscribeEvent

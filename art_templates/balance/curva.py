@@ -145,9 +145,9 @@ def mastery(foe):
 
 
 def weighs(whole, punch, m, armed):
-    """Weight.lands: un arma apenas le hace nada a quien domina el Nen, y de una vez nunca más que un puñetazo."""
-    fist = 1 + (c("weightFist") - 1) * m
-    return min(whole * (1 + (c("weightArm") - 1) * m), max(punch * fist, whole * (1 - m))) if armed else whole * fist
+    """Weight.lands: un arma (aquí, siempre sin Shu) apenas le hace nada a quien domina el Nen, y de una vez nunca más que un puñetazo."""
+    fist, arm, shu = (1 + (c(name) - 1) * m for name in ("weightFist", "weightArm", "weightShu"))
+    return min(whole * arm, max(punch * fist * min(1, arm / shu), whole * (1 - m))) if armed else whole * fist
 
 
 GEAR = {"hierro": (15, 0, 6, 0), "diamante": (20, 8, 7, 0), "netherita": (20, 12, 8, 0), "experto": (20, 12, 8 + 3, 16)}  # armadura, dureza, arma, protección

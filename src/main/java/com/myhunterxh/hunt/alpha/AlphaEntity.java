@@ -90,6 +90,9 @@ public class AlphaEntity extends PathfinderMob implements Enemy, GeoEntity {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private final ServerBossEvent bar = new ServerBossEvent(Component.empty(), BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.NOTCHED_6);
     private int metLevel = -1;
+    /** Lo que aún le cabe de los Hatsus, y cuándo se contó: se llena solo, hasta lo de un segundo. */
+    private float room;
+    private long counted;
     private AlphaMove move;
     private AlphaMove last;
     private CueArea area;
@@ -243,6 +246,21 @@ public class AlphaEntity extends PathfinderMob implements Enemy, GeoEntity {
         if (isBuried()) return false;
         if (!level().isClientSide() && source.getEntity() instanceof Player p) meet(p);
         return super.hurt(source, (float) (amount * hurts));
+    }
+
+    /**
+     * De {@code amount} que le quitaría un Hatsu, lo que le quita: entre todos, no más de una parte de su vida por segundo. Su vida se cuenta en golpes, y una barra
+     * entera se la llevaba en dos segundos, sin que llegara a pelear. Los puños, el Ko y las armas de caza entran como siempre.
+     */
+    public float fromHatsu(float amount) {
+        if (staged) return amount;
+        float second = getMaxHealth() * NenConfig.COMMON.alphaHatsuMost.get().floatValue();
+        long now = level().getGameTime();
+        room = Math.min(second, room + second * (now - counted) / 20F);
+        counted = now;
+        float in = Math.min(amount, room);
+        room -= in;
+        return in;
     }
 
     // ── La pelea ───────────────────────────────────────────

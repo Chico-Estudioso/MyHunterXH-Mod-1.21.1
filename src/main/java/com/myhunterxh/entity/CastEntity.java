@@ -15,7 +15,9 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -41,6 +43,7 @@ public class CastEntity extends SceneEntity {
     private static final EntityDataAccessor<Integer> WHO = SynchedEntityData.defineId(CastEntity.class, EntityDataSerializers.INT);
 
     private @Nullable Part part;
+    private boolean planted;
 
     public CastEntity(EntityType<? extends PathfinderMob> type, Level level) { super(type, level); }
 
@@ -66,6 +69,16 @@ public class CastEntity extends SceneEntity {
         setItemSlot(EquipmentSlot.MAINHAND, what);
         setDropChance(EquipmentSlot.MAINHAND, 0);
     }
+
+    /** Desde ahora no la mueve ningún empujón: ni el de un golpe, ni el de la Fuerza, ni el de un Hatsu. Solo lo que diga su escena. */
+    public void plant() {
+        planted = true;
+        AttributeInstance firm = getAttribute(Attributes.KNOCKBACK_RESISTANCE);
+        if (firm != null) firm.setBaseValue(1);
+    }
+
+    @Override
+    public void push(double x, double y, double z) { if (!planted) super.push(x, y, z); }
 
     /** Ni empuja ni se le empuja: quien espera a su lado en una tumba acabaría debajo de la bola, y quien está sentado, fuera de su silla. */
     @Override

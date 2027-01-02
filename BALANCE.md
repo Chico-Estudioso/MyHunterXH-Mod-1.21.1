@@ -429,7 +429,7 @@ aguantan · parte de tu vida que quita uno suyo. Sus ataques especiales pegan en
 | Acechador (Pantano) | 46 → 90 | 35 · 14,6 % | 30 · 11,7 % | 27 · 9,8 % | 25 · 9,0 % | 25 · 10,5 % |
 | Gusano Reptante (Altiplano) | 50 → 90 | 44 · 16,5 % | 37 · 13,2 % | 32 · 10,3 % | 30 · 9,4 % | 30 · 11,0 % |
 
-Cuentan solo la espada: con Ko y Hatsus duran menos. Quien llega pronto a una zona del fondo encuentra una pelea larga, y es a propósito.
+Cuentan solo la espada: con Ko y Hatsus duran menos, aunque los Hatsus tienen un tope (§46). Quien llega pronto a una zona del fondo encuentra una pelea larga, y es a propósito.
 
 **El equipo.** La letra es la peor de las piezas; de A en adelante gasta además el objeto único de una alfa. En el Mercado Negro cuestan de 2.500 a 4.000
 Jenny, y cualquier comerciante los compra por 300.
@@ -1132,11 +1132,11 @@ Al escapar va a unos 3 bloques por segundo, y quien esprinta, a 5,6: siempre se 
 | Mirta Oscos | I | 2 | A oscuras le llega el 40 % de cada golpe. Cada 8 s apaga una antorcha que tenga cerca |
 | Corvin Geits | II | 3 | Seis marcas, y sale por otra cada 5 s. Sin ninguna, le entra ×1,6 |
 | Los Blue | II | 2 | A más de 5 bloques, el golpe lo sufre otro, y le llega la mitad |
-| Iris Bronze | III | 4 | Dentro del círculo le llega el 40 % de cada golpe. Fuera, ×1,6 durante 3,5 s. Su golpe quita el 22 % de la vida |
+| Iris Bronze | III | 4 | Dentro del círculo le llega el 40 % de cada golpe. Fuera, ×1,6 durante 3,5 s. Solo la saca un golpe a la carrera. Su golpe quita el 22 % de la vida |
 | Lucio Merk | III | 4 | Le llega el 60 % de cada golpe. El suyo quita el 12 %, y otro 12 % por cada fallo guardado, hasta cinco. Al cobrar, ×1,6 durante 3,5 s |
-| Bi Dueto | V, y la trama | 5 | Tu golpe vuelve en 0,9 s adonde estabas: quita el 14 %, y ella recupera tres cuartos de lo que le quitaste |
+| Bi Dueto | V, y la trama | 5 | Tu golpe vuelve en 0,9 s adonde estabas: quita el 14 %, y ella recupera tres cuartos de lo que le quitó ese golpe, sea un puñetazo o un Hatsu. Ningún empujón la mueve |
 
-Medido en la CI, a espada, con el equipo de cada nivel y alguien que esquiva lo que se avisa. «Vidas» es lo que le quitan en toda la pelea, contando lo que se cura:
+Medido en la CI, a espada y antes de la escala de §46, que lleva las medidas con puños y Hatsus, con el equipo de cada nivel y alguien que esquiva lo que se avisa. «Vidas» es lo que le quitan en toda la pelea, contando lo que se cura:
 
 | Quién | Nivel | Sin saber la regla | Sabiéndola |
 |---|---|---|---|
@@ -1441,7 +1441,7 @@ La jefa tiene 1,25 veces la vida de otro que mande. En una compañía se suma a 
 
 La regla es del autor (2027-01-01): **primero los Hatsus, después los puños con una postura y lo último las armas.** Antes, a nivel 100 y en un minuto, la espada hacía el 73 % del daño (264,7 de 364 puntos, línea `PAREJA ninguna` de la CI).
 
-**Solo cambia contra quien domina el Nen.** Cuánto lo domina sale de su nivel: nada hasta el 12, entero desde el 30, y solo con el aura encendida. Contra un animal, un zombi, un aspirante del Examen o alguien de la calle, un arma quita lo de siempre.
+**Solo cambia contra quien domina el Nen.** Cuánto lo domina sale de su nivel: nada hasta el 12, entero desde el 22, y solo con el aura encendida. Contra un animal, un zombi, un aspirante del Examen o alguien de la calle, un arma quita lo de siempre.
 
 | Con qué | Lo que entra, contra quien lo domina del todo | Aura que devuelve cada golpe entero |
 |---|---|---|
@@ -1450,40 +1450,59 @@ La regla es del autor (2027-01-01): **primero los Hatsus, después los puños co
 | Un arma con Shu | El 33 % | 1,3 |
 | Un arma sin Shu, o a puño y en Ken | El 28 % | 1,3 |
 
-**Y un tope: de una vez, un arma nunca le quita más que un puñetazo tuyo con aura.** Ni con Filo V, ni la mejor arma de caza, ni cayéndole encima con una maza. Sin él, una espada de netherita con Filo V y Shu empataba con el puño a nivel 100.
+**Y un tope: de una vez, un arma nunca le quita más que un puñetazo tuyo con aura, y sin Shu, algo menos.** Ni con Filo V, ni la mejor arma de caza, ni cayéndole encima con una maza. Sin él, una espada de netherita con Filo V y Shu empataba con el puño a nivel 100.
 
 **Cómo se sigue por el código.** `WeightEvents` rebaja el golpe lo primero de todo. Después van el Ko, la Fuerza, la postura, el nivel y la defensa del otro, igual que antes, así que nada se cuenta dos veces. El Ko no se rebaja: compara lo suyo
 con lo que trae el golpe y se queda con lo mayor. El aura vuelve en `Weight.landed`: como mucho una vez cada medio segundo, y nunca de un animal tranquilo ni de los tuyos.
 
-**Por segundo, en Ten**, antes de multiplicar por la postura y el nivel, que valen igual para todo. Son cuentas con los daños de las líneas `HATSU`, para un Emisor. 🔀 **Sin medir:** lo dirán las líneas `PESO`.
+**Por segundo, en Ten, contra quien domina el Nen.** Medido en la CI el 2027-01-02 (líneas `PESO`, build 3 de la #376), para un Emisor, contra alguien de tu mismo nivel. La columna del 20 se midió cuando la escala se notaba entera desde el 30:
 
-| Contra quien domina el Nen | Nivel 20 | 40 | 60 | 100 |
+| | Nivel 20 | 40 | 60 | 100 |
 |---|---|---|---|---|
-| Con todo, 15 segundos | 20 | 29 | 37 | 59 |
-| Con todo, un minuto | 15,8 | 17,8 | 21,0 | 29,2 |
-| **De eso, los Hatsus**, según el tipo: 15 s | 52 a 59 % | 76 a 81 % | 79 a 84 % | 81 a 88 % |
-| **De eso, los Hatsus**, según el tipo: un minuto | **42 a 47 %** | 64 a 69 % | 67 a 72 % | 71 a 77 % |
-| Solo Hatsus: 15 s · un minuto | 7,5 · 2,4 | 16,7 · 5,0 | 24,0 · 7,2 | 43,8 · 12,8 |
-| Solo a puño: Ten · Ren | 10,0 · 13,2 | 6,5 · 8,5 | 6,9 · 9,0 | 7,8 · 10,1 |
-| Solo arma con Shu | 8,2 | 4,6 | 4,6 | 5,1 |
-| Solo arma: Ten · Ren | 7,9 · 9,7 | 3,9 · 4,8 | 3,9 · 4,8 | 4,3 · 5,5 |
-| Solo arma, **antes** | 11,6 | 13,9 | 13,9 | 15,5 |
+| Con todo: 15 s · un minuto | 11,6 · 10,0 | 8,4 · 5,4 | 15,6 · 9,3 | 27,7 · 18,5 |
+| **De eso, los Hatsus**, según el tipo: 15 s | 41 a 56 % | 64 a 87 % | 68 a 92 % | 66 a 92 % |
+| **De eso, los Hatsus**, según el tipo: un minuto | **28 a 46 %** | 50 a 71 % | 59 a 75 % | 63 a 84 % |
+| Solo Hatsus: 15 s · un minuto | 5,4 · 2,1 | 6,4 · 2,0 | 13,4 · 4,1 | 26,2 · 11,4 |
+| Solo a puño: Ten · Ren | 6,6 · 8,9 | 2,3 · 3,1 | 3,2 · 4,3 | 5,2 · 7,0 |
+| Solo arma con Shu | 5,5 | 1,9 | 2,5 | 4,0 |
+| Solo arma: Ten · Ren | 5,5 · 7,0 | 1,6 · 2,1 | 2,1 · 2,8 | 3,4 · 4,5 |
+
+**Lo que se ha cambiado con esas medidas** (🟨, hasta la próxima CI son cuentas):
+
+- **La escala se nota entera desde el nivel 22, no desde el 30** (`full_level`). A nivel 20 y en un minuto, los Hatsus del Conjurador eran el 28 % y los del Transmutador el 31 %: la regla del autor no se cumplía ahí, y `WeightTests` pide un tercio. Los demás tipos iban del 34 al 46 %. El límite no se ha tocado.
+  Un golpe sin Hatsu contra uno de nivel 20 entra ahora un 28 % menos. Cuentas con lo medido: del **49 al 64 %** en 15 segundos y del **35 al 54 %** en un minuto, y todo junto quita de un 12 a un 20 % menos. Desde el 30 no cambia nada.
+- **El Shu se nota siempre.** El tope de un arma era el mismo con Shu y sin él, y a nivel 20 las dos chocaban con él: 5,3 y 5,3. Ahora, sin Shu, el tope baja en la misma parte en que baja el golpe: un 15 % menos contra quien lo domina del todo.
 
 Dos cosas que no salen como se pedía:
 
-- **A nivel 20, en un minuto, los Hatsus no llegan a la mitad.** Solo hay dos o tres de Principiante y 180 de aura. En 15 segundos sí. `WeightTests` pide ahí un tercio, y la mitad desde el 40.
+- **A nivel 20, en un minuto, los Hatsus no llegan a la mitad en todos los tipos.** Solo hay dos o tres de Principiante y 180 de aura. En 15 segundos, casi. `WeightTests` pide ahí un tercio, y la mitad desde el 40.
 - **Lanzar sin pegar se queda seco.** Solo con Hatsus se gana a los puños en 15 segundos desde el nivel 40, y en un minuto desde el 60. Es lo que se busca: pegas para cargarte y rematas con un Hatsu.
 
-**Contra quien no usa el Nen**, el arma hace lo de siempre y los puños con aura la pasan: a nivel 100, 18,5 contra 15,5. A nivel 10 van iguales, con una espada de hierro.
+**Contra quien no usa el Nen**, el arma hace lo de siempre y los puños con aura la igualan o la pasan un poco. Medido, por segundo y a niveles 20, 40, 60 y 100: a puño, 59,7 · 93,0 · 128,5 · 207,6; con un arma, 54,6 · 94,3 · 127,3 · 203,8; con todo, 76,6 · 122,6 · 196,8 · 363,2.
 
-**Lo que cuesta un encuentro suelto** en tu vida, quieto y sin curarte (`curva.py hatsus`, 🔀 en cuentas):
+**Las alfas: un tope para los Hatsus** (`hunt.alphas.hatsu_per_second`). Su vida se cuenta en golpes (§13), y con la barra entera caían en **2 a 5 segundos** desde el nivel 60 (líneas `ALFA JUGADA`), sin tiempo para pelear. Más vida las haría eternas a puño y con un arma de caza.
+Entre todos los Hatsus le quitan ahora, como mucho, **un 8 % de su vida por segundo**. Los puños, el Ko y las armas de caza entran como siempre. Cuentas: de **6,5 a 8,5 segundos** desde el 60, y a nivel 30 casi igual que antes (de 12 a 26 medidos). Con un arma de caza, 9 a 16, medido. La Tarjeta ya lo cuenta.
+
+**Los expedientes, con puños y Hatsus.** Medido en la CI, a los niveles de §37, y lo que falló:
+
+| Quién | Sin saber la regla | Sabiéndola | |
+|---|---|---|---|
+| Dorian Pell | 21 s, 143 de vida | 19 s, 191 | Bien |
+| Mirta Oscos | 36 s, 151 | 24 s, 191 | Bien |
+| Corvin Geits | 58 s, 198 | 33 s, 263 | Bien |
+| Los Blue | 143 s, 187 | 87 s, 236 | Bien |
+| Iris Bronze | 33 s, 271 | 36 s, 350 | **Fallaba.** Con Fuerza 30, cada puñetazo empuja, y la sacaba del círculo a pie. Ya no la mueve nada que no sea un golpe a la carrera. Cuentas: unos 80 s sin saberla |
+| Lucio Merk | 78 s, 271 | 100 s, 350 | **Fallaba la prueba:** quien sabía la regla iba tras él, se salía del golpe y ya no le dejaba cobrar nunca. Ahora le espera quieto. Cuentas: 45 a 60 s sabiéndola |
+| Bi Dueto | 44 s, 356 | 37 s, 359 | **Fallaba.** Solo recuperaba lo del último golpe, aunque lo que volvía fuera un Hatsu, y cada puñetazo la apartaba del sitio. Ahora cada eco devuelve lo que quitó el suyo, y nada la empuja. Cuentas: unos 80 s sin saberla y 42 sabiéndola |
+
+**Lo que cuesta un encuentro suelto** en tu vida, quieto y sin curarte (`curva.py hatsus`, 🔀 en cuentas, con la escala entera desde el 22):
 
 | | Nivel 12 | 23 | 30 | 39 | 50 | 62 | 100 |
 |---|---|---|---|---|---|---|---|
-| Con la barra entera | 5 % | 4 % | 5 % | 6 % | 4 % | 3 % | 1 % |
-| Con un solo Hatsu | 9 % | 6 % | 11 % | 15 % | 17 % | 15 % | 4 % |
-| Solo a puño | 19 % | 11 % | 20 % | 43 % | 55 % | 48 % | 18 % |
-| **Solo con la espada** | 21 % | 11 % | 37 % | 73 % | 99 % | 78 % | 42 % |
+| Con la barra entera | 6 % | 4 % | 5 % | 6 % | 3 % | 3 % | 1 % |
+| Con un solo Hatsu | 11 % | 6 % | 11 % | 13 % | 13 % | 10 % | 3 % |
+| Solo a puño | 22 % | 13 % | 20 % | 24 % | 34 % | 30 % | 12 % |
+| **Solo con la espada** | 24 % | 15 % | 32 % | 40 % | 60 % | 49 % | 23 % |
 
 Con la barra entera ya costaba lo mismo antes de esto. **Quien siga solo con la espada lo va a notar mucho desde el 30.** La curva D se hizo para quien no usa Hatsus (`PROPUESTA-DIFICULTAD.md`).
 
