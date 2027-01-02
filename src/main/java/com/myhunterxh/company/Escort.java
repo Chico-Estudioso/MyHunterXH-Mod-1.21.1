@@ -8,6 +8,7 @@ import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.entity.ClanMemberEntity;
 import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.exam.HunterExam;
+import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
 import com.myhunterxh.hatsu.NenControl;
@@ -121,7 +122,7 @@ public final class Escort {
     private static boolean stepsAside(ServerPlayer p) {
         return !p.isAlive() || p.isSpectator() || !Visits.hasSignal(p.level()) || BossArena.isInFight(p.getUUID()) || StoryEncounters.isFighting(p)
                 || ColiseumTravel.isInside(p) || Duels.isDueling(p)
-                || Sparring.isSparring(p) || HunterExam.get().isInExam(p.getUUID());
+                || Happenings.isDuelingBlade(p) || Sparring.isSparring(p) || HunterExam.get().isInExam(p.getUUID());
     }
 
     // ── Pedírselo ─────────────────────────────────────────────────────────────

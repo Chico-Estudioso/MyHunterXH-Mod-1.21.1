@@ -174,7 +174,7 @@ Cada oficio lleva siempre la misma cara en las tres Calderas, y nunca salen dos 
 | Grupo | Cuántas | Cómo está |
 |---|---|---|
 | **Quienes compartían cara** | 8 | 🔀 En el juego |
-| **Secundarios**, para las caras hechas por un programa | 59 | 🔀 24 en el juego. [Las otras 35](#quién-se-queda-como-estaba) no le iban a nadie y se guardan |
+| **Secundarios**, para las caras hechas por un programa | 59 | 🔀 En el juego: 24 son de alguien con su papel, 34 [dan variedad](#más-caras-para-quien-sale-varias-veces) y una es de la persona errante |
 
 **Valen las 67.** Los nombres de los secundarios son solo de archivo, como decía su ficha: **en el juego nadie ha cambiado de nombre.** Cuidado al buscarlos, porque algunos coinciden: `03_celia` es de Clara, no de Celia.
 
@@ -219,7 +219,7 @@ Repartidos por lo que dice de cada cual el guion o el juego. Donde un texto cuen
 
 ### Quién se queda como estaba
 
-Treinta y cinco. De cada uno el juego o su guion cuenta algo que se ve, y ninguna de las que sobran lo lleva. **No se ha forzado a nadie.** Si prefieres cambiarlos igual, es la pregunta [SK9](../DECISIONES.md#8-las-skins-que-mandaste).
+Treinta y cinco. De cada uno el juego o su guion cuenta algo que se ve, y ninguna skin lo llevaba. **No se ha forzado a nadie:** el autor decidió el 2027-01-02 que se quedan como están.
 
 | Quién | Lo que se perdería | La que más se le acerca |
 |---|---|---|
@@ -252,7 +252,28 @@ Treinta y cinco. De cada uno el juego o su guion cuenta algo que se ve, y ningun
 | **Eusebio** | La gorra de cartero | `04_dante` |
 | **Cruelo:** Bilina, los dos Grin, Kibara, la vecina, el vecino y la criatura | La pluma negra que llevan todos y las botas de Bilina. Los dos Grin van vestidos igual, del revés | |
 
-**Las que sobran** están en `art_templates/personajes/skins/secundarios/` y en la lámina, al final. Un sitio donde harían falta: el Matón, el Ladrón, De la Imprenta y la Cabeza de familia salen varias veces a la vez en sus tramas, todos con la misma cara.
+### Más caras para quien sale varias veces
+
+![Quién lleva cada una de las 34, junto a la cara que ya tenían](../img/skins-variedad.jpg)
+
+*Dibujo de las skins, no una foto del juego.*
+
+Lo decidió el autor: las que sobraban son para los matones, los ladrones y los de la Imprenta, que salían varios a la vez con la misma cara. El reparto es mío 🟨, mirándolas una a una. Son todas de gente adulta. Están en `textures/entity/secundario/` y en `entity/Citizen`.
+
+| Quién | Cuántas más | Cuáles, y por qué | Dónde salen varios a la vez |
+|---|---|---|---|
+| **Matón** | 8 | Alba, Elia, Olga, Gael, Helena, Milo, Vito y Faro: sin mangas, con el hombro o el ojo tapado | Las pistas de los expedientes |
+| **Ladrón** | 6 | Dante, Mara, Uri, Yago, Bela y Selma: bandolera o pañuelo al cuello | El cebo de Magna |
+| **De la Imprenta** | 9 | Ines, Lino, Flora, Ivan, Julia, Uma, Yaiza, Greta y Hector: manchas de otro color, guantes, gafas o las mangas remangadas | La mesa de Nero y el cruce viejo |
+| **Cabeza de familia** | 4 | Berto, Hugo, Ciro y Lara: barba, canas o pendientes de oro | La sala de los Tres Candados |
+| **Matón Callejero** | 14 | Las de los matones y los ladrones, además de las cuatro que ya tenía | Campamentos, familias y sueltos |
+| **Mafioso Armado** | 3 | Vera, Dalia y Clara: chaqueta abierta y fajín | Campamentos y familias |
+| **Delincuente con Nen** | 4 | Gala, Zoe, Xavi y Eva: la cara marcada | Campamentos y sucesos |
+
+- **Quien habla no cambia.** En una trama, el primero lleva la cara de siempre, que es la que sale al hablar. Los demás llevan otra cada uno, y son los mismos si sales y vuelves a entrar.
+- **En el mundo** la cara sale al azar al aparecer, y se guarda. Quien ya estaba en una partida no cambia.
+- **No sobra ninguna.** La que falta, Teo, es de [la persona errante](../HATSUS-NUEVOS.md#arma-con-voluntad): canas, ojeras y los brazos al aire.
+- **Siguen iguales entre sí** quienes van de uniforme o con armadura, como la Guardia de Mafia y los soldados. No me queda ninguna skin que les pegue.
 
 ## Qué falta
 
@@ -276,7 +297,6 @@ Mirado en el código y comparando los dibujos, no de memoria. Va con los tres lo
 | **Las familias** | Los renaceres tercero a quinto |
 | **Quien guarda el libro de los Yevia** (`yevia_libro`) | El guion de su aldea, y un nombre. No es Milo Lucifer, que se queda con la skin y el cuerpo que tenía: lo confirmó el autor el 2027-01-02 |
 | **El timador y el perista** | Un sitio. Nadie del juego lo es todavía |
-| **Treinta y cinco secundarios** | Alguien a quien le vayan |
 
 ## Lo que no cuadra
 
@@ -288,14 +308,14 @@ No lo he resuelto yo. Lo que queda por decidir está en [`DECISIONES.md`](../DEC
 2. **Guardarlas:** `python3 art_templates/personajes/poner.py guardar <carpeta> <grupo>`. Van a `art_templates/personajes/skins/<grupo>/`, y no pisa ninguna que ya esté. Los generadores tampoco pisan a quien tenga la suya, ahí o en el archivo del punto 3.
 3. **Decir de quién es cada una,** en `art_templates/personajes/en-el-juego.json`: la skin y su archivo dentro de `textures/entity/`. Vale con un grupo entero (`"coliseo/coliseo_*": "coliseo/*"`).
 4. **Ponerlas:** `python3 art_templates/personajes/poner.py`, que las copia a su sitio. Con `mirar`, solo dice si alguna no coincide.
-5. **Si es un vecino,** una línea en `entity/Citizen` y su texto `citizen.myhunterxh.<id>` en los dos idiomas. Los de La Caldera, además, en `caldera/Folk`; un luchador del Coliseo, en `HeavensArena`, con su texto `arena.myhunterxh.fighter.<id>`. Quien solo sale en la historia con la criatura de otro, como el carretero, también es una línea de `Citizen`, y en un plano se pone con `tipo#cara`.
-6. **Si lleva cada lado distinto** y su dueño no sale en una trama ni tiene cuerpo propio, su archivo va en `NpcBody.SIDED`. Las carpetas `ciudadano/`, `caldera/` y `coliseo/` ya cuentan enteras. Sin eso, el brazo y la pierna izquierdos salen copiados de los derechos.
+5. **Si es un vecino,** una línea en `entity/Citizen` y su texto `citizen.myhunterxh.<id>` en los dos idiomas. Los de La Caldera, además, en `caldera/Folk`; un luchador del Coliseo, en `HeavensArena`, con su texto `arena.myhunterxh.fighter.<id>`. Quien solo sale en la historia con la criatura de otro, como el carretero, también es una línea de `Citizen`, y en un plano se pone con `tipo#cara`. Una cara más para quien sale varias veces a la vez es solo la línea de `Citizen`, en su grupo y **al final de la lista**.
+6. **Si lleva cada lado distinto** y su dueño no sale en una trama ni tiene cuerpo propio, su archivo va en `NpcBody.SIDED`. Las carpetas `ciudadano/`, `secundario/`, `caldera/` y `coliseo/` ya cuentan enteras. Sin eso, el brazo y la pierna izquierdos salen copiados de los derechos.
 7. **La lámina:** apuntarlas en un archivo como `segundo_lote.json` y pasar `python3 art_templates/personajes/lamina.py art_templates/personajes/segundo_lote.json docs/img/skins-segundo-lote.jpg 11`. La del primer lote es `nuevas.json` con `skins-nuevas.jpg`. Para enseñar al lado la de antes, cada una lleva un tercer dato, su sitio en el juego, y la orden acaba en un commit anterior: `… tercer_lote.json docs/img/skins-tercer-lote.jpg 12 8355a047`.
 8. **Si es de un tipo con eco** (los de `textures/entity/echo`), rehacer el suyo: `python3 art_templates/personajes/eco.py <tipo>:<fila de los ojos>`. Sin decirle nada, dice a quién ya no se le parece.
 
 `python3 art_templates/personajes/revisar.py juego` dice quién comparte dibujo en el juego y a quién se le ve la raya del brazo fino. En la CI lo miran `SkinTests` (nadie con nombre lleva la cara de otro sin querer, y a nadie le falta la suya) y `BodyTests` (los dos lados, pintados).
 
-Fotos: `gente-skins-*`, `gente-con-la-suya-*`, `gente-secundarios-*`, `gente-ciudadanos-*`, `gente-coliseo-*` y `caldera-gente`, en [capturas pendientes](../CAPTURAS-PENDIENTES.md#la-gente-nueva).
+Fotos: `gente-skins-*`, `gente-con-la-suya-*`, `gente-secundarios-*`, `gente-variedad-*`, `gente-ciudadanos-*`, `gente-coliseo-*` y `caldera-gente`, en [capturas pendientes](../CAPTURAS-PENDIENTES.md#la-gente-nueva).
 
 ### Si no está hecha para este cuerpo
 

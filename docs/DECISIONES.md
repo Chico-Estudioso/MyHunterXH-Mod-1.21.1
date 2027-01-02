@@ -30,13 +30,12 @@ Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres 
 
 | | Pregunta | Lo que haría |
 |---|---|---|
-| **BG5** | Las tramas de las nueve ramas del linaje. Son historia: van con guion y con tu ok | **[Guion de los Kurta escrito](GUION-LOS-KURTA.md#preguntas-para-ti), espera tu visto bueno.** Trae cuatro preguntas, cada una con lo que haría |
-| **BG6** | Quién lleva el **Arma con voluntad** y cómo se consigue. Es historia | Está hecha y no sale de ningún sitio. Espera a que lo digas |
-| **IN8** | Lo que dicen los instructores: al pedirte lo suyo, en los mensajes y en los ocho asuntos. El [guion](GUION-INSTRUCTORES.md#qué-está-construido) trae algunas frases, y esas van tal cual. El resto es mío. Y quién pregunta por Kurapika: ahora son tres personas sin nombre ni motivo | Dejar las de relleno, que no cuentan historia nueva, hasta que las cambies |
+| **BG5** | Las tramas de las nueve ramas del linaje. Son historia: van con guion y con tu ok | **Los Kurta, decidido** (abajo). Faltan los guiones de las otras ocho, uno a uno |
+| **IN8** | Lo que dicen los instructores: al pedirte lo suyo, en los mensajes y en los ocho asuntos. El [guion](GUION-INSTRUCTORES.md#qué-está-construido) trae algunas frases, y esas van tal cual. El resto es mío | Dejar las de relleno, que no cuentan historia nueva, hasta que las cambies |
 | **ME11** | [La maestría](DISENO-MAESTRIA.md#entre-personas-1): con nivel 30 no se le gana a un 100 ni parándolo casi todo. Sí de 45 contra 60, y de 60 contra 100 | Dejarlo así. Es lo que sale de que los Hatsus manden |
 | **ME12** | La lección de posturas iba a acabar parando tres golpes de tu instructor, y dijiste que lo suyo no se toca | No hacerlo. Lo enseña un consejo la primera vez que paras |
 | **ME13** | El duelo que pide Ging en su encargo ahora es de verdad: a nivel 60, unos 28 segundos y casi toda tu vida si solo pegas. Son cuentas | Dejarlo. Perder no cuesta nada |
-| **DF4** | La historia de Yango Sergon, Sargento Escarlata, Krust Goldon, Denkonito y Pirs Sitto | Una frase de cada uno basta para lo que dicen. ¿Yango Sergon es familia de **Sergon**, quien cerró la Segunda Muralla, y de **Lía Sergon**? |
+| **DF4** | La historia de Sargento Escarlata, Krust Goldon, Denkonito y Pirs Sitto. Y si **Lía Sergon** también es de la familia de Yango y de Sergon | Una frase de cada uno basta para lo que dicen |
 
 ## 3. La tercera opción al acabar una trama ✅
 
@@ -92,7 +91,6 @@ Los tres lotes están [guardados y mirados](blockbench/SKINS.md): ahí dice qui�
 |---|---|---|
 | **SK5** | La ficha llama «Mercadera de telas» a quien en el juego es «Mercader Temático». Vende talismanes, sedas y estatuas. ¿Le cambio el nombre? | «Mercadera Temática» |
 | **SK7** | Ninguna de las nuevas trae nombre propio. ¿Quién lo lleva? | Al menos quien manda en cada aldea, su Huésped y las cabezas de familia. Se apuntan en [`PERSONAJES-PENDIENTES.md`](PERSONAJES-PENDIENTES.md) |
-| **SK9** | De las 59 de secundarios he puesto 24. A los otros 35 no les va ninguna: el juego dice algo que se ve de ellos (el cubo de Nico, las tres llaves de Kams, la pluma negra de Cruelo) y la skin no lo lleva. [Quiénes son y qué se perdería](blockbench/SKINS.md#quién-se-queda-como-estaba). ¿Los cambio igual? | Dejarlos, y usar las que sobran para que los matones, los ladrones y los de la Imprenta no salgan todos con la misma cara |
 
 ## 10. Lo que pesa cada cosa en una pelea
 
@@ -106,6 +104,11 @@ Los tres lotes están [guardados y mirados](blockbench/SKINS.md): ahí dice qui�
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
 
+- ✅ **Los Kurta,** de la BG5 (2027-01-02): los ojos los colecciona alguien de su aldea, para devolvérselos a sus dueños; están todos vivos; la quesera es la madre de Kurapika y el juego no lo dice nunca; y quien no es Kurta juega la trama entera. El guion: [«Un queso en la puerta»](GUION-LOS-KURTA.md).
+- ✅ **Jugar la trama de un linaje que no es el tuyo** (2027-01-02), para las nueve: siempre con sus textos adaptados y más difícil, porque se juega en otro momento. [La regla](DISENO-BLOQUE-GRANDE.md#si-la-trama-no-es-de-tu-linaje).
+- ✅ **BG6, el Arma con voluntad** (2027-01-02): la lleva alguien que vaga por los caminos y ya no puede soltarla. Sale de vez en cuando desde el nivel 40 y, si ganas, te elige a ti. Hecho: [`HATSUS-NUEVOS.md`](HATSUS-NUEVOS.md#quién-la-lleva).
+- ✅ **Quién pregunta por Kurapika,** de la IN8 (2027-01-02): compran ojos para quien colecciona los de los Kurta. Sirve luego para la trama de ese linaje. Hecho: [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md#quién-pregunta-por-kurapika).
+- ✅ **Yango Sergon,** de la DF4 (2027-01-02): es familia de Sergon, y nadie lo dice claro. Él cree que Sergon murió allí. Una frase cada uno, sobre la misma silla: [`GUION-HISTORIA.md`](GUION-HISTORIA.md#arco-10--las-caras-mar-colgante).
 - ✅ **Las Maus** (2027-01-01): 24, cuatro por tipo; se llevan todas, se eligen con la rueda y se lanzan con la 9; una recarga para todas; un material por tipo; y se quitan las dos que podía llevar cualquiera. Los números son propuesta mía y se afinan jugando: [`DISENO-MAU.md`](DISENO-MAU.md). Sin hacer.
 - ✅ **FU1 a FU3** (2027-01-02): la gente los llama cazadores furtivos y, al vencer a la jefa, descubres que son el **Cártel Ámbar**. Van por su cuenta: cazan bestias y Cazadores por dinero, y no le deben nada a nadie. Ella es solo «la jefa», y los suyos se quedan con su papel hasta que les pongas nombre. Hecho: [`DISENO-FURTIVOS.md`](DISENO-FURTIVOS.md#quiénes-son).
 - ✅ **La pista de Luna Fall** (2027-01-02): «Aprobó, y nadie recuerda su cara.» Hecho.
@@ -120,6 +123,7 @@ El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que queda
 - ✅ **Porporoncho Sharp y Komonrra** (2027-01-02): sí estaban cambiados. Komonrra lleva la túnica verde y negra con su cuerpo, y Porporoncho Sharp, la rosa. Hecho. [El cuerpo que falta](blockbench/ENCARGOS.md#porporoncho-sharp-otra-vez).
 - ✅ **IN9** (2027-01-02): Hilo de vida lo enseña Sosta, y Pulso perfecto, Ínfernal. Hecho. Señor del elemento espera a alguien de los linajes.
 - ✅ **Furnadoom** (2027-01-02): sus dos frases se quedan y ganarle da experiencia de Cazador. Hecho. Para qué sirve de aliada, más adelante.
+- ✅ **SK9** (2027-01-02): los treinta y cinco que llevan algo que nombra el juego se quedan como están. Las skins que sobraban dan variedad a quien sale varias veces a la vez con la misma cara. Hecho, sin que sobre ninguna: [quién lleva cada una](blockbench/SKINS.md#más-caras-para-quien-sale-varias-veces).
 - ✅ **SK1, SK2, SK3 y el libro de los Yevia** (2027-01-02): los «Maestros» nuevos son más gente de su familia, y siguen Rebeka Blue, Lepre BrisaDurmiente y Ardion. La Cabeza de familia y la Mano derecha del Corazón Carmesí mandan en su aldea del Continente. La «Familia Carmín» es el Corazón Carmesí y se queda con ese nombre. `yevia_libro` es otra persona, que guarda el libro en la aldea; Milo Lucifer se queda como está.
 - ✅ **Vispen, Mateo, Estrada, Luna Fall y Lance** (2027-01-01): las skins que mandó el autor son las definitivas, y [sus otras versiones](blockbench/GENTE.md#la-misma-persona-en-otra-versión) salen de ellas. Hecho.
 - ✅ **SK6 y SK8** (2027-01-01): han llegado los vecinos, los oficios y los ocho Yevia, en [el segundo lote](blockbench/SKINS.md#el-segundo-lote).

@@ -3,6 +3,7 @@ package com.myhunterxh.items;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.entity.Boss;
+import com.myhunterxh.happening.Blades;
 import com.myhunterxh.hatsu.trick.Tricks;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
@@ -15,6 +16,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -30,13 +32,16 @@ import java.util.List;
 /**
  * El Arma con voluntad: pega como cualquier espada de diamante, pero se come el aura de a quien da. Elige ella: mientras no haya comido bastante contigo, en
  * cada golpe te muerde también a ti. Come peleando o del aura de quien la empuña, si se la da; a otras manos, vuelve a empezar. Cuando ya te ha aceptado te
- * da parte de lo que come y se arregla sola, y si pasa mucho sin comer vuelve a morder hasta el siguiente bocado.
+ * da parte de lo que come y se arregla sola, y si pasa mucho sin comer vuelve a morder hasta el siguiente bocado. La lleva alguien que vaga por los caminos
+ * ({@link com.myhunterxh.happening.Wanderer}), y hay una para cada persona ({@link Blades}).
  */
 public class WillfulBladeItem extends SwordItem {
 
     private static final String OWNER = "owner", EATEN = "eaten", LAST = "last";
     /** Lo que se le da de una vez, cada cuántos ticks, y lo que se arregla en cada bocado. */
     private static final int BITE = 5, EVERY = 5, MENDS = 3;
+    /** Cada cuánto se mira si la ganó quien la lleva, y si sigue siendo la suya. */
+    private static final int LOOK = 20;
 
     public WillfulBladeItem(Properties properties) { super(Tiers.DIAMOND, properties.attributes(SwordItem.createAttributes(Tiers.DIAMOND, 3, -2.4F))); }
 
@@ -100,6 +105,11 @@ public class WillfulBladeItem extends SwordItem {
         if (hurt <= 0) return;
         p.hurt(p.damageSources().magic(), hurt);
         p.displayClientMessage(Component.translatable("blade.myhunterxh.bites"), true);
+    }
+
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity holder, int slot, boolean selected) {
+        if (holder instanceof ServerPlayer p && p.tickCount % LOOK == 0) Blades.carried(p, stack);
     }
 
     // ── Darle de comer ────────────────────────────────────────────────────────

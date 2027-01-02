@@ -36,7 +36,7 @@ public record NpcBody(String id, float size, float step, float tall) {
             "textures/entity/cartel_elite_duelista.png", "textures/entity/cartel_elite_sombra.png", "textures/entity/cartel_capitan_puerto.png", "textures/entity/cartel_capitana_rutas.png",
             "textures/entity/cartel_capitan_cantera.png", "textures/entity/cartel_lugarteniente_cobros.png", "textures/entity/cartel_lugarteniente_caza.png", "textures/entity/cartel_jefa.png");
     /** Y las carpetas en las que todas van así. */
-    public static final List<String> SIDED_IN = List.of("textures/entity/ciudadano/", "textures/entity/caldera/", "textures/entity/coliseo/");
+    public static final List<String> SIDED_IN = List.of("textures/entity/ciudadano/", "textures/entity/caldera/", "textures/entity/coliseo/", "textures/entity/secundario/");
     /** Lo que avanza Illumi escondido, que va más largo que al paso. */
     private static final float HIDDEN = 31.7F;
 

@@ -103,11 +103,14 @@ public abstract class Stage implements CastEntity.Part {
 
     // ── Poner ─────────────────────────────────────────────────────────────────
 
-    protected CastEntity place(Cast cast, Vec3 pos, Vec3 towards) {
+    protected CastEntity place(Cast cast, Vec3 pos, Vec3 towards) { return place(cast, pos, towards, (int) people.stream().filter(c -> c.cast() == cast).count()); }
+
+    /** Lo mismo, diciendo cuántos como él han salido ya: cuando vienen de uno en uno y el de antes ya se ha ido. */
+    protected CastEntity place(Cast cast, Vec3 pos, Vec3 towards, int before) {
         CastEntity who = stage(level, cast, pos, towards, this);
-        // Cada guardia, con su cara y por orden: quien vuelve a entrar se encuentra a los mismos. El primero lleva la de siempre, que es la que sale cuando habla uno.
-        int before = (int) people.stream().filter(c -> c.cast() == Cast.GUARDIA).count();
-        if (cast == Cast.GUARDIA && before > 0) who.setFace(Citizen.guard(before - 1).face());
+        // El primero lleva la cara de siempre, que es la que sale cuando habla uno. Los demás, cada uno la suya, por orden y empezando por donde diga el sitio: quien vuelve a entrar se encuentra a los mismos.
+        List<Citizen> others = Citizen.others(cast);
+        if (before > 0 && !others.isEmpty()) who.setFace(others.get(Math.floorMod(at.hashCode() + before - 1, others.size())).face());
         people.add(who);
         return who;
     }

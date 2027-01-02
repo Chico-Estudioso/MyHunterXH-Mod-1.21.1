@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
-/** Los doce de la serie, los enemigos nuevos, los instructores que llegaron después y la gente de las tramas, también en sus otras versiones, con su cuerpo: de frente, de espaldas, andando, pegando y lanzando; en una pantalla; y, con los efectos en 3D apagados, con el de siempre. Y quien solo tiene skin, quieto: también las veinte caras de los cazadores furtivos, la gente corriente, los quince del Coliseo y las que trajo el tercer lote. */
+/** Los doce de la serie, los enemigos nuevos, los instructores que llegaron después y la gente de las tramas, también en sus otras versiones, con su cuerpo: de frente, de espaldas, andando, pegando y lanzando; en una pantalla; y, con los efectos en 3D apagados, con el de siempre. Y quien solo tiene skin, quieto: también las veinte caras de los cazadores furtivos, la gente corriente, los quince del Coliseo, las que trajo el tercer lote y las que dan variedad a quien sale varias veces. */
 final class BodyCheck {
 
     private static final String[] WHO = {"gon", "killua", "kurapika", "leorio", "netero", "biscuit", "silva", "ging", "morel", "shizuku", "kortopi", "pairo"};
@@ -47,7 +47,9 @@ final class BodyCheck {
     private static final String[] POACHER_CHIEFS = {"furtivo_tirador#0", "furtivo_medico#0", "furtivo_duelista#0", "furtivo_duelista#1",
             "furtivo_mando#0", "furtivo_mando#1", "furtivo_mando#2", "furtivo_mando#3", "furtivo_mando#4", "furtivo_mando#5"};
     /** La gente corriente, cada oficio con su skin: los vecinos, quien vigila, los de mala vida y el naipe. Los de La Caldera salen en su foto, {@code caldera-gente}, y el carretero y el subastador, en la suya. */
-    private static final String[] CITIZENS = Arrays.stream(Citizen.values()).filter(c -> !c.isSteam() && c != Citizen.CARRETERO && c != Citizen.SUBASTADOR).map(c -> "aldeano_cazador#" + c.id()).toArray(String[]::new);
+    private static final String[] CITIZENS = Arrays.stream(Citizen.values()).filter(c -> !c.isSteam() && !c.isMore() && c != Citizen.CARRETERO && c != Citizen.SUBASTADOR).map(c -> "aldeano_cazador#" + c.id()).toArray(String[]::new);
+    /** Las caras de más de quien sale varias veces a la vez: matones, ladrones, los de la Imprenta, cabezas de familia, mafiosos armados y delincuentes con Nen, por ese orden. */
+    private static final String[] MORE = Arrays.stream(Citizen.values()).filter(Citizen::isMore).map(c -> "maton_callejero#" + c.id()).toArray(String[]::new);
     /** Los quince luchadores del Coliseo, con el cuerpo de un jugador. */
     private static final String[] FIGHTERS = HeavensArena.fighters().stream().map(HeavensArena.Rival::face).toArray(String[]::new);
     /** Por fila: en el mundo y en una pantalla con pocos. Con muchos, en una pantalla caben diez. */
@@ -69,6 +71,7 @@ final class BodyCheck {
         skins(mc, OWN, "gente-con-la-suya");
         crowd(mc, CITIZENS, "gente-ciudadanos");
         crowd(mc, SECONDARY, "gente-secundarios");
+        crowd(mc, MORE, "gente-variedad");
     }
 
     /** Cuando son muchos: en el mundo, de doce en doce y de frente; en una pantalla, todos juntos. */

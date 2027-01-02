@@ -22,7 +22,7 @@ import java.util.List;
 
 /**
  * Kurapika, entre papeles. Te pide que no le digas a nadie que está ahí, y ese rato tres personas te preguntan por él: una sin más, otra con dinero y otra que dice que viene de
- * su parte. Si se lo cuentas a alguna, vuelven a preguntarte todas.
+ * su parte. Compran ojos para quien los colecciona, y se nota un poco más en cada una. Si se lo cuentas a alguna, vuelven a preguntarte todas.
  */
 public final class KurapikaErrand extends Errand {
 

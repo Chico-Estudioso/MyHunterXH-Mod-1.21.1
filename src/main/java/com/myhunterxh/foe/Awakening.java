@@ -10,6 +10,7 @@ import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.technique.Stances;
 import com.myhunterxh.particle.GlowParticleOptions;
+import com.myhunterxh.story.Speech;
 import com.myhunterxh.story.Tutorial;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -20,6 +21,9 @@ import net.minecraft.server.level.ServerPlayer;
  * al empezar la pelea se para, lo enciende a la vista y desde ahí pelea con él. Mientras se para no se defiende, y es cuando más le entra.
  */
 public final class Awakening extends Knack {
+
+    /** Lo que dice de su casa. Quien conozca a Sergon le oirá hablar de la misma silla ({@code expedition/ActFour}); que son familia no lo dice nadie. */
+    public static final String HOME = "tutorial.myhunterxh.yango";
 
     private int rising;
 
@@ -63,6 +67,8 @@ public final class Awakening extends Knack {
         ModSounds.play(foe, ModSounds.REN, 1.2F, 1.1F);
         level().sendParticles(new GlowParticleOptions(Minds.color(foe), 1.4F), foe.getX(), foe.getY(0.5), foe.getZ(), 1, 0, 0, 0, 0);
         level().sendParticles(ParticleTypes.CLOUD, foe.getX(), foe.getY() + 0.1, foe.getZ(), 16, 0.2, 0, 0.2, 0.12);
+        // Lo de su casa, una sola vez. Si ya le están diciendo algo, será en otra: el consejo de la primera es lo que urge.
+        if (foe.getTarget() instanceof ServerPlayer p && !Speech.isListening(p)) Tutorial.once(p, "yango", HOME);
     }
 
     @Override

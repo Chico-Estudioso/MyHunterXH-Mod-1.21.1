@@ -117,7 +117,7 @@ public final class Bait extends Scene {
     private void come() {
         boolean gold = bait.equals("gold");
         double a = (turn - 1) * 0.7;
-        comes = place(gold ? Cast.LADRON : Cast.DUENO, ground(back.x * FROM * Math.cos(a) + side.x * FROM * Math.sin(a), back.z * FROM * Math.cos(a) + side.z * FROM * Math.sin(a)), mid);
+        comes = place(gold ? Cast.LADRON : Cast.DUENO, ground(back.x * FROM * Math.cos(a) + side.x * FROM * Math.sin(a), back.z * FROM * Math.cos(a) + side.z * FROM * Math.sin(a)), mid, turn);
         comes.alone();
         comes.setNoAi(false);
         comes.carry(new ItemStack(gold ? turn == 0 ? Items.BUCKET : turn == 1 ? Items.LEAD : Items.PAPER : Items.WRITTEN_BOOK));

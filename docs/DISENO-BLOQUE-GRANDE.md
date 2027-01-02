@@ -153,7 +153,7 @@ Estos cuatro son los únicos de la Caldera con nombre propio. El resto de su gen
 | 🟢 **Grin** | Dos en uno |
 | 🔴 **Corazón Carmesí** | Ritual de sangre, Cinco corazones |
 
-El **Arma con voluntad** no la enseña nadie: se le gana a quien la lleva.
+El **Arma con voluntad** no la enseña nadie: se le gana a quien la lleva, [alguien que vaga por los caminos](HATSUS-NUEVOS.md#quién-la-lleva).
 
 ## 4 · Los clones
 
@@ -260,7 +260,7 @@ Rehacen el Doble Falso y el Clon de Humo. 🟨 El daño se reparte entre los que
 
 | Linaje | Qué despierta |
 |---|---|
-| **Krueger (Kurta)** | [Emperor Time](#6--emperor-time). Su trama, 🟨 sin confirmar: [«Un queso en la puerta»](GUION-LOS-KURTA.md) |
+| **Krueger (Kurta)** | [Emperor Time](#6--emperor-time). Su trama, 🟦 con el argumento decidido: [«Un queso en la puerta»](GUION-LOS-KURTA.md) |
 | **Zoldyck** | 🟦 **Manos de asesino:** se endurecen, y agachado nadie te nota si no usa Gyo o En. Por la espalda, golpe crítico |
 | **Freecs** | 🟦 **Amigo de las bestias:** ninguna presa te ataca primero, algunas te siguen y las alfas te dejan acercarte |
 | **Nostrade** | 🟦 **El jackpot:** 5 % de que salga una ficha de la gacha, y 95 % de que salga algo malo |
@@ -269,6 +269,16 @@ Rehacen el Doble Falso y el Clon de Humo. 🟨 El daño se reparte entre los que
 | **Netero** | 🟦 **Las cien manos:** juntas las manos y una mano enorme de aura para el golpe que venga. Si te adelantas, te quedas vendido |
 | **Pariston** | 🟦 **Nadie sabe qué tramas:** tu tipo, tu nivel y tu aura son mentira para los demás, y el Gyo tarda el triple en descubrirte |
 | **Krueger (Biscuit)** | 🟦 **Cuerpo de verdad:** por un rato eres enorme. Nadie te mueve, atraviesas paredes finas y partes la guardia. No pega más: abre |
+
+### Si la trama no es de tu linaje
+
+🟦 Decidido el 2027-01-02, para las nueve. Quien no es de esa rama puede jugarla, pero no le llega igual:
+
+- **Textos adaptados.** Las frases que dan por hecho que eres de la familia tienen su otra versión. Quien escriba el guion apunta las dos.
+- **Más difícil,** porque se juega en otro momento, con más nivel y más técnicas. Los enemigos ya crecen con quien juega; aquí, además, cambia la escena: uno más, una sala más, alguien que sabe pelear.
+- 🟨 **Lo que se gana es lo mismo,** por otro camino. En los Kurta, los ojos llegan con un injerto.
+
+### Lo que despierta cada una
 
 **El jackpot,** lo malo que puede salir:
 
@@ -335,6 +345,6 @@ Su dueño no la pierde. 🟦 Te quedas con esa para siempre, y **solo se cambia 
 | | Pregunta | Lo que haría |
 |---|---|---|
 | **BG2** | **La historia de los instructores** y cómo se conoce a cada uno, los nuevos y los dieciocho de ahora | ✅ [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md), confirmado |
-| **BG5** | Las tramas de las nueve familias. Son historia, así que van con guion y con tu ok | [Guion de los Kurta escrito](GUION-LOS-KURTA.md), espera tu visto bueno |
+| **BG5** | Las tramas de las nueve familias. Son historia, así que van con guion y con tu ok | [Los Kurta](GUION-LOS-KURTA.md), con el argumento decidido. Faltan las otras ocho |
 
 **Contestadas el 2027-01-01:** las fichas (BG1), las Manos de asesino como estaban pensadas (BG3) y la hoja de la mano (BG4). Las dos últimas chocaban con dos natas que ya no existen.

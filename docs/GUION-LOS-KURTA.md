@@ -2,15 +2,15 @@
 
 La trama de la rama **Kurta** del linaje humano, escena por escena. Es la primera de las nueve ([BG5](DECISIONES.md#2-el-bloque-grande)).
 
-**Es una propuesta. No hay nada construido, y espera tu visto bueno.** Lo que no guste, cámbialo aquí. Las preguntas, cuatro, están [al final](#preguntas-para-ti).
+**El argumento está decidido** (2027-01-02): tus cuatro respuestas están [al final](#lo-que-has-decidido). No hay nada construido. Las frases son propuesta mía: lo que no guste, cámbialo aquí.
 
 🟦 decidido por ti · 🟨 propuesta mía. **Las frases son todas 🟨.**
 
 ## En un minuto
 
 - Kurapika te pide ayuda: hay gente comprando ojos de los Kurta. Él cree que toda su aldea está muerta.
-- 🟨 **No murió nadie.** Se fueron todos en una noche, y se esconden con un voto de Nen: *mientras uno de los suyos los dé por muertos, nadie puede encontrarlos.* Le tocó a Kurapika, y por eso no se le puede decir.
-- 🟨 **Quien compra los ojos es su propia gente.** Los recuperan.
+- 🟦 **No murió nadie.** 🟨 Se fueron todos en una noche, y se esconden con un voto de Nen: *mientras uno de los suyos los dé por muertos, nadie puede encontrarlos.* Le tocó a Kurapika, y por eso no se le puede decir.
+- 🟦 **Quien compra los ojos es su propia gente.** Los recuperan.
 - Al final tienes que elegir: **se lo dices, o no.** Las dos tienen su precio.
 - 🟦 Quien la acaba despierta [Emperor Time](DISENO-BLOQUE-GRANDE.md#6--emperor-time).
 
@@ -32,9 +32,9 @@ La trama de la rama **Kurta** del linaje humano, escena por escena. Es la primer
 | | Quién es | Cómo se le reconoce |
 |---|---|---|
 | **Kurapika** | Te pide ayuda y cree que son solo Pairo y él | Los ojos rojos, siempre. Duerme poco |
-| **La quesera** (nombre por poner) | 🟨 Su madre. El juego no lo dice, pero se nota | Vende quesos con la etiqueta de color equivocada |
+| **La quesera** (nombre por poner) | 🟦 Su madre. El juego no lo dice nunca, pero se nota | Vende quesos con la etiqueta de color equivocada |
 | **Quien pasaba, Con Prisa y Muy Amable** (nombres por poner) | Las tres personas del encargo. Compran ojos | No distinguen un color de otro, y dicen que sí |
-| **Quien guarda** (nombre por poner) | 🟨 Quien «colecciona» los ojos | En una silla, rodeado de frascos. También tiene los ojos rojos |
+| **Quien guarda** (nombre por poner) | 🟦 Quien «colecciona» los ojos, para devolvérselos a sus dueños | En una silla, rodeado de frascos. También tiene los ojos rojos |
 | **Pairo** | Lo sabe todo. Se quedó para que Kurapika no estuviera solo, y le dijo que los ojos se le habían apagado del susto | Los ojos de un rosa apagado |
 | **Machi** | Estuvo allí aquella noche | Agujas en la muñeca y mucha prisa |
 | **Melody** | Lo ha oído todo y no pregunta | Su flauta |
@@ -393,7 +393,9 @@ La gente te olvida, como siempre. Lo que pasó con los Kurta, no: se queda, y Em
 
 🟦 Consigues los dos primeros ojos, se los das a Kurapika si os lleváis bien, y él te enseña. Después vas a por otros dos para ti, con un injerto.
 
-🟨 Es la misma trama, vista desde fuera. Cambia esto:
+🟦 Juega **la trama entera**, con sus textos adaptados y más difícil, porque llega en otro momento. Es [la regla para las nueve](DISENO-BLOQUE-GRANDE.md#si-la-trama-no-es-de-tu-linaje).
+
+🟨 Cambia esto:
 
 | | Cómo es |
 |---|---|
@@ -404,6 +406,26 @@ La gente te olvida, como siempre. Lo que pasó con los Kurta, no: se queda, y Em
 | **Los tuyos** | En la casa de los ojos. Un vecino no quiere el frasco de vuelta: «Quédatelo. A mí solo me ha dado líos.» Se pone en la mesa de injertos |
 | **La balda vacía** | No sale |
 | **El voto** | «No eres de aquí. Por eso nos vales.» |
+
+**Las frases que dan por hecho que eres Kurta,** con la suya para quien viene de fuera:
+
+| Parte | Si eres Kurta | Si no |
+|---|---|---|
+| I, la llamada | «Y he leído tu expediente. Pone Kurta» | «Y he leído tu expediente. No pone nada de los Kurta. Mejor» |
+| I | «Creía que solo quedábamos Pairo y yo. Ven» | «Solo quedamos Pairo y yo. Necesito a alguien a quien no conozcan. Ven» |
+| III, en la calle | «Ahí dentro se te han encendido los ojos. Un segundo» | «Ahí dentro me has visto los ojos. Te cuento cómo va» |
+| IV, la silla | «La balda de arriba está vacía. Es la de tu familia» | «Siéntate. Aquí no viene nadie de fuera. Nunca» |
+| IV, al acabar | «Hacía mucho que no los veía encendidos en otra cara» | «Hacía mucho que no los veía encendidos en nadie» |
+| V, si dejas el queso | «Y apaga eso, que no se puede dormir con tanta luz» | Igual: ya llevas los tuyos puestos |
+
+**Y más difícil.** Quien te ataca lleva siempre tu nivel, así que lo que cambia es la escena:
+
+| Parte | Si eres Kurta | Si no |
+|---|---|---|
+| II, la quesería | Una tanda hasta que amanece | Dos, y en la segunda viene alguien que sabe cubrirse |
+| III, el almacén | Tres salas | Cuatro, y Kurapika tarda menos entre una y otra |
+| IV, quien guarda | Tres técnicas, de una en una | Cuatro, y desde la segunda, dos a la vez |
+| V, la última noche | La gente de la subasta | La misma, con alguien de Nen que la manda |
 
 ## Cómo se engancha con lo demás 🟨
 
@@ -437,32 +459,19 @@ La gente te olvida, como siempre. Lo que pasó con los Kurta, no: se queda, y Em
 - Cinco sitios: la óptica, la quesería, el almacén, la aldea vacía con su casa y la casa de Kurapika. Se ponen cerca de quien juega, como en las otras tramas.
 - Los ojos encendidos del jugador, y las caras de Kurapika y Pairo con el otro color.
 - Apuntar lo que se eligió en lo que sobrevive al renacer.
+- La ficha de Kurapika en el Bestiario dice «Último de los Kurta». Con esto pasa a «Cree que es el último de los Kurta».
 
 **Modelos para Blockbench:** el frasco, lo primero. Después, el armario con su paño y el carro de la óptica.
 
 **Caras:** cinco nuevas, en [`PERSONAJES-PENDIENTES.md`](PERSONAJES-PENDIENTES.md#8-la-trama-de-los-kurta). Hoy, las tres personas del encargo usan caras prestadas de otras tramas.
 
-## Preguntas para ti
+## Lo que has decidido
 
-**1. ¿Quién colecciona los ojos de los Kurta?**
+El 2027-01-02:
 
-- **A. Alguien de su propia aldea.** Los recupera para devolvérselos a sus dueños. Es como está escrito. **Recomendada.**
-- **B. Alguien de los Nostrade.** Los tiene de adorno, y no sabe que sus dueños viven. Hay que convencerle o robárselos.
-- **C. El Corazón Carmesí.** Los quiere para tener más poder. Es la más seria, y los deja ya como enemigos.
-
-**2. ¿Los Kurta están vivos?** En la serie murieron todos.
-
-- **A. Sí, todos, y el Genei Ryodan cobró por decir que había sido él.** Así nadie del Ryodan que te enseña ha matado a una aldea. **Recomendada.**
-- **B. Algunos.** Hubo ataque de verdad, y unos pocos escaparon. Cambiarían la parte II y lo que cuenta Machi.
-- **C. No.** Solo quedan sus ojos. Habría que escribir otra trama.
-
-**3. La quesera es la madre de Kurapika. ¿Lo dejamos así?**
-
-- **A. Sí, pero el juego no lo dice nunca.** Se entiende solo. **Recomendada.**
-- **B. Sí, y se dice** en la última parte.
-- **C. No.** Que sea una vecina.
-
-**4. Quien no es Kurta, ¿qué juega?**
-
-- **A. La trama entera, más tarde** y llevándose bien con Kurapika. Así la ve todo el mundo. **Recomendada.**
-- **B. Un encargo corto** para conseguir los ojos, sin la historia.
+| | Tu respuesta |
+|---|---|
+| **Quién colecciona los ojos** | Alguien de su propia aldea, para devolvérselos a sus dueños |
+| **¿Están vivos?** | Todos. El Genei Ryodan cobró por decir que había sido él |
+| **La quesera** | Es la madre de Kurapika, y el juego no lo dice nunca |
+| **Quien no es Kurta** | La trama entera, con los textos adaptados y más difícil |
