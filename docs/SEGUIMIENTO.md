@@ -630,7 +630,7 @@ Pedido por el autor (2027-01-01): primero los Hatsus, después las posturas a pu
 |---|---|---|---|
 | PE-1 | La escala, el aura que devuelve cada golpe y los puños con aura | 🔀 | #376 |
 | PE-2 | El consejo, el Libro y la comparación de la Tarjeta | 🔀 | #376 |
-| PE-3 | Las pruebas de combate se juegan con Hatsus y a puño (`gametest/Hand`), y `WeightTests` mide la escala | 🔀 Sin pasar por la CI | #376 |
+| PE-3 | Las pruebas de combate se juegan con Hatsus y a puño (`gametest/Hand`), y `WeightTests` mide la escala | 🔀 | #376 |
 
 ### Bloque 46 — Las Maus
 
@@ -1666,6 +1666,8 @@ El autor confirmó el 2026-12-23 que había probado prácticamente todo y que ib
 - **Las pruebas ya no pelean solo con la espada.** Todas usan la misma mano, que lanza lo que esa persona podría tener y pega entre medias. Ninguna pide menos que antes, salvo los topes de la fusión y de las formas, que ahora se comparan con una barra entera.
 - **Pregunta para el autor:** PE1, contestada el mismo día: [se suben un poco](DECISIONES.md#cerradas-hace-poco).
 - **Falta:** todo lo medido. Mirar las líneas `PESO`, `JEFE`, `GIGANTE`, `COLISEO`, `TORNEO`, `EXPEDIENTE`, `SUELTO`, `ESCUADRON`, `ALFA JUGADA`, `PAREJA`, `FUSION` y `FORMA` de la CI, y jugarlo (T671 a T674).
+- Al jugarlo la CI salieron siete pruebas mal, y cuatro eran del juego: el tope de un arma era el mismo con Shu que sin él; a **La Estatua** la sacaban de su círculo los puñetazos; a **La Segunda** cada
+  eco le devolvía lo del último golpe y no lo del suyo; y a las **alfas** una barra entera de Hatsus se las llevaba en dos segundos. Ahora los Hatsus les quitan como mucho un 8 % de su vida por segundo.
 
 ### 2027-01-01 — Las skins del autor, repasadas (#371)
 
