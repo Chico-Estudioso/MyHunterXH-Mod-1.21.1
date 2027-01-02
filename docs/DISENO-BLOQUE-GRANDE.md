@@ -256,7 +256,7 @@ Rehacen el Doble Falso y el Clon de Humo. 🟨 El daño se reparte entre los que
 
 ## 7 · Los linajes
 
-🟦 Cada uno despierta una habilidad **al final de una trama de su familia**. Todas buenas, y ninguna que desequilibre.
+🟦 Cada uno despierta una habilidad **al final de una trama de su familia**. Todas buenas, y ninguna que desequilibre. La idea de cada trama y las reglas de las nueve, en [`DISENO-LINAJES.md`](DISENO-LINAJES.md).
 
 | Linaje | Qué despierta |
 |---|---|
@@ -345,6 +345,6 @@ Su dueño no la pierde. 🟦 Te quedas con esa para siempre, y **solo se cambia 
 | | Pregunta | Lo que haría |
 |---|---|---|
 | **BG2** | **La historia de los instructores** y cómo se conoce a cada uno, los nuevos y los dieciocho de ahora | ✅ [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md), confirmado |
-| **BG5** | Las tramas de las nueve familias. Son historia, así que van con guion y con tu ok | [Los Kurta](GUION-LOS-KURTA.md), con el argumento decidido. Faltan las otras ocho |
+| **BG5** | Las tramas de las nueve familias. Son historia, así que van con guion y con tu ok | El autor se fía (2027-01-02): se escriben y se construyen. [Las nueve](DISENO-LINAJES.md) |
 
 **Contestadas el 2027-01-01:** las fichas (BG1), las Manos de asesino como estaban pensadas (BG3) y la hoja de la mano (BG4). Las dos últimas chocaban con dos natas que ya no existen.

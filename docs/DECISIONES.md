@@ -30,7 +30,6 @@ Lo que pediste traer de tu mod de Naruto, las nueve ramas del linaje y las tres 
 
 | | Pregunta | Lo que haría |
 |---|---|---|
-| **BG5** | Las tramas de las nueve ramas del linaje. Son historia: van con guion y con tu ok | **Los Kurta, decidido** (abajo). Faltan los guiones de las otras ocho, uno a uno |
 | **IN8** | Lo que dicen los instructores: al pedirte lo suyo, en los mensajes y en los ocho asuntos. El [guion](GUION-INSTRUCTORES.md#qué-está-construido) trae algunas frases, y esas van tal cual. El resto es mío | Dejar las de relleno, que no cuentan historia nueva, hasta que las cambies |
 | **ME11** | [La maestría](DISENO-MAESTRIA.md#entre-personas-1): con nivel 30 no se le gana a un 100 ni parándolo casi todo. Sí de 45 contra 60, y de 60 contra 100 | Dejarlo así. Es lo que sale de que los Hatsus manden |
 | **ME12** | La lección de posturas iba a acabar parando tres golpes de tu instructor, y dijiste que lo suyo no se toca | No hacerlo. Lo enseña un consejo la primera vez que paras |
@@ -104,6 +103,7 @@ Los tres lotes están [guardados y mirados](blockbench/SKINS.md): ahí dice qui�
 
 El 2026-12-31 el autor dio por buenas todas las respuestas por defecto que quedaban, menos las de arriba. **Se construyen cuando no choquen con lo que haya en marcha.**
 
+- ✅ **Las otras ocho familias,** de la BG5 (2027-01-02): «me fío totalmente de tus decisiones». Se escriben y se construyen sin esperar un visto bueno de cada una, con las mismas reglas y más difíciles para quien no es de la familia. La idea de cada una: [`DISENO-LINAJES.md`](DISENO-LINAJES.md).
 - ✅ **Los Kurta,** de la BG5 (2027-01-02): los ojos los colecciona alguien de su aldea, para devolvérselos a sus dueños; están todos vivos; la quesera es la madre de Kurapika y el juego no lo dice nunca; y quien no es Kurta juega la trama entera. El guion: [«Un queso en la puerta»](GUION-LOS-KURTA.md).
 - ✅ **Jugar la trama de un linaje que no es el tuyo** (2027-01-02), para las nueve: siempre con sus textos adaptados y más difícil, porque se juega en otro momento. [La regla](DISENO-BLOQUE-GRANDE.md#si-la-trama-no-es-de-tu-linaje).
 - ✅ **BG6, el Arma con voluntad** (2027-01-02): la lleva alguien que vaga por los caminos y ya no puede soltarla. Sale de vez en cuando desde el nivel 40 y, si ganas, te elige a ti. Hecho: [`HATSUS-NUEVOS.md`](HATSUS-NUEVOS.md#quién-la-lleva).
