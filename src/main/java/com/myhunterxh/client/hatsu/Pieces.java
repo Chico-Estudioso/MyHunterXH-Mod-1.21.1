@@ -603,4 +603,26 @@ public final class Pieces {
             s.sprite(add(at, near, 0.012 * k + 0.003 * e), a, b, plain(k == 2 ? 0xFFFFFF : rgb), 0xFFFFFF, alpha * sizes[k][2]);
         }
     }
+
+    /** Un hilo de luz lisa por un camino: no cambia de grosor ni parpadea. */
+    public static void line(Stage s, double[][] path, double wide, int rgb, double alpha) { for (int i = 0; i + 1 < path.length; i++) if (length(sub(path[i + 1], path[i])) > 0.001) ribbon(s, path[i], path[i + 1], wide, plain(rgb), alpha); }
+
+    /** El punto de un camino, de 0 a 1. */
+    public static double[] spot(double[][] path, double u) { double x = u * (path.length - 1); int i = Math.min(path.length - 2, (int) x); return lerp(path[i], path[i + 1], x - i); }
+
+    /** Un arco, en el plano de {@code r} y {@code u}. De {@code a} a {@code b}, en vueltas. */
+    public static double[][] arc(double[] mid, double[] r, double[] u, double radius, double a, double b, int many) {
+        double[][] out = new double[many + 1][];
+        for (int i = 0; i <= many; i++) { double t = (a + (b - a) * i / many) * 6.2832; out[i] = add(add(mid, r, radius * Math.cos(t)), u, radius * Math.sin(t)); }
+        return out;
+    }
+
+    /** El cuerpo de quien lo lanza, de un solo color: cada pieza un poco más gorda que la suya, por encima de la ropa. */
+    public static void coat(Stage s, Cast c, int tint) {
+        for (int i = 0; i < 6; i++) {
+            double[] b = Doll.BOX[i];
+            double x = b[0] + b[3] / 2, y = b[1] + b[4] / 2, z = b[2] + b[5] / 2;
+            s.limb(i, mul(c.body[i], mul(mul(move(x, y, z), scale(1.10, 1.03, 1.16)), move(-x, -y, -z))), tint);
+        }
+    }
 }

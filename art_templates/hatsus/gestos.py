@@ -41,6 +41,17 @@ crossed = P(waist=(2, -20, 0), r=(-10.5, 4.4, -5.2), l=(2.6, 5.4, -9.6), rl=(6, 
 fist = P(waist=(-4, -10, 0), r=(-9.0, 8.0, -4.0), l=(3.4, 2.6, -10.2), rl=(6, 0, 4), ll=(-8, 0, -4), head=(-4, 4, 0))
 A['cut.release'] = clip([(0, N, 'linear'), (.06, ready, 'easeOutSine'), (.11, crossed, 'easeOutCubic'), (.20, fist, 'easeOutBack'), (.46, fist, 'linear'), (.68, N, 'easeInOutSine')], .68)
 
+# ── Cinco corazones: lo que llega se coge al vuelo con la palma arriba, se cierra la mano y se echa por encima del hombro ──
+wait = P(waist=(4, 14, 0), r=(-5.0, 2.0, -9.6), l=(7.5, 9.5, 1.5), rl=(8, 0, 4), ll=(-12, 0, -4), rpos=(0, -.4, 0), head=(-6, -8, 0))
+caught = P(waist=(-3, 4, 0), r=(-5.5, 3.6, -8.0), l=(7.5, 9.5, 2.0), rl=(8, 0, 4), ll=(-12, 0, -4), rpos=(0, -.8, .4), head=(4, -6, 0))
+over = P(waist=(-4, -16, 0), r=(-7.5, -7.5, 1.0), l=(7.0, 10, -1.5), rl=(4, 0, 4), ll=(-6, 0, -4), head=(-4, 10, 0))
+A['catch.release'] = clip([(0, N, 'linear'), (.62, N, 'linear'), (.86, wait, 'easeOutSine'), (1.06, wait, 'linear'), (1.12, caught, 'easeOutCubic'), (1.42, caught, 'linear'), (1.66, over, 'easeInOutSine'), (1.84, over, 'linear'), (2.15, N, 'easeInOutSine')], 2.15)
+# Y cuando te salva: muerto de pie, colgando; entra, y el pecho tira del cuerpo hacia arriba
+hung = P(waist=(26, 0, 4), r=(-5.0, 11.2, -4.0), l=(5.0, 11.2, -4.0), rl=(-10, 0, 3), ll=(-4, 0, -3), rpos=(0, -2.2, 0), head=(34, 0, 8))
+beat = lambda k: P(waist=(-14 - 4 * k, 0, 0), r=(-10.5, 5.5 - 2.5 * k, 3.0), l=(10.5, 5.5 - 2.5 * k, 3.0), rl=(12 + 3 * k, 0, 5), ll=(20 + 3 * k, 0, -5), rpos=(0, 2.2 + 2.0 * k, 0), head=(-20 - 6 * k, 0, 0))
+A['revive.release'] = clip([(0, N, 'linear'), (.10, hung, 'easeOutCubic'), (.76, hung, 'linear'), (.90, beat(0), 'easeOutBack'), (1.33, beat(0), 'linear'), (1.44, beat(1), 'easeOutBack'), (1.83, beat(1), 'linear'), (1.94, beat(2), 'easeOutBack'), (2.5, beat(2), 'easeInOutSine'),
+                            (2.9, P(waist=(10, 0, 0), r=(-7.5, 9.5, -2), l=(7.5, 9.5, -2), rl=(-14, 0, 4), ll=(10, 0, -4), rpos=(0, -1.2, 0), head=(8, 0, 0)), 'easeInCubic'), (3.3, N, 'easeInOutSine')], 3.3)
+
 for v in A.values():
     unwrap(v)
 

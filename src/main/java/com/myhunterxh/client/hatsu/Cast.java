@@ -74,6 +74,11 @@ public final class Cast implements Cloneable {
     public double[][] tracks = {};
     /** Los ojos del cuerpo en el que va metido, si lleva uno prestado: los dos puntos. Vacío si no se sabe dónde los tiene. */
     public double[][] eyes = {};
+    /** Lo que lleva guardado de otras veces (los corazones), por su color, y cuál tiene delante. En un aviso, los que tenía contando el que entra o el que sale. */
+    public int[] kept = {};
+    public int front;
+    /** Lo desplegado que está lo que se lleva puesto mientras se tiene elegido: de 0, recogido, a 1. */
+    public double spread = 1;
     /** Lo que corre quien lo lanza, en bloques por segundo: lo que lleva suelto se le queda atrás. */
     public double[] run = {0, 0, 0};
     /** De los que dan varios golpes, desde dónde ha salido cada uno y hacia dónde: x, y, z, giro e inclinación. El que aún no ha salido va con quien lo lanza. */

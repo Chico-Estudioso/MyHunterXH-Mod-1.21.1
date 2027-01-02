@@ -82,6 +82,11 @@ public final class Ensayo {
         double lleva = -1e9;
         /** En vez de alguien, delante hay un bloque. */
         boolean bloque;
+        /** Lo que lleva guardado, por su color, y cuál tiene delante. */
+        String[] guarda = {};
+        int elige;
+        /** Cuándo cae quien lo recibe, como caen en Minecraft. */
+        double muere = 1e9;
         /** Por dónde va quien lo lanza: cuándo, y en qué x, y, z. Si anda, mueve las piernas. */
         double[][] camina = {};
         /** Hacia dónde mira en cada golpe de los suyos: cuándo, giro e inclinación, en radianes. Para los que siguen la mirada. */
@@ -202,6 +207,8 @@ public final class Ensayo {
         c.clock = t;
         c.bites = java.util.stream.Stream.concat(Arrays.stream(papel.rebotes), Arrays.stream(papel.pinchazos)).filter(b -> t >= b[0]).map(b -> new double[] {b[1], b[2], b[3], b[0]}).toArray(double[][]::new);
         c.lasts = papel.dura;
+        c.kept = Arrays.stream(papel.guarda).mapToInt(x -> Integer.parseInt(x, 16)).toArray();
+        c.front = papel.elige;
         c.reach = papel.alcance;
         c.rgb = rgb;
         c.seed = 8;
@@ -250,10 +257,10 @@ public final class Ensayo {
             return new double[] {at[0], at[1], at[2], eyes[0], eyes[1]};
         }).toArray(double[][]::new);
         float[][] parts = Escena.stand();
-        String each = c.again < 0 ? null : fx.gesture(c.mode) != null ? fx.gesture(c.mode) : papel.gesto2;
+        String each = c.again < 0 ? papel.otra && last > 0 ? fx.gesture(c.mode) : null : fx.gesture(c.mode) != null ? fx.gesture(c.mode) : papel.gesto2;
         boolean second = each != null;
         PoseClip clip = second ? clips.get(each + ".release") : clips.get(papel.gesto + (t < 0 ? ".charge" : papel.mantiene && t < papel.dura ? ".channel" : ".release"));
-        if (clip != null && c.since >= 0) PoseRig.solve(parts, clip.sample((float) (second ? c.again : t < 0 ? c.since : papel.mantiene && t >= papel.dura ? t - papel.dura : papel.otra ? c.t : t)), papel.mantiene && t < papel.dura ? (float) smooth(t / 0.12) : 1, 1, 0);
+        if (clip != null && c.since >= 0) PoseRig.solve(parts, clip.sample((float) (second ? papel.otra ? c.t : c.again : t < 0 ? c.since : papel.mantiene && t >= papel.dura ? t - papel.dura : papel.otra ? c.t : t)), papel.mantiene && t < papel.dura ? (float) smooth(t / 0.12) : 1, 1, 0);
         double pace = Math.hypot(c.run[0], c.run[2]);
         String kept = fx.poses(c); // el que mantiene mientras lo tenga puesto, cuando acaba el de lanzarlo
         if (kept != null && !second && clip != null && t > clip.length() - 0.12) {
@@ -298,7 +305,7 @@ public final class Ensayo {
         if (papel.bloque) s.cube(new double[] {0.5, 0.5, Math.floor(papel.distancia) + 0.5}, new double[3], 1, Escena.BRICKS, 0xFFFFFF);
         else s.shadow(s.ground, 0, fz, 0.5);
         if (papel.bloque) { c.wall = true; c.struck = new double[] {0.5, 0, Math.floor(papel.distancia) + 0.5}; }
-        else s.person(Escena.placed(his, 0, fy, fz, Math.PI), foe, after >= 0 && after < 0.4 && !papel.cura ? 0xFF9090 : 0xFFFFFF);
+        else if (t < papel.muere + 1) s.person(tipped(Escena.placed(his, 0, fy, fz, Math.PI), new double[] {0, fy, fz}, t - papel.muere), foe, t > papel.muere || after >= 0 && after < 0.4 && !papel.cura ? 0xFF9090 : 0xFFFFFF);
         c.target = papel.bloque ? c.struck : new double[] {0, fy, fz};
         for (double[] o : papel.otros) {
             double run = after < 0 ? 0 : push, far = Math.hypot(o[0], o[1]), x = o[0] + o[0] / far * run, z = o[1] + o[1] / far * run, y = papel.flota + (after < 0 ? 0 : Math.max(0, Pieces.fall(0, (float) up, 0, (float) after)[0]));
@@ -309,9 +316,16 @@ public final class Ensayo {
         return finish(s, c, t, mine);
     }
 
+    /** Cae de lado, sobre los pies. */
+    private static double[][] tipped(double[][] body, double[] feet, double ago) {
+        double[] m = mul(mul(move(feet), turn(0, 0, Math.PI / 2 * smooth(ago / 0.5))), move(-feet[0], -feet[1], -feet[2]));
+        return ago <= 0 ? body : Arrays.stream(body).map(b -> mul(m, b)).toArray(double[][]::new);
+    }
+
     private Escena finish(Escena s, Cast c, double t, boolean mine) {
         HatsuFx.Look look = mine || t >= papel.desaparece ? null : fx.aura(c);
         if (look != null) s.aura(look.feet()[0], look.feet()[1], look.feet()[2], 0, look.shape(), rgb, c.seed, c.beat, look.bulk(), look.focus());
+        fx.carries(s, c);
         fx.draw(s, c);
         for (double[] b : papel.rebotes) { // llega de fuera, y se va por donde la manda
             double ago = t - b[0];

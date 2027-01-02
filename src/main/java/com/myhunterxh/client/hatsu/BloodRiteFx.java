@@ -68,13 +68,6 @@ public final class BloodRiteFx extends HatsuFx {
         }
     }
 
-    /** Un arco, en el plano de {@code r} y {@code u}. De {@code a} a {@code b}, en vueltas. */
-    private static double[][] arc(double[] mid, double[] r, double[] u, double radius, double a, double b, int many) {
-        double[][] out = new double[many + 1][];
-        for (int i = 0; i <= many; i++) { double t = (a + (b - a) * i / many) * 6.2832; out[i] = add(add(mid, r, radius * Math.cos(t)), u, radius * Math.sin(t)); }
-        return out;
-    }
-
     /** El mismo dibujo en cualquier sitio: el círculo, los dos redondeles y la raya. {@code round}, {@code knots}: cuánto lleva cada cosa. */
     private static void emblem(Stage s, double[] mid, double[] r, double[] u, double radius, double round, double knots, double thick, int many, int tint, double lit) {
         int shine = AuraPainter.mix(WET, LIT, (float) clamp(0.35 + 0.65 * lit)), n = Math.max(1, (int) Math.ceil(many * round / 2));
@@ -181,10 +174,6 @@ public final class BloodRiteFx extends HatsuFx {
         if (out < 0) { bulb(s, top, 0.10 + 0.07 * lit, LIT, 1); if (c.t < HUNG + 0.5) { double own = c.t - HUNG; if (own > 0) hoop(s, red, top, 0.3 + 2.2 * smooth(own / 0.5), 0.05, 1 - own / 0.5); } }
     }
 
-    private static void line(Stage s, double[][] path, double wide, int rgb, double alpha) { for (int i = 0; i + 1 < path.length; i++) if (length(sub(path[i + 1], path[i])) > 0.001) ribbon(s, path[i], path[i + 1], wide, plain(rgb), alpha); }
-
-    private static double[] spot(double[][] path, double u) { double x = u * (path.length - 1); int i = Math.min(path.length - 2, (int) x); return lerp(path[i], path[i + 1], x - i); }
-
     /** Lo que le ata al otro: el hilo, tirante, por el que baja cada latido; el dibujo a sus pies, y tres vueltas que le suben por el cuerpo. */
     private static void tied(Stage s, Cast c, double[] far, double[] way, double lit, double cut, double out) {
         if (c.t < HUNG || out > 0.75) return;
@@ -228,11 +217,7 @@ public final class BloodRiteFx extends HatsuFx {
         // A quien se corta se le apaga el cuerpo y se le enciende el esqueleto, a dos parpadeos.
         boolean on = own < 0.11 || own > 0.15 && own < 0.26;
         if (on && !c.mine) {
-            for (int i = 0; i < 6; i++) {
-                double[] b = Doll.BOX[i];
-                double x = b[0] + b[3] / 2, y = b[1] + b[4] / 2, z = b[2] + b[5] / 2;
-                s.limb(i, mul(c.body[i], mul(mul(move(x, y, z), scale(1.10, 1.03, 1.16)), move(-x, -y, -z))), 0x100408);
-            }
+            coat(s, c, 0x100408);
             bones(s, c, 1.0);
         }
         // Su corte: una raya corta en la palma, un hilo que cae y nada más.

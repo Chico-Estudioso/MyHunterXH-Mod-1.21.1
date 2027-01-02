@@ -107,6 +107,9 @@ public abstract class HatsuFx {
     /** El gesto que mantiene mientras lo tiene puesto, cuando acaba el de lanzarlo: el que se llama así y acaba en {@code .channel}. Null, ninguno. */
     public String poses(Cast c) { return null; }
 
+    /** Lo que se le ve puesto mientras lo tiene elegido, lo esté lanzando o no. Si no lo lanza, {@link Cast#since} está por debajo de cero. */
+    public void carries(Stage s, Cast c) {}
+
     /** Si se sigue viendo aunque quien lo lanza se haya vuelto invisible. */
     public boolean stays() { return false; }
 
