@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import com.myhunterxh.MyHunterXH;
+import com.myhunterxh.caldera.FurnadoomEntity;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.mentor.Teacher;
@@ -315,7 +316,7 @@ public final class AttributeTests {
                 helper.fail("El Bestiario nombra a una entidad que no existe: " + e.id());
             }
             RivalSheet s = RivalSheets.read(player, e);
-            if (e.id().equals("el_primero") || GiantKind.byId(e.id()) != null) {
+            if (e.id().equals("el_primero") || e.id().equals(FurnadoomEntity.ID) || GiantKind.byId(e.id()) != null) {
                 if (Arrays.stream(s.values()).anyMatch(v -> v != RivalSheet.BEYOND)) helper.fail(e.display() + " cabe en la ficha");
                 continue;
             }
@@ -370,6 +371,8 @@ public final class AttributeTests {
         if (card.verdict() != armed.verdict() || !card.needs().equals(armed.needs())) helper.fail("Con la Tarjeta en la mano sale otra cosa: " + armed.needs() + " y " + card.needs());
         if (asked < 4) helper.fail("A quien lleva hierro casi no se le dice qué le falta: " + asked);
         if (cap.getHunterLevel() != level) helper.fail("Echar las cuentas le cambia el nivel");
+        RivalSheet machine = RivalSheets.read(p, Bestiary.byId(FurnadoomEntity.ID));
+        if (machine.verdict() != RivalSheet.Verdict.PELIGROSO || machine.needs().size() != 1) helper.fail("Furnadoom no dice para qué nivel es: " + machine);
         for (GiantKind kind : GiantKind.values()) {
             RivalSheet s = RivalSheets.read(p, Bestiary.byId(kind.id));
             if (s.verdict() != RivalSheet.Verdict.HUYE || s.needs().size() != 1) helper.fail(kind + " no dice para qué nivel es: " + s);
