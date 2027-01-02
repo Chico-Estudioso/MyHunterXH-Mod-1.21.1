@@ -30,7 +30,7 @@ final class Eyes {
 
     private final ServerPlayer p;
     private final double sure;
-    private final RandomSource random = RandomSource.create(11);
+    private final RandomSource random;
     private Tactic was;
     private boolean aware;
     private int since, cover, pause, blows;
@@ -41,9 +41,12 @@ final class Eyes {
     int told, heeded;
 
     /** {@code sure}: la parte de las veces que hace lo que toca. */
-    Eyes(ServerPlayer p, double sure) {
+    Eyes(ServerPlayer p, double sure) { this(p, sure, 11); }
+
+    Eyes(ServerPlayer p, double sure, int seed) {
         this.p = p;
         this.sure = sure;
+        random = RandomSource.create(seed);
     }
 
     private INenCapability cap() { return NenCapabilityProvider.get(p); }

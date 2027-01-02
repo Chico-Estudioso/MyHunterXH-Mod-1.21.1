@@ -1002,6 +1002,8 @@ public final class HomeErrandTests {
     private static final class Ink extends Task {
 
         private int found = -1, waits;
+        /** En campo abierto, al volver se le deja clavado: tiene que salir otra vez al lado de quien juega. */
+        private ConjuredEntity nailed;
 
         Ink(GameTestHelper helper, int place, @Nullable Site site) { super(helper, place, Teacher.PORPORONCHO_SHARP, site); }
 
@@ -1026,6 +1028,11 @@ public final class HomeErrandTests {
                 walk(ink.position(), 1);
                 return;
             }
+            if (home == null && nailed == null) {
+                nailed = ink;
+                ink.setNoAi(true);
+                p.setPos(ink.position().add(8, 0, 0));
+            }
             if (ink.distanceTo(p) > 5 && ++waits > 0) return; // le espera
             walk(new Vec3(his.x, his.y, his.z), 1.5);
         }
@@ -1034,6 +1041,7 @@ public final class HomeErrandTests {
         void gone() {
             super.gone();
             check(ConjuredEntity.of(p).isEmpty(), "El dibujo sigue suelto");
+            check(home != null || nailed != null && waits >= 40, "El dibujo clavado no ha hecho esperar: " + waits);
         }
 
         @Override

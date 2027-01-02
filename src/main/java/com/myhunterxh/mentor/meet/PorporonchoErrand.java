@@ -32,11 +32,16 @@ public final class PorporonchoErrand extends HomeErrand {
     private static final int DROPS = 16, WET = 12;
     /** Al volver: lo cerca que va, a cuánto se queda esperando y desde dónde salta al papel. */
     private static final double NEAR = 2, WAITS = 14, HOME = 4;
+    /** Los segundos que puede quedarse quieto al volver, si no llega, antes de salir otra vez al lado de quien juega. */
+    private static final int STUCK = 3;
     private static final int INK = 0x14121C;
 
     private @Nullable ConjuredEntity drawing;
     /** Los ticks que le quedan corriendo, y hacia dónde. */
     private int running;
+    /** Al volver: dónde estaba hace un segundo, y cuántos lleva sin avanzar. */
+    private Vec3 seen = Vec3.ZERO;
+    private int stuck;
 
     PorporonchoErrand(ServerPlayer p, ServerLevel level, BlockPos want, Teacher teacher) { this(p, level, want, teacher, Places.house(p, level, want, teacher)); }
 
@@ -116,6 +121,15 @@ public final class PorporonchoErrand extends HomeErrand {
         double far = drawing.distanceTo(p);
         if (far < NEAR || far > WAITS) drawing.getNavigation().stop();
         else if (age() % 5 == 0) drawing.runTo(p, 1.5);
+        if (age() % 20 == 0) {
+            stuck = far > NEAR + 1 && far <= WAITS && drawing.position().distanceTo(seen) < 0.5 ? stuck + 1 : 0;
+            seen = drawing.position();
+            if (stuck >= STUCK) { // detrás de una esquina o en un hoyo no llega: se deshace y sale a tu lado
+                stuck = 0;
+                drawing.vanish();
+                return;
+            }
+        }
         if (age() % 8 == 0) show(p, Dust.of(INK, 1), drawing.position().add(0, 0.1, 0), 2, 0.1);
         if (far > WAITS && age() % 60 == 0) hint(p, "waits");
         NenMentor who = host();

@@ -58,6 +58,8 @@ public final class GuardTests {
 
     private static final String FLOOR = "test_floor", BATCH = "guardias", DUELS = "guardias_duelos";
     private static final int FAR = -116_000, APART = 512;
+    /** Las veces que se juega cada duelo. Con una sola, lo que pierde cada cual baila más que la diferencia que se mide. */
+    private static final int ROUNDS = 4;
 
     private GuardTests() {}
 
@@ -374,14 +376,15 @@ public final class GuardTests {
             @Override
             void begin() {
                 pause(5);
-                for (Supplier<EntityType<MentorEntity>> one : who) for (int way = 0; way < 2; way++) duel(one.get(), way);
+                for (int round = 0; round < ROUNDS; round++) for (Supplier<EntityType<MentorEntity>> one : who) for (int way = 0; way < 2; way++) duel(one.get(), way, round);
                 then(() -> {
+                    for (int way = 0; way < 2; way++) cost[way] /= ROUNDS;
                     say("a nivel {}, {} duelos: quien solo pega pierde {} vidas y quien mira, {}; el más largo, {} s", hunter, who.size(), cents(cost[0]), cents(cost[1]), longest / 20);
                     check(cost[1] < cost[0], "Mirar no sirve: pierde " + cents(cost[1]) + " vidas y quien solo pega " + cents(cost[0]));
                 });
             }
 
-            void duel(EntityType<MentorEntity> type, int way) {
+            void duel(EntityType<MentorEntity> type, int way, int round) {
                 then(() -> {
                     fresh(p);
                     stand(0, 0);
@@ -390,12 +393,12 @@ public final class GuardTests {
                     had = cap().getSparWins();
                     check(foe.startDuel(p), "No empieza el duelo con " + type);
                     hand = Hand.fighting(p);
-                    eyes = new Eyes(p, way == 0 ? 0 : 0.8);
+                    eyes = new Eyes(p, way == 0 ? 0 : 0.8, 11 + round);
                     t = 0;
                     lost = worst = 0;
                     last = p.getHealth();
                 });
-                Supplier<Boolean> round = () -> {
+                Supplier<Boolean> bout = () -> {
                     if (!foe.isSparring() || t > 2_400) return true;
                     t++;
                     float now = Math.min(last, p.getHealth());
@@ -410,7 +413,7 @@ public final class GuardTests {
                     else hand.play(foe);
                     return false;
                 };
-                add(round);
+                add(bout);
                 then(() -> {
                     boolean won = cap().getSparWins() > had;
                     double left = won ? 0 : foe.getHealth() / foe.getMaxHealth();
