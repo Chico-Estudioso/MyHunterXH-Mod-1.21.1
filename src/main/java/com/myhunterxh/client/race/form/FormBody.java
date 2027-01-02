@@ -75,7 +75,7 @@ final class FormBody extends Puppet {
         this.scale = form.carries() ? 1 : 0.5F;
         drawn = since = stood = dived = now;
         wet = p.isInWater();
-        set("idle", 0);
+        set(FormClip.rest(form).name(), 0);
     }
 
     // ── Dibujarlo ─────────────────────────────────────────────────────────────
