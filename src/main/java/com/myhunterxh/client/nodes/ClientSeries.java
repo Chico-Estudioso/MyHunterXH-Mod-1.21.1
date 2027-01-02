@@ -45,6 +45,9 @@ public final class ClientSeries {
         NenCombatBar.stopCast();
     }
 
+    /** ¿Toca pulsar en el tick que viene? Para las fotos. */
+    public static boolean isDue() { return isOn() && rhythm.at(rhythm.nearest(t + 1)) == t + 1; }
+
     static boolean isOn() { return now != null && now.state() == SeriesPacket.State.START; }
     static SeriesPacket now() { return now; }
     static Rhythm rhythm() { return rhythm; }

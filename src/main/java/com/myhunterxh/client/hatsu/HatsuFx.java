@@ -40,6 +40,19 @@ public abstract class HatsuFx {
     /** Si lo que lanza puede atravesar a alguien y seguir: cada uno al que da está en {@link Cast#bites}, y cuándo se deshace, en {@link Cast#gone}. */
     public boolean pierces() { return false; }
 
+    /** Los bloques que pone el juego, para que el ensayo los enseñe: casilla (x, y, z), si es media losa, y cuándo sale y cuándo se va. En el juego no se pregunta. */
+    public double[][] built(Cast c) { return NO_BLOCKS; }
+    private static final double[][] NO_BLOCKS = {};
+
+    /** El objeto que deja en la mano, si es de oro: {@link Stage#item} enseña ese y, mientras no se le vea, el de este nombre. Null si no hace ninguno. */
+    public String makes() { return null; }
+
+    /** De los que siguen puestos mientras pasan cosas: cada aviso que llega después es un sitio donde ha parado algo o ha pinchado a alguien, y se juntan todos en {@link Cast#bites}. */
+    public boolean parries() { return false; }
+
+    /** Si esa de sus maneras no se lanza: salta sola de algo que había dejado puesto. Así no se confunde con la que se esté cargando. */
+    public boolean springs(int mode) { return false; }
+
     /** De los que lanzan varios que cuentan como un solo golpe: a cuántos bloques del primero puede dar el segundo sin que se dibuje otra vez. */
     public double merges() { return 0; }
 
@@ -66,6 +79,18 @@ public abstract class HatsuFx {
 
     /** Si lo que dura es de quien lo lanza, aunque de paso le dé a alguien: que ese muera no lo acaba. */
     public boolean owns() { return false; }
+
+    /** De los que avisan varias veces y cada aviso lo dibuja todo otra vez: el de antes se quita en el momento, sin despedirse. */
+    public boolean renews() { return false; }
+
+    /** Si lleva algo puesto en los brazos mientras dura: en primera persona va encima del brazo de Minecraft, se mueva como se mueva. */
+    public boolean sleeves(Cast c) { return false; }
+
+    /** Lo que lleva puesto en un brazo. {@code arm}: su número en {@link Cast#body}; {@code m}: de los píxeles de esa pieza a su sitio. */
+    public void sleeve(Stage s, Cast c, int arm, double[] m) {}
+
+    /** El gesto que hace con cada aviso de los que vienen después del primero, por el nombre que tiene en CastFocus, si el servidor no lo manda. Null, ninguno. */
+    public String gesture(int mode) { return null; }
 
     /** Si se sigue viendo aunque quien lo lanza se haya vuelto invisible. */
     public boolean stays() { return false; }
@@ -94,6 +119,9 @@ public abstract class HatsuFx {
     public double shock(Cast c) { return 0; }
 
     public java.util.List<Cue> cues() { return java.util.List.of(); }
+
+    /** De los que avisan con varias maneras y no suenan igual en todas: si ese sonido es de esa. */
+    public boolean sounds(Cue cue, int mode) { return true; }
 
     /** Si no dice otra cosa, crece con la carga y se junta en la mano. */
     public Look aura(Cast c) {

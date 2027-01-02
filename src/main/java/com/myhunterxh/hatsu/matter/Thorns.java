@@ -37,6 +37,9 @@ public final class Thorns {
     /** Parte de la carga con la que, agachado, la púa se queda en la mano. */
     public static final float BLADE = 0.6F;
 
+    /** Sus maneras, para el dibujo: la que no se dice es la que crece. */
+    private static final int COAT = 1, HAND = 2;
+
     private static final int BONE = 0xF1E8D2;
 
     private Thorns() {}
@@ -52,10 +55,11 @@ public final class Thorns {
     /** Le salen del cuerpo: pinchan a quien esté pegado y, un rato, a quien lo golpee de cerca. */
     public static void wear(ServerPlayer p, float burst, float prick) {
         Coat coat = new Coat(p, prick);
-        HatsuLook.blow(p, ID).reach(Coat.AROUND).lasts(coat.ticks).mode(1).send();
+        HatsuLook.blow(p, ID).reach(Coat.AROUND).lasts(coat.ticks).mode(COAT).send();
         crack(p.serverLevel(), p.position(), 1.2F);
         for (LivingEntity t : Aim.near(p, Coat.AROUND)) {
             if (!p.hasLineOfSight(t) || !t.hurt(p.damageSources().playerAttack(p), burst)) continue;
+            pricked(p, t, COAT);
             Vec3 out = t.position().subtract(p.position()).multiply(1, 0, 1).normalize();
             t.push(out.x * 0.7, 0.25, out.z * 0.7);
             t.hurtMarked = true;
@@ -74,12 +78,15 @@ public final class Thorns {
                 .add(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(ResourceLocation.fromNamespaceAndPath("myhunterxh", "bone_spike"), 1, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .build());
         if (!Gold.hand(p, Lent.of(bone, ID, p.level().getGameTime() + Work.cfg().thornBladeSeconds.get() * 20L))) return false;
-        HatsuLook.blow(p, ID).mode(2).send();
+        HatsuLook.blow(p, ID).mode(HAND).send();
         crack(p.serverLevel(), p.position(), 0.7F);
         return true;
     }
 
     private static void crack(ServerLevel level, Vec3 at, float pitch) { HatsuLook.sparks(ID, () -> HatsuLook.sound(level, at, SoundType.BONE_BLOCK.getBreakSound(), 1.0F, pitch)); }
+
+    /** A quién ha pinchado, para que se vea. */
+    private static void pricked(ServerPlayer p, LivingEntity t, int mode) { HatsuLook.blow(p, ID).at(t.getBoundingBox().getCenter()).mode(mode).again().send(); }
 
     private static void chips(ServerLevel level, Vec3 at, int many, double wide) {
         HatsuLook.sparks(ID, () -> level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.BONE_BLOCK.defaultBlockState()), at.x, at.y, at.z, many, wide, wide, wide, 0.02));
@@ -121,7 +128,10 @@ public final class Thorns {
             for (LivingEntity t : Aim.near(level, from, PACE + 2, p)) {
                 AABB box = t.getBoundingBox().inflate(WIDE);
                 if (!box.contains(from) && box.clip(from, to).isEmpty() || !hit.add(t.getId())) continue;
-                if (hit(ID, t, damage)) Ailment.BLEEDING.add(t);
+                if (hit(ID, t, damage)) {
+                    Ailment.BLEEDING.add(t);
+                    pricked(p, t, 0);
+                }
                 chips(level, t.getBoundingBox().getCenter(), 10, 0.2);
             }
             HatsuLook.sparks(ID, () -> {
@@ -153,7 +163,10 @@ public final class Thorns {
             if (by != null && p.getLastHurtByMobTimestamp() != last) {
                 last = p.getLastHurtByMobTimestamp();
                 if (by.distanceTo(p) <= CLOSE + by.getBbWidth() / 2 && !Aim.friend(p, by)) {
-                    if (hit(ID, by, prick)) Ailment.BLEEDING.add(by);
+                    if (hit(ID, by, prick)) {
+                        Ailment.BLEEDING.add(by);
+                        pricked(p, by, COAT);
+                    }
                     chips(level, by.getBoundingBox().getCenter(), 8, 0.2);
                 }
             }
@@ -167,6 +180,6 @@ public final class Thorns {
         }
 
         @Override
-        public void close() { HatsuLook.over(p, ID); }
+        public void close() { HatsuLook.over(p, ID, COAT, null); }
     }
 }

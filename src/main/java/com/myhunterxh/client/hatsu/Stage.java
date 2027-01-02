@@ -57,6 +57,9 @@ public interface Stage {
 
     double floor(double x, double z);
 
+    /** Hasta dónde se llega en línea recta sin dar en un bloque. */
+    default double[] stop(double[] from, double[] to) { return to; }
+
     /** La luz que hay, de 0 a 1, para lo que se pinta y no brilla: el polvo. */
     double light();
 

@@ -29,6 +29,9 @@ public final class Iron {
     /** Parte de la carga con la que pasa de brazo a púas y de escudo a cárcel. */
     public static final float HEAVY = 0.35F;
 
+    /** Sus maneras, para el dibujo: la que no se dice es el brazo. */
+    private static final int SPIKES = 1, SHIELD = 2, JAIL = 3;
+
     private static final int IRON = 0x4A4F57, SAND = 0xD9C48C;
 
     private Iron() {}
@@ -45,7 +48,7 @@ public final class Iron {
     public static void spikes(ServerPlayer p, float damage, float pct) {
         Vec3 at = Aim.ground(p, Work.cfg().ironReach.get());
         double radius = Work.cfg().ironRadius.get();
-        HatsuLook.blow(p, ID).at(at).reach(radius).charge(pct).lasts(Burst.WARN).mode(1).send();
+        HatsuLook.blow(p, ID).at(at).reach(radius).charge(pct).lasts(Burst.WARN).mode(SPIKES).send();
         new Burst(p, at, radius, damage, false).start();
     }
 
@@ -53,14 +56,14 @@ public final class Iron {
     public static void jail(ServerPlayer p) {
         Vec3 at = Aim.ground(p, Work.cfg().ironReach.get());
         double radius = Work.cfg().ironRadius.get();
-        HatsuLook.blow(p, ID).at(at).reach(radius).lasts(Burst.WARN + Work.cfg().ironJail.get()).mode(3).send();
+        HatsuLook.blow(p, ID).at(at).reach(radius).lasts(Burst.WARN + Work.cfg().ironJail.get()).mode(JAIL).send();
         new Burst(p, at, radius, 0, true).start();
     }
 
     /** Placas que giran alrededor: paran lo que le lancen y parte de los golpes, y pesan. */
     public static void shield(ServerPlayer p) {
         Shield shield = new Shield(p);
-        HatsuLook.blow(p, ID).lasts(shield.ticks).mode(2).send();
+        HatsuLook.blow(p, ID).lasts(shield.ticks).mode(SHIELD).send();
         HatsuLook.sparks(ID, () -> HatsuLook.sound(p.serverLevel(), p.position(), SoundEvents.ARMOR_EQUIP_CHAIN.value(), 1.0F, 0.6F));
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, shield.ticks, 0));
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, shield.ticks, 0));
@@ -96,7 +99,7 @@ public final class Iron {
         }
 
         @Override
-        public void close() { HatsuLook.over(p, ID); }
+        public void close() { HatsuLook.over(p, ID, 0, null); }
     }
 
     /** El suelo avisa y luego salen las púas, o se cierra la arena. Quien se aparta a tiempo se libra. */
@@ -161,6 +164,7 @@ public final class Iron {
             for (Projectile shot : level.getEntitiesOfClass(Projectile.class, p.getBoundingBox().inflate(AROUND + 4), this::comes)) {
                 if (shots-- <= 0) break;
                 Vec3 at = shot.position();
+                HatsuLook.blow(p, ID).at(at).mode(SHIELD).again().send(); // dónde lo ha parado, para que se vea
                 HatsuLook.sparks(ID, () -> {
                     level.sendParticles(ParticleTypes.CRIT, at.x, at.y, at.z, 8, 0.15, 0.15, 0.15, 0.1);
                     HatsuLook.sound(level, at, SoundEvents.SHIELD_BLOCK, 0.8F, 0.7F);
@@ -191,7 +195,7 @@ public final class Iron {
 
         @Override
         public void close() {
-            HatsuLook.over(p, ID);
+            HatsuLook.over(p, ID, SHIELD, null);
             if (age < ticks && p.isAlive()) { // se ha caído antes de tiempo: ya no protege ni pesa
                 p.removeEffect(MobEffects.DAMAGE_RESISTANCE);
                 p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);

@@ -31,6 +31,17 @@ TYPES = (("Potenciador", "FFD700", "gon"), ("Transmutador", "1E90FF", "killua"),
 FPS = 24
 DATA = json.loads((HERE / "hatsus.json").read_text(encoding="utf-8"))
 PLAYS = DATA["ensayos"]
+for _k, _v in list(PLAYS.items()):  # las otras maneras de un mismo Hatsu: «aura_web/gancho», que solo dice lo que cambia
+    PLAYS.update({f"{_k}/{n}": {**_v, **how} for n, how in _v.pop("otras", {}).items()})
+
+
+def plays(who):
+    """Un Hatsu y sus otras maneras, en orden."""
+    return [who, *(k for k in PLAYS if k.startswith(who + "/"))]
+
+
+def named(who):
+    return who.replace("/", "_")
 
 
 def compiled():
@@ -130,8 +141,8 @@ def prueba(who, *rest):
         a, b = begins(who) - 0.1, ends(who)
         times = [0, 45, 90, 135, 180, 270, 1000, 1090] if camera == "sola" else [a + (b - a) * i / 11 for i in range(12)]
     _, color, skin = type_of(who)
-    [photos] = shoot([(who, f"{who}_p", (560, 340), "DAY", color, 1, skin, camera, times)])
-    contact(photos, f"{who}_prueba.png", 4 if len(times) > 6 else 3)
+    [photos] = shoot([(who, f"{named(who)}_p", (560, 340), "DAY", color, 1, skin, camera, times)])
+    contact(photos, f"{named(who)}_prueba.png", 4 if len(times) > 6 else 3)
 
 
 def varias(*asked):
@@ -201,28 +212,32 @@ def cut(who, t):
     return a < t < b
 
 
-def lote(number):
-    """Los del lote que tengan «momentos»: cinco de lado y uno por tus ojos. Hasta cinco Hatsus por lámina y por vídeo, todo a la vez."""
+def lote(number, *only):
+    """Los del lote que tengan «momentos»: cinco de lado y uno por tus ojos. Hasta cinco Hatsus por lámina y por vídeo, todo a la vez. Con más números, solo esas láminas: «lote 9 3 4»."""
     names = json.loads((REPO / "src/main/resources/assets/myhunterxh/lang/es_es.json").read_text(encoding="utf-8"))
-    who = [k for k, v in DATA["hatsus"].items() if str(v["lote"]) == number and "momentos" in PLAYS.get(k, {})]
-    each = -(-len(who) // -(-len(who) // 5))  # seis van en dos de tres, no en una de cinco y otra de uno
-    halves = [who[i:i + each] for i in range(0, len(who), each)]
+    kinds = [plays(k) for k, v in DATA["hatsus"].items() if str(v["lote"]) == number and "momentos" in PLAYS.get(k, {})]
+    who, most = sum(kinds, []), 5 if max(map(len, kinds)) == 1 else 7
+    each, halves = -(-len(who) // -(-len(who) // most)), [[]]  # seis van en dos de tres, no en una de cinco y otra de uno
+    for kind in kinds:  # las maneras de un mismo Hatsu, siempre juntas
+        if halves[-1] and len(halves[-1]) + len(kind) > max(each, most if most > 5 else 0):
+            halves.append([])
+        halves[-1] += kind
     compiled()
     with ThreadPoolExecutor(2) as pool:
-        for made in pool.map(lambda job: half(number, *job, {k: names[f"hatsu.myhunterxh.{k}"] for k in who}), enumerate(halves, 1)):
+        for made in pool.map(lambda job: half(number, *job, {k: names[f"hatsu.myhunterxh.{k.split('/')[0]}"] + (f", {PLAYS[k]['manera']}" if "manera" in PLAYS[k] else "") for k in who}), [h for h in enumerate(halves, 1) if not only or str(h[0]) in only]):
             print(*made, sep="\n")
 
 
 def half(number, part, who, names):
     look, known = lambda k: type_of(k)[1:], ficha.techniques()
-    codes = {k: ficha.rank(known[k][2])[0] for k in who}
-    stills = shoot([(k, f"{k}_m", (640, 360), "DAY", look(k)[0], 1, look(k)[1], "lado", [t for t, _ in PLAYS[k]["momentos"]]) for k in who]
-                   + [(k, f"{k}_y", (640, 360), "DAY", look(k)[0], 1, look(k)[1], "ojos", [PLAYS[k]["ojo"]]) for k in who])
+    codes = {k: ficha.rank(known[k.split('/')[0]][2])[0] for k in who}
+    stills = shoot([(k, f"{named(k)}_m", (640, 360), "DAY", look(k)[0], 1, look(k)[1], "lado", [t for t, _ in PLAYS[k]["momentos"]]) for k in who]
+                   + [(k, f"{named(k)}_y", (640, 360), "DAY", look(k)[0], 1, look(k)[1], "ojos", [PLAYS[k]["ojo"]]) for k in who])
     title = lambda k: f"{names[k]} · de nacimiento · {PLAYS[k]['raza']}" if "raza" in PLAYS[k] else f"{names[k]} · {type_of(k)[0]} · {codes[k]}"
     rows = [(title(k), [*zip(p, (foot for _, foot in PLAYS[k]["momentos"])), (y[0], "Por tus ojos")]) for k, p, y in zip(who, stills, stills[len(who):])]
     sheet("", rows, OUT / f"lote{number}_{part}.jpg", 2040)
     with ThreadPoolExecutor(3) as pool:
-        films = list(pool.map(lambda k: shoot([(k, f"{k}_v", (640, 360), "DAY", look(k)[0], 1, look(k)[1], "lado", [t for t in span(begins(k) - 0.3, ends(k) + 0.15) if not cut(k, t)])])[0], who))
+        films = list(pool.map(lambda k: shoot([(k, f"{named(k)}_v", (640, 360), "DAY", look(k)[0], 1, look(k)[1], "lado", [t for t in span(begins(k) - 0.3, ends(k) + 0.15) if not cut(k, t)])])[0], who))
     font, frames = ImageFont.truetype("segoeuib.ttf", 20), []
     for k, film in zip(who, films):
         for f in film:
@@ -256,11 +271,11 @@ def iguales(*save):
     """Ocho momentos de cada Hatsu aprobado, en una huella. Si una pieza común cambia, dice cuáles se ven distintos."""
     file = HERE / "aprobados.json"
     known = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
-    names = [k for k, v in DATA["hatsus"].items() if v.get("estado") in ("dibujado", "aprobado", "juego")]
+    names = [p for k, v in DATA["hatsus"].items() if v.get("estado") in ("dibujado", "aprobado", "juego") for p in plays(k)]
     if not names:
         raise SystemExit("No hay ninguno que comparar: mira los estados de hatsus.json")
     game_textures(dict.fromkeys(m for k in names for m in PLAYS[k].get("modelos", [])))
-    sets = [(k, f"{k}_i", (320, 200), "DAY", type_of(k)[1], 1, type_of(k)[2], "lado", [begins(k) + (ends(k) - begins(k)) * i / 7 for i in range(8)]) for k in names]
+    sets = [(k, f"{named(k)}_i", (320, 200), "DAY", type_of(k)[1], 1, type_of(k)[2], "lado", [begins(k) + (ends(k) - begins(k)) * i / 7 for i in range(8)]) for k in names]
     compiled()
     with ThreadPoolExecutor(4) as pool:  # en cuatro Java a la vez: tarda la tercera parte
         parts = list(pool.map(shoot, [sets[n::4] for n in range(4)]))

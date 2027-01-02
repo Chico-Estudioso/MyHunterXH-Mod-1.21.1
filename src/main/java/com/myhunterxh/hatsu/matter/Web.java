@@ -32,6 +32,9 @@ public final class Web {
     /** Parte de la carga con la que el hilo ya corta. */
     public static final float CUTS = 0.33F;
 
+    /** Sus maneras, para el dibujo: la que no se dice es la que ata. */
+    private static final int HOOK = 1, TRAP = 2, CUT = 3, CAUGHT = 4;
+
     private static final int SILK = 0xF2F6FF;
     /** El hilo tendido: a qué altura va y cuánto mide a cada lado como mucho. */
     private static final double LOW = 0.3, HALF = 3.5;
@@ -57,7 +60,7 @@ public final class Web {
         Vec3 eye = p.getEyePosition();
         BlockHitResult hit = p.level().clip(new ClipContext(eye, eye.add(p.getLookAngle().scale(reach)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
         if (hit.getType() == HitResult.Type.MISS) return false;
-        HatsuLook.blow(p, ID).at(hit.getLocation()).reach(reach).lasts(Hook.PATIENCE).mode(1).send();
+        HatsuLook.blow(p, ID).at(hit.getLocation()).reach(reach).lasts(Hook.PATIENCE).mode(HOOK).send();
         HatsuLook.sparks(ID, () -> HatsuLook.sound(p.serverLevel(), p.position(), SoundEvents.SNOWBALL_THROW, 0.8F, 1.5F));
         p.stopRiding();
         new Hook(p, hit.getLocation()).start();
@@ -73,7 +76,7 @@ public final class Web {
     public static void cut(ServerPlayer p, float damage, float pct) {
         double reach = Work.cfg().webCutReach.get();
         List<LivingEntity> hit = NenBeam.inCone(p, reach, 50);
-        HatsuLook.blow(p, ID).all(hit).reach(reach).charge(pct).mode(3).send();
+        HatsuLook.blow(p, ID).all(hit).reach(reach).charge(pct).mode(CUT).send();
         HatsuLook.sparks(ID, () -> {
             Vec3 hand = NenFlavor.handPos(p);
             for (int i = -4; i <= 4; i++) NenFlavor.tether(p.serverLevel(), hand, hand.add(Vec3.directionFromRotation(p.getXRot(), p.getYRot() + i * 12).scale(reach)), Dust.of(SILK, 0.5F), 0.5);
@@ -91,7 +94,7 @@ public final class Web {
         if (mine.size() >= Work.cfg().webTraps.get() && !mine.isEmpty()) mine.getFirst().cut = true;
         LINES.add(line);
         line.start();
-        HatsuLook.blow(p, ID).at(at).reach(line.a.distanceTo(line.b) / 2).lasts(Work.cfg().webTrapSeconds.get() * 20).mode(2).send();
+        HatsuLook.blow(p, ID).at(line.middle()).reach(line.a.distanceTo(line.b) / 2).lasts(Work.cfg().webTrapSeconds.get() * 20).mode(TRAP).send();
     }
 
     private static Vec3 end(ServerPlayer p, Vec3 from, Vec3 way) {
@@ -123,7 +126,7 @@ public final class Web {
         }
 
         @Override
-        public void close() { HatsuLook.over(p, ID); }
+        public void close() { HatsuLook.over(p, ID, HOOK, end); }
     }
 
     /** El hilo tendido. Ata al primero que lo cruza y se rompe. Saltándolo no pasa nada. */
@@ -143,7 +146,7 @@ public final class Web {
         boolean go() {
             if (cut || age++ >= cfg().webTrapSeconds.get() * 20 || gone()) return false;
             if (age % 10 == 1) HatsuLook.sparks(ID, () -> NenFlavor.tether(level, a, b, Dust.of(SILK, 0.4F), 0.4));
-            for (LivingEntity t : Aim.near(level, a.lerp(b, 0.5), HALF + 1, p)) {
+            for (LivingEntity t : Aim.near(level, middle(), HALF + 1, p)) {
                 AABB box = t.getBoundingBox();
                 if (!box.contains(a) && box.clip(a, b).isEmpty()) continue;
                 caught(t);
@@ -152,11 +155,15 @@ public final class Web {
             return true;
         }
 
+        private Vec3 middle() { return a.lerp(b, 0.5); }
+
         private void caught(LivingEntity t) {
             // Quien tiene Nen y la ve venir se suelta en la mitad. Escondida con In no la ve venir nadie que no mire.
             INenCapability his = NenCapabilityProvider.getOrNull(t);
             boolean sees = his != null && his.isNenUnlocked() && !Unseen.surprises(t);
-            tie(t, cfg().webTie.get() / (sees ? 2 : 1));
+            int ticks = cfg().webTie.get() / (sees ? 2 : 1);
+            tie(t, ticks);
+            HatsuLook.blow(p, ID).on(t).lasts(ticks).mode(CAUGHT).send();
             t.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0, false, false));
             hit(ID, t, damage);
             HatsuLook.sparks(ID, () -> level.sendParticles(ParticleTypes.ITEM_COBWEB, t.getX(), t.getY(0.3), t.getZ(), 14, 0.3, 0.3, 0.3, 0.05));
@@ -166,6 +173,9 @@ public final class Web {
         }
 
         @Override
-        public void close() { LINES.remove(this); }
+        public void close() {
+            LINES.remove(this);
+            HatsuLook.over(p, ID, TRAP, middle()); // se ha roto: que no se quede pintado
+        }
     }
 }

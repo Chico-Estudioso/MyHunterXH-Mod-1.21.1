@@ -107,6 +107,9 @@ public final class PoseClip {
             if (p != null) at(p, t, out.of(bone), 3);
             out.weight[bone.ordinal()] = 1.0F;
         }
+        // Después de ocho vueltas está como al principio: que al mezclar con otra postura no las deshaga.
+        float[] spin = out.of(PoseBone.SPIN);
+        spin[1] -= 360.0F * Math.round(spin[1] / 360.0F);
         return out;
     }
 

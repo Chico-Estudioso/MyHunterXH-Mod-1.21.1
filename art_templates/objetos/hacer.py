@@ -15,10 +15,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 import objetos
-from taller import ANGLES, OUT, REPO
+from taller import ANGLES, OUT, REPO, rows
 
 HERE = Path(__file__).resolve().parent
 BUILD, HATSUS, SRC = REPO / "build/objetos", HERE.parent / "hatsus", REPO / "src/main/java/com/myhunterxh/client"
@@ -51,6 +52,17 @@ def hacer(*who):
     for f in objetos.ALL:
         if not who or "todos" in who or f.__name__ in who:
             print(*f().save().values())
+            dibujo(f.__name__)
+
+
+def dibujo(name):
+    """Si aún no existe en el juego, su dibujo del inventario sale de DIBUJOS y se deja su archivo de objeto, plano: así quien lo enganche solo lo registra."""
+    if name in objetos.DIBUJOS:
+        px = np.zeros((16, 16, 4), np.uint8)
+        rows(*objetos.DIBUJOS[name])(px)
+        Image.fromarray(px).save(ASSETS / f"textures/item/{name}.png")
+        if not (MODELS / f"{name}.json").exists():
+            (MODELS / f"{name}.json").write_text(json.dumps({"parent": "minecraft:item/handheld", "textures": {"layer0": f"myhunterxh:item/{name}"}}, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 def names():

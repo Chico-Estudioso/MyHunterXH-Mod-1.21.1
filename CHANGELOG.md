@@ -11,6 +11,28 @@ implementación definido en el mega-prompt del Sistema de Nen.
 | **0.7.0** | 1.21.1 | El mod pasa a la 1.21.1. Desde el apartado 0.88.0 |
 | **0.7.1** | 1.21.1 | El In y el Gyo. Desde el apartado 0.90.0 |
 
+## [Blockbench] — 2027-01-01 — Materia, en el juego
+
+- **La Telaraña:** una araña de seda lleva el hilo. Ata a quien miras, te sube a un muro, cose una trampa a ras de suelo o se abre en abanico y corta. Quien cruza la trampa se lleva el hilo enredado: la araña le sube liándolo desde los tobillos.
+- **Las Espinas:** tres espinazos con todas sus costillas, que siguen a donde mires. A quien cogen de paso le brota una corona de púas. De abrigo, si te pegan, una sale disparada a pinchar a quien ha sido, y a la mano se montan hueso a hueso.
+- **El Polvo de hierro:** un brazo de limaduras que agarra y aprieta tres veces. También púas, un escudo de placas que gira, con una que salta a ponerse delante de cada disparo, y un puño de arena.
+- **El Oro de araña:** ocho patas de oro salen de la espalda y golpean a la vez para endurecer lo que has hecho. Con toda la carga, una telaraña detrás. Acaba en lluvia de oro.
+- **La Maqueta:** un lápiz dibuja las líneas, el papel sube por ellas y se vuelve de verdad. Parpadea antes de acabarse y se pliega al revés.
+- **Las Ramas:** una mano enorme sale del suelo abierta, se cierra por encima de quien pilla y lo lanza. El tronco y las tablas salen con hojas, que se caen al acabar.
+- **La Púa de hueso**, con modelo para la mano y dibujo de inventario. Todavía no está en el juego.
+
+## [Blockbench] — 2027-01-01 — Golpes y cuerpo, en el juego
+
+- **La Patada de remolino:** salto, media luna a ras de suelo y surco en la tierra. La segunda, de pie y de frente.
+- **Los Puños de brasa:** carbón en los puños, que cada golpe enciende un grado. Al quinto arden hasta el codo.
+- **Los Ocho nodos:** ocho ruedas de luz de la tripa a la frente, cada una con más que la anterior. Con la octava, una columna.
+- **El Puño de nodos:** la palma se posa sin empujar, y la mano le sale por la espalda.
+- **Los Sesenta y cuatro golpes:** el suelo se parte en ocho, cada ráfaga dobla las palmas y al final el círculo se cierra como una flor.
+- **El Remolino:** una peonza de aire más alta que nadie, que se para en seco. Después, otra pequeña encima de la cabeza, mareada. **Lo que te tiran se ve rebotar:** dónde lo coge el aire y hacia dónde lo manda.
+- **El Bisturí de aura:** tres toques que dejan un triángulo cosido, tres hojas a la vez y las venas encendidas por dentro. Sin sangre.
+- **El Pulso perfecto:** un tambor a los pies y dos mazas que caen en el latido. Un Hatsu a tiempo lo hace saltar.
+- Cuatro gestos nuevos del cuerpo entero: barrido, patada, torbellino y ráfaga de palmas. Ningún Hatsu cambia lo que hace.
+
 ## [Blockbench] — 2027-01-01 — Los Hatsus de la aldea
 
 - **La Bandada**, con cuervos de verdad: te tapan, se les encienden los ojos y revientan hacia fuera. A quien cogen, uno le tapa los ojos. Dan vueltas lo que dura y se van de uno en uno.
