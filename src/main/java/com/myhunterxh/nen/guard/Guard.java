@@ -65,8 +65,8 @@ public final class Guard {
     /** Lo de estos últimos segundos. No se guarda. */
     private static final class Lately {
         NenTechnique from = NenTechnique.NONE, to = NenTechnique.NONE;
-        int raised = -1000, lit = -1000, parried = -1000, fought = -1000, blows;
-        float aura, back;
+        int raised = -1000, lit = -1000, parried = -1000, fought = -1000, shared = -1000, blows;
+        float aura, back, share = 1;
         @Nullable LivingEntity rival, beaten;
     }
 
@@ -144,7 +144,14 @@ public final class Guard {
         p.displayClientMessage(Component.translatable("combat.myhunterxh.parry"), true);
         if (whole && reach == Reach.ALL && isClose(source, by)) opens(by, p, cfg().guardOpenTicks.get());
         Tutorial.once(p, "parry", "tutorial.myhunterxh.parry");
-        return (whole ? cfg().guardShare : cfg().guardTenShare).get().floatValue();
+        l.shared = now(p);
+        return l.share = (whole ? cfg().guardShare : cfg().guardTenShare).get().floatValue();
+    }
+
+    /** La parte que le ha entrado del golpe que le está llegando en este mismo tick. Es para quien pone un tope a un golpe: sin esto, parar uno de los gordos no serviría de nada. */
+    public static float share(ServerPlayer p) {
+        Lately l = LATELY.get(p.getUUID());
+        return l != null && l.shared == now(p) ? l.share : 1;
     }
 
     /** Se lo ha dado de cerca, con el cuerpo: ni de lejos, ni con una técnica. */

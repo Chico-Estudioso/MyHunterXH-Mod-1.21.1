@@ -93,8 +93,15 @@ public final class HeavensArena {
     }
 
     /** Por cuánto se multiplican la vida y el golpe de quien espera en ese piso. */
-    public static double health(int floor) { return NenConfig.COMMON.arenaHpBase.get() * (1.0 + climb(floor) * NenConfig.COMMON.arenaHpPerFloor.get()); }
-    public static double blow(int floor) { return NenConfig.COMMON.arenaDmgBase.get() * (1.0 + climb(floor) * NenConfig.COMMON.arenaDmgPerFloor.get()); }
+    public static double health(int floor) { return healthFor(climb(floor)); }
+    public static double blow(int floor) { return blowFor(climb(floor)); }
+
+    private static double healthFor(double steps) { return NenConfig.COMMON.arenaHpBase.get() * (1.0 + steps * NenConfig.COMMON.arenaHpPerFloor.get()); }
+    private static double blowFor(double steps) { return NenConfig.COMMON.arenaDmgBase.get() * (1.0 + steps * NenConfig.COMMON.arenaDmgPerFloor.get()); }
+
+    /** Lo mismo para un duelo con un instructor: lo que pediría el Coliseo a alguien de ese nivel. */
+    public static double healthAt(int level) { return healthFor(Math.max(0, level - NenConfig.COMMON.rivalFrom.get())); }
+    public static double blowAt(int level) { return blowFor(Math.max(0, level - NenConfig.COMMON.rivalFrom.get())); }
 
     /** Piso que el jugador disputaria en el proximo combate (el siguiente al superado). */
     public static int nextFloor(INenCapability cap) {

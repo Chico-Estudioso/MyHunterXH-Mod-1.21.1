@@ -17,6 +17,7 @@ import com.myhunterxh.hatsu.custom.HatsuLookup;
 import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.guard.Guard;
 import com.myhunterxh.nen.in.InHandler;
 import com.myhunterxh.nen.in.Unseen;
 import com.myhunterxh.nen.system.FoeGrowth;
@@ -205,9 +206,9 @@ public final class Minds {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onLanding(final LivingDamageEvent.Pre event) {
         if (event.getEntity() instanceof ServerPlayer p && event.getSource().getEntity() instanceof WorldNpcEntity foe && foe.mind().isSmashing())
-            event.setNewDamage(Math.min(event.getNewDamage(), p.getMaxHealth() * NenConfig.COMMON.tacticKoMost.get().floatValue()));
+            event.setNewDamage(Math.min(event.getNewDamage(), p.getMaxHealth() * NenConfig.COMMON.tacticKoMost.get().floatValue() * Guard.share(p)));
         if (event.getEntity() instanceof ServerPlayer p && event.getSource().getEntity() instanceof NenMentor mentor && mentor.mind().fightsBack())
-            event.setNewDamage(Math.min(event.getNewDamage(), p.getMaxHealth() * NenConfig.COMMON.rivalMost.get().floatValue()));
+            event.setNewDamage(Math.min(event.getNewDamage(), p.getMaxHealth() * NenConfig.COMMON.rivalMost.get().floatValue() * Guard.share(p)));
     }
 
     @SubscribeEvent

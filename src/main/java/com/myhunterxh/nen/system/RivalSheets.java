@@ -107,7 +107,7 @@ public final class RivalSheets {
                     cap.getHunterLevel(), true, cap.getMaxAura(), strike, BOSS_CAST, rankSenses(m.getMentorRank()), -1, false);
         }
         if (e instanceof NenMentor m) {
-            return new Stats(e.getHealth(), e.getMaxHealth(), attack, speed, follow, 0, false, 0,
+            return new Stats(e.getHealth() * m.toughness(), e.getMaxHealth() * m.toughness(), attack, speed, follow, 0, false, 0,
                     attack * NenConfig.COMMON.mentorHatsuDamageFactor.get(), m.hatsuIntervalTicks(),
                     rankSenses(m.getMentorRank()), -1, false);
         }
@@ -132,10 +132,10 @@ public final class RivalSheets {
         double follow = attr(base, Attributes.FOLLOW_RANGE);
         if (mentor != null) {
             ModEntities.CombatProfile prof = ModEntities.combatProfile(entry.id());
-            NenMentor.BaseStats s = NenMentor.baseStats(mentor.rank(), me.getHunterLevel(), prof);
+            NenMentor.BaseStats s = NenMentor.against(mentor.rank(), me.getHunterLevel(), prof, true);
             return new Stats(s.health(), s.health(), s.attack(), s.speed(), follow, 0, false, 0,
                     s.attack() * NenConfig.COMMON.mentorHatsuDamageFactor.get(),
-                    (int) (NenConfig.COMMON.mentorHatsuIntervalTicks.get() * prof.hatsuIntervalMult()),
+                    (int) (NenConfig.COMMON.mentorHatsuIntervalTicks.get() * prof.hatsuIntervalMult() * NenConfig.COMMON.rivalPace.get()),
                     rankSenses(mentor.rank()), -1, false);
         }
         com.myhunterxh.hunt.alpha.AlphaKind alpha = com.myhunterxh.hunt.alpha.AlphaKind.byId(entry.id());
@@ -270,7 +270,7 @@ public final class RivalSheets {
                 ? tenOut * cfg.combatDamageTen.get() * NenProgression.nenDamageScale(foe.level) : 1.0);
         if (foe.common >= 0) hit *= 1.0 - Reflex.chance(me.cap.getHunterLevel(), foe.common);
         double foeDps = afterArmor(me, hit * (1.0 - myResist)) * cfg.cmpFoeHits.get();
-        if (foe.hatsu > 0 && foe.castTicks > 0) foeDps += foe.hatsu * (1.0 - myResist) * 20.0 / foe.castTicks;
+        if (foe.hatsu > 0 && foe.castTicks > 0) foeDps += Math.min(foe.hatsu * (1.0 - myResist), foe.aura ? foe.hatsu : me.health * cfg.rivalMost.get()) * 20.0 / foe.castTicks; // el de un instructor tiene tope
         return foeDps;
     }
 

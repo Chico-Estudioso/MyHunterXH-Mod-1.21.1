@@ -249,7 +249,7 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
                 mind().learns(Schools.of(this));
                 // Al entrar en combate escala su poder con la fuerza del jugador que lo reta y
                 // despliega su perfil canon (letal y destructivo, propio del personaje).
-                if (attacker instanceof ServerPlayer sp) applyStats(sp, true);
+                if (attacker instanceof ServerPlayer sp) matches(sp, true);
             }
             this.setTarget(attacker);
         }
@@ -411,7 +411,7 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
 
     /** Ticks entre dos Hatsus suyos, con la cadencia de su perfil actual. */
     public int hatsuIntervalTicks() {
-        return Math.max(1, (int) (NenConfig.COMMON.mentorHatsuIntervalTicks.get() * hatsuIntervalMult));
+        return Math.max(1, (int) (NenConfig.COMMON.mentorHatsuIntervalTicks.get() * hatsuIntervalMult * (mind().fightsBack() ? NenConfig.COMMON.rivalPace.get() : 1)));
     }
 
     /** Vida, daño por golpe y velocidad con los que pelea un mentor. */
@@ -435,6 +435,33 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
     }
 
     /**
+     * Las de un instructor contra alguien de ese nivel. En un duelo pide lo que el Coliseo a su altura, sea quien sea. Enfadado cae antes, y lo que tiene cada uno de
+     * especial se nota en la vida y en el golpe.
+     */
+    public static BaseStats against(com.myhunterxh.hatsu.MentorRank rank, int playerLevel, ModEntities.CombatProfile prof, boolean angry) {
+        NenConfig cfg = NenConfig.COMMON;
+        BaseStats plain = baseStats(rank, playerLevel, ModEntities.CombatProfile.DEFAULT);
+        double own = angry ? cfg.rivalOwn.get() : 0;
+        return new BaseStats(plain.health() * com.myhunterxh.nen.system.HeavensArena.healthAt(playerLevel) * (1 + (prof.hpMult() - 1) * own) * (angry ? cfg.rivalAngry.get() : 1),
+                plain.attack() * com.myhunterxh.nen.system.HeavensArena.blowAt(playerLevel) * (1 + (prof.dmgMult() - 1) * own), plain.speed() * (angry ? prof.speedMult() : 1));
+    }
+
+    /** Se pone a la altura de quien tiene delante. */
+    private void matches(ServerPlayer p, boolean angry) {
+        applyStats(p, angry);
+        BaseStats stats = against(getMentorRank(), foughtLevel, getCombatProfile(), angry);
+        lasts(stats.health());
+        base(Attributes.ATTACK_DAMAGE, stats.attack());
+    }
+
+    /** Aguanta eso. Lo que no cabe en la barra de Minecraft se resta de los golpes. */
+    private void lasts(double health) {
+        toughness = (float) Math.max(1.0, health / HEALTH_CAP);
+        base(Attributes.MAX_HEALTH, Math.min(health, HEALTH_CAP));
+        setHealth(getMaxHealth());
+    }
+
+    /**
      * Ajusta vida, daño y velocidad del mentor. Escala con su rango y, si se le pasa el
      * jugador que lo enfrenta, también con su nivel de Cazador (cuanto más fuerte el
      * jugador, más fuerte el mentor). Valores de {@link NenConfig}. Cura a vida máxima.
@@ -455,6 +482,7 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
     private void applyStats(int playerLevel, boolean hostile) {
         rankStatsApplied = true;
         foughtLevel = playerLevel;
+        toughness = 1.0F;
         ModEntities.CombatProfile prof = hostile ? getCombatProfile() : ModEntities.CombatProfile.DEFAULT;
         hatsuIntervalMult = prof.hatsuIntervalMult();
 
@@ -663,7 +691,8 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
         sparPlayerId = player.getId();
         sparPlayerUuid = player.getUUID();
         sparStartTick = this.tickCount;
-        applyStats(player, false); // escala al jugador y cura a tope para un duelo justo (sin perfil letal)
+        if (arena) applyStats(player, false); // cuánto aguanta y cuánto pega lo dice el piso
+        else matches(player, false);
         setTarget(player);
         if (!arena) mind().learns(Schools.of(this)); // el Coliseo dice lo suyo según el piso
         com.myhunterxh.nen.system.Sparring.add(player.getUUID());
@@ -686,14 +715,11 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
         arenaBout = true;
         arenaUsesNen = useNen;
         var hpAttr = getAttribute(Attributes.MAX_HEALTH);
-        double health = hpAttr == null ? getMaxHealth() : hpAttr.getBaseValue() * hpMult;
-        toughness = (float) Math.max(1.0, health / HEALTH_CAP);
-        base(Attributes.MAX_HEALTH, Math.min(health, HEALTH_CAP));
+        lasts(hpAttr == null ? getMaxHealth() : hpAttr.getBaseValue() * hpMult);
         var atkAttr = getAttribute(Attributes.ATTACK_DAMAGE);
         if (atkAttr != null) atkAttr.setBaseValue(atkAttr.getBaseValue() * dmgMult);
         base(Attributes.KNOCKBACK_RESISTANCE, NenConfig.COMMON.arenaKnockback.get());
         lastBlow = tickCount;
-        setHealth(getMaxHealth());
         return true;
     }
 
@@ -742,7 +768,7 @@ public abstract class NenMentor extends AbstractNenNpc implements Coach, Boss {
         mind().learns(java.util.Set.of());
         sparPlayerId = -1;
         setTarget(null);
-        setHealth(getMaxHealth()); // el mentor se recupera del sparring
+        applyStats(foughtLevel, false); // se recupera, y vuelve a ser el de siempre
         // Siempre liberamos al jugador del registro (aunque ya no este accesible).
         if (sparPlayerUuid != null) {
             com.myhunterxh.nen.system.Sparring.remove(sparPlayerUuid);
