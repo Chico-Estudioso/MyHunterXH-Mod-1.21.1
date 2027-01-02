@@ -55,6 +55,9 @@ Los sesenta y ocho Hatsus tienen ya su aspecto. Las nueve bestias, su cuerpo. Ah
 - **El Bestiario, también en inglés.** Las setenta y cinco fichas solo estaban en español. El Candidato al Examen y Shizuku Murasaki se llaman ya igual en la ficha que en el mundo.
 - **Quien habla ya no tapa lo que tienes que leer:** ni lo que dice el Gyo, ni la orden de una Calamidad, ni la ayuda de tu forma.
 - **El Cazador de Élite, el Delincuente con Nen y el Matón Callejero** ya no tienen trozos del cuerpo sin pintar. [Antes y después](docs/blockbench/SKINS.md#si-no-está-hecha-para-este-cuerpo).
+- **Los cazadores furtivos son el Cártel Ámbar,** y se descubre al vencer a la jefa. Desde el nivel 70 la misión dice que alguien los manda y dónde buscarla.
+- **Su misión ya cuenta en el momento** los campamentos y las presas. Antes, el número no cambiaba hasta volver a entrar en la partida.
+- **La pista de Luna Fall** en la foto del Examen dice ahora «Aprobó, y nadie recuerda su cara.»
 - **La Burbuja tiembla donde le da cada flecha,** y el vapor del Cañón del núcleo dura lo que dura el calor.
 
 ## [0.170.0] — 2027-01-01 — Furnadoom, la máquina de la Caldera apagada (#NUEVO)

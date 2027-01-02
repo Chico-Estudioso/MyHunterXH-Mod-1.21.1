@@ -530,7 +530,8 @@ public final class MissionLog {
         if (over || species > 0) out.add(line(Kind.HUNT, tr("hunt"), tr(species < prey ? "hunt.text" : "hunt.done"), species, prey, HUNT, () -> new ItemStack(ModItems.HUNTING_KNIFE.get())));
         arms(cap, over, out);
         int chased = cap.hunt().driven() + cap.hunt().freed(), goal = NenConfig.COMMON.poachGoal.get();
-        if (over || chased > 0) out.add(line(Kind.POACHERS, tr("poachers"), tr(chased < goal ? "poachers.text" : "poachers.done", cap.hunt().driven(), cap.hunt().freed()), Math.min(chased, goal), goal, HUNT, () -> new ItemStack(Items.IRON_BARS)));
+        boolean amber = cap.hunt().knowsAmber(), led = !amber && cap.getHunterLevel() >= NenConfig.COMMON.poachBossLevel.get(); // a su nivel ya puede salir la jefa: se le dice
+        if (over || chased > 0) out.add(line(Kind.POACHERS, tr(amber ? "poachers.amber" : "poachers"), tr(chased < goal ? "poachers.text" : led ? "poachers.led" : "poachers.done", cap.hunt().driven(), cap.hunt().freed()), Math.min(chased, goal), goal, HUNT, () -> new ItemStack(Items.IRON_BARS)));
         int floor = cap.getArenaFloor();
         boolean been = cap.coliseum().hasVisited();
         if (over || been) out.add(line(Kind.COLISEUM, floor > 0 ? tr("coliseum.floor", floor) : tr("coliseum"), been ? tr("coliseum.text") : Component.translatable("coliseum.myhunterxh.first_walk"), 0, 1, GOLD, () -> new ItemStack(Items.GOLDEN_SWORD)));

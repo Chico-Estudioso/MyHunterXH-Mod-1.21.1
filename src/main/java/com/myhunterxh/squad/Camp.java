@@ -7,7 +7,9 @@ import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.events.NenSpawnGate;
 import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.happening.Talk;
+import com.myhunterxh.hunt.HuntState;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.network.HuntSyncPacket;
 import com.myhunterxh.story.BlockKeeper;
 import com.myhunterxh.story.Tutorial;
 import com.myhunterxh.worldgen.island.IslandSitePiece;
@@ -331,13 +333,15 @@ public final class Camp extends Band {
         if (chest != null) level.sendParticles(ParticleTypes.HAPPY_VILLAGER, chest.getX() + 0.5, chest.getY() + 1, chest.getZ() + 0.5, 12, 0.4, 0.3, 0.4, 0);
         for (ServerPlayer p : level.players()) {
             if (farFrom(p) > 64) continue;
-            p.sendSystemMessage(tr("won", tr(isPoachers() ? kind.id + ".poachers" : kind.id)));
+            HuntState hunt = NenCapabilityProvider.get(p).hunt();
+            p.sendSystemMessage(tr("won", tr(isPoachers() ? kind.id + (hunt.knowsAmber() ? ".amber" : ".poachers") : kind.id)));
             p.playNotifySound(ModSounds.vanilla("ui.toast.challenge_complete"), SoundSource.PLAYERS, 0.5F, 1.2F);
             if (kind == SquadKind.COMPANY) Happenings.say(p, Talk.Word.GOOD);
             if (!isPoachers()) continue;
-            NenCapabilityProvider.get(p).hunt().drovePoachers();
+            hunt.drovePoachers();
             NenCapabilityProvider.get(p).addReputationAssociation(NenConfig.COMMON.poachFame.get());
             NenCapabilityProvider.sync(p);
+            HuntSyncPacket.send(p);
         }
         Camps.of(level.getServer()).finish(this);
     }

@@ -434,5 +434,5 @@ public abstract class Band {
         }
     }
 
-    static Component tr(String key, Object... args) { return Component.translatable("squad.myhunterxh." + key, args); }
+    static MutableComponent tr(String key, Object... args) { return Component.translatable("squad.myhunterxh." + key, args); }
 }

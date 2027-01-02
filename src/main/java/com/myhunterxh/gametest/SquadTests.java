@@ -402,9 +402,11 @@ public final class SquadTests {
         }).thenExecuteAfter(12, () -> {
             check(helper, f.cap().hunt().freed() == 1, "Le abre y no cuenta");
             check(helper, f.cap().getReputationAssociation() == fame[0] + c.poachPreyFame.get(), "Reputación de " + fame[0] + " a " + f.cap().getReputationAssociation());
+            check(helper, !f.cap().hunt().knowsAmber(), "Sabe quiénes son antes de vencer a la jefa");
             List.copyOf(f.camp.standing()).forEach(f::kill);
         }).thenExecuteAfter(3, () -> {
             check(helper, f.camp.isWon(), "No se da por ganado");
+            check(helper, f.cap().hunt().knowsAmber() && !young.cap().hunt().knowsAmber(), "Vence a la jefa y no descubre quiénes son, o lo sabe quien no estaba");
             check(helper, f.cap().hunt().driven() == 1, "Los echa y no cuenta");
             check(helper, f.cap().getReputationAssociation() == fame[0] + c.poachPreyFame.get() + c.poachFame.get(), "Reputación de " + fame[0] + " a " + f.cap().getReputationAssociation());
             check(helper, MissionLog.of(f.cap(), MissionLog.Live.NONE).stream().anyMatch(m -> m.kind() == MissionLog.Kind.POACHERS && m.have() == 2), "La misión no lo cuenta");
