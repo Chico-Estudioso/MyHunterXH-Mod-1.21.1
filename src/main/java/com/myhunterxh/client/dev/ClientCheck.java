@@ -1597,7 +1597,7 @@ public final class ClientCheck {
 
     /** Los que duran, en ticks: hay que verlos acabar antes de pasar al siguiente. */
     private static final Map<String, Integer> LONG = Map.ofEntries(Map.entry("nen_barrier", 200), Map.entry("gravity_well", 170), Map.entry("terpsichora", 280), Map.entry("smoky_jail", 155), Map.entry("flame_field", 150), Map.entry("frost_nova", 150),
-            Map.entry("electric_dash", 140), Map.entry("puppeteer_dance", 150), Map.entry("scale_powder", 140), Map.entry("spore_cloud", 170), Map.entry("nen_insight", 140), Map.entry("ember_fists", 200), Map.entry("aura_whirl", 130), Map.entry("bandada", 170), Map.entry("canon_nucleo", 150), Map.entry("burbuja", 200), Map.entry("perfect_pulse", 270), Map.entry("scale_model", 150), Map.entry("branches", 190), Map.entry("iron_dust", 130), Map.entry("bone_thorns", 130), Map.entry("spider_gold", 130), Map.entry("aura_web", 110), Map.entry("mist_field", 90), Map.entry("open_sea", 140), Map.entry("element_lord", 70), Map.entry("mole", 60));
+            Map.entry("electric_dash", 140), Map.entry("puppeteer_dance", 150), Map.entry("scale_powder", 140), Map.entry("spore_cloud", 170), Map.entry("nen_insight", 140), Map.entry("ember_fists", 200), Map.entry("aura_whirl", 130), Map.entry("bandada", 170), Map.entry("canon_nucleo", 150), Map.entry("burbuja", 200), Map.entry("perfect_pulse", 270), Map.entry("scale_model", 150), Map.entry("branches", 190), Map.entry("iron_dust", 130), Map.entry("bone_thorns", 130), Map.entry("spider_gold", 130), Map.entry("aura_web", 110), Map.entry("mist_field", 160), Map.entry("mirages", 150), Map.entry("open_sea", 140), Map.entry("element_lord", 70), Map.entry("mole", 60));
 
     /** Lanza {@code id} a alguien que está a {@code far} bloques y le hace sus fotos, parándolo en cada una. {@code how}: de lado, «ojos-» o «noche-». */
     private static void look(Minecraft mc, Runnable mend, Vec3[] home, String how, String id, double far, double[] eye, double[] to, Shot... shots) {
@@ -1608,6 +1608,8 @@ public final class ClientCheck {
         // Los que esperan su dibujo solo llevan partículas: no hay nada que parar, y las fotos van en tiempo real.
         boolean drawn = HatsuLook.has(id);
         String name = "hatsu-" + id.replace('_', '-') + "-" + how;
+        // Los demás están en Zetsu para que su aura no estorbe. Pero a uno en Zetsu no lo huelen los ratones, y del espejismo se despierta.
+        NenTechnique stance = id.equals("mirages") || id.equals("living_ink") && how.equals("tres-") ? NenTechnique.TEN : NenTechnique.ZETSU;
         boolean block = how.equals("bloque-") || id.equals("gallery_fake"); // no van a por nadie, sino a por un bloque
         boolean low = CROUCHED.contains(how), brief = mode == HatsuCastMode.CHARGE && TAPPED.contains(how);
         then(4, () -> {
@@ -1639,7 +1641,7 @@ public final class ClientCheck {
                     return;
                 }
                 for (int k = 0; k < (how.equals("tres-") ? 3 : how.equals("nadie-") ? 0 : 1); k++) {
-                    Mob e = lit(p, ModWorldNpcs.CAZADOR_RENEGADO.get(), 0, far + 4 * k, NenTechnique.ZETSU);
+                    Mob e = lit(p, ModWorldNpcs.CAZADOR_RENEGADO.get(), 0, far + 4 * k, stance);
                     int health = id.equals("needle_curse") ? 50 : 1000; // con uno grande no puede
                     e.getAttribute(Attributes.MAX_HEALTH).setBaseValue(health);
                     e.setHealth(id.equals("control_sangre") ? health / 2F : health);
@@ -1722,7 +1724,7 @@ public final class ClientCheck {
             then(4, () -> photo(mc, name + "suelta"));
         }
         if (low || how.equals("latigo-")) then(1, () -> server(p -> p.setShiftKeyDown(false)));
-        boolean left = WORN.contains(id) && !(WAITED.contains(id) && how.isEmpty());
+        boolean left = WORN.contains(id) && !(WAITED.contains(id) && how.isEmpty()) || how.equals("muneco-"); // el muñeco espera medio minuto a que pase alguien
         then(left ? 5 : WORN.contains(id) ? 260 : LONG.getOrDefault(id, 110), () -> {
             if (left && HatsuRenderer.count() == 0) error("Se quita antes de tiempo " + id);
             if (!left && HatsuRenderer.count() > 0) error("No se quita al acabar " + id);
