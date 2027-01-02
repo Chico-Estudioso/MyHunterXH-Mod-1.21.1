@@ -653,6 +653,15 @@ def tone(cube, face, p, s, t):
         side, up = (p[2] if axis == 0 else p[0]), p[1] if axis != 1 else p[2]
         flow = (side + 1.4 * math.sin(up * 0.55 + noise(name) * 6)) * 0.62
         v = 0.50 + opt.get("shade", 0.0) + LIGHT[face] * 0.9 + 0.10 * (p[1] / h - 0.5) + (0.26 if flow % 2 < 0.34 else 0.10 if flow % 2 < 0.62 else -0.07 if 1.2 < flow % 2 < 1.6 else 0.0)
+    elif mat == "gilt":  # placa de aura maciza: lisa, encendida por dentro, con el canto casi blanco y comido a muescas, y un reflejo ancho en diagonal
+        q = [(p[i], size[i]) for i in range(3) if i != axis]
+        near, along = edge(p, size, axis), q[0][0] + q[1][0]
+        slant = (q[0][0] + q[1][0] * 0.8 + noise(name) * 9) % 13
+        v = 0.52 + opt.get("shade", 0.0) + LIGHT[face] * 1.2 + (0.13 if slant < 2.4 else 0.06 if 3.4 < slant < 4.2 else 0.0) + 0.05 * (n - 0.5)
+        v += 0.10 * (1 - min(1, math.hypot(q[0][0] / q[0][1] - 0.5, q[1][0] / q[1][1] - 0.5) * 2))
+        if min(q[0][1], q[1][1]) > 1.5:
+            bite = noise(name, face, "muesca", int(along * 0.7))
+            v += (0.30 if bite < 0.66 else -0.16) if near < 0.5 else -0.10 if near < 1.5 and bite > 0.84 else 0.0
     elif mat == "gold":  # oro: liso, con el canto de arriba muy claro, una banda oscura por en medio y un brillo en diagonal
         up = p[1] / h if axis != 1 else (1.0 if face == "up" else 0.0)
         slant = (p[0] + p[2] + p[1] * 0.9 + noise(name) * 11) % 11

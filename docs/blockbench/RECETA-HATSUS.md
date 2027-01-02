@@ -409,6 +409,12 @@ La del Manipulador es `Braid`: hilo trenzado que no cuelga, vibra al tirar de é
 - `Braid.taut(de, a, gordo, vibra, tiempo)` da el camino y `Braid.cord` lo dibuja. Su último número, lo que no adelgaza cerca de los ojos. `Braid.hum` es lo que le queda de vibrar; `Braid.knot`, un nudo que se aprieta; `Braid.wisps`, las hilachas que saltan.
 - En los modelos, el material `twine`: `along` dice hacia dónde va la trenza.
 
+La del Potenciador es `Gilt`: placas de aura maciza que pesan, encajan con un chasquido y se van a esquirlas.
+- `Gilt.plate(m, lado, luz)` es la placa suelta y `Gilt.coil(camino, gordo, luz)`, el muelle. `Gilt.chips`, las esquirlas; `Gilt.clack`, el chasquido al encajar; `Gilt.rush`, lo que se ve por sus ojos al salir disparado.
+- En los modelos, el material `gilt`: el canto sale ya mellado. Los dientes que asoman, a mano, de largos distintos.
+
+**Si sale volando**, sin `follows()` el cero se queda donde se lanzó y `feet` va con él. Dónde cae llega en `bites`, con `parries()`; en el ensayo, `pinchazos`.
+
 **Si se queda con las manos puestas**, `holds()` dice en qué segundo se para su gesto mientras dura, y el ensayo también lo hace.
 
 **Lo que pasa después va en otro dibujo.** El Cepo que se cierra o el peldaño que sale son el mismo `HatsuFx` con `mode` 1, su propio reloj y su sitio en `struck`: por eso dicen `springs(1)`. En el ensayo, `avisos` u `otra` si sustituye al primero, y `sueltos` si van a la vez.
@@ -420,6 +426,8 @@ La del Manipulador es `Braid`: hilo trenzado que no cuelga, vibra al tirar de é
 ![las cuatro del Conjurador, en ensayo](../img/maus-conjurador.jpg)
 
 ![las cuatro del Manipulador, en ensayo](../img/maus-manipulador.jpg)
+
+![las cuatro del Potenciador, en ensayo](../img/maus-potenciador.jpg)
 
 ## Los que hay, por parecido
 

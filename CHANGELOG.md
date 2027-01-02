@@ -23,6 +23,11 @@ implementación definido en el mega-prompt del Sistema de Nen.
   - **Aguja:** se ata a la muñeca del otro y, cuando va a pegar, gira y le lleva el brazo a otro lado.
   - **Hilos:** una cuna de gato entre tus manos que atrapa lo que llega y lo devuelve.
   - **Mano larga:** una mano de hilo que tira de lo que está lejos y ata un bloque como un paquete.
+- **Potenciador, placas doradas de aura maciza.**
+  - **Puño certero:** cuatro placas sobre los nudillos. Cada puñetazo deja su marca en el aire.
+  - **Salto sísmico:** al caer, las placas de alrededor botan de dentro afuera.
+  - **Encajar:** una equis de dos placas que se abolla y le devuelve el rebote a quien pega.
+  - **Gran salto:** un muelle que te lanza y se queda botando solo.
 
 ## [Blockbench] — 2027-01-02 — El Arma con voluntad, en la mano
 
