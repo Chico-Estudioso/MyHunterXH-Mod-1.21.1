@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""La gente que se busca: seis maneras de ir vestido y dos caras de cada una (doce skins de 64x64), y la figura del cartel. Desde la raíz del repositorio:
+"""La gente que se busca: seis maneras de ir vestido, las quince caras de los carteles y cuatro tonos de cada una (360 skins de 64x64, y
+las seis ropas sin nadie dentro, para la pantalla). Desde la raíz del repositorio:
 
     python3 art_templates/bounty/generar.py             # escribe las texturas
-    python3 art_templates/bounty/generar.py lamina.png  # y además un dibujo de todas
+    python3 art_templates/bounty/generar.py lamina.png  # y además un dibujo: cada cara con sus cuatro tonos, y cada ropa
 
-A quien se busca se le distingue por la ropa: cada una tiene que reconocerse de lejos y no parecerse a las demás. El nombre de cada skin es
-<ropa>_<cara>, y la ropa se llama como en bounty/Look. Se pueden repintar a mano.
+A quien se busca se le distingue por la ropa, por lo que lleva y por su aura. La cara ya no sirve: las cuatro personas del fuego llevan la del cartel, cada una con
+otro pelo, otra piel y otros ojos. Las caras y los tonos son de caras.py; aquí solo va la ropa, que tapa lo que le toca (el sombrero, el pelo; las gafas, los ojos).
+El nombre de cada skin es <ropa>_<cara>_<tono>, y la ropa se llama como en bounty/Look.
 """
-import importlib.util, os, sys
+import importlib.util, os, random, sys
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,19 +25,21 @@ WHITE = ramp('9a9890 b5b3a9 cdcbc1 e0ded5 eeece5 faf9f5')
 DARK = ramp('121317 1a1c22 24272f 30343e 3e434f 4f5563')
 SHOE = ramp('17110d 241b15 33271f 45362b 594739 6e5a49')
 
-# Dos caras: tez, pelo, ojos y cejas. La segunda lleva el pelo largo.
-FACES = [
-    dict(skin=ramp('8f5f45 a87356 bf8968 d29d7c e2b293 f0c8ac'), hair=ramp('16110f 231b17 332822 45372f 5a493f 6f5c50'), eye=(58, 74, 92), mouth=(130, 72, 60), long=False),
-    dict(skin=ramp('56362a 6a4535 805643 966853 ac7c66 c1927c'), hair=ramp('3d1f10 57301a 744327 915936 ae7248 c98d60'), eye=(86, 110, 62), mouth=(96, 44, 40), long=True),
-]
+spec = importlib.util.spec_from_file_location('caras', os.path.join(HERE, 'caras.py'))
+caras = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(caras)
+TONES = [caras.tones(i) for i in range(len(caras.FACES))]
+# Quien solo se conoce por la ropa, en la pantalla: del color del cartel, para no decir nada que aún no se sepa.
+UNKNOWN = dict(skin=ramp('7a4a22 92602f a97640 bf8d52 d3a467 e6bd80'), hair=ramp('3a2010 4b2c17 5e3a20 70482a 835636 966442'), eye=(74, 44, 20))
 
 
-def person(outfit, n):
-    f = FACES[n]
-    s = Skin('buscado/%s_%d' % (outfit, n))
-    s.wrap(HEAD, f['skin'], low=2, high=4)
-    s.hair(f['hair'], 2, 7 if f['long'] else 4, 8 if f['long'] else 6)
-    s.face(f['skin'], f['eye'], f['hair'][1], f['mouth'])
+def person(outfit, who):
+    """Alguien con su cabeza y sus brazos, sin vestir. {@code who} es la cara y el tono, o None si no se sabe quién es."""
+    f = TONES[who[0]][who[1]] if who else UNKNOWN
+    s = Skin('entity/buscado/%s_%d_%d' % ((outfit,) + who) if who else 'gui/bounty/outfit_' + outfit)
+    s.dice = random.Random(outfit)                                            # la misma tela para todos
+    if who: s.im.paste(caras.person(who[0], f).im.crop((0, 0, 64, 16)), (0, 0))
+    else: s.wrap(HEAD, f['skin'], low=2, high=4)
     s.wrap(ARM, f['skin'], low=2, high=3)
     return s, f
 
@@ -60,7 +64,7 @@ def gabardina(n):
     hat = ramp('2b1c12 3d2a1c 523a28 684b35 7f5f45 967357')
     s.wrap(HAT, hat, 0, 2, 2, 4, 't')
     for face in SIDES: s.fill(HAT[face], SOOT, 0, 2, 99, 3, 1, 2); s.fill(HAT[face], hat, 0, 3, 99, 4, 3, 4)
-    s.fill(HEAD['f'], f['skin'], 0, 2, 8, 3, 1, 2)
+    s.fill(HEAD['f'], f['skin'], 0, 2, 8, 3, 1, 2)                              # la sombra del ala
     return s
 
 
@@ -113,13 +117,15 @@ def capucha(n):
     cloth = ramp('15291d 1e3a29 295038 376748 48805b 5f9a73')
     for y in range(8):
         for x in range(8):
-            r, gr, b, a = s.im.getpixel((HEAD['f'][0] + x, HEAD['f'][1] + y))
-            s.dot(HEAD['f'], x, y, (int(r * .78), int(gr * .78), int(b * .82)))
+            for box in (HEAD, HAT):                                           # también lo que lleve por encima: una máscara, un parche
+                r, gr, b, a = s.im.getpixel((box['f'][0] + x, box['f'][1] + y))
+                if a: s.dot(box['f'], x, y, (int(r * .78), int(gr * .78), int(b * .82)))
     for face in 'rlb': s.fill(HAT[face], cloth, low=1, high=3)
     s.fill(HAT['t'], cloth, low=2, high=3)
     for x in range(8): s.dot(HAT['f'], x, 0, cloth[3]); s.dot(HAT['f'], x, 1, cloth[1])
     for y in range(8): s.dot(HAT['f'], 0, y, cloth[2]); s.dot(HAT['f'], 7, y, cloth[2])
-    for x in (1, 6): s.dot(HAT['f'], x, 7, cloth[2]); s.dot(HAT['f'], x, 2, cloth[0])
+    for x in (1, 6): s.dot(HAT['f'], x, 7, cloth[2])
+    for x in (1, 2, 5, 6): s.dot(HAT['f'], x, 2, f['hair'][3 if x in (2, 5) else 2])   # le asoma el pelo
     s.wrap(BODY, cloth, low=1, high=3); s.wrap(ARM, cloth, 0, 10, 1, 3)
     s.dot(BODY['f'], 3, 1, WHITE[3]); s.dot(BODY['f'], 5, 1, WHITE[3]); s.dot(BODY['f'], 3, 2, WHITE[2]); s.dot(BODY['f'], 5, 3, WHITE[2])
     s.fill(BODY['f'], cloth, 1, 7, 7, 10, 0, 1); s.fill(BODY['f'], cloth, 0, 11, 8, 12, 0, 1)
@@ -168,31 +174,37 @@ def chaleco(n):
 OUTFITS = [gabardina, mono, kimono, capucha, traje, chaleco]
 
 
-def nobody():
-    """La figura del cartel: nadie sabe qué cara tiene."""
-    im = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
-    ink, deep = (74, 52, 34, 255), (52, 35, 22, 255)
-    for y in range(32):
-        for x in range(32):
-            head = ((x - 15.5) / 6.2) ** 2 + ((y - 11) / 7.2) ** 2 <= 1
-            body = y >= 19 and ((x - 15.5) / 13.5) ** 2 + ((y - 32) / 12.5) ** 2 <= 1
-            if head or body: im.putpixel((x, y), ink if (x * 3 + y * 5) % 7 else deep)
-    for j, row in enumerate(['.###.', '#...#', '....#', '...#.', '..#..', '.....', '..#..']):
-        for i, ch in enumerate(row):
-            if ch == '#': im.putpixel((13 + i, 8 + j), (222, 200, 158, 255))
-    return im
+def save(s):
+    """Con su propia paleta, que pesa bastante menos: son muchas."""
+    px = s.im.load()
+    look = lambda x, y: px[x, y] if px[x, y][3] else (0, 0, 0, 0)
+    colors = sorted({look(x, y) for x in range(64) for y in range(64)}, key=lambda c: (c[3], c))
+    if len(colors) > 256: s.im.save(TEXTURES + s.name + '.png', optimize=True); return
+    at, im = {c: i for i, c in enumerate(colors)}, Image.new('P', (64, 64))
+    im.putpalette([v for c in colors for v in c[:3]])
+    for x in range(64):
+        for y in range(64): im.putpixel((x, y), at[look(x, y)])
+    im.save(TEXTURES + s.name + '.png', optimize=True, transparency=bytes(c[3] for c in colors))
+
+
+def picture(path):
+    k, pad = 4, 10
+    w, h = 16 * k + pad, 32 * k + pad
+    sheet = Image.new('RGB', (w * 15 + pad, h * 4 + 20 * k * 4 + pad), (34, 34, 46))
+    for i in range(15):
+        for n in range(4):                                                    # cada cara con sus cuatro tonos; la ropa, una por cara
+            im = g.standing(OUTFITS[i % 6]((i, n)), False, k)
+            sheet.paste(im, (pad + i * w, pad + n * h), im)
+            head = caras.bust(caras.whole(caras.person(i, TONES[i][n]).im), 4).resize((16 * k, 12 * k), Image.NEAREST)
+            sheet.paste(head, (pad + i * w, pad + 4 * h + n * 20 * k), head)
+    sheet.save(path)
 
 
 if __name__ == '__main__':
     os.makedirs(TEXTURES + 'entity/buscado', exist_ok=True)
-    people = [o(n) for o in OUTFITS for n in (0, 1)]
-    for s in people: s.save()
-    nobody().save(TEXTURES + 'gui/bounty_nobody.png')
-    if len(sys.argv) > 1:
-        k = 6
-        sheet = Image.new('RGB', (12 * 16 * k + 13 * 14, 2 * 32 * k + 40), (34, 34, 46))
-        for i, s in enumerate(people):
-            for back in (0, 1):
-                im = g.standing(s, back == 1, k)
-                sheet.paste(im, (14 + i * (16 * k + 14), 12 + back * (32 * k + 14)), im)
-        sheet.save(sys.argv[1])
+    os.makedirs(TEXTURES + 'gui/bounty', exist_ok=True)
+    for outfit in OUTFITS:
+        save(outfit(None))
+        for face in range(len(TONES)):
+            for n in range(4): save(outfit((face, n)))
+    if len(sys.argv) > 1: picture(sys.argv[1])

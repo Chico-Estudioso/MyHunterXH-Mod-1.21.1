@@ -52,10 +52,13 @@ public interface INenCapability {
     String getEquippedRelic();
     void setEquippedRelic(String bossId);
 
-    /** Id de la Mau (触) equipada. "" = la Mau por defecto de tu tipo de Nen. */
+    /** Id de la Mau (触) elegida en la barra. "" = la que viene con su tipo. Si vale o no, lo dice {@code MauUnlocks.chosen}. */
     String getEquippedMau();
     void setEquippedMau(String mauId);
-    /** Conjunto de Maus desbloqueadas (ids). La de tu tipo cuenta como desbloqueada siempre. */
+    /** La última de explorar que ha elegido, o "": es la que sale con el gesto. */
+    String getQuickMau();
+    void setQuickMau(String mauId);
+    /** Las que ha conseguido (ids). La que viene con el tipo no está: se tiene siempre. */
     java.util.Set<String> getUnlockedMaus();
     void unlockMau(String mauId);
 
@@ -228,13 +231,6 @@ public interface INenCapability {
     java.util.UUID getPrimedTarget();
     void setPrimedTarget(java.util.UUID target);
 
-    /** Mau "Puño certero" (Enhancer): hasta este tick, tus golpes a puño son críticos. Transitorio. */
-    int getPunoCerteroUntilTick();
-    void setPunoCerteroUntilTick(int tick);
-    /** Mau "Manto elemental" (Transmuter): hasta este tick, represalias al ser golpeado. Transitorio. */
-    int getMantoUntilTick();
-    void setMantoUntilTick(int tick);
-
     /** Contactos de mentores del Teléfono (ids de mentor, p. ej. "gon"). Mutable. */
     Set<String> getMentorContacts();
     void addMentorContact(String mentorId);
@@ -265,8 +261,8 @@ public interface INenCapability {
     void setCastProgress(int ticks);
 
     /**
-     * Hatsus equipados en la barra de combate (lista ordenada de tamano fijo; "" = ranura
-     * vacia). El indice 0..n-1 corresponde a las teclas 1..n de la barra de combate.
+     * Hatsus equipados en la barra de combate: una entrada por ranura suya ("" = vacia), ocho o,
+     * en un automata, nueve (Loadout.slots). El indice 0..n-1 corresponde a las teclas 1..n.
      */
     java.util.List<String> getEquippedHatsus();
     void setEquippedHatsus(java.util.List<String> ids);
@@ -455,6 +451,9 @@ public interface INenCapability {
     /** Las letras de Nen que sabe, con su mejor nota. */
     com.myhunterxh.letter.LetterState letters();
 
+    /** Lo que le escriben los instructores, y por dónde van sus asuntos. */
+    com.myhunterxh.mentor.post.PostState post();
+
     /** Su túnica, sus pegatinas y lo que ha decidido no enseñar. */
     com.myhunterxh.robe.RobeState robe();
 
@@ -463,6 +462,9 @@ public interface INenCapability {
 
     /** Lo que lleva hecho para sus pruebas de estrella en esta vida. */
     com.myhunterxh.nen.StarState stars();
+
+    /** Lo bien que usa cada postura y cada técnica de aura en esta vida. */
+    com.myhunterxh.nen.technique.MasteryState mastery();
 
     /** Lo que lleva a medias en su profesión. */
     com.myhunterxh.profession.ProfessionState profession();

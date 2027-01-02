@@ -12,7 +12,7 @@ import net.minecraft.world.phys.Vec3;
 /** Un salto corto para quitarse de en medio. Nunca a un hueco ni contra una pared. */
 final class Skip extends Move {
 
-    private static final int LASTS = 9;
+    static final int LASTS = 9;
     /** Lo que avanza, más o menos. */
     private static final double LONG = 2.7, SPEED = 0.5, UP = 0.28;
 

@@ -24,7 +24,7 @@ otro mod las recargas del Hiraishin, las tres etapas del Modo Sabio, el muñeco 
 
 ## Cara a cara
 
-| | NAMHS Naruto | MyHunterXH | Quién va mejor |
+| | NAMHS Naruto | Nen Reborn | Quién va mejor |
 |---|---|---|---|
 | **Publicado** | Sí. Unas 23.400 descargas en un mes | No | NAMHS |
 | **Versión** | 1.20.1 Forge, donde están casi todos los mods de anime | 1.21.4 NeoForge, con pocos mods alrededor | NAMHS |

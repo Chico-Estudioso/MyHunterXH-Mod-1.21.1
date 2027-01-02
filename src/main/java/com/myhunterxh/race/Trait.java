@@ -17,25 +17,31 @@ public enum Trait {
     LINAJE(Race.HUMANA, true, Items.NAME_TAG),
     CORRIENTE(Race.HUMANA, true, Items.WHITE_BED),
 
+    DEUDA(Race.VAMPIRO, true, Items.NETHER_WART),
     SED(Race.VAMPIRO, true, Items.REDSTONE),
     OJOS(Race.VAMPIRO, true, Items.ENDER_EYE),
     SOL(Race.VAMPIRO, false, Items.SUNFLOWER),
     MUSTIA(Race.VAMPIRO, false, Items.WITHER_ROSE),
 
+    NUEVE(Race.AUTOMATA, true, Items.COMPARATOR),
     MAQUINA(Race.AUTOMATA, true, Items.CLOCK),
     SIN_PULMONES(Race.AUTOMATA, true, Items.TURTLE_HELMET),
     REPARARSE(Race.AUTOMATA, false, Items.IRON_INGOT),
     POCIONES(Race.AUTOMATA, false, Items.GLASS_BOTTLE),
 
+    CHARCO(Race.AGUA, true, Items.HEART_OF_THE_SEA),
+    SOBRE_AGUA(Race.AGUA, true, Items.LILY_PAD),
     BRANQUIAS(Race.AGUA, true, Items.TROPICAL_FISH),
     MOJADO(Race.AGUA, true, Items.WATER_BUCKET),
     SECO(Race.AGUA, false, Items.DEAD_BUSH),
 
+    LUNA_MANDA(Race.LOBO, true, Items.END_CRYSTAL),
     ZANCADA(Race.LOBO, true, Items.RABBIT_FOOT),
     OLFATO(Race.LOBO, true, Items.BONE),
     DIETA(Race.LOBO, false, Items.CARROT),
     LUNA(Race.LOBO, false, Items.SNOWBALL),
 
+    LO_QUE_COMES(Race.CANIBAL, true, Items.MAGMA_CREAM),
     CARNE(Race.CANIBAL, true, Items.BEEF),
     PODRIDA(Race.CANIBAL, true, Items.ROTTEN_FLESH),
     ASCO(Race.CANIBAL, false, Items.BREAD);

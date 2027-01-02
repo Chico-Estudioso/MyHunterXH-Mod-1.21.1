@@ -1,6 +1,11 @@
 {
   "values": {
     "myhunterxh:escudo_nen": { "ken": -1, "ko": -1 },
-    "myhunterxh:perseguidor_nen": { "zetsu": -1 }
+    "myhunterxh:perseguidor_nen": { "zetsu": -1 },
+    "myhunterxh:furtivo_novato": { "pasos": -1, "embestida": 12 },
+    "myhunterxh:furtivo_rastreador": { "gyo": 1, "zetsu": 10 },
+    "myhunterxh:furtivo_tirador": { "zetsu": 12 },
+    "myhunterxh:furtivo_medico": { "embestida": -1, "ko": -1 },
+    "myhunterxh:furtivo_duelista": { "ken": -1 }
   }
 }

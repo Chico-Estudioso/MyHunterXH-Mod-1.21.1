@@ -135,6 +135,13 @@ public abstract class Happening {
         return out;
     }
 
+    /** Los que están allí de verdad: a estos les toca lo que dé. */
+    protected final List<ServerPlayer> witnesses() {
+        List<ServerPlayer> out = here();
+        out.removeIf(p -> p.distanceToSqr(Vec3.atCenterOf(at)) > SHARE * SHARE);
+        return out;
+    }
+
     private List<ServerPlayer> online() {
         List<ServerPlayer> out = new ArrayList<>();
         for (UUID id : takers) {
@@ -145,8 +152,7 @@ public abstract class Happening {
     }
 
     private boolean finish(boolean well) {
-        for (ServerPlayer p : here()) {
-            if (p.distanceToSqr(Vec3.atCenterOf(at)) > SHARE * SHARE) continue;
+        for (ServerPlayer p : witnesses()) {
             p.sendSystemMessage(HappeningKind.tr(kind.id + (well ? ".won" : ".lost")));
             if (well) reward(p);
         }

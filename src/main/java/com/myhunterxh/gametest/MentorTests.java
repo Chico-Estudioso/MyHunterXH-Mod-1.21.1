@@ -39,6 +39,7 @@ import com.myhunterxh.nen.skills.AuraActivation;
 import com.myhunterxh.nen.skills.SkillTree;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.technique.GyoHandler;
+import com.myhunterxh.nen.technique.Mastery;
 import com.myhunterxh.nen.technique.RenHandler;
 import com.myhunterxh.nen.technique.Stances;
 import com.myhunterxh.nen.technique.TenHandler;
@@ -231,6 +232,9 @@ public final class MentorTests {
         helper.succeed();
     }
 
+    /** La única técnica que no enseña alguien de su tipo: las Ramas son de Conjurador y van con Virsical, que es del tipo de al lado. Así están en su ficha. */
+    private static final String NEXT_DOOR = "branches";
+
     /** Todo Hatsu lo enseña alguien de su tipo, y nadie más. Los del cuerpo no: el de nacimiento viene solo y el otro lo dan en su aldea. Los que esperan sitio, nadie. */
     @GameTest(template = FLOOR)
     public static void everyHatsuCanBeLearned(GameTestHelper helper) {
@@ -242,7 +246,7 @@ public final class MentorTests {
                 continue;
             }
             if (u == null) helper.fail("Nadie enseña " + t.id());
-            else if (u.type() != t.type()) helper.fail(t.id() + " es de " + t.type() + " y lo enseña " + u.mentorId() + ", que es de " + u.type());
+            else if (t.id().equals(NEXT_DOOR) ? u.type().hexDistance(t.type()) != 1 : u.type() != t.type()) helper.fail(t.id() + " es de " + t.type() + " y lo enseña " + u.mentorId() + ", que es de " + u.type());
             if (HatsuUmbrellas.all().stream().filter(each -> each.nodes().stream().anyMatch(n -> n.techniqueId().equals(t.id()))).count() > 1) helper.fail(t.id() + " lo enseñan dos");
         }
         helper.succeed();
@@ -267,13 +271,17 @@ public final class MentorTests {
         helper.succeed();
     }
 
-    /** Ocho instructores tienen una cuarta técnica, que es lo que más cuesta de su rama: ni en el Árbol ni en su pantalla cabe una quinta. */
+    /**
+     * Ocho instructores tienen una cuarta técnica, que es lo que más cuesta de su rama: ni en el Árbol ni en su pantalla cabe una quinta. Los doce que llegaron después enseñan de una
+     * a tres, menos Nobunaga, que no enseña ningún Hatsu.
+     */
     @GameTest(template = FLOOR)
     public static void eightTeachersHaveAFourth(GameTestHelper helper) {
         List<String> fourths = new ArrayList<>();
         for (Teacher t : Teacher.values()) {
             List<HatsuUmbrellas.Node> nodes = t.umbrella().nodes();
-            if (nodes.size() < 3 || nodes.size() > 4) helper.fail(t + " enseña " + nodes.size());
+            boolean late = t.ordinal() > Teacher.GING.ordinal();
+            if (t == Teacher.NOBUNAGA ? !nodes.isEmpty() : nodes.size() < (late ? 1 : 3) || nodes.size() > (late ? 3 : 4)) helper.fail(t + " enseña " + nodes.size());
             for (HatsuUmbrellas.Node n : nodes) {
                 if (HatsuUmbrellas.isRare(n.techniqueId()) != (nodes.indexOf(n) == 3)) helper.fail("La Vena se equivoca con " + n.techniqueId());
                 if (nodes.indexOf(n) == 3) fourths.add(n.techniqueId());
@@ -718,6 +726,9 @@ public final class MentorTests {
                     if (plays) y.check(score[0] >= kind.marks()[1].get(), kind + ": jugándola bien solo da " + score[0]);
                     else y.check(score[0] < kind.marks()[0].get() && bond == 0, kind + ": se aprueba sin hacer nada, con " + score[0]);
                     y.check(!y.teacher.isBusy(), kind + ": su instructor se queda ocupado");
+                    int practised = java.util.Arrays.stream(Mastery.values()).mapToInt(y.cap.mastery()::uses).sum();
+                    if (kind == LessonKind.POSTURAS) y.check(practised == (plays ? NenConfig.COMMON.craftEach.get() : 0), "La lección de posturas " + (plays ? "jugada" : "sin hacer nada") + " cuenta " + practised + " usos");
+                    for (Mastery m : Mastery.values()) y.cap.mastery().set(m, 0);
                 }));
             }
         }

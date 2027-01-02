@@ -1,23 +1,30 @@
 package com.myhunterxh.worldgen;
 
+import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.registry.ModBlocks;
 import com.myhunterxh.common.registry.ModItems;
 import com.myhunterxh.common.registry.ModStructures;
 import com.myhunterxh.entity.ExaminerEntity;
+import com.myhunterxh.entity.WorldNpcEntity;
 import com.myhunterxh.worldgen.island.IslandSitePiece;
 import com.myhunterxh.worldgen.site.BridgePlan;
 import com.myhunterxh.worldgen.site.Site;
 import com.myhunterxh.worldgen.site.SitePen;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.decoration.Painting;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
@@ -34,6 +41,8 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 import net.neoforged.neoforge.common.world.PieceBeardifierModifier;
 
 import java.util.HashSet;
+import java.util.Locale;
+import java.util.Optional;
 import java.util.Set;
 
 /** Levanta el plano de un {@link Site} en el mundo, girado hacia donde toque, trozo a trozo. */
@@ -147,14 +156,27 @@ public class SitePiece extends StructurePiece implements PieceBeardifierModifier
             level.setBlock(here, IslandSitePiece.state("chest[facing=" + c.facing() + "]").rotate(turn), Block.UPDATE_CLIENTS);
             if (level.getBlockEntity(here) instanceof ChestBlockEntity chest) fill(chest, c.loot(), random);
         }
+        for (SiteDrawing.Picture one : plan.pictures) {
+            if (box.isInside(at(one.x(), one.y(), one.z()))) picture(level.getLevel(), one).ifPresent(level::addFreshEntity); // como la gente: a la región que se genera, no al mundo
+        }
         // Donde hay guarnición o un pueblo, el plano solo dice dónde va cada uno: quién es se decide al acercarse alguien.
         if (!site.isManned() && !site.isTown() && !site.isVillage()) for (SiteDrawing.Person p : plan.people) {
             BlockPos here = at(p.x(), p.y(), p.z());
             if (!box.isInside(here)) continue;
-            String[] any = p.who().split("\\|");
-            StructureNpcs.resident(level, here, any[random.nextInt(any.length)], npc -> settle(npc, p.name(), p.yaw()));
+            String[] any = p.who().split("\\|"), who = any[random.nextInt(any.length)].split("#");
+            StructureNpcs.resident(level, here, who[0], npc -> {
+                if (who.length > 1 && npc instanceof WorldNpcEntity one) one.dress(who[1]);
+                settle(npc, p.name(), p.yaw());
+            });
         }
         for (BlockPos b : soil) if (!soil.contains(b.below())) foundation(level, b, soil);
+    }
+
+    /** Un cuadro del plano, en su pared y girado como el edificio. */
+    public Optional<Painting> picture(Level level, SiteDrawing.Picture one) {
+        Direction facing = turn.rotate(Direction.valueOf(one.facing().toUpperCase(Locale.ROOT)));
+        return level.registryAccess().registryOrThrow(Registries.PAINTING_VARIANT).getHolder(ResourceKey.create(Registries.PAINTING_VARIANT, MyHunterXH.id(one.id())))
+                .map(variant -> new Painting(level, at(one.x(), one.y(), one.z()), facing, variant));
     }
 
     /** Lo mismo que {@link #at}, sin crear nada: se llama una vez por bloque. */

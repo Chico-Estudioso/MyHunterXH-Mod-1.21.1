@@ -12,6 +12,7 @@ import com.myhunterxh.nen.QuickUse;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.mau.MauUnlocks;
 import com.myhunterxh.nen.system.HeartRow;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.technique.ZetsuHandler;
@@ -72,18 +73,24 @@ public final class AdjustTests {
         QuickUse.MAU.set(cap, true);
         if (!QuickUse.MAU.isOff(cap) || QuickUse.SHU.isOff(cap)) helper.fail("Apagar la Mau no apaga solo la Mau");
         float aura = cap.getCurrentAura();
-        ActivateMauPacket.fire(p);
+        ActivateMauPacket.fire(p, MauUnlocks.quick(cap), true);
         if (cap.getCurrentAura() != aura || cap.getHatsuCooldown(ActivateMauPacket.MAU_COOLDOWN_KEY) != 0) helper.fail("Apagada, la Mau sale igual");
 
         QuickUse.MAU.set(cap, false);
-        ActivateMauPacket.fire(p);
+        ActivateMauPacket.fire(p, MauUnlocks.quick(cap), true);
         int wait = cap.getHatsuCooldown(ActivateMauPacket.MAU_COOLDOWN_KEY);
         aura = cap.getCurrentAura();
         if (wait <= 0) helper.fail("Encendida, la Mau no sale");
         QuickUse.MAU.set(cap, true);
         QuickUse.MAU.set(cap, false);
-        ActivateMauPacket.fire(p);
+        ActivateMauPacket.fire(p, MauUnlocks.quick(cap), true);
         if (cap.getHatsuCooldown(ActivateMauPacket.MAU_COOLDOWN_KEY) != wait || cap.getCurrentAura() != aura) helper.fail("Apagarla y encenderla se salta la recarga");
+
+        cap.setHatsuCooldown(ActivateMauPacket.MAU_COOLDOWN_KEY, 0);
+        QuickUse.MAU.set(cap, true);
+        ActivateMauPacket.fire(p, MauUnlocks.chosen(cap), false);
+        if (cap.getHatsuCooldown(ActivateMauPacket.MAU_COOLDOWN_KEY) <= 0) helper.fail("Apagar el gesto apaga también la tecla");
+        QuickUse.MAU.set(cap, false);
 
         QuickUse.SHU.set(cap, true);
         NenCapability copy = new NenCapability();

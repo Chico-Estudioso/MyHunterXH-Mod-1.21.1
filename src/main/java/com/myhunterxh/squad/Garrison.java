@@ -11,11 +11,13 @@ import com.myhunterxh.heist.Heists;
 import com.myhunterxh.mission.Missions;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.network.HuntSyncPacket;
 import com.myhunterxh.network.OpenGroundPacket;
 import com.myhunterxh.party.Parties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -350,7 +352,11 @@ public final class Garrison extends Band implements Ground {
             p.playNotifySound(ModSounds.vanilla("ui.toast.challenge_complete"), SoundSource.PLAYERS, 0.6F, 1.0F);
             if (own(p) != Stance.FOE) continue;
             memory.holder.beaten(NenCapabilityProvider.get(p), NenConfig.COMMON.groundFame.get());
-            Happenings.say(p, memory.holder == Faction.BANDITS || memory.holder == Faction.FAMILY ? Talk.Word.GOOD : Talk.Word.BAD);
+            if (memory.holder == Faction.POACHERS) {
+                NenCapabilityProvider.get(p).hunt().drovePoachers();
+                HuntSyncPacket.send(p);
+            }
+            Happenings.say(p, memory.holder.isUnwanted() ? Talk.Word.GOOD : Talk.Word.BAD);
             NenCapabilityProvider.sync(p);
         }
         changed();
@@ -358,5 +364,5 @@ public final class Garrison extends Band implements Ground {
 
     @Override public void clean() { dismiss(); }
 
-    static Component tr(String key, Object... args) { return Component.translatable("ground.myhunterxh." + key, args); }
+    static MutableComponent tr(String key, Object... args) { return Component.translatable("ground.myhunterxh." + key, args); }
 }

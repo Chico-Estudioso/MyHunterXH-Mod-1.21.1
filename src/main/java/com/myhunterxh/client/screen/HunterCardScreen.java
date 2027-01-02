@@ -7,6 +7,7 @@ import com.myhunterxh.client.ui.HatsuIcons;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.foe.Habit;
+import com.myhunterxh.foe.Tactic;
 import com.myhunterxh.hatsu.HatsuMastery;
 import com.myhunterxh.hatsu.HatsuRegistry;
 import com.myhunterxh.hatsu.HatsuTechnique;
@@ -24,6 +25,7 @@ import com.myhunterxh.nen.system.HunterAttributes;
 import com.myhunterxh.nen.system.NenAchievements;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.system.StarTrials;
+import com.myhunterxh.nen.technique.Mastery;
 import com.myhunterxh.network.AttributeActionPacket;
 import com.myhunterxh.network.AppearancePacket;
 import com.myhunterxh.robe.Appearance;
@@ -35,6 +37,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -89,7 +92,8 @@ public class HunterCardScreen extends NenScreen {
     /** ¿Ha preguntado qué le falta? Solo se dice a quien lo pide. */
     private boolean asks;
     /** La costumbre del rival que se está señalando, o null. */
-    private Habit told;
+    private Component told;
+    private boolean reads;
 
     public HunterCardScreen() {
         super(Component.translatable("screen.myhunterxh.card.title"));
@@ -109,6 +113,12 @@ public class HunterCardScreen extends NenScreen {
         return at(TAB_COMPARAR);
     }
 
+    /** Enseña lo que sabe de pelear sin pasarle el ratón por encima: para la foto de la CI. */
+    public HunterCardScreen reading() {
+        reads = true;
+        return this;
+    }
+
     private int left() { return (this.width - W) / 2; }
     private int top() { return Math.max(2, (this.height - H) / 2); }
 
@@ -116,7 +126,7 @@ public class HunterCardScreen extends NenScreen {
         return Component.translatable("screen.myhunterxh.card." + key, args).getString();
     }
 
-    private static Component label(String key) { return Component.translatable("screen.myhunterxh.card." + key); }
+    private static Component label(String key, Object... args) { return Component.translatable("screen.myhunterxh.card." + key, args); }
 
     private static String name(HunterAttribute a) {
         return Component.translatable(a.key()).getString();
@@ -336,7 +346,7 @@ public class HunterCardScreen extends NenScreen {
             default -> renderComparar(g, cap, l, t, mouseX, mouseY);
         }
         super.render(g, mouseX, mouseY, partialTick);
-        if (told != null) g.renderTooltip(this.font, this.font.split(told.about(), 190), mouseX, mouseY);
+        if (told != null) g.renderTooltip(this.font, this.font.split(told, 210), reads ? l + 90 : mouseX, reads ? t + 50 : mouseY);
     }
 
     private static int typeColor(INenCapability cap) {
@@ -431,7 +441,7 @@ public class HunterCardScreen extends NenScreen {
         reborn(g, cap, l + 142, t + 41, mouseX, mouseY);
         int cx = l + 249, cy = t + 122, r = 44;
         int[] trained = new int[total.length];
-        for (HunterAttribute a : HunterAttribute.values()) trained[a.ordinal()] = HunterAttributes.trained(cap, a);
+        for (HunterAttribute a : HunterAttribute.values()) trained[a.ordinal()] = Math.min(total[a.ordinal()], HunterAttributes.trained(cap, a));
         int light = NenUI.lerp(color, 0xFFFFFFFF, 0.45F);
         NenUI.radarGrid(g, cx, cy, r, 4, GRID, AXIS);
         NenUI.radarShape(g, cx, cy, r, total, NenUI.withAlpha(light, 60), light);
@@ -507,11 +517,13 @@ public class HunterCardScreen extends NenScreen {
             int value = HunterAttributes.value(cap, a);
             int bx = l + 74, by = y + 5;
             g.fill(bx, by, bx + 200, by + 6, 0xFF1A1A33);
-            g.fill(bx, by, bx + trained * 2, by + 6, color);
-            g.fill(bx + trained * 2, by, bx + value * 2, by + 6, light);
+            g.fill(bx, by, bx + Math.min(trained, value) * 2, by + 6, color);
+            if (value > trained) g.fill(bx + trained * 2, by, bx + value * 2, by + 6, light);
+            int born = HunterAttributes.race(cap, a); // lo que da o quita la raza
+            if (born != 0) s(g, born > 0 ? "▲" : "▼", l + 66, y + 4, born > 0 ? GOOD : BAD);
             for (int tier = 1; tier <= 3; tier++) {
                 int need = HunterAttributes.tierValue(tier);
-                g.fill(bx + need * 2 - 1, by - 2, bx + need * 2, by + 8, value >= need ? GOLD : 0xFF5A566E);
+                g.fill(bx + need * 2 - 1, by - 2, bx + need * 2, by + 8, HunterAttributes.has(cap, a, tier) ? GOLD : 0xFF5A566E);
             }
             right(g, String.valueOf(value), l + 298, y + 4, GOLD);
             if (canSpend(cap, a)) {
@@ -535,22 +547,26 @@ public class HunterCardScreen extends NenScreen {
             boolean has = HunterAttributes.has(cap, a, tier);
             int y = t + 162 + tier * 11;
             s(g, String.valueOf(HunterAttributes.tierValue(tier)), l + 11, y, has ? GOLD : DIM);
-            s(g, Component.translatable(a.bonusKey(tier)).getString(), l + 27, y, has ? TEXT : DIM);
+            // Con la raza llega, pero ese se gana con lo suyo.
+            boolean lent = !has && HunterAttributes.value(cap, a) >= HunterAttributes.tierValue(tier);
+            Component what = Component.translatable(a.bonusKey(tier));
+            NenUI.fitText(g, this.font, lent ? what.copy().append(" ").append(tr("without_race")) : what, l + 27, y, W - 38, has ? TEXT : DIM);
         }
-        int free = HunterAttributes.pointsFree(cap);
+        int free = HunterAttributes.pointsFree(cap), given = HunterAttributes.race(cap, a);
         s(g, tr("points_free", free), l + 6, t + 212, free > 0 ? GOLD : DIM);
+        if (given != 0) center(g, tr("race", String.format("%+d", given)), l + W / 2 - 20, t + 212, given > 0 ? GOOD : BAD);
         right(g, tr("points_permanent"), l + W - 6, t + 212, DIM);
     }
 
     /** Lo que da ahora mismo, con los números de verdad. */
     private static String effect(INenCapability cap, HunterAttribute a) {
         NenConfig cfg = NenConfig.COMMON;
-        float v = HunterAttributes.value(cap, a) / 100.0F;
+        float v = HunterAttributes.value(cap, a) / 100.0F, blow = HunterAttributes.blow(cap, a) / 100.0F;
         Object[] args = switch (a) {
-            case FUERZA -> new Object[]{pct(cfg.attrStrengthDamage.get() * v)};
+            case FUERZA -> new Object[]{pct(cfg.attrStrengthDamage.get() * blow)};
             case RESISTENCIA -> new Object[]{String.format("%.1f", cfg.attrEnduranceHealth.get() * v),
                     pct(cfg.attrEnduranceFloor.get() + (1.0 - cfg.attrEnduranceFloor.get()) * v)};
-            case AGILIDAD -> new Object[]{pct(cfg.attrAgilitySpeed.get() * v), pct(cfg.attrAgilityAttackSpeed.get() * v)};
+            case AGILIDAD -> new Object[]{pct(cfg.attrAgilitySpeed.get() * v), pct(cfg.attrAgilityAttackSpeed.get() * blow)};
             case AURA -> new Object[]{pct(cfg.attrAuraMax.get() * v)};
             case CONTROL -> new Object[]{pct(cfg.attrControlCost.get() * v), pct(cfg.attrControlRegen.get() * v)};
             case PERCEPCION -> new Object[]{pct(cfg.attrPerceptionRange.get() * v)};
@@ -605,10 +621,36 @@ public class HunterCardScreen extends NenScreen {
                 x, y, TEXT);
         y = pair(g, tr("bestiary"), ClientNenData.rivals().size() + "/" + Bestiary.all().size(), x, y, TEXT);
         if (cap.isDefeatedMeruem()) s(g, tr("meruem"), x, y, BAD);
+        renderMastery(g, cap, x, t + 154, mouseX, mouseY);
 
         chip(g, tr("open_achievements"), l + 6, t + 206, 112, mouseX, mouseY);
         if (Professions.canChoose(cap)) chip(g, tr(role == HunterRole.NONE ? "choose_role" : "change_role"), l + 124, t + 206, 112, mouseX, mouseY);
         if (StarTrials.next(cap) != null) chip(g, Component.translatable("trial.myhunterxh.open").getString(), l + 242, t + 206, 112, mouseX, mouseY);
+    }
+
+    /** Las nueve, con un punto por grado. Al pasar el ratón: cómo se usa bien cada una, los usos que lleva y lo que da. */
+    private void renderMastery(GuiGraphics g, INenCapability cap, int x, int y, int mouseX, int mouseY) {
+        s(g, tr("mastery"), x, y, GOLD);
+        for (Mastery m : Mastery.values()) {
+            int at = m.ordinal(), cx = x + at % 3 * 56, cy = y + 13 + at / 3 * 12, grade = m.grade(cap);
+            boolean known = m.skill.isUnlocked(cap), hover = in(mouseX, mouseY, cx - 2, cy - 2, 54, 12);
+            if (hover) g.fill(cx - 2, cy - 2, cx + 52, cy + 10, CELL_SEL);
+            s(g, m.title().getString(), cx, cy, known ? TEXT : 0xFF62626E);
+            for (int i = 0; i < Mastery.DOMINADA; i++) NenUI.disc(g, cx + 35 + i * 6, cy + 4, 2, i < grade ? 0xFFFFD65A : 0xFF3C384A);
+            if (hover || reads && m == Mastery.KEN) told = about(cap, m, grade, known);
+        }
+    }
+
+    private static Component about(INenCapability cap, Mastery m, int grade, boolean known) {
+        MutableComponent out = m.title().copy().withStyle(ChatFormatting.GOLD).append(" · ").append(Mastery.gradeName(grade));
+        out.append(Component.literal("\n").append(m.how()).withStyle(ChatFormatting.WHITE));
+        if (!known) return out.append(Component.literal("\n").append(label("mastery.shut", m.skill.getRequiredLevel())).withStyle(ChatFormatting.GRAY));
+        if (grade < Mastery.DOMINADA) out.append(Component.literal("\n").append(label("mastery.uses", cap.mastery().uses(m), m.needs(grade + 1))).withStyle(ChatFormatting.GRAY));
+        for (int i = 1; i <= Mastery.DOMINADA; i++) {
+            if (i > grade + 1) break;
+            out.append(Component.literal("\n").append(label(i <= grade ? "mastery.now" : "mastery.next")).append(" ").append(m.gives(i)).withStyle(i <= grade ? ChatFormatting.GREEN : ChatFormatting.GRAY));
+        }
+        return out;
     }
 
     // ── Comparar ──────────────────────────────────────────────────────────────
@@ -682,13 +724,22 @@ public class HunterCardScreen extends NenScreen {
     /** Lo que sabe hacer, a sus pies y por delante de él. Con el ratón se lee cómo se le gana. {@code bottom}: hasta dónde llega el último. */
     private void renderHabits(GuiGraphics g, RivalSheet foe, int cx, int bottom, int mouseX, int mouseY) {
         List<Habit> habits = Habit.read(foe.habits());
-        int y = bottom - 17 * habits.size() + 2;
+        List<Tactic> tactics = Tactic.read(foe.tactics());
+        int y = bottom - 17 * (habits.size() + (tactics.isEmpty() ? 0 : 1)) + 2;
         g.pose().pushPose();
         g.pose().translate(0, 0, 200); // el rival se dibuja en 3D y, si no, los taparía
         for (Habit h : habits) {
             int w = this.font.width(h.title()) + 8;
-            if (chip(g, h.title().getString(), cx - w / 2, y, w, mouseX, mouseY)) told = h;
+            if (chip(g, h.title().getString(), cx - w / 2, y, w, mouseX, mouseY)) told = h.about();
             y += 17;
+        }
+        if (!tactics.isEmpty() && (chip(g, tr("tactics", tactics.size()), cx - 38, y, 76, mouseX, mouseY) || reads)) {
+            MutableComponent all = Component.empty();
+            for (Tactic t : tactics) {
+                if (t != tactics.getFirst()) all.append("\n");
+                all.append(t.title().copy().withStyle(ChatFormatting.GOLD)).append(" ").append(t.about());
+            }
+            told = all;
         }
         g.pose().popPose();
     }

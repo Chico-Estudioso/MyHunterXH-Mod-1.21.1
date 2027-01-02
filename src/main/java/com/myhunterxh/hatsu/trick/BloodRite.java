@@ -79,7 +79,7 @@ public final class BloodRite extends Ongoing {
     }
 
     /** Los huesos, el hierro, el humo y la tinta no tienen. */
-    private static boolean bleeds(LivingEntity e) {
+    public static boolean bleeds(LivingEntity e) {
         return !(e.getType().is(EntityTypeTags.SKELETONS) || e instanceof AbstractGolem || e instanceof ArmorStand || e instanceof ConjuredEntity || e instanceof SmokeSoldierEntity);
     }
 

@@ -47,6 +47,9 @@ jobs:
       - name: Modelos hechos y sin usar
         run: python3 art_templates/modelos/sin_enganchar.py ci
 
+      - name: Nada pide objetos del mod antes de que existan
+        run: python3 .github/registro_antes.py
+
       - name: Qué hay que probar
         id: que
         env:
@@ -92,7 +95,7 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: myhunterxh-jar
+          name: NenReborn-jar
           path: build/libs/*.jar
           if-no-files-found: ignore
           retention-days: 7
@@ -232,7 +235,7 @@ jobs:
           done
           valor() { sed -n "s/^$1=//p" gradle.properties; }
           gecko=$(find ~/.gradle/caches/modules-2 -name 'geckolib-neoforge-*.jar' ! -name '*sources*' | head -1)
-          .github/probar-conectados.sh "build/libs/myhunterxh-$(valor mod_version).jar" "$gecko" "$(valor neo_version)" servidor-instalado
+          .github/probar-conectados.sh "build/libs/$(valor mod_archive)-$(valor minecraft_version)-$(valor mod_version).jar" "$gecko" "$(valor neo_version)" servidor-instalado
 
       # Todo lo demás prueba el código desde Gradle. Esto, el archivo que se descarga la gente, en un servidor recién instalado, en un mundo normal y
       # con la versión de NeoForge más antigua que se admite.
@@ -242,4 +245,4 @@ jobs:
         run: |
           valor() { sed -n "s/^$1=//p" gradle.properties; }
           gecko=$(find ~/.gradle/caches/modules-2 -name 'geckolib-neoforge-*.jar' ! -name '*sources*' | head -1)
-          .github/probar-jar.sh "build/libs/myhunterxh-$(valor mod_version).jar" "$gecko" "$(valor neo_min_version)" servidor-minimo
+          .github/probar-jar.sh "build/libs/$(valor mod_archive)-$(valor minecraft_version)-$(valor mod_version).jar" "$gecko" "$(valor neo_min_version)" servidor-minimo

@@ -78,7 +78,7 @@ public final class BossLevelTests {
         p.setHealth(p.getMaxHealth());
     }
 
-    /** Golpes de espada que aguanta, peleando con toda su guardia. */
+    /** Espadazos enteros que aguanta, peleando con toda su guardia. */
     private static int blows(ServerPlayer p, MentorEntity boss) {
         boss.setHealth(boss.getMaxHealth());
         boss.invulnerableTime = 0;

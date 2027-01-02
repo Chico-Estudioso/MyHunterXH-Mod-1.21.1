@@ -20,6 +20,9 @@ public class LentBlock extends Block {
     /** A media altura: por una fila de estos se sube sin saltar. */
     public static final BooleanProperty LOW = BooleanProperty.create("low");
 
+    /** Lo que mide la capa de hielo de un Paso elemental. */
+    public static final double SHEET = 1.5 / 16;
+
     private static final int CHECK = 100;
     private static final VoxelShape HALF = box(0, 0, 0, 16, 8, 16);
 

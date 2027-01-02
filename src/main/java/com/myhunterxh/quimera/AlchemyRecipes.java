@@ -65,9 +65,8 @@ public final class AlchemyRecipes {
                         AlchemyRecipe.Ingredient.of(Items.APPLE, 1)),
                 () -> new ItemStack(ModItems.NEN_APPLE.get())));
 
-        // (4) Mau Quimera: la Ciencia Quimera destila tu instinto y desbloquea el Mau QUIMERA (el
-        //     "default mejorado") de TU tipo. No entrega un ítem: el desbloqueo se resuelve aparte en
-        //     CraftAlchemyPacket. La salida de aquí es solo la etiqueta que se ve en la mesa.
+        // (4) La Mau de explorar de tu tipo. No entrega un objeto: la da CraftAlchemyPacket. La salida de aquí es solo
+        //     lo que se ve en la mesa.
         RECIPES.add(new AlchemyRecipe("quimera_mau", AlchemyRecipe.Group.ESENCIAS,
                 List.of(
                         AlchemyRecipe.Ingredient.of(ModItems.AURA_MAX_VIAL.get(), 3),

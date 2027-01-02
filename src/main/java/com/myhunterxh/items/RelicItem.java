@@ -62,7 +62,7 @@ public class RelicItem extends Item {
     @Override
     public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext context,
                                 List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("item.myhunterxh.relic_" + bossId + ".desc"));
+        Lore.add(tooltip, Component.translatable("item.myhunterxh.relic_" + bossId + ".desc"));
         tooltip.add(Component.translatable("relic.myhunterxh.hint"));
     }
 }

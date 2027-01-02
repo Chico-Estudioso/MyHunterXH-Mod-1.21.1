@@ -19,7 +19,7 @@ public class NenNpcModel<T extends AbstractNenNpc> extends GeoModel<T> {
 
     private static final ResourceLocation MODEL = MyHunterXH.id("geo/entity/nen_npc.geo.json");
     /** Quien sale en una trama lleva cada brazo con su dibujo: un guante en una sola mano es una pista. Y quien lleve una de esas skins fuera de ellas. */
-    private static final ResourceLocation CAST = MyHunterXH.id("geo/entity/personaje.geo.json");
+    protected static final ResourceLocation CAST = MyHunterXH.id("geo/entity/personaje.geo.json");
     private static final ResourceLocation ANIMATION = MyHunterXH.id("animations/entity/nen_npc.animation.json");
 
     /** El cuerpo propio con el que se dibuja ahora mismo, o null si es el de todos. */

@@ -27,7 +27,7 @@ import java.util.List;
 public class CharacterCreationScreen extends NenScreen {
 
     private static final int W = 440;
-    private static final int H = 245;
+    private static final int H = 268;
     private static final int STAGE_W = 126;
     private static final HunterClan[] CLANS = HunterClan.selectable();
 
@@ -173,7 +173,7 @@ public class CharacterCreationScreen extends NenScreen {
         }
     }
 
-    private static final int RACE_COLS = 3, RACE_H = 22;
+    private static final int RACE_COLS = 3, RACE_H = 18;
 
     private int raceW() { return (textW() - (RACE_COLS - 1) * 3) / RACE_COLS; }
     private int raceX(int i) { return textX() + i % RACE_COLS * (raceW() + 3); }
@@ -186,19 +186,24 @@ public class CharacterCreationScreen extends NenScreen {
             int x = raceX(i), y = raceY(i), w = raceW();
             boolean on = i == race, hover = hit(mouseX, mouseY, x, y, w, RACE_H);
             cell(g, x, y, w, RACE_H, on, hover, NenUI.withAlpha(RACES[i].color, on ? 0xFF : 0x70));
-            item(g, RACES[i].emblem(), x + 5, y + 3, 16);
-            NenUI.fitText(g, this.font, RACES[i].label(), x + 24, y + 7, w - 27, on ? 0xFF000000 | RACES[i].color : hover ? GOLD : TEXT);
+            item(g, RACES[i].emblem(), x + 5, y + 1, 16);
+            NenUI.fitText(g, this.font, RACES[i].label(), x + 24, y + 5, w - 27, on ? 0xFF000000 | RACES[i].color : hover ? GOLD : TEXT);
         }
         int x = textX(), w = textW(), y = raceY(RACES.length - 1) + RACE_H + 6;
         y = lines(g, r.about(), x, y, w, 2, DIM) + 4;
         traits(g, r, x, y, w);
     }
 
-    /** Lo que se le da mejor y peor, una detrás de otra. */
+    /** Lo que se le da mejor y peor: los atributos en una línea y lo demás, una cosa detrás de otra. */
     private int traits(GuiGraphics g, Race r, int x, int y, int w) {
+        if (r.worse != null) {
+            g.drawString(this.font, r.gains(), x, y, GOOD, false);
+            g.drawString(this.font, r.loses(), x + w - this.font.width(r.loses()), y, BAD, false);
+            y += 12;
+        }
         for (Trait t : r.traits()) {
             g.drawString(this.font, t.good ? "+" : "-", x, y, t.good ? GOOD : BAD, false);
-            y = lines(g, Component.empty().append(t.label().copy().withColor(t.good ? GOOD : BAD)).append(" · ").append(t.text()), x + 9, y, w - 9, 2, TEXT) + 3;
+            y = lines(g, Component.empty().append(t.label().copy().withColor(t.good ? GOOD : BAD)).append(" · ").append(t.text()), x + 9, y, w - 9, 2, TEXT) + 1;
         }
         return y;
     }
@@ -245,7 +250,7 @@ public class CharacterCreationScreen extends NenScreen {
             showcase(g, r.emblem(), x + 20, y + 48, 26, r.color);
             g.drawString(this.font, r.label(), x + 48, y + 31, 0xFF000000 | r.color, false);
             lines(g, r.about(), x + 48, y + 44, w - 48, 3, TEXT);
-            traits(g, r, x, y + 78, w);
+            traits(g, r, x, y + 76, w);
             return;
         }
         stage(g, x, y + 28, 52, 52, color(c));

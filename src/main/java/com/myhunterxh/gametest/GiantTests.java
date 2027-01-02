@@ -107,8 +107,10 @@ public final class GiantTests {
         final Vec3 middle;
         GiantFight fight;
         boolean good, done;
-        int ticks, hits, opened, swings, roots;
-        float last, low, life;
+        int ticks, hits, opened, roots;
+        float last, low, life, left;
+        Hand hand;
+        Guard was = Guard.SHUT;
         double hard;
         Guard before = Guard.SHUT;
         final StringBuilder blows = new StringBuilder();
@@ -139,7 +141,8 @@ public final class GiantTests {
 
         void begin(boolean good) {
             this.good = good;
-            ticks = hits = opened = swings = roots = 0;
+            ticks = hits = opened = roots = 0;
+            left = GiantEntity.HEALTH;
             hard = 0;
             blows.setLength(0);
             p.removeAllEffects();
@@ -243,22 +246,23 @@ public final class GiantTests {
             return best == null ? from : from.add(best.subtract(from).normalize().scale(Math.min(RUN, best.distanceTo(from))));
         }
 
-        /** Solo la espada: con Hatsus iría más deprisa. */
+        /** Le pega siempre que llega, y los Hatsus los guarda para cuando se abre. */
         void strike(GiantEntity giant) {
-            if (p.getAttackStrengthScale(0.5F) < 0.95F || p.position().distanceTo(middle) > kind.width / 2 + 3 || fight.isWaiting()) return;
-            float had = giant.getHealth();
-            p.attack(giant);
-            p.resetAttackStrengthTicker();
-            swings++;
-            if (fight.guard() != Guard.SHUT) hard += had - giant.getHealth();
+            if (was != Guard.SHUT) hard += Math.max(0, left - giant.getHealth());
+            left = giant.getHealth();
+            was = fight.guard();
+            if (fight.isWaiting()) return;
+            if (hand == null) hand = Hand.fighting(p);
+            hand.strike(giant);
+            if (was != Guard.SHUT) hand.shoot(giant);
         }
 
         void end(GiantEntity giant) {
             boolean won = fight.isWon();
             check(helper, giant.isLeaving() && giant.isInvulnerable(), kind.id + " se queda ahí al acabar");
             check(helper, (roots > 0) == (kind == GiantKind.KOLUMFLOWER) && roots().stream().allMatch(RootEntity::isSinking), kind.id + ": " + roots + " raíces, o alguna se queda fuera al acabar");
-            MyHunterXH.LOGGER.info("GIGANTE {} nivel {} {}: {} en {} s, {} golpes, baja a {} % de vida; se abre {} veces, {} espadazos, {} % de su vida se la quita abierto", kind.id, hunter,
-                    good ? "jugando" : "quieto", won ? "gana" : "pierde", ticks / 20, hits, Math.round(low * 100 / p.getMaxHealth()), opened, swings, Math.round(hard * 100 / GiantEntity.HEALTH));
+            MyHunterXH.LOGGER.info("GIGANTE {} nivel {} {}: {} en {} s, {} golpes, baja a {} % de vida; se abre {} veces, {} golpes y {} Hatsus suyos, {} % de su vida se la quita abierto", kind.id, hunter,
+                    good ? "jugando" : "quieto", won ? "gana" : "pierde", ticks / 20, hits, Math.round(low * 100 / p.getMaxHealth()), opened, hand == null ? 0 : hand.blows, hand == null ? 0 : hand.casts, Math.round(hard * 100 / GiantEntity.HEALTH));
             if (good && hits > 0) MyHunterXH.LOGGER.info("GIGANTE {} golpes:{}", kind.id, blows);
             if (!good) {
                 check(helper, !won && hits > 2, kind.id + " no puede con quien se queda quieto");

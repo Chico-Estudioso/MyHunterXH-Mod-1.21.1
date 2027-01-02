@@ -76,7 +76,7 @@ public final class SpeechTests {
             try (var in = new InputStreamReader(SpeechTests.class.getResourceAsStream("/assets/myhunterxh/lang/" + lang + ".json"), StandardCharsets.UTF_8)) {
                 JsonObject texts = JsonParser.parseReader(in).getAsJsonObject();
                 for (Map.Entry<String, JsonElement> e : texts.entrySet()) {
-                    if (!e.getKey().startsWith("tutorial.") && !e.getKey().startsWith("expedition.") && !e.getKey().startsWith("plot.") && !e.getKey().startsWith("lost.") && !e.getKey().startsWith("heist.") && !e.getKey().startsWith("tomb.") && !e.getKey().startsWith("clinic.") && !e.getKey().startsWith("tale.") && !e.getKey().startsWith("palace.")) continue;
+                    if (!e.getKey().startsWith("tutorial.") && !e.getKey().startsWith("expedition.") && !e.getKey().startsWith("plot.") && !e.getKey().startsWith("lost.") && !e.getKey().startsWith("heist.") && !e.getKey().startsWith("tomb.") && !e.getKey().startsWith("clinic.") && !e.getKey().startsWith("tale.") && !e.getKey().startsWith("palace.") && !e.getKey().startsWith("affair.") && !e.getKey().startsWith("happening.")) continue;
                     Matcher m = NAME.matcher(e.getValue().getAsString());
                     if (m.lookingAt()) found.add(m.group(1));
                 }

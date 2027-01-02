@@ -116,12 +116,13 @@ public record ChargedHatsuPacket(String techniqueId, int chargeTicks) implements
         com.myhunterxh.nen.technique.Stances.wake(player, cap);
         boolean hidden = com.myhunterxh.nen.in.InHandler.hides(player, cap, tech, cost);
         float power = pct;
+        com.myhunterxh.hatsu.CastAnim.launched(player, techniqueId, power);
         // Lo que hace la técnica. Si choca con otra espera a ganar, así que lleva consigo todo lo que hace falta para salir más tarde.
         BooleanSupplier land = () -> {
             Minds.launching(player, techniqueId, hidden);
             HatsuTechnique.beginCast(com.myhunterxh.hatsu.HatsuMastery.damageMult(mastery)
                     * com.myhunterxh.hatsu.umbrella.HatsuUpgrades.damageMult(cap, techniqueId)
-                    * HatsuTechnique.auraScale(cap.getMaxAura()) * Pulse.power(onBeat) * Clones.damageMult(many), techniqueId);
+                    * HatsuTechnique.auraScale(cap) * Pulse.power(onBeat) * Clones.damageMult(many), techniqueId);
             HatsuTechnique.beginPrimeCheck(com.myhunterxh.hatsu.TwoStep.isArmed(player, cap, techniqueId));
             try {
                 return Unseen.during(hidden ? player : null, () -> Clones.launch(player, many, () -> tech.executeCharged(player, cap, power)));

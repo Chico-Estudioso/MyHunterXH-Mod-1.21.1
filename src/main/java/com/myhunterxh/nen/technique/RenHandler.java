@@ -89,7 +89,7 @@ public final class RenHandler {
             com.myhunterxh.nen.system.NenRenTest.reward(player, cap, held);
         }
         NenProgression.recalculate(cap); // revierte el boost del pool (clamp del aura actual)
-        cap.setRenCooldownTicks(cooldownFor(held));
+        cap.setRenCooldownTicks(Math.round(cooldownFor(held) * Mastery.REN.rest(cap)));
     }
 
     /** Recarga según lo aguantado: soltarlo enseguida no castiga con el minuto entero. */

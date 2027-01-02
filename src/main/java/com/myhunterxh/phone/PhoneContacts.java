@@ -2,6 +2,7 @@ package com.myhunterxh.phone;
 
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.plot.Cast;
 import com.myhunterxh.story.underworld.UnderworldChapter;
 import com.myhunterxh.story.underworld.UnderworldStory;
 import net.minecraft.network.chat.Component;
@@ -19,7 +20,7 @@ public final class PhoneContacts {
         NETERO("netero"),
         /** Nadie le ha visto la cara. */
         CORREDOR(""),
-        SOREDE("jefe_mafioso");
+        SOREDE(Cast.YEVIA_AGENTE.actor());
 
         public final String id = name().toLowerCase(java.util.Locale.ROOT);
         /** El personaje que se enseña; vacío si no se sabe. */

@@ -42,7 +42,7 @@ public final class GyoHandler {
     public static boolean deactivate(LivingEntity entity, INenCapability cap) {
         if (cap.getGyoActiveTicks() <= 0) return false;
         cap.setGyoActiveTicks(0);
-        cap.setGyoCooldownTicks(NenConfig.COMMON.gyoCooldownTicks.get());
+        cap.setGyoCooldownTicks(Mastery.gyoRest(cap));
         ModSounds.play(entity, ModSounds.STANCE_OFF, 0.5F, 1.5F);
         return true;
     }
@@ -59,7 +59,7 @@ public final class GyoHandler {
         if (cap.getGyoActiveTicks() > 0) {
             cap.setGyoActiveTicks(cap.getGyoActiveTicks() - 1);
             if (cap.getGyoActiveTicks() == 0) {
-                cap.setGyoCooldownTicks(NenConfig.COMMON.gyoCooldownTicks.get());
+                cap.setGyoCooldownTicks(Mastery.gyoRest(cap));
                 return true;
             }
             return false;

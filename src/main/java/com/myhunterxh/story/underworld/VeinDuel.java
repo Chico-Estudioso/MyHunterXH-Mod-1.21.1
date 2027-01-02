@@ -14,11 +14,11 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-/** Capítulo 6: duelo contra La Vena. Cada pocos segundos chisporrotea y aparece a tu espalda. */
+/** Capítulo 6: duelo contra La Vena. Cada pocos segundos se para, chisporrotea y aparece a tu espalda. Parada se le puede pegar. */
 final class VeinDuel extends UnderworldEncounter {
 
     private static final int DASH_EVERY = 110;
-    private static final int DASH_WARNING = 25;
+    private static final int DASH_WARNING = NpcFeat.CHARGE.ticks;
 
     private WorldNpcEntity vena;
     private int fightTicks = -1;
@@ -54,7 +54,7 @@ final class VeinDuel extends UnderworldEncounter {
             return;
         }
         int phase = ++fightTicks % DASH_EVERY;
-        if (phase == DASH_EVERY - DASH_WARNING) vena.perform(NpcFeat.CHARGE);
+        if (phase == DASH_EVERY - DASH_WARNING) vena.mind().warns(p, NpcFeat.CHARGE);
         if (phase >= DASH_EVERY - DASH_WARNING) {
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, vena.getX(), vena.getY(0.5), vena.getZ(), 6, 0.4, 0.7, 0.4, 0.2);
         } else if (phase == 0) {

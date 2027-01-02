@@ -84,9 +84,7 @@ public abstract class Errand extends Meeting {
 
     /** Ha salido mal, pero lo que llevaba hecho vale. */
     protected final void slip(ServerPlayer p) {
-        int have = state(p).have();
-        state(p).fail();
-        state(p).setHave(have);
+        state(p).slip();
         NenCapabilityProvider.sync(p);
     }
 

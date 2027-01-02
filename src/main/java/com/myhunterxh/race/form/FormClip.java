@@ -39,6 +39,9 @@ public record FormClip(String name, double seconds, double stride, boolean loops
 
     public static FormClip of(Form form, String name) { return Objects.requireNonNull(ALL.get(form).get(name), () -> form.id + " no tiene " + name); }
 
+    /** Cómo está quieta: la primera de su lista. El murciélago la llama de otra manera. */
+    public static FormClip rest(Form form) { return ALL.get(form).values().iterator().next(); }
+
     public static Collection<FormClip> all(Form form) { return ALL.get(form).values(); }
 
     /** Lo que dura, en ticks. */

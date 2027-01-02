@@ -6,13 +6,17 @@ import com.myhunterxh.boss.fight.BossBrain;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
 import com.myhunterxh.common.registry.ModSounds;
+import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.nen.HunterAttribute;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
+import com.myhunterxh.nen.guard.Guard;
 import com.myhunterxh.nen.skills.SkillTree;
 import com.myhunterxh.nen.system.HunterAttributes;
 import com.myhunterxh.nen.system.NenCombat;
+import com.myhunterxh.nen.technique.Mastery;
 import com.myhunterxh.network.PrickPacket;
+import com.myhunterxh.party.Parties;
 import com.myhunterxh.story.Tutorial;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -61,10 +65,18 @@ public final class Prick {
 
     /** {@code from} le está escondiendo algo. Si ya lo ve, no hay nada que notar. */
     public static void warn(ServerPlayer p, LivingEntity from) {
-        if (Unseen.looks(p)) return;
+        if (Unseen.looks(p)) {
+            if (NenCapabilityProvider.get(p).isEnActive()) Mastery.EN.well(p, from); // lo ha visto antes de que le llegue
+            return;
+        }
         LAST.put(p.getUUID(), new Felt(from, p.level().getGameTime()));
         nudge(p, from);
         Tutorial.once(p, "prick", "tutorial.myhunterxh.prick");
+    }
+
+    /** Empieza a cargar algo que va a esconder con In: si apunta a otra persona, la otra lo nota. Solo si puede contestar. */
+    public static void charges(ServerPlayer p, INenCapability cap) {
+        if (InHandler.isReady(cap) && Aim.target(p, 32) instanceof ServerPlayer other && Parties.canFight(p, other) && canAnswer(other)) warn(other, p);
     }
 
     /** Solo la sensación: el sonido y el ojo por ese lado. */
@@ -84,9 +96,11 @@ public final class Prick {
         if (!(who instanceof ServerPlayer p)) return;
         Felt felt = LAST.remove(p.getUUID());
         NenConfig cfg = NenConfig.COMMON;
-        if (felt == null || !felt.from.isAlive() || p.level().getGameTime() - felt.at > cfg.inTimelyTicks.get()) return;
+        if (felt == null || !felt.from.isAlive() || p.level().getGameTime() - felt.at > Mastery.timely(NenCapabilityProvider.get(p))) return;
         BossBrain brain = BossArena.brainOf(felt.from);
-        if (brain != null) brain.hush(cfg.inOpenTicks.get());
+        (NenCapabilityProvider.get(p).isEnActive() ? Mastery.EN : Mastery.GYO).well(p, felt.from);
+        if (felt.from instanceof ServerPlayer hider) Guard.opens(hider, p, Mastery.inOpen(NenCapabilityProvider.get(hider)));
+        else if (brain != null) brain.hush(cfg.inOpenTicks.get());
         else felt.from.addEffect(new MobEffectInstance(ModEffects.EXPOSED, cfg.inOpenTicks.get(), 1));
         p.displayClientMessage(Component.translatable("combat.myhunterxh.gyo_timely", felt.from.getDisplayName()), true);
         ModSounds.play(felt.from, ModSounds.VEIL_BREAK, 1.0F, 1.0F);

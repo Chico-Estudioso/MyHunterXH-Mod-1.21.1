@@ -108,6 +108,9 @@ public final class Happenings {
         return false;
     }
 
+    /** ¿Está peleando con quien no puede soltar la espada? Es cosa de quien juega. */
+    public static boolean isDuelingBlade(ServerPlayer p) { return of(p) instanceof Wanderer w && w.isFighting(); }
+
     /** El nivel con el que pelea una presa enorme; 0 si esa no lo es. */
     public static int giantLevel(Entity e) { return GiantPrey.levelOf(e); }
 
@@ -125,6 +128,7 @@ public final class Happenings {
             case CARAVAN -> new Caravan(level, at, exact, takers);
             case WANTED -> new Bounty(level, at, exact, takers);
             case ROCK -> new FallenRock(level, at, exact, takers);
+            case WANDERER -> new Wanderer(level, at, exact, takers);
         };
     }
 
@@ -170,9 +174,16 @@ public final class Happenings {
 
     private static HappeningKind pick(@Nullable HappeningKind last, ServerPlayer p) {
         if (p.level().getDifficulty() == Difficulty.PEACEFUL) return HappeningKind.ROCK; // sin enemigos no hay asalto, ni presa, ni nadie a quien buscar
+        List<HappeningKind> can = pool(p, last);
+        return can.get(p.getRandom().nextInt(can.size()));
+    }
+
+    /** Los que le pueden tocar ahora: todos menos el último, y quien no puede soltar la espada solo desde cierto nivel y si no tiene ya la suya. */
+    public static List<HappeningKind> pool(ServerPlayer p, @Nullable HappeningKind last) {
         List<HappeningKind> can = new ArrayList<>(List.of(HappeningKind.values()));
         can.remove(last);
-        return can.get(p.getRandom().nextInt(can.size()));
+        if (NenCapabilityProvider.get(p).getHunterLevel() < NenConfig.COMMON.happenWandererLevel.get() || Blades.of(p.server).has(p)) can.remove(HappeningKind.WANDERER);
+        return can;
     }
 
     /** Un sitio a la distancia de siempre, en tierra y lejos de donde alguien vive. No carga ningún trozo del mundo. */

@@ -382,9 +382,9 @@ Llegar a nivel 100 pide 39.204 de experiencia; a ★1, 484.
 - **La estrella de misiones** da el 10 % del tramo de ★1 a ★3, no el 25 %.
 - **El ritmo del mundo** (`Pace`): Lento, experiencia ×0,7 y pruebas ×1,5. Rápido, ×1,6 y ×0,5.
 
-**Rivales del Coliseo** (`HeavensArena`, sección `arena`). Son un duelo de entrenamiento con vida ×2 y golpe ×0,3, y encima lo que suma el piso: +4 % de vida y +3 % de golpe por cada uno.
+**Rivales del Coliseo** (`HeavensArena`, sección `arena`). Son un duelo de entrenamiento con vida ×3,4 y golpe ×0,3, y encima lo que suma el piso: +4 % de vida y +2 % de golpe por cada uno. Desde el piso 20, cada piso cuenta 0,15 (§48).
 Aguantan el 70 % de los empujones (`knockback_resist`). Antes no aguantaban ninguno: con la espada salían volando a cada golpe, no llegaban a tocarte y caían en 4 a 7 segundos con tu vida
-intacta. Lo que pasa de 1.024 de vida, el tope de Minecraft, se resta de los golpes, como en los jefes. `ColiseumCheck` juega los pisos 1, 5, 10, 15 y 20: líneas `COLISEO` de la CI.
+intacta. Lo que pasa de 1.024 de vida, el tope de Minecraft, se resta de los golpes, como en los jefes. `ColiseumCheck` juega los pisos 1, 5, 10, 15 y 20, y nueve de los de arriba: líneas `COLISEO` de la CI.
 
 | Piso | Nivel de quien pelea | Dura | Su golpe mayor quita | Acabas con | Vida del rival | Jenny |
 |---|---|---|---|---|---|---|
@@ -394,7 +394,7 @@ intacta. Lo que pasa de 1.024 de vida, el tope de Minecraft, se resta de los gol
 | 15 | 30 | 12 s | 3 % | 95 % | 1.056 | 425 |
 | 20 | 39 | 13 s | 3 % | 86 % | 1.350 | 550 |
 
-Medido en la CI con un jugador simulado que no esquiva ni usa Hatsus. Los pisos cansan, pero no asustan: si jugando saben a poco, sube `dmg_base`.
+Medido en la CI con un jugador simulado que no esquiva ni usa Hatsus. ⚠️ **Es de antes de [la escala](#46-lo-que-pesa-cada-cosa-en-una-pelea-nensystemweight-sección-weight-de-nenconfig), con vida ×2:** hay que repetirlo. Los pisos cansan, pero no asustan: si jugando saben a poco, sube `dmg_base`.
 
 Son los topes que salen del código. **Cuánto se tarda de verdad está sin medir**: depende de cómo juegue cada uno (T69).
 
@@ -429,7 +429,7 @@ aguantan · parte de tu vida que quita uno suyo. Sus ataques especiales pegan en
 | Acechador (Pantano) | 46 → 90 | 35 · 14,6 % | 30 · 11,7 % | 27 · 9,8 % | 25 · 9,0 % | 25 · 10,5 % |
 | Gusano Reptante (Altiplano) | 50 → 90 | 44 · 16,5 % | 37 · 13,2 % | 32 · 10,3 % | 30 · 9,4 % | 30 · 11,0 % |
 
-Cuentan solo la espada: con Ko y Hatsus duran menos. Quien llega pronto a una zona del fondo encuentra una pelea larga, y es a propósito.
+Cuentan solo la espada: con Ko y Hatsus duran menos, aunque los Hatsus tienen un tope (§46). Quien llega pronto a una zona del fondo encuentra una pelea larga, y es a propósito.
 
 **El equipo.** La letra es la peor de las piezas; de A en adelante gasta además el objeto único de una alfa. En el Mercado Negro cuestan de 2.500 a 4.000
 Jenny, y cualquier comerciante los compra por 300.
@@ -981,7 +981,7 @@ Diseño: [`docs/archivados/DISENO-LUGARES.md`](docs/archivados/DISENO-LUGARES.md
 
 Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md). Los números, en `race`.
 
-**Ninguna toca el daño, la velocidad de golpe, la vida ni la armadura.** Lo comprueba `RaceTests.noRaceHitsHarder`.
+**Ninguna toca el daño, la velocidad de golpe, la vida ni la armadura.** Lo comprueba `RaceTests.noRaceHitsHarder`. Desde el §52, los atributos cambian un punto de vida, y solo con el Nen abierto.
 
 | | Lo mejor | Lo peor |
 |---|---|---|
@@ -1132,11 +1132,11 @@ Al escapar va a unos 3 bloques por segundo, y quien esprinta, a 5,6: siempre se 
 | Mirta Oscos | I | 2 | A oscuras le llega el 40 % de cada golpe. Cada 8 s apaga una antorcha que tenga cerca |
 | Corvin Geits | II | 3 | Seis marcas, y sale por otra cada 5 s. Sin ninguna, le entra ×1,6 |
 | Los Blue | II | 2 | A más de 5 bloques, el golpe lo sufre otro, y le llega la mitad |
-| Iris Bronze | III | 4 | Dentro del círculo le llega el 40 % de cada golpe. Fuera, ×1,6 durante 3,5 s. Su golpe quita el 22 % de la vida |
+| Iris Bronze | III | 4 | Dentro del círculo le llega el 40 % de cada golpe. Fuera, ×1,6 durante 3,5 s. Solo la saca un golpe a la carrera. Su golpe quita el 22 % de la vida |
 | Lucio Merk | III | 4 | Le llega el 60 % de cada golpe. El suyo quita el 12 %, y otro 12 % por cada fallo guardado, hasta cinco. Al cobrar, ×1,6 durante 3,5 s |
-| Bi Dueto | V, y la trama | 5 | Tu golpe vuelve en 0,9 s adonde estabas: quita el 14 %, y ella recupera tres cuartos de lo que le quitaste |
+| Bi Dueto | V, y la trama | 5 | Tu golpe vuelve en 0,9 s adonde estabas: quita el 14 %, y ella recupera tres cuartos de lo que le quitó ese golpe, sea un puñetazo o un Hatsu. Ningún empujón la mueve |
 
-Medido en la CI, a espada, con el equipo de cada nivel y alguien que esquiva lo que se avisa. «Vidas» es lo que le quitan en toda la pelea, contando lo que se cura:
+Medido en la CI, a espada y antes de la escala de §46, que lleva las medidas con puños y Hatsus, con el equipo de cada nivel y alguien que esquiva lo que se avisa. «Vidas» es lo que le quitan en toda la pelea, contando lo que se cura:
 
 | Quién | Nivel | Sin saber la regla | Sabiéndola |
 |---|---|---|---|
@@ -1307,20 +1307,44 @@ Cualquier enemigo corriente, según su nivel: [qué hace y cómo se le gana](doc
 | Castigar un fallo | 6 |
 | A cero | 2,5 s tambaleándose con un 45 % más de daño recibido. Vuelve con 50 |
 
-**Sin medir.** La CI todavía no lo ha jugado: saldrá en las líneas `TACTICA`, y cambiarán las `SUELTO` y las `ESCUADRON`. Lo que había antes, de las líneas `SUELTO`, con alguien que va de frente y da un espadazo cada 14 ticks:
+**Los instructores y el Coliseo** saben lo mismo, pero cada uno lo suyo y no según su nivel: [§48](#48-abrir-y-parar-guardias-los-instructores-y-el-coliseo-nenguard-foeschools-secciones-guard-stance_mastery-y-rivals).
 
-| Quién, y a qué nivel juegas | Duraba | Te quitaba |
-|---|---|---|
-| Delincuente con Nen, 13 | 4,2 s | 13 % |
-| Cazador Renegado, 24 | 5,6 s | 32 % |
-| Mercenario de Élite, 24 | 6,1 s | 36 % |
-| Mercenario de Élite, 40 | 8,0 s | 32 % |
-| Guardia Real, 40 | 10,6 s | 48 % |
-| El que te persigue, 40 | 12,0 s | 8 % |
+**Medido** en la CI, líneas `TACTICA`, el 2027-01-01. ⚠️ **Son de antes de la escala** ([§46](#46-lo-que-pesa-cada-cosa-en-una-pelea-nensystemweight-sección-weight-de-nenconfig)): quien juega va con espada, y ahora `TacticTests` lo juega a puño. Hay que repetirlos.
+
+Quien solo pega, sin mirar nada, y quien se aparta cuando avisan. Entre «antes» y «ahora» solo cambia `minds.tactics.on`:
+
+| Quién, y a qué nivel juegas | Solo pega: te quitaba → te quita | Mirando: te quitaba → te quita | Dura: antes → ahora |
+|---|---|---|---|
+| Delincuente con Nen, 13 | 13 → 20 % | 0 → 3 % | 4,2 → 4,2 s |
+| Cazador Renegado, 24 | 35 → 17 % | 21 → 3 % | 5,6 → 5,6 s |
+| Mercenario de Élite, 24 | 35 → 9 % | 30 → 2 % | 6,0 → 5,8 s |
+| Mercenario de Élite, 45 | 32 → 44 % | 32 → 11 % | 8,1 → 8,9 s |
+| Guardia Real, 45 | 53 → 47 % | 53 → 26 % | 10,2 → 11,2 s |
+| El que te persigue, 45 | 13 → 46 % | 0 → 14 % | 11,0 → 12,2 s |
+| Guardia Real, 62 | 40 → 34 % | 39 → 13 % | 7,9 → 9,1 s |
+| **De media** | **32 → 31 %** | **25 → 10 %** | |
+
+- **A quien no mira le cuesta lo mismo que antes. A quien mira, menos de la mitad.** Es lo que se buscaba.
+- **Sube sobre todo quien te persigue,** que antes casi no quitaba nada. De nivel 24 para abajo, menos el Delincuente, baja: saltan atrás y pegan menos veces.
+- **Después de esta prueba se arregló el salto.** A veces saltaban justo cuando les tocaba pegar y perdían el turno: por eso la media de quien solo pega no llegaba a la de antes, y `TacticTests` lo daba por malo. Ahora saltan a tiempo (`Tactics.leaves`), así que pegarán algo más que aquí.
+
+Quieto y cargando sin parar, lo que te quita por segundo, en el mismo orden: 19,1 → 20,2 % · 8,2 → 8,3 · 11,2 → 11,2 · 8,7 → 7,4 · 10,4 → 8,3 · 8,8 → 5,5 · 9,2 → 6,8.
+
+| Lo que hace | Medido |
+|---|---|
+| Quedarse sin aura | 50 ticks tambaleándose. Un golpe le quita 4,12 en vez de 2,84. Vuelve con el 50 % |
+| Cubrirse | Un golpe le quita 0,26 en vez de 1,28. Lo devuelve a los 8 ticks y te quita el 5 %. Si se le deja, aguanta 40 ticks y pasa del 100 al 60 % de aura |
+| Un Ko contra su guardia | Se la rompe: 40 ticks abierto |
+| Su golpe fuerte | Cae a los 24 ticks. Quieto, te quita el 12 %. Apartándote andando, falla y se queda abierto |
+| Castigar un fallo | Quieto, el 4 %. Apartándote, o pegándole mientras se agacha, nada |
+| Descansar en Zetsu | 48 ticks, y vuelve con el 80 %. Si lo pillas, tarda 11 en ponerse en guardia |
+| Apretar en Ren | 61 ticks |
+| Cinco sueltos a la vez | Pegan 2 como mucho |
 
 **Si sale demasiado duro,** lo primero que se toca es `minds.tactics`: `levels_later` retrasa todo, y `on` lo apaga. Si alguno tarda de más en caer, se le quita vida, no se le quita lo que sabe.
 
-**Encontrado de paso:** la técnica de un enemigo sale cada 160 a 280 ticks, de 8 a 14 s. El código dice de 80 a 140, pero Minecraft solo lo pregunta un tick sí y otro no. Las cuentas de `RivalSheets` y de `curva.py` usan 110, así que le suponen el doble de técnicas de las que lanza. No se ha tocado: arreglarlo sería subirles el daño.
+**Cada cuánto lanza su técnica un enemigo:** cada 160 a 280 ticks, de 8 a 14 s. El código decía de 80 a 140, pero Minecraft solo lo pregunta un tick sí y otro no. **El autor lo deja como está** (SP3, 2027-01-01): es lo que siempre se ha jugado, y ponerlo como decía sería darles el doble de técnicas.
+Lo que se ha corregido es el texto y las cuentas: `RivalSheets` y `curva.py` usan ya el intervalo de verdad (`NenCombatGoal.AVERAGE_INTERVAL`).
 
 ## 42. Clones (`hatsu/trick/Clones`, `trickClone*` en `NenConfig`)
 
@@ -1360,7 +1384,317 @@ Pedido por el autor: que los jefes finales tengan algo que tumbe de un golpe y c
 
 **Cómo se comprueba.** `DoomTests`: tumba con Ken, netherita, Resistencia IV y absorción. `ExpeditionCheck` y `GiantTests` los juegan con su fuerza de verdad: si uno le da a quien reacciona a tiempo, la CI falla. `BossCheck` cura a quien juega cada tic, así que ahí quitan un 90 %, se cuentan, y solo se perdona uno de cada cuatro.
 
-**Sin medir:** cuánto dura ahora cada combate y en cuántos golpes cae quien se queda quieto. Con los golpes normales un tercio más fuertes, deberían ser de 5 a 11 en vez de 7 a 16, y 20 los de Zobae.
+**Medido en la CI** (líneas `ALIENTO` y `GIGANTE`, 2027-01-02). Quien reacciona a tiempo no se lleva ni un golpe, letal o no:
+
+| | Quieto cae en | Jugando dura | Despierta dura |
+|---|---|---|---|
+| Brion | 33 s, 12 golpes | 86 s | 121 s |
+| Hellbell | 48 s, 10 golpes | 97 s | 133 s |
+| Ai | 37 s, 9 golpes | 99 s | 143 s |
+| Pap | 22 s, 9 golpes | 101 s | 142 s |
+| Caribdis | 23 s, 6 golpes | 109 s | 153 s |
+| Nana | 43 s, 7 golpes | 112 s | 152 s |
+| Tizne | 20 s, 7 golpes | 113 s | 192 s |
+| Zobae | 79 s, 22 golpes | 114 s | 162 s |
+| Kolumflower, nivel 60 | 26 s, 9 golpes | 58 s | — |
+| PilarDeath, nivel 75 | 38 s, 9 golpes | 74 s | — |
+
+Quien se queda quieto cae casi siempre antes de que llegue el primer letal: a esos los tumban los golpes de siempre, que ahora quitan un tercio más.
+
+## 45. Los cazadores furtivos (`foe/Poacher`, sección `poachers` de `NenConfig`)
+
+Diseño: [`docs/DISENO-FURTIVOS.md`](docs/DISENO-FURTIVOS.md). Crecen como los demás: los sueltos, con `foe_growth.loose`; los de un campamento o del puente, un nivel por cada cinco tuyos.
+
+**Sueltos, en cuentas** (`curva.py`, igual que la tabla del §13; 🔀 sin medir en la CI): golpes de espada que aguantan · parte de tu vida que quita uno suyo.
+
+| Enemigo | Su nivel | Tú 1 | Tú 12 | Tú 23 | Tú 39 | Tú 62 | Tú 100 |
+|---|---|---|---|---|---|---|---|
+| Ojeador | 3 → 43 | 4 · 11,2 % | 5 · 11,1 % | 5 · 5,8 % | 5 · 5,2 % | 5 · 5,5 % | 6 · 5,9 % |
+| Trampero y rastreador | 12 → 47 | — | 6 · 11,0 % | 6 · 5,0 % | 5 · 4,4 % | 7 · 4,4 % | 6 · 4,4 % |
+| Tiradora | 21 → 52 | — | — | 7 · 5,4 % | 6 · 4,4 % | 7 · 4,4 % | 6 · 4,2 % |
+| Duelista | 23 → 54 | — | — | 8 · 7,3 % | 7 · 5,8 % | 9 · 5,7 % | 7 · 5,3 % |
+
+Cada uno pega un poco menos que el de siempre de su nivel: Delincuente con Nen, Asesino a Sueldo, Cazador Renegado y Mercenario de Élite.
+
+**Los dos que solo salen con su gente, también en cuentas:**
+
+| Enemigo | Su nivel | Tú 23 | Tú 39 | Tú 62 | Tú 100 |
+|---|---|---|---|---|---|
+| Médico | 21 → 36 | 7 · 4,1 % | 6 · 2,9 % | 4 · 2,4 % | 4 · 1,9 % |
+| Quien manda | 37 → 49 | — | 15 · 5,7 % | 11 · 4,6 % | 9 · 3,4 % |
+
+La jefa tiene 1,25 veces la vida de otro que mande. En una compañía se suma a lo de siempre de quien la manda: el doble de vida y un 20 % más de golpe.
+
+**Lo de cada uno** (de la configuración, sin jugar):
+
+| | Aviso | Qué hace | Descansa |
+| Silbido | 1,6 s parado | 10 s señalado. Lo oyen a 24 bloques | 15 s |
+| Cepo | 1,2 s en abrirse | 1,5 s clavado y medio golpe. Dos a la vez, 12 s cada uno | |
+| Tiro apuntado | 1,8 s, los últimos 0,7 sin seguirte | 1,5 golpes | 7 s |
+| Cura | 3 s parado | 35 % de la vida, a quien tenga menos de la mitad | Una por pelea. Si se la cortan, 8 s |
+| Guardia | 1,5 s en guardia y 0,7 para devolverla | 1,2 golpes. Si no caes, 2,5 s al descubierto | |
+| Red | 1,3 s, 3 bloques de radio | 2,5 s casi sin andar. No hace daño | |
+
+**Qué mirar en la CI:** las líneas `ENEMIGO` y `SUELTO` de los siete; `ESCUADRON … de furtivos` y `con la jefa`, que son las cifras que faltan en el §31; `LUGAR` del puente, y `FURTIVO`, que dice si cada cosa se esquiva reaccionando a tiempo.
+
+## 46. Lo que pesa cada cosa en una pelea (`nen/system/Weight`, sección `weight` de `NenConfig`)
+
+La regla es del autor (2027-01-01): **primero los Hatsus, después los puños con una postura y lo último las armas.** Antes, a nivel 100 y en un minuto, la espada hacía el 73 % del daño (264,7 de 364 puntos, línea `PAREJA ninguna` de la CI).
+
+**Solo cambia contra quien domina el Nen.** Cuánto lo domina sale de su nivel: nada hasta el 12, entero desde el 22, y solo con el aura encendida. Contra un animal, un zombi, un aspirante del Examen o alguien de la calle, un arma quita lo de siempre.
+
+| Con qué | Lo que entra, contra quien lo domina del todo | Aura que devuelve cada golpe entero |
+|---|---|---|
+| Un Hatsu, una Mau o un Ko | Todo | — |
+| A puño, en Ten, Ryu o Ren | El 42 %, pero cada puñetazo lleva **3,75 + 0,025 por nivel** de más | 4. En Ren, 2 |
+| Un arma con Shu | El 33 % | 1,3 |
+| Un arma sin Shu, o a puño y en Ken | El 28 % | 1,3 |
+
+**Y un tope: de una vez, un arma nunca le quita más que un puñetazo tuyo con aura, y sin Shu, algo menos.** Ni con Filo V, ni la mejor arma de caza, ni cayéndole encima con una maza. Sin él, una espada de netherita con Filo V y Shu empataba con el puño a nivel 100.
+
+**Cómo se sigue por el código.** `WeightEvents` rebaja el golpe lo primero de todo. Después van el Ko, la Fuerza, la postura, el nivel y la defensa del otro, igual que antes, así que nada se cuenta dos veces. El Ko no se rebaja: compara lo suyo
+con lo que trae el golpe y se queda con lo mayor. El aura vuelve en `Weight.landed`: como mucho una vez cada medio segundo, y nunca de un animal tranquilo ni de los tuyos.
+
+**Por segundo, en Ten, contra quien domina el Nen.** Medido en la CI el 2027-01-02 (líneas `PESO`, build 3 de la #376), para un Emisor, contra alguien de tu mismo nivel. La columna del 20 se midió cuando la escala se notaba entera desde el 30:
+
+| | Nivel 20 | 40 | 60 | 100 |
+|---|---|---|---|---|
+| Con todo: 15 s · un minuto | 11,6 · 10,0 | 8,4 · 5,4 | 15,6 · 9,3 | 27,7 · 18,5 |
+| **De eso, los Hatsus**, según el tipo: 15 s | 41 a 56 % | 64 a 87 % | 68 a 92 % | 66 a 92 % |
+| **De eso, los Hatsus**, según el tipo: un minuto | **28 a 46 %** | 50 a 71 % | 59 a 75 % | 63 a 84 % |
+| Solo Hatsus: 15 s · un minuto | 5,4 · 2,1 | 6,4 · 2,0 | 13,4 · 4,1 | 26,2 · 11,4 |
+| Solo a puño: Ten · Ren | 6,6 · 8,9 | 2,3 · 3,1 | 3,2 · 4,3 | 5,2 · 7,0 |
+| Solo arma con Shu | 5,5 | 1,9 | 2,5 | 4,0 |
+| Solo arma: Ten · Ren | 5,5 · 7,0 | 1,6 · 2,1 | 2,1 · 2,8 | 3,4 · 4,5 |
+
+**Lo que se ha cambiado con esas medidas** (🟨, hasta la próxima CI son cuentas):
+
+- **La escala se nota entera desde el nivel 22, no desde el 30** (`full_level`). A nivel 20 y en un minuto, los Hatsus del Conjurador eran el 28 % y los del Transmutador el 31 %: la regla del autor no se cumplía ahí, y `WeightTests` pide un tercio. Los demás tipos iban del 34 al 46 %. El límite no se ha tocado.
+  Un golpe sin Hatsu contra uno de nivel 20 entra ahora un 28 % menos. Cuentas con lo medido: del **49 al 64 %** en 15 segundos y del **35 al 54 %** en un minuto, y todo junto quita de un 12 a un 20 % menos. Desde el 30 no cambia nada.
+- **El Shu se nota siempre.** El tope de un arma era el mismo con Shu y sin él, y a nivel 20 las dos chocaban con él: 5,3 y 5,3. Ahora, sin Shu, el tope baja en la misma parte en que baja el golpe: un 15 % menos contra quien lo domina del todo.
+
+Dos cosas que no salen como se pedía:
+
+- **A nivel 20, en un minuto, los Hatsus no llegan a la mitad en todos los tipos.** Solo hay dos o tres de Principiante y 180 de aura. En 15 segundos, casi. `WeightTests` pide ahí un tercio, y la mitad desde el 40.
+- **Lanzar sin pegar se queda seco.** Solo con Hatsus se gana a los puños en 15 segundos desde el nivel 40, y en un minuto desde el 60. Es lo que se busca: pegas para cargarte y rematas con un Hatsu.
+
+**Contra quien no usa el Nen**, el arma hace lo de siempre y los puños con aura la igualan o la pasan un poco. Medido, por segundo y a niveles 20, 40, 60 y 100: a puño, 59,7 · 93,0 · 128,5 · 207,6; con un arma, 54,6 · 94,3 · 127,3 · 203,8; con todo, 76,6 · 122,6 · 196,8 · 363,2.
+
+**Las alfas: un tope para los Hatsus** (`hunt.alphas.hatsu_per_second`). Su vida se cuenta en golpes (§13), y con la barra entera caían en **2 a 5 segundos** desde el nivel 60 (líneas `ALFA JUGADA`), sin tiempo para pelear. Más vida las haría eternas a puño y con un arma de caza.
+Entre todos los Hatsus le quitan ahora, como mucho, **un 8 % de su vida por segundo**. Los puños, el Ko y las armas de caza entran como siempre. Cuentas: de **6,5 a 8,5 segundos** desde el 60, y a nivel 30 casi igual que antes (de 12 a 26 medidos). Con un arma de caza, 9 a 16, medido. La Tarjeta ya lo cuenta.
+
+**Los expedientes, con puños y Hatsus.** Medido en la CI, a los niveles de §37, y lo que falló:
+
+| Quién | Sin saber la regla | Sabiéndola | |
+|---|---|---|---|
+| Dorian Pell | 21 s, 143 de vida | 19 s, 191 | Bien |
+| Mirta Oscos | 36 s, 151 | 24 s, 191 | Bien |
+| Corvin Geits | 58 s, 198 | 33 s, 263 | Bien |
+| Los Blue | 143 s, 187 | 87 s, 236 | Bien |
+| Iris Bronze | 33 s, 271 | 36 s, 350 | **Fallaba.** Con Fuerza 30, cada puñetazo empuja, y la sacaba del círculo a pie. Ya no la mueve nada que no sea un golpe a la carrera. Cuentas: unos 80 s sin saberla |
+| Lucio Merk | 78 s, 271 | 100 s, 350 | **Fallaba la prueba:** quien sabía la regla iba tras él, se salía del golpe y ya no le dejaba cobrar nunca. Ahora le espera quieto. Cuentas: 45 a 60 s sabiéndola |
+| Bi Dueto | 44 s, 356 | 37 s, 359 | **Fallaba.** Solo recuperaba lo del último golpe, aunque lo que volvía fuera un Hatsu, y cada puñetazo la apartaba del sitio. Ahora cada eco devuelve lo que quitó el suyo, y nada la empuja. Cuentas: unos 80 s sin saberla y 42 sabiéndola |
+
+**Lo que cuesta un encuentro suelto** en tu vida, quieto y sin curarte (`curva.py hatsus`, 🔀 en cuentas, con la escala entera desde el 22):
+
+| | Nivel 12 | 23 | 30 | 39 | 50 | 62 | 100 |
+|---|---|---|---|---|---|---|---|
+| Con la barra entera | 6 % | 4 % | 5 % | 6 % | 3 % | 3 % | 1 % |
+| Con un solo Hatsu | 11 % | 6 % | 11 % | 13 % | 13 % | 10 % | 3 % |
+| Solo a puño | 22 % | 13 % | 20 % | 24 % | 34 % | 30 % | 12 % |
+| **Solo con la espada** | 24 % | 15 % | 32 % | 40 % | 60 % | 49 % | 23 % |
+
+Con la barra entera ya costaba lo mismo antes de esto. **Quien siga solo con la espada lo va a notar mucho desde el 30.** La curva D se hizo para quien no usa Hatsus (`PROPUESTA-DIFICULTAD.md`).
+
+**Lo que toca el arma o el puño, repasado:**
+
+| Qué | Cómo queda |
+|---|---|
+| Talismán del Potenciador, reliquias, linaje Krueger, Fuerza de las cartas y de los Hatsus | Suman lo mismo a los dos y al puño le luce más: a nivel 100, la reliquia de Meruem es un 65 % más a puño |
+| Puño certero, Puños de brasa, Jajanken y la marca de las Letras | Mejor que antes: el puño ya pega |
+| **Velocidad al golpear:** linaje Netero, reliquias de Illumi y de Neferpitou, talismán del Transmutador y Agilidad | A un arma, más golpes. **A puño, más aura por golpe**, en la misma parte: Minecraft no deja entrar más de dos por segundo y ya los da. Con el linaje Netero, un puñetazo devuelve 5 de aura en vez de 4 (decidido por el autor, PE3) |
+| **Taladro en el brazo y Mandíbula ancha** | Su pega es golpear más despacio. A puño se paga igual: cada golpe devuelve esa parte menos de aura |
+| **Armas de caza y su temple** | **Enteras contra lo que se caza**, también contra las alfas y las presas gigantes, que llevan aura (decidido por el autor, PE2). Contra personas y jefes, como cualquier arma |
+| Filo y la maza | Cortas contra quien domina el Nen. Contra lo demás, enteras |
+| Flechas, ballesta, tridente, maza y lo propio de las cuatro armas del mod | Pesan como el arma que las lanza |
+| El Ko | Igual |
+| Lo que se hace con aura: la hoja de la mano y las espinas | Pesan como el puño |
+| El clic de las formas Armazón y Rampage | Como un puñetazo. Sus ataques, enteros. El daño de las formas sube de 1,35 a 1,55 (`FormTests` las compara con su dueño, que ahora pelea con la barra entera) |
+| Lo que pegan los enemigos | No se ha tocado, lleven lo que lleven en la mano |
+
+**El Coliseo:** la vida de los rivales pasa de ×2 a ×3,4 (`arenaHpBase`). Con Hatsus, los combates se quedaban en 3 a 10 segundos.
+
+**Medidas de este documento que son de antes**, jugadas con la espada o a puño y sin Hatsus: §6, §13, §14, §20, §25, §31, §37, §39 y §40. Las líneas `JEFE`, `GIGANTE`, `COLISEO`, `TORNEO`, `EXPEDIENTE`, `SUELTO`, `ESCUADRON`, `FUSION`, `PAREJA`, `FORMA` y
+`ORIGEN` se juegan ahora con `gametest/Hand`, que lanza los Hatsus que esa persona podría tener y pega entre medias. Las líneas `ENEMIGO`, `ALFA` y `EQUIPO` siguen contando **espadazos enteros**: dicen la vida que tienen, no lo que se tarda.
+
+## 48. Abrir y parar guardias, los instructores y el Coliseo (`nen/guard`, `foe/Schools`, secciones `guard`, `stance_mastery` y `rivals`)
+
+Qué se ve jugando, y quién sabe qué: [`DISENO-MAESTRIA.md`](docs/DISENO-MAESTRIA.md). 🔀 **Todo lo de aquí son cuentas** de [`maestria.py`](art_templates/balance/maestria.py), que lee los números del código. Sin medir: lo dirán las líneas `MAESTRIA`, `COLISEO` y `LECCION` de la CI.
+
+| Las guardias | |
+|---|---|
+| Parar | Cambiar de postura en los 6 ticks de antes, y hasta 3 más con mala conexión. Entra el 50 % y vuelve un 5 % del aura. Con Ten, entra el 75 % y no abre a nadie |
+| Entre una parada y otra | 10 ticks si aciertas, 20 si no. Desde Firme, 15 |
+| Quedar abierto | 30 ticks con dos niveles de Al descubierto: un 30 % más. Ken y Ryu valen como Ten, y se pega sin aura. Después, 60 sin poder volver a estarlo |
+| Ko que parte un Ken | Entre los ticks 8 y 40 desde que se carga. Devuelve la mitad de lo que costó |
+| Ko cargado | Sin defensa de aura, ante una persona, un instructor en serio o un rival del Coliseo |
+| Entre personas | La Resistencia que pase o falte de 50 cuenta un 33 %, y cargar un Hatsu suma la mitad. Sin tope de media vida (ME6) |
+
+| Instructores en serio y rivales del Coliseo | |
+|---|---|
+| Duelo con un instructor | La vida y el golpe de un piso del Coliseo: a nivel 12, el primero, y cada nivel cuenta como 0,7 pisos |
+| Enfadado | El 70 % de esa vida. Lo que tiene cada uno de especial cuenta un 40 % |
+| Lo que quita de un golpe, como mucho | El 20 % de tu vida máxima. Parado, el 10 % |
+| Sus Hatsus | Avisan 24 ticks, y 36 los grandes, que son uno de cada tres. Salen cada 120 ticks, el doble de espaciados que antes |
+| Ken | Para el 60 % de lo que les llega |
+| Ko | En vez de un Hatsu. Quien no los usa, cada 240 ticks |
+| Coliseo | Golpe, +2 % por piso (antes, +3 %). Desde el piso 20, cada piso cuenta 0,15. Se cubren desde el 30 y dan un Ko desde el 100 |
+
+**Por qué se toca el Coliseo.** Como estaba, un rival de los pisos de Nen soltaba cada 3 segundos, sin avisar, un Hatsu en área que quitaba el 105 % de la vida en el piso 200 y el 118 % en el 251. En todo el combate, unas cincuenta vidas enteras. Y sin Nen, el coste pasaba de una vida hacia el piso 60. Ahora, en el 200, quien solo pega pierde de 1,2 a 1,5 vidas; quien hace caso
+a siete de cada diez avisos y para la mitad de los golpes, de 0,4 a 0,8.
+
+**Por qué se tocan los instructores.** En un duelo caían en 2 segundos a nivel 60. Enfadados, en 2 a 4, y Uvogin y Meruem te quitaban casi tres vidas en ese rato. Ahora un duelo dura de 12 a 28 segundos, según su rango.
+
+**Nadie pega más que antes por golpe**, con una excepción: a partir de nivel 30 o así, los golpes corrientes de un instructor en un duelo no quitaban casi nada, y ahora quitan lo que los de un rival del Coliseo. Los que quitaban más del 20 % son los que bajan.
+
+**Entre personas.** De 60 contra 60, a quien solo pega, quien para 7 de cada 10 le gana 83 de cada 100 (antes, 69); de 45 contra 60, 69 (antes, 26); de 60 contra 100, 69 (antes, ninguna). De 30 contra 100 no se gana ni parando 9. La propuesta decía 89, pero sus cuentas eran de antes de §46.
+
+**Si sale duro o flojo:** la vida, `arena.hp_base`; cuánto pegan, `arena.dmg_base`; cuánto sube con los pisos, `arena.late`; cada cuánto lanzan, `rivals.hatsu_pace`; y lo más que quitan de un golpe, `rivals.most`. Todo sin tocar lo que sabe cada uno.
+
+## 49. Furnadoom (`caldera/FurnadoomFight`, `watch_*` en la sección `caldera` de `NenConfig`)
+
+Para el **nivel 40**, que es lo que dice la Tarjeta (`watch_level`). Es una elección mía 🟨: nada dice a qué nivel se llega a una Caldera. Crece contigo, así que también se le puede ganar antes y después.
+
+| Qué | Cuánto |
+|---|---|
+| Lo que aguanta | 600 y 18 más por cada nivel tuyo: 1320 al 40. Un 60 % más por cada persona que acompañe (`story_toughness`) |
+| Lo que le entra con el horno cerrado, o por detrás | El 45 % de cada golpe |
+| Con el horno abierto y por delante, a 60 grados a cada lado como mucho | El 150 % |
+| Lo que pierde como mucho cada vez que lo abre | El 22 % de su vida. Al llegar, lo cierra de golpe |
+| Lo que lo tiene abierto | 60 tics, después de cada llamarada |
+| El palazo | El 22 % de tu vida entera, antes de tu defensa. Alcanza 3,4 bloques, a 80 grados a cada lado. Avisa 18 tics, y 16 desde la media vida |
+| La llamarada | El 34 %. Alcanza 8 bloques, a 25 grados a cada lado. Avisa 26 tics, y 22 desde la media vida |
+| Lo que descansa | 14 tics entre golpe y golpe, y 8 desde la media vida |
+
+**El tope de cada vez que abre** está para que una barra entera de Hatsus guardada para ese momento no acabe la pelea en la primera llamarada. Obliga a verla abrirse unas cuatro veces.
+
+**Cuánto dura** 🔀 **son cuentas mías, sin medir.** A nivel 40 y en un minuto, «con todo» son 17,8 por segundo (§46). Por Ten y por el nivel quedan unos 38, y solo entra el 45 %: unos 17. Quitando lo que se pierde apartándose, cerca de **minuto y medio sin saber la regla**. Sabiéndola
+manda el tope: cuatro o cinco llamaradas, **de 45 a 60 segundos**. Lo dirán las líneas `FURNADOOM` de la CI, que juegan el mismo combate tres veces: quieto, pegando siempre por detrás y por delante con el horno abierto.
+
+Lo que pide la prueba: que quieto se pierda; que por detrás se gane, tarde lo que tarde hasta cinco minutos; y que por delante se gane en 20 a 150 segundos, con dos golpes como mucho. Y que por detrás cueste al menos 1,25 veces más.
+
+**No lleva golpe letal:** no es un jefe final (§44). **No da nada que pegue más fuerte:** 300 de XP de Cazador, una vez por mundo. Hisoka, que es de ese nivel, da lo mismo.
+
+## 50. Las Maus (`nen/mau`, sección `mau` de `NenConfig`)
+
+Qué hace cada una: [`DISENO-MAU.md`](docs/DISENO-MAU.md). La regla es del autor: **nunca sustituyen a un Hatsu**, y cuanto más fuerte, más recarga.
+
+| Papel | Aura | Recarga, para todas a la vez |
+|---|---|---|
+| Ofensiva | 6 | 12 s |
+| Abre hueco | 5 | 8 s |
+| Para explorar | 4 | 6 s |
+
+**Cómo se sigue el daño.** Lo que quita una Mau es `base × hatsu.damage_multiplier × auraScale(aura máxima)` (`MauHits.worth`), lo mismo que un Hatsu sin maestría. Entra como el de un Hatsu (`asHatsu`): cuenta entero (§46), no gasta el Ko, y después pasan la postura, el nivel y la defensa de quien lo recibe.
+
+**El cambio a vida que se quita** sale de un Hatsu ya medido. Las Tijeras (`jajanken_scissors`) tienen una base de 5 y en la CI quitan 68,7 a nivel 40, en Ten: unos 13,7 por cada punto de base. Con eso 🔀 (**cuentas, sin medir**):
+
+| | Base | De una vez | Por segundo |
+|---|---|---|---|
+| Tu elemento | 3,5, y lo que deje tu elemento | 48 | 4,0 |
+| Rayo | 0,45 por toque, ocho toques | 49 | 4,1 |
+| Pistola de Nen | 0,75 por bala, cinco balas | 52 | 4,3 |
+| Marioneta | 3,5 | 48 | 4,0 |
+| Granada y Disparo de corte | 0,5 | 7 | 0,9 |
+| Manto, por cada golpe que te den | 0,5 | 7 | Lo que te peguen |
+| Terreno | 0,25 cada segundo, seis segundos | 21 | 2,6 |
+
+**Puño certero** no tiene base: multiplica por 1,3 tus puñetazos durante 3 segundos. Con ×1,5 sumaba 8,8 por segundo, y el Hatsu de Principiante más flojo hace 6,7.
+
+**El tope.** El Hatsu de Principiante que menos pega de los que están para hacer daño es el Cristal (`aura_sense`): 7,1 por segundo sin cargar, medido en la CI. `MauTests.noneReplacesAHatsu` lanza el Cristal y todas las Maus que hacen daño en la misma sala, a nivel 40 y en Ten, y falla si alguna lo iguala. Las líneas `MAU` dicen cuánto.
+La Cadena (`nen_chain`) se queda en 3,7 y no es la referencia: está para clavar a alguien, no para pegar.
+
+**En un jefe**, lo que para, frena, ciega o ata dura un tercio (`hatsu.boss_control`), y lo que aparta empuja un tercio. Cortarle solo le baja la guardia: 30 ticks, que se quedan en 10.
+
+**Por qué el Puño certero empuja menos de lo que pone.** `fist_push` es 0,6, pero Minecraft parte por la mitad lo que alguien ya se movía cuando le da su propio empujón. Quedan unos 0,3 de más.
+
+**Si una sale floja o fuerte:** su base, en `NenConfig`; y si son todas las de un papel, su recarga. Con 12 segundos, una ofensiva llega al tope con una base de unos 6,2.
+
+## 51. Alguien errante, con el Arma con voluntad (`happening/Wanderer`, `wanderer_*` en la sección `happenings` de `NenConfig`)
+
+Todo es propuesta mía 🟨, menos el nivel 40, que es del autor.
+
+| Qué | Cuánto |
+|---|---|
+| Con qué números pelea | Los de un enemigo corriente de los que te tocan, como alguien de un cartel de peligro 3, con 2,6 veces su vida. Es lo mismo que aguanta quien sale en un expediente |
+| Lo que le entra mientras la espada para | El 40 % de cada golpe |
+| Con la espada clavada | El 160 %, durante 70 tics |
+| Barre, a menos de 4,5 bloques | El 15 % de tu vida entera. Alcanza 3,4 bloques y avisa 26 tics |
+| Se lanza, de 4,5 a 11 bloques | El 22 %. Dos bloques y pico de ancho, y pasa dos y medio de donde estabas. Avisa 22 tics |
+| Lo que descansa | 30 tics entre golpe y golpe |
+| Lo que paga, además de la espada | Lo de un encargo de caza |
+
+Las partes del 40 % y el 160 % y los 70 tics son las de La Estatua (`dossierStill`, `dossierOpen`, `dossierOpenTicks`), que ya están medidas: en la CI del 2027-01-01, a espada y a nivel 60, 98 segundos sin saber la regla y 43 sabiéndola (líneas `EXPEDIENTE roen`). Eso era antes de la escala de §46.
+
+**Cuánto dura esta, por medir.** `WandererTests` la juega dos veces a nivel 45, con puños y Hatsus: pegando siempre de cerca, y separándose para que se lance. Saldrá en las líneas `SUCESO wanderer`. Lo que pide: que sin saber la regla se gane antes de cinco minutos; que sabiéndola se
+gane en 10 a 120 segundos, con dos golpes recibidos como mucho; y que sin saberla cueste al menos 1,3 veces más por punto de vida.
+
+**La espada no pega más que antes:** es la de siempre, con el daño de una de diamante (§46).
+
+## 52. La ventaja de cada raza y sus atributos (`race/gift/`, sección `race` en `NenConfig`)
+
+Diseño: [`docs/DISENO-RAZAS.md`](docs/DISENO-RAZAS.md#la-ventaja-de-cada-raza). Los números son míos 🟨. Las cuentas siguen el código; lo medido en la CI lo dice al lado (líneas `RAZA`, #376).
+
+**Los atributos.** Lo mejor, +10 puntos (`attribute_better`); lo peor, −10 (`attribute_worse`), entre 0 y 100.
+
+| Diez puntos de… | Más | Menos |
+|---|---|---|
+| Percepción (vampiros, lobos) | Gyo y En, +5 % de lo que valen sin entrenar | — |
+| Agilidad (vampiros, lobos, caníbales) | Correr +2 %. **Golpear, igual** | Correr −2 % y golpear un 1,5 % más despacio (autómatas) |
+| Resistencia (caníbales, autómatas) | 1 punto de vida, y Ten aprovecha 4,5 puntos más de cada 100 | Lo mismo, al revés (vampiros) |
+| Aura (gente del agua) | +3 % de aura máxima. **El daño de un Hatsu, igual** | — |
+| Control (gente del agua, autómatas) | Un 2 % más barato y +3 % de aura que vuelve | Lo mismo, al revés (lobos, caníbales) |
+| Fuerza | — | Un 3 % menos de daño a puño y de Ko (gente del agua) |
+
+**Por qué nadie pega más fuerte.** El daño se calcula con `HunterAttributes.blow`, que es lo entrenado o, si la raza lo baja, lo que quede. Lo que la raza sube no entra ahí. Vale para los puños, el Ko, la velocidad de golpe y el aura máxima que escala un Hatsu. Y para dos premios de los atributos, que se ganan con lo propio: el crítico tras esquivar (Agilidad 90) y uno de cada cinco Hatsus a mitad de precio (Control 60). Los demás premios sí se adelantan.
+
+**Lo que sí cambia, y hay que vigilar:** con más Aura y Control se lanzan **más** Hatsus. En un minuto de pelea, contando el aura llena y la que vuelve, a la gente del agua le caben un **6 % más** que a una persona igual de entrenada, y a un autómata un 3 %. Con todo a 100, nada. **La CI mide lo mismo**, con 50, 85 y 100 puntos. Con el cuerpo mojado se suma lo que ya daba el agua (§33). La prueba falla si pasa del 10 %. Antes era un **17 %** entre 50 y 59 de Control, porque los diez de la raza les
+adelantaban el premio de 60: por eso ahora se gana con lo propio.
+
+**Nueve Hatsus (autómatas).** La novena ranura no sube lo que pega ninguno (`hatsu/Loadout.slots`). La cuenta juega la misma pelea con ocho y con nueve, lanzando siempre lo mejor que esté listo, a niveles de 40 a 100, con los seis tipos y nueve valores de Control: 378 parejas. Se repite con
+`python3 art_templates/balance/curva.py ranuras`.
+
+| Cuánto más quita que una persona igual | 15 segundos | Un minuto | Tres minutos |
+|---|---|---|---|
+| Solo la novena ranura, a puños y Hatsus | De media, igual. Como mucho, 5 % | De media, igual. Como mucho, 1 % | De media, igual. Como mucho, menos de un 1 % |
+| La raza entera, a puños y Hatsus | 1 %. Como mucho, 13 % | **1 %. Como mucho, 6 %** | 1 %. Como mucho, 7 % |
+| La raza entera, sin dar un puñetazo | 1 %. Como mucho, 13 % | 2 %. Como mucho, 10 % | 3 %. Como mucho, 11 % |
+
+**Lo que se acaba es el aura, no los Hatsus.** Con ocho en la barra ya casi siempre hay uno listo cuando se puede pagar, y el noveno es el peor de los nueve. Solo se nota al empezar, con el aura llena.
+
+**Lo que he bajado** 🟨. Con el premio de 60 adelantado por la raza, un autómata con 50 a 59 de Control quitaba hasta un **17 %** más en un minuto, y un 20 % sin puños. Pasaba del 10 %, y no por la ranura sino por el premio. Ahora se abre con el Control propio. La Tarjeta lo dice al lado: «sin lo que te da tu raza».
+
+**Medido en la CI** (`GiftTests.nineAgainstEight`, una pelea por tipo, a puños y Hatsus). Cuánto más quita un autómata que una persona igual:
+
+| | 15 segundos | Un minuto |
+|---|---|---|
+| Nivel 55 | De media, 4 %. Entre −1 % y +16 % | **De media, 3 %.** Entre −2 % y +10 % |
+| Nivel 100 | De media, 9 %. Entre −5 % y +29 % | **De media, 2 %.** Entre −5 % y +9 % |
+
+Sale algo más que en las cuentas: 2 o 3 % de media en un minuto, no 1 %, y un tipo llega al 10 %, no al 6 %. En 15 segundos el que más se escapa es el conjurador, a nivel 100. Hay azar: es una sola pelea por tipo. La prueba falla si en un minuto pasa de ×1,10 de media, o uno solo de ×1,15.
+
+**Las ventajas:**
+
+| | Cuánto |
+|---|---|
+| **Deuda de sangre** | 24 000 ticks (un día), 5 deudores, la gota a 48 bloques |
+| **De charco en charco** | 160 bloques entre los dos, 20 ticks agachado, 400 de espera, el 10 % del aura máxima |
+| **La luna manda** | Llena, golpes ×0,85 · casi llena, correr +8 % sobre su 8 % · media, olfato ×2 (64 bloques) · fina o nueva, lo notan a ×0,7 de distancia |
+| **Eres lo que comes** | De 120 s con una D a 300 con una SS. Aura que vuelve ×1,25, correr +10 %, explosiones ×0,5, hambre ×0,5 |
+
+Lo que más aguante da es la luna llena, uno de cada ocho días, y cae justo el que el lobo no puede usar ni Zetsu ni In. Ninguna ventaja toca lo que pegas.
+
+**Qué mirar en la CI:** las líneas `RAZA`. Con cada raza a 50, 85 y 100 puntos dicen lo que quita un golpe, lo que quita la Roca sin cargar, los golpes por segundo, la vida y el aura para un minuto. Y una por ventaja, con lo que se mide al usarla. Las de nueve contra ocho son `RAZA automata a nivel 55` y `a nivel 100`.
 
 ## Pendientes de balance (ideas)
 - Posible buff visible del desbloqueo (si en juego no "se nota" el salto a tier diamante).

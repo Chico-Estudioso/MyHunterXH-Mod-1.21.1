@@ -15,10 +15,13 @@ public final class SitePen {
     public interface Canvas {
         void set(int x, int y, int z, String block);
 
-        /** {@code entity}: su nombre de registro, o varios separados por «|» para que salga uno al azar. */
+        /** {@code entity}: su nombre de registro, o varios separados por «|» para que salga uno al azar. Detrás de «#», la cara que lleva, si tiene la suya ({@code Citizen}). */
         void npc(int x, int y, int z, String entity, String name, int yaw);
 
         void chest(int x, int y, int z, String facing, Loot loot);
+
+        /** Un cuadro de dos por tres. Quien dibuje un plano sin cuadros no tiene que decir nada. */
+        default void painting(int x, int y, int z, String facing, String id) {}
     }
 
     /** Lo que hay en cada clase de cofre. */
@@ -72,6 +75,9 @@ public final class SitePen {
 
             @Override
             public void chest(int x, int y, int z, String facing, Loot loot) { outer.chest(x(x, z), cy + y, z(x, z), side(facing, q), loot); }
+
+            @Override
+            public void painting(int x, int y, int z, String facing, String id) { outer.painting(x(x, z), cy + y, z(x, z), side(facing, q), id); }
         });
     }
 
@@ -114,6 +120,12 @@ public final class SitePen {
     public void npc(int x, int y, int z, String entity, String name, int yaw) { canvas.npc(x, y, z, entity, name, yaw); }
 
     public void chest(int x, int y, int z, String facing, Loot loot) { canvas.chest(x, y, z, facing, loot); }
+
+    /**
+     * Un cuadro del mod, de dos de ancho por tres de alto, mirando hacia {@code facing}. El sitio es el hueco de delante de la pared, a media altura: ocupa ese y el
+     * de su derecha según se mira, uno más arriba y uno más abajo. Detrás tiene que haber pared en los seis, o se cae: lo mira {@code SiteTests}.
+     */
+    public void painting(int x, int y, int z, String facing, String id) { canvas.painting(x, y, z, facing, id); }
 
     public static Paint of(String... blocks) { return Brush.of(blocks); }
 

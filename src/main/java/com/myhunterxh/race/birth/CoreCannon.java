@@ -29,6 +29,8 @@ final class CoreCannon extends VillageHatsu {
     private static final int CORE = 0xFFB347, HOT = 0xFFF3D6, EMBER = 0xE8531F;
     /** Lo ancho que es el rayo a cada lado. */
     private static final double WIDE = 0.6;
+    /** Lo que tarda en verse entero el chorro, en ticks: aunque se enfríe antes, el dibujo dura esto. */
+    private static final int SEEN = 40;
 
     CoreCannon() { super("canon_nucleo", Race.AUTOMATA, NenType.EMITTER); }
 
@@ -55,11 +57,12 @@ final class CoreCannon extends VillageHatsu {
         Vec3 end = level.clip(new ClipContext(eye, eye.add(p.getLookAngle().scale(range)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p)).getLocation();
         List<LivingEntity> row = Aim.row(p, end, WIDE);
         float damage = scaledCharged(cfg().villageCannonDamage.get().floatValue(), pct);
-        HatsuLook.Blow blow = HatsuLook.blow(p, id()).charge(pct).reach(eye.distanceTo(end));
+        int hot = cfg().villageCannonHot.get() * 20;
+        HatsuLook.Blow blow = HatsuLook.blow(p, id()).charge(pct).reach(eye.distanceTo(end)).lasts(Math.max(SEEN, hot));
         (row.isEmpty() ? blow.at(end) : blow.all(row)).send();
         for (LivingEntity t : row) t.hurt(p.damageSources().playerAttack(p), damage);
         HatsuLook.sparks(id(), () -> draw(p, level, eye.distanceTo(end), pct));
-        cap.race().overheat(level.getGameTime() + cfg().villageCannonHot.get() * 20L);
+        cap.race().overheat(level.getGameTime() + hot);
         Races.refresh(p);
         return true;
     }

@@ -3,14 +3,22 @@ package com.myhunterxh.race;
 import com.myhunterxh.MyHunterXH;
 import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModEffects;
+import com.myhunterxh.hatsu.Loadout;
 import com.myhunterxh.nen.HunterClan;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.in.InHandler;
 import com.myhunterxh.nen.system.ClanAttributes;
+import com.myhunterxh.nen.system.HunterAttributes;
+import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.technique.ZetsuHandler;
 import com.myhunterxh.network.RaceLookPacket;
 import com.myhunterxh.race.birth.Births;
+import com.myhunterxh.race.gift.BloodDebt;
+import com.myhunterxh.race.gift.Moon;
+import com.myhunterxh.race.gift.Puddles;
+import com.myhunterxh.race.gift.Taste;
+import com.myhunterxh.race.gift.WaterWalk;
 import com.myhunterxh.race.piece.Change;
 import com.myhunterxh.race.piece.Pieces;
 import net.minecraft.core.BlockPos;
@@ -51,7 +59,7 @@ public final class Races {
     /** Lo que un hombre lobo come a gusto. */
     public static final TagKey<Item> MEAT = TagKey.create(Registries.ITEM, MyHunterXH.id("wolf_food"));
 
-    private static final ResourceLocation STRIDE = MyHunterXH.id("race_stride"), SWIM = MyHunterXH.id("race_swim");
+    private static final ResourceLocation STRIDE = MyHunterXH.id("race_stride"), LIGHT = MyHunterXH.id("race_light"), SWIM = MyHunterXH.id("race_swim");
     /** La visión de quien ve a oscuras. Se renueva antes de que Minecraft empiece a hacerla parpadear. */
     private static final int SIGHT = 300, SIGHT_EVERY = 40;
 
@@ -64,10 +72,21 @@ public final class Races {
     /** Pasa a ser de esa raza. Solo las personas tienen linaje: cualquier otra se queda sin él. */
     public static void become(ServerPlayer p, Race race, HunterClan clan) {
         INenCapability cap = NenCapabilityProvider.get(p);
-        if (!cap.race().is(race)) Births.forget(p, cap);
+        if (!cap.race().is(race)) {
+            Births.forget(p, cap);
+            Taste.clear(p);
+        }
+        List<String> bar = List.copyOf(cap.getEquippedHatsus());
         cap.race().setRace(race);
+        // Un autómata lleva nueve. Quien deja de serlo pierde la novena ranura, no el Hatsu: lo sigue sabiendo.
+        cap.setEquippedHatsus(bar.subList(0, Math.min(bar.size(), Loadout.slots(cap))));
         cap.setHunterClan(race == Race.HUMANA ? clan : HunterClan.NONE);
         ClanAttributes.apply(p, cap.getHunterClan());
+        // A cada raza se le dan mejor y peor unos atributos.
+        NenProgression.recalculate(cap);
+        cap.setCurrentAura(Math.min(cap.getCurrentAura(), cap.getMaxAura()));
+        HunterAttributes.apply(p, cap);
+        NenCapabilityProvider.sync(p);
         refresh(p);
     }
 
@@ -126,6 +145,7 @@ public final class Races {
         double own = switch (s.race()) {
             case VAMPIRO -> isInSun(p) ? eased(c.raceSunAura.get(), s.worth(Change.PIEL)) : 1;
             case AGUA -> s.wet() > 0 ? c.raceWetAura.get() : isDry(p) ? eased(c.raceDryAura.get(), s.worth(Change.HUMEDAD)) : 1;
+            case CANIBAL -> Taste.AURA.isOn(p) ? c.raceMealAura.get() : 1;
             default -> 1;
         };
         return (float) (own * Pieces.auraFactor(p, s));
@@ -142,13 +162,13 @@ public final class Races {
 
     /** ¿Le resbala ese efecto? */
     static boolean refuses(LivingEntity who, Holder<MobEffect> effect) {
-        return of(who) == Race.AUTOMATA && (effect.is(MobEffects.POISON) || effect.is(MobEffects.HUNGER));
+        return of(who) == Race.AUTOMATA && (effect.is(MobEffects.POISON) || effect.is(MobEffects.HUNGER)) || effect.is(MobEffects.POISON) && Taste.VENENO.isOn(who);
     }
 
     /** ¿Respira bajo el agua? */
     static boolean hasNoNeedOfAir(LivingEntity who) {
         Race race = of(who);
-        return race == Race.AUTOMATA || race == Race.AGUA;
+        return race == Race.AUTOMATA || race == Race.AGUA || Taste.AGUA.isOn(who);
     }
 
     /** Un hombre lobo con luna llena no puede esconder su aura. Se lo dice si lo intenta. */
@@ -200,6 +220,11 @@ public final class Races {
         // No come: la barra está siempre llena, y así corre y salta como cualquiera.
         if (race == Race.AUTOMATA && p.getFoodData().getFoodLevel() < 20) p.getFoodData().setFoodLevel(20);
         if (race == Race.LOBO) Scent.tick(p);
+        if (race == Race.VAMPIRO) BloodDebt.tick(p, state);
+        if (race == Race.AGUA) {
+            WaterWalk.tick(p, state);
+            Puddles.tick(p, state);
+        }
         if (p.tickCount % SIGHT_EVERY == 0) {
             see(p, cap);
             double part = Pieces.mends(p, state);
@@ -210,13 +235,14 @@ public final class Races {
         Births.tick(p, cap);
         attributes(p, state);
         if (race == Race.AGUA) soak(p, state);
+        if (race == Race.LOBO) Moon.tick(p, state);
         if (race == Race.LOBO && isFullMoon(p.level())) unveil(p, cap);
         if (state.takeDirty()) PacketDistributor.sendToPlayer(p, RaceLookPacket.own(p, false));
     }
 
     /** Se empapa en el agua y bajo la lluvia, y luego se va secando; en un sitio seco, tres veces antes. */
     private static void soak(ServerPlayer p, RaceState state) {
-        if (p.isInWaterRainOrBubble()) state.setWet(RaceState.SOAKED);
+        if (p.isInWaterRainOrBubble() || WaterWalk.isOn(p)) state.setWet(RaceState.SOAKED);
         else if (state.wet() > 0) state.setWet(state.wet() - RaceState.SOAKED / (double) NenConfig.COMMON.raceWetSeconds.get() * (isDry(p) ? 3 : 1));
     }
 
@@ -238,10 +264,10 @@ public final class Races {
         NenCapabilityProvider.sync(p);
     }
 
-    /** Un vampiro lejos del sol ve a oscuras, y quien lleve una pieza de ver, mientras le quede aura. */
+    /** Un vampiro lejos del sol ve a oscuras, y quien haya comido carne de enderman o lleve una pieza de ver, mientras le quede aura. */
     private static void see(ServerPlayer p, INenCapability cap) {
         double least = cap.race().worth(Change.VER);
-        boolean sees = cap.race().is(Race.VAMPIRO) && !isInSun(p) || least > 0 && cap.getCurrentAura() > cap.getMaxAura() * least;
+        boolean sees = cap.race().is(Race.VAMPIRO) && !isInSun(p) || Taste.NOCHE.isOn(p) || least > 0 && cap.getCurrentAura() > cap.getMaxAura() * least;
         if (sees) p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, SIGHT, 0, true, false, false));
         else forgetSight(p);
     }
@@ -255,7 +281,8 @@ public final class Races {
     /** Lo que cambia de su cuerpo. Se puede llamar las veces que se quiera. */
     static void attributes(ServerPlayer p, RaceState state) {
         NenConfig c = NenConfig.COMMON;
-        set(p, Attributes.MOVEMENT_SPEED, STRIDE, state.is(Race.LOBO) ? c.raceStride.get() : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        set(p, Attributes.MOVEMENT_SPEED, STRIDE, state.is(Race.LOBO) ? c.raceStride.get() + Moon.stride(p) : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        set(p, Attributes.MOVEMENT_SPEED, LIGHT, Taste.LIGERO.isOn(p) ? c.raceMealStride.get() : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         set(p, NeoForgeMod.SWIM_SPEED, SWIM, state.is(Race.AGUA) ? c.raceSwim.get() : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         for (Pieces.Body b : Pieces.BODY) set(p, b.what(), b.id(), state.worth(b.change()) * b.factor(), b.how());
         set(p, Attributes.STEP_HEIGHT, Pieces.STEP, state.worth(Change.ORUGAS) > 0 ? Pieces.STEP_MORE : 0, AttributeModifier.Operation.ADD_VALUE);

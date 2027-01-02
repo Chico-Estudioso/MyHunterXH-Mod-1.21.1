@@ -6,7 +6,7 @@ import static com.myhunterxh.dimension.ShapeNoise.chance;
 import static com.myhunterxh.dimension.ShapeNoise.noise;
 
 /**
- * Las ocho guaridas. Ninguna tiene dueño a la vista: se ve dónde duerme la Calamidad, no la Calamidad. Todas comparten
+ * Las ocho guaridas. Su dueña duerme en el centro, pero no es del plano: la pone {@code expedition/Sleepers}. Todas comparten
  * el altar del centro ({@link #ALTAR_Y}) y un círculo despejado a su alrededor, que es donde se aguanta su aliento.
  */
 public final class LairPlan {
@@ -14,6 +14,8 @@ public final class LairPlan {
     /** Altura del altar sobre el suelo del centro, y radio libre a su alrededor. */
     public static final int ALTAR_Y = 2;
     public static final int CLEAR = 13;
+    /** Lo que mide de radio la tarima, que es lo que se toca cuando quien duerme encima tapa el altar. */
+    public static final double STAGE = 5.4;
 
     private LairPlan() {}
 
@@ -33,7 +35,7 @@ public final class LairPlan {
 
     /** Tarima de dos escalones con el altar encima. */
     private static void altar(Brush b, String step, String light) {
-        b.disc(0, 0, 0, 5.4, 0, 0, (x, y, z) -> step);
+        b.disc(0, 0, 0, STAGE, 0, 0, (x, y, z) -> step);
         b.disc(0, 0, 0, 3.2, 1, 1, (x, y, z) -> step);
         for (int i = 0; i < 4; i++) b.set(i < 2 ? (i * 2 - 1) * 4 : 0, 1, i < 2 ? 0 : (i * 2 - 5) * 4, light);
         b.set(0, ALTAR_Y, 0, Blocks.ALTAR);

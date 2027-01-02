@@ -1,5 +1,6 @@
 package com.myhunterxh.hatsu;
 
+import com.myhunterxh.caldera.FurnadoomEntity;
 import com.myhunterxh.entity.Boss;
 import com.myhunterxh.entity.ClanMemberEntity;
 import com.myhunterxh.entity.NenBeastEntity;
@@ -46,6 +47,7 @@ public final class Aim {
         if (e instanceof OwnableEntity pet) return caster.getUUID().equals(pet.getOwnerUUID());
         if (e instanceof NenBeastEntity beast) return beast.getOwner() == caster;
         if (e instanceof ClanMemberEntity || e instanceof WorldNpcEntity npc && npc.isCivilian()) return true; // a la gente que no pelea no se le apunta, sea de quien sea
+        if (e instanceof FurnadoomEntity machine && !machine.isFighting()) return true; // dormida no ha hecho nada, y vencida es de los tuyos
         return e instanceof SmokeSoldierEntity smoke && smoke.belongsTo(caster);
     }
 

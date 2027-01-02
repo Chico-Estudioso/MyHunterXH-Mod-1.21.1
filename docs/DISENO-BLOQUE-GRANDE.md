@@ -18,6 +18,7 @@ Sale de las ideas que tenía para un mod propio de Naruto. Aquí está lo que en
 | **1** | [Rivales que piensan](#1--rivales-que-piensan) | 🟦 Lo primero. Sin esto, cualquier técnica nueva gana siempre |
 | **2** | [Veinticuatro Hatsus](#2--veinticuatro-hatsus) con [sus tutores](#3--los-tutores) | 🟦 Lo que más le interesa al autor |
 | **3** | [Clones](#4--los-clones), [armas y letras](#5--armas-y-letras-de-nen) | Las armas son la puerta de Nobunaga, y la guadaña, la del Ritual de sangre |
+| **3b** | El [Coliseo](DISENO-MAESTRIA.md) con los instructores que pelean de verdad, **hecho**, y [las Maus](DISENO-MAU.md), **hechas** a falta de su dibujo | 🟦 Orden del autor (2027-01-01) |
 | **4** | [Emperor Time](#6--emperor-time), [linajes](#7--los-linajes) y [razas](#8--las-otras-cinco-razas) | Van juntos, para que nadie salga perdiendo |
 | **5** | [Tu vida de Cazador](#9--tu-vida-de-cazador) | Son cosas pequeñas: entran donde quepan |
 | **6** | [Las tres familias](PROPUESTA-FAMILIAS.md), con los renaceres tercero a quinto | 🟦 Es la siguiente fase del mod |
@@ -129,14 +130,14 @@ Hoy los jefes y los expedientes leen lo que haces. Los enemigos corrientes, no: 
 | **Quilate** | Debe dinero a todo el mundo y va lleno de oro. Ninguna pieza dura hasta mañana. Es el hermano de Machi. *«Te lo pago ahora mismo. Cóbralo deprisa.»* | Cada semana, en un pueblo distinto, huyendo | Que cobres a alguien con oro de pega, o que no lo hagas | Oro de araña, y solo eso |
 | **Virsical** | Cava. Sale del suelo donde menos te lo esperas y se lleva un susto siempre | Caldera encendida, en un puesto con más agujeros que mostrador | Buscar su casa: la ha enterrado y no se acuerda de dónde | Topo, Ramas |
 | **Ronoban** | Barre las virutas de la fábrica, y las virutas le siguen | Caldera encendida, a la puerta de la fábrica | Recoger el hierro que se ha ido detrás de otra persona | Polvo de hierro |
-| **Sosta** | Curaba a los heridos de los dos lados, y a nadie le gustó | Caldera tomada, en una celda | Que liberes la Caldera | Bisturí de aura |
-| **Ínfernal** | Cuando se apagó la fábrica se quedó calentándola a puñetazos. No ha dado bastante | Caldera apagada, dentro del horno | Que la enciendas | Puños de brasa |
+| **Sosta** | Curaba a los heridos de los dos lados, y a nadie le gustó | Caldera tomada, en una celda | Que liberes la Caldera | Bisturí de aura, Hilo de vida |
+| **Ínfernal** | Cuando se apagó la fábrica se quedó calentándola a puñetazos. No ha dado bastante | Caldera apagada, dentro del horno | Que la enciendas | Puños de brasa, Pulso perfecto |
 
 Estos cuatro son los únicos de la Caldera con nombre propio. El resto de su gente sigue sin él.
 
 ### Su historia, y cómo se cruzan
 
-🟦 **Cada instructor tiene su vida y sus líos con los demás.** Hablando con uno te habla de otro, te dice dónde encontrarlo y te pasa su contacto. Se hace en el bloque siguiente, para los nuevos y para los dieciocho de ahora: está en [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md), y el autor la ha confirmado.
+🟦 **Cada instructor tiene su vida y sus líos con los demás.** Hablando con uno te habla de otro, te dice dónde encontrarlo y te pasa su contacto. 🔀 **Ya están,** los nuevos y los dieciocho de antes, sin probar en juego: [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md#qué-está-construido).
 
 🟦 **Machi y Quilate** (del autor, 2027-01-01):
 
@@ -152,7 +153,7 @@ Estos cuatro son los únicos de la Caldera con nombre propio. El resto de su gen
 | 🟢 **Grin** | Dos en uno |
 | 🔴 **Corazón Carmesí** | Ritual de sangre, Cinco corazones |
 
-El **Arma con voluntad** no la enseña nadie: se le gana a quien la lleva.
+El **Arma con voluntad** no la enseña nadie: se le gana a quien la lleva, [alguien que vaga por los caminos](HATSUS-NUEVOS.md#quién-la-lleva).
 
 ## 4 · Los clones
 
@@ -255,11 +256,11 @@ Rehacen el Doble Falso y el Clon de Humo. 🟨 El daño se reparte entre los que
 
 ## 7 · Los linajes
 
-🟦 Cada uno despierta una habilidad **al final de una trama de su familia**. Todas buenas, y ninguna que desequilibre.
+🟦 Cada uno despierta una habilidad **al final de una trama de su familia**. Todas buenas, y ninguna que desequilibre. La idea de cada trama y las reglas de las nueve, en [`DISENO-LINAJES.md`](DISENO-LINAJES.md).
 
 | Linaje | Qué despierta |
 |---|---|
-| **Krueger (Kurta)** | [Emperor Time](#6--emperor-time) |
+| **Kurta** | [Emperor Time](#6--emperor-time). Su trama, 🟦 con el argumento decidido: [«Un queso en la puerta»](GUION-LOS-KURTA.md) |
 | **Zoldyck** | 🟦 **Manos de asesino:** se endurecen, y agachado nadie te nota si no usa Gyo o En. Por la espalda, golpe crítico |
 | **Freecs** | 🟦 **Amigo de las bestias:** ninguna presa te ataca primero, algunas te siguen y las alfas te dejan acercarte |
 | **Nostrade** | 🟦 **El jackpot:** 5 % de que salga una ficha de la gacha, y 95 % de que salga algo malo |
@@ -267,7 +268,17 @@ Rehacen el Doble Falso y el Clon de Humo. 🟨 El daño se reparte entre los que
 | **Hui Guo Rou** | 🟦 **Su bestia:** al final de la trama despierta una al azar de las nueve bestias de Nen |
 | **Netero** | 🟦 **Las cien manos:** juntas las manos y una mano enorme de aura para el golpe que venga. Si te adelantas, te quedas vendido |
 | **Pariston** | 🟦 **Nadie sabe qué tramas:** tu tipo, tu nivel y tu aura son mentira para los demás, y el Gyo tarda el triple en descubrirte |
-| **Krueger (Biscuit)** | 🟦 **Cuerpo de verdad:** por un rato eres enorme. Nadie te mueve, atraviesas paredes finas y partes la guardia. No pega más: abre |
+| **Krueger**, la de Biscuit | 🟦 **Cuerpo de verdad:** por un rato eres enorme. Nadie te mueve, atraviesas paredes finas y partes la guardia. No pega más: abre |
+
+### Si la trama no es de tu linaje
+
+🟦 Decidido el 2027-01-02, para las nueve. Quien no es de esa rama puede jugarla, pero no le llega igual:
+
+- **Textos adaptados.** Las frases que dan por hecho que eres de la familia tienen su otra versión. Quien escriba el guion apunta las dos.
+- **Más difícil,** porque se juega en otro momento, con más nivel y más técnicas. Los enemigos ya crecen con quien juega; aquí, además, cambia la escena: uno más, una sala más, alguien que sabe pelear.
+- 🟨 **Lo que se gana es lo mismo,** por otro camino. En los Kurta, los ojos llegan con un injerto.
+
+### Lo que despierta cada una
 
 **El jackpot,** lo malo que puede salir:
 
@@ -290,6 +301,8 @@ Su dueño no la pierde. 🟦 Te quedas con esa para siempre, y **solo se cambia 
 ## 8 · Las otras cinco razas
 
 🟦 Una ventaja nueva, dos atributos mejores y uno peor. Ninguna pega más, como hasta ahora.
+
+🔀 **En el juego, sin jugar** (#376): las cinco ventajas y los atributos. [Cómo han quedado](DISENO-RAZAS.md#la-ventaja-de-cada-raza). En los autómatas, la 9 es de su noveno Hatsu y [la Mau](DISENO-MAU.md#cómo-se-llevan) sale con el gesto.
 
 | Raza | Ventaja nueva | Sube | Baja |
 |---|---|---|---|
@@ -334,6 +347,6 @@ Su dueño no la pierde. 🟦 Te quedas con esa para siempre, y **solo se cambia 
 | | Pregunta | Lo que haría |
 |---|---|---|
 | **BG2** | **La historia de los instructores** y cómo se conoce a cada uno, los nuevos y los dieciocho de ahora | ✅ [`GUION-INSTRUCTORES.md`](GUION-INSTRUCTORES.md), confirmado |
-| **BG5** | Las tramas de las nueve familias. Son historia, así que van con guion y con tu ok | Empezar por los Kurta, que lleva a Kurapika |
+| **BG5** | Las tramas de las nueve familias. Son historia, así que van con guion y con tu ok | El autor se fía (2027-01-02): se escriben y se construyen. [Las nueve](DISENO-LINAJES.md) |
 
 **Contestadas el 2027-01-01:** las fichas (BG1), las Manos de asesino como estaban pensadas (BG3) y la hoja de la mano (BG4). Las dos últimas chocaban con dos natas que ya no existen.

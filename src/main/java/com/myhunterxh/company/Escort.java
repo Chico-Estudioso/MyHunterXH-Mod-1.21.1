@@ -8,6 +8,7 @@ import com.myhunterxh.entity.AbstractNenNpc;
 import com.myhunterxh.entity.ClanMemberEntity;
 import com.myhunterxh.entity.NenMentor;
 import com.myhunterxh.exam.HunterExam;
+import com.myhunterxh.happening.Happenings;
 import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.Dust;
 import com.myhunterxh.hatsu.NenControl;
@@ -19,6 +20,7 @@ import com.myhunterxh.nen.NenType;
 import com.myhunterxh.nen.capability.INenCapability;
 import com.myhunterxh.nen.capability.NenCapabilityProvider;
 import com.myhunterxh.nen.system.Sparring;
+import com.myhunterxh.nen.system.Weight;
 import com.myhunterxh.party.Duels;
 import com.myhunterxh.phone.Visits;
 import com.myhunterxh.story.StoryEncounters;
@@ -120,7 +122,7 @@ public final class Escort {
     private static boolean stepsAside(ServerPlayer p) {
         return !p.isAlive() || p.isSpectator() || !Visits.hasSignal(p.level()) || BossArena.isInFight(p.getUUID()) || StoryEncounters.isFighting(p)
                 || ColiseumTravel.isInside(p) || Duels.isDueling(p)
-                || Sparring.isSparring(p) || HunterExam.get().isInExam(p.getUUID());
+                || Happenings.isDuelingBlade(p) || Sparring.isSparring(p) || HunterExam.get().isInExam(p.getUUID());
     }
 
     // ── Pedírselo ─────────────────────────────────────────────────────────────
@@ -327,7 +329,7 @@ public final class Escort {
     /** Un golpe: la parte que le toca de lo que has pegado tú, y nunca el último. */
     private void strike(ServerPlayer p, LivingEntity e, boolean ranged) {
         // Si no has pegado desde el último, lo que pegarías a mano: nunca más de su parte.
-        float amount = (float) Math.max(owed, share(who) * p.getAttributeValue(Attributes.ATTACK_DAMAGE));
+        float amount = (float) Math.max(owed, share(who) * p.getAttributeValue(Attributes.ATTACK_DAMAGE) * Weight.factorNow(p, e));
         owed = 0;
         body.triggerAnim(ranged ? "cast" : "attack");
         if (ranged) line(e);

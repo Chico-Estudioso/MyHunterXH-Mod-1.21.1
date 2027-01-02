@@ -36,7 +36,7 @@ Los enlaces y esta tabla se arreglan solos. Nada de aquí está borrado ni ha de
 | [`DISENO-CHOQUE`](DISENO-CHOQUE.md) | Dos Hatsus que se traban en el aire | `hatsu/clash/` |
 | [`DISENO-ELEMENTOS`](DISENO-ELEMENTOS.md) | Mojar, quemar y helar, y las siete combinaciones | `hatsu/element/` |
 | [`DISENO-CREADOR-HATSUS`](DISENO-CREADOR-HATSUS.md) | El Creador de Hatsus: ajustes, puntos y contrapartes | `hatsu/custom/` |
-| [`DISENO-MAU`](DISENO-MAU.md) | Las Maus de cada tipo | `nen/mau/` |
+| [`DISENO-MAU`](../DISENO-MAU.md) **(fuera ahora)** | Las Maus de cada tipo | `nen/mau/` |
 | [`DISENO-SHU-APLICACIONES`](DISENO-SHU-APLICACIONES.md) | Los usos del Shu, los Emblemas y el Sello | `shu/` |
 | [`DISENO-SHU-ORERUTI`](DISENO-SHU-ORERUTI.md) | Cultivar menas con la azada | `shu/` |
 | [`DISENO-INSTRUCTORES`](DISENO-INSTRUCTORES.md) | Quién enseña, el vínculo, las lecciones y el Teléfono | `mentor/`, `phone/` |

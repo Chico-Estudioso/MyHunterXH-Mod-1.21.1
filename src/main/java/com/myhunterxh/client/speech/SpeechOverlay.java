@@ -1,6 +1,7 @@
 package com.myhunterxh.client.speech;
 
 import com.myhunterxh.client.NenKeyMappings;
+import com.myhunterxh.client.race.form.FormBar;
 import com.myhunterxh.client.ui.GuiActor;
 import com.myhunterxh.client.ui.NenUI;
 import com.myhunterxh.common.registry.ModItems;
@@ -22,7 +23,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/** El cuadro de quien te habla, a la derecha: la persona en 3D y lo que dice escribiéndose. */
+/**
+ * El cuadro de quien te habla, a la derecha: la persona en 3D y lo que dice escribiéndose. Tapa lo que haya ahí, así que lo que va en medio de la pantalla le
+ * pregunta antes dónde se pone: {@link #left} y {@link #center}.
+ */
 public final class SpeechOverlay implements LayeredDraw.Layer {
 
     private static final int TEXT_W = 132, FACE_W = 54, H = 86, ROWS = 6, MARGIN = 6;
@@ -38,11 +42,11 @@ public final class SpeechOverlay implements LayeredDraw.Layer {
         if (mc.player == null || mc.options.hideGui || line == null || open <= 0) return;
         Speaker who = line.who();
         boolean scene = who.kind() == Speaker.Kind.SCENE, phone = line.said().call();
-        int w = TEXT_W + 14 + (scene ? 0 : FACE_W), h = tall(mc.font, line);
+        int w = wide(line), h = tall(mc.font, line);
         float in = 1 - open;
         g.pose().pushPose();
         g.pose().translate(in * in * (w + MARGIN), 0, 0);
-        int x = g.guiWidth() - w - MARGIN, y = g.guiHeight() - ABOVE - h, color = 0xFF000000 | who.color();
+        int x = g.guiWidth() - w - MARGIN, y = g.guiHeight() - above(mc, line) - h, color = 0xFF000000 | who.color();
         box(g, x, y, w, h, scene ? DIM : color);
         if (scene) {
             write(g, mc.font, line, partial, x + 7, y + 8, 0xFFC4C0D2);
@@ -62,7 +66,26 @@ public final class SpeechOverlay implements LayeredDraw.Layer {
     /** Desde qué altura ocupa la derecha de la pantalla; abajo del todo si nadie habla. */
     public static int top(Minecraft mc, int height, float partial) {
         ClientSpeech.Line line = ClientSpeech.now();
-        return line == null || ClientSpeech.open(partial) <= 0 ? height : height - ABOVE - tall(mc.font, line);
+        return line == null || ClientSpeech.open(partial) <= 0 ? height : height - above(mc, line) - tall(mc.font, line);
+    }
+
+    private static int wide(ClientSpeech.Line line) { return TEXT_W + 14 + (line.who().kind() == Speaker.Kind.SCENE ? 0 : FACE_W); }
+
+    /** Lo que deja libre por abajo. Con una forma recién puesta se aparta de lo que se cuenta de ella. */
+    private static int above(Minecraft mc, ClientSpeech.Line line) { return FormBar.tall(mc, mc.getWindow().getGuiScaledWidth() - wide(line) - MARGIN, ABOVE); }
+
+    /** Desde dónde tapa lo que esté entre esas alturas; el borde de la pantalla si nadie habla o va por otra altura. Entra y sale con él. */
+    public static int left(Minecraft mc, int from, int to, float partial) {
+        int w = mc.getWindow().getGuiScaledWidth(), h = mc.getWindow().getGuiScaledHeight(), top = top(mc, h, partial);
+        ClientSpeech.Line line = ClientSpeech.now();
+        if (top >= h || to <= top || from >= h - above(mc, line)) return w;
+        float open = ClientSpeech.open(partial), in = 1 - open;
+        return w - Math.round((1 - in * in) * (wide(line) + MARGIN));
+    }
+
+    /** El medio de la pantalla para algo de ese ancho y entre esas alturas; si quien habla lo taparía, más a la izquierda. */
+    public static int center(Minecraft mc, int wide, int from, int to, float partial) {
+        return Math.min(mc.getWindow().getGuiScaledWidth() / 2, Math.max(wide / 2 + MARGIN, left(mc, from, to, partial) - MARGIN - wide / 2));
     }
 
     private static void box(GuiGraphics g, int x, int y, int w, int h, int color) {

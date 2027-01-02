@@ -23,6 +23,7 @@ import com.myhunterxh.nen.innate.Recall;
 import com.myhunterxh.nen.system.NenAssignment;
 import com.myhunterxh.nen.system.NenProgression;
 import com.myhunterxh.nen.system.StarTrials;
+import com.myhunterxh.nen.technique.Mastery;
 import com.myhunterxh.story.underworld.UnderworldChapter;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -206,6 +207,15 @@ public final class NenCommand {
                         .then(Commands.argument("cual", StringArgumentType.word())
                                 .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.myhunterxh.foe.Tactic.values()).map(t -> t.id), b))
                                 .executes(ctx -> tactic(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
+                // /hxh maestria [técnica] [grado]  → todas dominadas, o esa postura en ese grado: 0 sin soltar, 1 suelta, 2 firme y 3 dominada
+                .then(Commands.literal("maestria")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> mastery(ctx.getSource(), "", Mastery.DOMINADA))
+                        .then(Commands.argument("tecnica", StringArgumentType.word())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(Mastery.values()).map(Mastery::id), b))
+                                .executes(ctx -> mastery(ctx.getSource(), StringArgumentType.getString(ctx, "tecnica"), Mastery.DOMINADA))
+                                .then(Commands.argument("grado", IntegerArgumentType.integer(0, Mastery.DOMINADA))
+                                        .executes(ctx -> mastery(ctx.getSource(), StringArgumentType.getString(ctx, "tecnica"), IntegerArgumentType.getInteger(ctx, "grado"))))))
                 // /hxh elemento <cuál>  → a quien miras le llega ese elemento, como si le hubieras dado con un Hatsu
                 .then(Commands.literal("elemento")
                         .requires(s -> s.hasPermission(2))
@@ -236,6 +246,11 @@ public final class NenCommand {
                 .then(Commands.literal("instructor")
                         .requires(s -> s.hasPermission(2))
                         .then(Commands.literal("deuda").executes(ctx -> debt(ctx.getSource())))
+                        // mensaje  → alguien le escribe ya; asunto <cuál>  → el siguiente recado de ese asunto, o su escena, a unos pasos
+                        .then(Commands.literal("mensaje").executes(ctx -> post(ctx.getSource())))
+                        .then(Commands.literal("asunto").then(Commands.argument("cual", StringArgumentType.word())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.myhunterxh.mentor.post.Affair.values()).map(com.myhunterxh.mentor.post.Affair::id), b))
+                                .executes(ctx -> affair(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
                         .then(Commands.argument("quien", StringArgumentType.word())
                                 .suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(Teacher.values()).filter(t -> t.gate != Teacher.Gate.BOSS).map(t -> t.id), b))
                                 .executes(ctx -> instructor(ctx.getSource(), StringArgumentType.getString(ctx, "quien")))))
@@ -275,6 +290,13 @@ public final class NenCommand {
                         .then(Commands.argument("como", StringArgumentType.word())
                                 .suggests((ctx, b) -> SharedSuggestionProvider.suggest(new String[] {"todas", "olvidar", "trampa", "escondida"}, b))
                                 .executes(ctx -> letter(ctx.getSource(), StringArgumentType.getString(ctx, "como")))))
+                // /hxh mau [tipo|elemento]  → las cuatro Maus de tu tipo, o de ese, sin recarga. Con un elemento, eres Transmutador y es el tuyo
+                .then(Commands.literal("mau")
+                        .requires(s -> s.hasPermission(2))
+                        .executes(ctx -> mau(ctx.getSource(), ""))
+                        .then(Commands.argument("tipo", StringArgumentType.word())
+                                .suggests((ctx, b) -> SharedSuggestionProvider.suggest(com.myhunterxh.nen.mau.MauUnlocks.demos(), b))
+                                .executes(ctx -> mau(ctx.getSource(), StringArgumentType.getString(ctx, "tipo")))))
                 // /hxh consulta [cuaderno]  → una carpa ahí delante con tres pacientes; con el cuaderno de Lázaro, de cada uno ya se sabe algo
                 .then(Commands.literal("consulta")
                         .requires(s -> s.hasPermission(2))
@@ -298,6 +320,13 @@ public final class NenCommand {
                         .then(Commands.argument("cual", StringArgumentType.word())
                                 .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.myhunterxh.squad.SquadKind.values()).map(k -> k.id), b))
                                 .executes(ctx -> squad(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
+                // /hxh furtivos <tamaño>|jefa  → uno de cazadores furtivos; jefa → el grande, mandado por ella. Se recoge con /hxh escuadron fuera
+                .then(Commands.literal("furtivos")
+                        .requires(s -> s.hasPermission(2))
+                        .then(Commands.literal("jefa").executes(ctx -> poachers(ctx.getSource(), "")))
+                        .then(Commands.argument("cual", StringArgumentType.word())
+                                .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.myhunterxh.squad.SquadKind.values()).map(k -> k.id), b))
+                                .executes(ctx -> poachers(ctx.getSource(), StringArgumentType.getString(ctx, "cual")))))
                 // /hxh lugar <puente|fortaleza|cuartel|bosque> [quién]  → te lleva al más cercano, con quien se le diga dentro
                 .then(Commands.literal("lugar")
                         .requires(s -> s.hasPermission(2))
@@ -309,10 +338,13 @@ public final class NenCommand {
                                         .executes(ctx -> ground(ctx.getSource(), StringArgumentType.getString(ctx, "cual"), StringArgumentType.getString(ctx, "quien"))))))
                 // /hxh caldera [prensa|tomada|apagada]  → te lleva al pueblo; prensa → además, qué prensar y la Prensa como si hoy no la hubieras tocado
                 // /hxh caldera tomada|apagada nueva|arreglada  → como si nadie la hubiera tocado, o ya resuelta
+                // /hxh caldera vigia [aliada]  → a la apagada, con Furnadoom dormida en su sitio, o ya ganada
                 .then(Commands.literal("caldera")
                         .requires(s -> s.hasPermission(2))
                         .executes(ctx -> caldera(ctx.getSource(), com.myhunterxh.worldgen.Calderas.Kind.LIT, ""))
                         .then(Commands.literal("prensa").executes(ctx -> caldera(ctx.getSource(), com.myhunterxh.worldgen.Calderas.Kind.LIT, "prensa")))
+                        .then(Commands.literal("vigia").executes(ctx -> caldera(ctx.getSource(), com.myhunterxh.worldgen.Calderas.Kind.DARK, "vigia"))
+                                .then(Commands.literal("aliada").executes(ctx -> caldera(ctx.getSource(), com.myhunterxh.worldgen.Calderas.Kind.DARK, "aliada"))))
                         .then(caldera("tomada", com.myhunterxh.worldgen.Calderas.Kind.TAKEN))
                         .then(caldera("apagada", com.myhunterxh.worldgen.Calderas.Kind.DARK)))
                 // /hxh rumor bien|mal|nada  → lo que se dice de ti estos días
@@ -331,6 +363,7 @@ public final class NenCommand {
                         .requires(s -> s.hasPermission(2))
                         .then(Commands.literal("hatsu").executes(ctx -> birth(ctx.getSource())))
                         .then(Commands.literal("aldea").executes(ctx -> village(ctx.getSource())))
+                        .then(Commands.literal("ventaja").executes(ctx -> gift(ctx.getSource())))
                         .then(Commands.literal("forma")
                                 .executes(ctx -> form(ctx.getSource(), ""))
                                 .then(Commands.argument("forma", StringArgumentType.word())
@@ -610,6 +643,25 @@ public final class NenCommand {
         return 1;
     }
 
+    /** El mensaje de hoy, ahora mismo. Si nadie tiene nada que decir, se dice. */
+    private static int post(CommandSourceStack source) {
+        ServerPlayer player = source.getPlayer();
+        if (player != null && com.myhunterxh.mentor.post.Post.write(player, NenCapabilityProvider.get(player))) return 1;
+        source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : "cmd.myhunterxh.instructor.quiet"));
+        return 0;
+    }
+
+    private static int affair(CommandSourceStack source, String id) {
+        ServerPlayer player = source.getPlayer();
+        var which = java.util.Arrays.stream(com.myhunterxh.mentor.post.Affair.values()).filter(a -> a.id().equals(id)).findFirst();
+        if (player == null || which.isEmpty() || player.level().dimension() != net.minecraft.world.level.Level.OVERWORLD) {
+            source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : which.isEmpty() ? "cmd.myhunterxh.instructor.affair" : "cmd.myhunterxh.instructor.far", id));
+            return 0;
+        }
+        com.myhunterxh.mentor.meet.Meetings.jump(player, which.get());
+        return 1;
+    }
+
     /** Quién puede perderse, y lo que se complica, en el orden de {@code LostState.Trouble}. */
     private static final java.util.List<String> LOST_WHO = com.myhunterxh.lost.Caller.USUAL.stream().map(com.myhunterxh.lost.Caller::id).toList(), LOST_HOW = java.util.List.of("nada", "hambre", "lobos", "bateria");
 
@@ -679,6 +731,16 @@ public final class NenCommand {
         return 1;
     }
 
+    private static int mau(CommandSourceStack source, String which) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null || !com.myhunterxh.nen.mau.MauUnlocks.demo(player, which)) {
+            source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : "cmd.myhunterxh.mau.none", which));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.translatable("cmd.myhunterxh.mau", Component.translatable(NenCapabilityProvider.get(player).getNenType().getTranslationKey())), false);
+        return 1;
+    }
+
     private static int consult(CommandSourceStack source, String how) {
         ServerPlayer player = source.getPlayer();
         if (player == null || !java.util.List.of("", "cuaderno").contains(how) || !com.myhunterxh.clinic.Clinic.demo(player, how.equals("cuaderno"))) {
@@ -714,6 +776,19 @@ public final class NenCommand {
         return 1;
     }
 
+    /** Un campamento de furtivos; sin tamaño, el de la jefa. */
+    private static int poachers(CommandSourceStack source, String size) {
+        ServerPlayer player = source.getPlayer();
+        boolean boss = size.isEmpty();
+        com.myhunterxh.squad.SquadKind kind = boss ? com.myhunterxh.squad.SquadKind.COMPANY : com.myhunterxh.squad.SquadKind.byId(size);
+        if (player == null || kind == null) {
+            source.sendFailure(Component.translatable(player == null ? "cmd.myhunterxh.players_only" : "cmd.myhunterxh.unknown_squad"));
+            return 0;
+        }
+        com.myhunterxh.squad.Camps.summon(player, kind, null, null, boss ? com.myhunterxh.squad.Camp.Guests.BOSS : com.myhunterxh.squad.Camp.Guests.POACHERS);
+        return 1;
+    }
+
     private static int ground(CommandSourceStack source, String which, String who) {
         ServerPlayer player = source.getPlayer();
         com.myhunterxh.squad.Place place = com.myhunterxh.squad.Place.byId(which);
@@ -738,6 +813,7 @@ public final class NenCommand {
             return 0;
         }
         if (how.equals("prensa")) com.myhunterxh.caldera.Press.stock(player);
+        else if (how.equals("vigia") || how.equals("aliada")) com.myhunterxh.caldera.Towns.watch(player.server.overworld(), how.equals("aliada"));
         else if (!how.isEmpty()) com.myhunterxh.caldera.Towns.settle(player.server.overworld(), kind, how.equals("arreglada"));
         return 1;
     }
@@ -906,15 +982,28 @@ public final class NenCommand {
         ServerPlayer player = source.getPlayer();
         com.myhunterxh.foe.Tactic tactic = com.myhunterxh.foe.Tactic.byId(id);
         var target = player == null ? null : com.myhunterxh.hatsu.Aim.target(player, 32);
-        String wrong = player == null ? "players_only" : tactic == null ? "tactic_none" : !(target instanceof com.myhunterxh.entity.WorldNpcEntity npc) || npc.isCivilian() ? "habit_nobody" : "";
+        String wrong = player == null ? "players_only" : tactic == null ? "tactic_none" : !(target instanceof com.myhunterxh.entity.AbstractNenNpc npc) || npc instanceof com.myhunterxh.entity.WorldNpcEntity one && one.isCivilian() ? "habit_nobody" : "";
         if (wrong.isEmpty()) {
-            var foe = (com.myhunterxh.entity.WorldNpcEntity) target;
+            var foe = (com.myhunterxh.entity.AbstractNenNpc) target;
             foe.setTarget(player);
             if (foe.mind().show(tactic, player)) return 1;
             wrong = "habit_cannot";
         }
         source.sendFailure(Component.translatable("cmd.myhunterxh." + wrong, id));
         return 0;
+    }
+
+    private static int mastery(CommandSourceStack source, String id, int grade) {
+        ServerPlayer player = source.getPlayer();
+        Mastery only = Mastery.byId(id);
+        if (player == null || only == null && !id.isEmpty()) {
+            source.sendFailure(Component.translatable("cmd.myhunterxh." + (player == null ? "players_only" : "mastery_none"), id));
+            return 0;
+        }
+        INenCapability cap = NenCapabilityProvider.get(player);
+        for (Mastery m : Mastery.values()) if (only == null || m == only) cap.mastery().set(m, grade == 0 ? 0 : m.needs(grade));
+        NenCapabilityProvider.sync(player);
+        return 1;
     }
 
     private static int element(CommandSourceStack source, String id) {
@@ -954,6 +1043,44 @@ public final class NenCommand {
         NenCapabilityProvider.sync(player);
         source.sendSuccess(() -> Component.translatable("cmd.myhunterxh.race", race.label()), true);
         com.myhunterxh.race.Races.showCard(player);
+        return 1;
+    }
+
+    /** Lo que hace falta para probar la ventaja de su raza: la luna siguiente, un trozo de cada carne, la barra con nueve Hatsus, o sin esperar entre charcos. */
+    private static int gift(CommandSourceStack source) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            source.sendFailure(Component.translatable("cmd.myhunterxh.players_only"));
+            return 0;
+        }
+        INenCapability cap = NenCapabilityProvider.get(player);
+        com.myhunterxh.race.Race race = cap.race().race();
+        if (com.myhunterxh.race.gift.Gifts.need(cap) == 0) {
+            source.sendFailure(Component.translatable("cmd.myhunterxh.race.no_gift", race.label()));
+            return 0;
+        }
+        cap.setCurrentAura(cap.getMaxAura());
+        switch (race) {
+            case AGUA -> cap.race().restPuddles(0);
+            case LOBO -> player.serverLevel().setDayTime(player.serverLevel().getDayTime() + 24000);
+            case CANIBAL -> {
+                for (com.myhunterxh.race.gift.Taste t : com.myhunterxh.race.gift.Taste.values()) player.getInventory().placeItemBackInInventory(t.sample(com.myhunterxh.hunt.Grade.S));
+            }
+            case AUTOMATA -> {
+                java.util.List<String> bar = new java.util.ArrayList<>(cap.getEquippedHatsus());
+                for (HatsuTechnique t : HatsuRegistry.all()) {
+                    int free = bar.indexOf("");
+                    if (free < 0) break;
+                    if (t instanceof com.myhunterxh.race.birth.BirthHatsu || bar.contains(t.id())) continue;
+                    cap.learnHatsu(t.id());
+                    bar.set(free, t.id());
+                }
+                cap.setEquippedHatsus(bar);
+            }
+            default -> {}
+        }
+        NenCapabilityProvider.sync(player);
+        source.sendSuccess(() -> Component.translatable("mission.myhunterxh.gift." + race.id, Math.round(com.myhunterxh.common.config.NenConfig.COMMON.racePuddleFar.get())), true);
         return 1;
     }
 

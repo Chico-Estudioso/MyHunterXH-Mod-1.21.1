@@ -1,0 +1,15 @@
+{
+  "type": "myhunterxh:site",
+  "site": "painted_house",
+  "biomes": [
+    "minecraft:birch_forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:flower_forest",
+    "minecraft:forest",
+    "minecraft:sunflower_plains",
+    "minecraft:sparse_jungle"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
+}

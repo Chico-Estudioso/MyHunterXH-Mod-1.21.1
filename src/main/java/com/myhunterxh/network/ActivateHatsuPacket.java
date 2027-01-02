@@ -68,7 +68,7 @@ public record ActivateHatsuPacket(String techniqueId) implements CustomPacketPay
             com.myhunterxh.foe.Minds.launching(player, payload.techniqueId, hidden);
             HatsuTechnique.beginCast(com.myhunterxh.hatsu.HatsuMastery.damageMult(mastery)
                     * com.myhunterxh.hatsu.umbrella.HatsuUpgrades.damageMult(cap, payload.techniqueId)
-                    * HatsuTechnique.auraScale(cap.getMaxAura()) * Pulse.power(onBeat), payload.techniqueId);
+                    * HatsuTechnique.auraScale(cap) * Pulse.power(onBeat), payload.techniqueId);
             HatsuTechnique.beginPrimeCheck(com.myhunterxh.hatsu.TwoStep.isArmed(player, cap, payload.techniqueId));
             try {
                 executed = Unseen.during(hidden ? player : null, () -> tech.execute(player, cap));

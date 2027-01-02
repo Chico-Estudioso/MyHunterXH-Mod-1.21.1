@@ -128,7 +128,7 @@ public final class Clashes {
 
     /** ¿Está él soltando algo contra {@code p}? */
     private static boolean answers(LivingEntity e, ServerPlayer p) {
-        if (e instanceof NenMentor m) return m.isCharging() && m.getTarget() == p && !holds(m);
+        if (e instanceof NenMentor m) return m.canClash() && m.getTarget() == p && !holds(m);
         if (e instanceof AbstractNenNpc foe) return foe.mind().isGathering() && foe.getTarget() == p && !holds(foe);
         if (!(e instanceof ServerPlayer o) || !NenConfig.COMMON.clashPlayers.get() || !isFree(o) || !Parties.canFight(p, o) || !p.canHarmPlayer(o) || !o.canHarmPlayer(p)
                 || o.isSpectator() || o.getAbilities().invulnerable || p.getAbilities().invulnerable) return false;

@@ -71,7 +71,7 @@ public final class Rampage extends FormKit {
     private void claw(@Nullable LivingEntity e) {
         s.sound("entity.player.attack.sweep", 0.7F, 0.6F);
         if (e == null) return;
-        s.hurt(e, hit(0));
+        s.strike(e, hit(0));
         s.line(back(), e.getBoundingBox().getCenter(), 0.3F);
     }
 

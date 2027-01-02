@@ -7,6 +7,7 @@ import com.myhunterxh.hatsu.Aim;
 import com.myhunterxh.hatsu.HatsuTechnique;
 import com.myhunterxh.hatsu.trick.Tricks;
 import com.myhunterxh.nen.mau.MauEffects;
+import com.myhunterxh.nen.system.Weight;
 import com.myhunterxh.particle.GlowParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -49,7 +50,7 @@ public final class Guard {
     static double parried(ServerPlayer p, DamageSource source) {
         ItemStack blade = p.getMainHandItem();
         p.stopUsingItem();
-        p.getCooldowns().addCooldown(blade.getItem(), cfg().armGuardWait.get() / 2); // con el botón apretado volvería a subirla sola, y pararía sin mirar
+        Drill.rest(p, blade, cfg().armGuardWait.get() / 2); // con el botón apretado volvería a subirla sola, y pararía sin mirar
         READY.put(p.getUUID(), p.level().getGameTime() + cfg().armCutLasts.get());
         blade.hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
         Vec3 at = p.getEyePosition().add(p.getLookAngle().scale(0.8)).add(0, -0.3, 0);
@@ -72,7 +73,8 @@ public final class Guard {
         for (LivingEntity e : Aim.row(p, end, WIDE)) {
             if (!Tricks.mayTouch(p, e)) continue;
             e.invulnerableTime = 0;
-            HatsuTechnique.asHatsu(() -> e.hurt(p.damageSources().playerAttack(p), damage)); // no es un golpe de cerca: no gasta el Ko
+            // No es un golpe de cerca: no gasta el Ko. Pero es de la katana, y pesa como ella.
+            HatsuTechnique.asHatsu(() -> Weight.with(blade, () -> e.hurt(p.damageSources().playerAttack(p), damage)));
         }
         MauEffects.add(new Cut(p.serverLevel(), eye.add(0, -0.35, 0), end));
         p.level().playSound(null, p.blockPosition(), ModSounds.vanilla("entity.player.attack.sweep"), SoundSource.PLAYERS, 1.0F, 1.5F);

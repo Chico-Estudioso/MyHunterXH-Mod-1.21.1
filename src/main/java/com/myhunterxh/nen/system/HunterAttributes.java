@@ -6,6 +6,7 @@ import com.myhunterxh.common.config.NenConfig;
 import com.myhunterxh.common.registry.ModSounds;
 import com.myhunterxh.nen.HunterAttribute;
 import com.myhunterxh.nen.capability.INenCapability;
+import com.myhunterxh.race.Race;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -24,7 +25,7 @@ import java.util.List;
 /**
  * Atributos del Cazador: cuánto vale cada uno, cómo se entrenan y qué dan. Único sitio con estas reglas.
  *
- * <p>Valor (0-100) = entrenado (hasta 60, sale del esfuerzo acumulado) + puntos repartidos (hasta 40). Los puntos
+ * <p>Valor (0-100) = entrenado (hasta 60, sale del esfuerzo acumulado) + puntos repartidos (hasta 40) + lo de su raza ({@link #race}). Los puntos
  * ganados no se guardan sumando: se <b>calculan</b> de nivel, entrenamiento, logros y jefes, así no hay forma de
  * cobrarlos dos veces. Los enemigos no tienen atributos: todos los efectos con valor 0 son neutros.</p>
  */
@@ -65,9 +66,25 @@ public final class HunterAttributes {
         return Math.min(cfg().attrPointsMax.get(), cap.getAttributePoints(a));
     }
 
-    public static int value(INenCapability cap, HunterAttribute a) {
+    /** Lo suyo: lo entrenado y los puntos, sin contar la raza. */
+    public static int own(INenCapability cap, HunterAttribute a) {
         return Math.min(100, trained(cap, a) + points(cap, a));
     }
+
+    /** Lo que le da o le quita su raza. A la humana, nada. */
+    public static int race(INenCapability cap, HunterAttribute a) {
+        Race race = cap.race().race();
+        return race.better.contains(a) ? cfg().raceBetter.get() : race.worse == a ? -cfg().raceWorse.get() : 0;
+    }
+
+    public static int value(INenCapability cap, HunterAttribute a) {
+        return Math.max(0, Math.min(100, own(cap, a) + race(cap, a)));
+    }
+
+    /** Lo que cuenta para pegar. <b>Ninguna raza pega más fuerte que otra</b>: lo que quita la raza cuenta aquí, y lo que da, no. */
+    public static int blow(INenCapability cap, HunterAttribute a) { return Math.min(own(cap, a), value(cap, a)); }
+
+    private static float blowFrac(INenCapability cap, HunterAttribute a) { return blow(cap, a) / 100.0F; }
 
     public static int[] values(INenCapability cap) {
         int[] out = new int[HunterAttribute.COUNT];
@@ -95,9 +112,19 @@ public final class HunterAttributes {
         };
     }
 
+    /** Las que dan más golpe o más Hatsus: el crítico tras esquivar y el Hatsu a mitad de precio. Esas se ganan con lo suyo, y lo que da la raza no las adelanta. */
+    private static boolean isEarned(HunterAttribute a, int tier) { return a == HunterAttribute.AGILIDAD && tier == 3 || a == HunterAttribute.CONTROL && tier == 2; }
+
     /** True si tiene la mini bonificación de ese tramo. */
     public static boolean has(INenCapability cap, HunterAttribute a, int tier) {
-        return cap != null && value(cap, a) >= tierValue(tier);
+        return cap != null && (isEarned(a, tier) ? blow(cap, a) : value(cap, a)) >= tierValue(tier);
+    }
+
+    /** Los tramos que tiene abiertos, un bit por cada uno. */
+    private static int open(INenCapability cap, HunterAttribute a) {
+        int out = 0;
+        for (int tier = 1; tier <= 3; tier++) if (has(cap, a, tier)) out |= 1 << tier;
+        return out;
     }
 
     // ── Puntos para repartir ──────────────────────────────────────────────────
@@ -126,7 +153,7 @@ public final class HunterAttributes {
         if (!cap.isNenUnlocked() || pointsFree(cap) <= 0 || cap.getAttributePoints(a) >= cfg().attrPointsMax.get()) {
             return false;
         }
-        int before = value(cap, a);
+        int before = open(cap, a);
         cap.setAttributePoints(a, cap.getAttributePoints(a) + 1);
         announceTiers(player, cap, a, before);
         NenProgression.recalculate(cap);
@@ -157,12 +184,12 @@ public final class HunterAttributes {
             for (HunterAttribute each : HunterAttribute.values()) cap.setAttributeEffortToday(each, 0);
         }
         int before = trained(cap, a);
-        int valueBefore = value(cap, a);
+        int open = open(cap, a);
         if (addEffort(cap, a, com.myhunterxh.quimera.Preps.effort(cap, effort)) <= 0) return;
         if (trained(cap, a) > before) {
             player.displayClientMessage(Component.translatable("attribute.myhunterxh.up",
                     Component.translatable(a.key()), value(cap, a)), true);
-            announceTiers(player, cap, a, valueBefore);
+            announceTiers(player, cap, a, open);
             refreshPoints(player, cap);
             NenProgression.recalculate(cap);
             apply(player, cap);
@@ -182,7 +209,7 @@ public final class HunterAttributes {
 
     /** Esfuerzo que se gana de una vez (entrenamientos de la isla). No cuenta para el tope diario. */
     public static void award(ServerPlayer player, INenCapability cap, HunterAttribute a, int effort) {
-        int before = value(cap, a);
+        int before = open(cap, a);
         cap.setAttributeEffort(a, Math.max(cap.getAttributeEffort(a),
                 Math.min(effortFor(cfg().attrTrainedMax.get()), cap.getAttributeEffort(a) + effort)));
         announceTiers(player, cap, a, before);
@@ -191,13 +218,12 @@ public final class HunterAttributes {
         apply(player, cap);
     }
 
+    /** {@code before}: los que ya tenía ({@link #open}). */
     private static void announceTiers(ServerPlayer player, INenCapability cap, HunterAttribute a, int before) {
-        int now = value(cap, a);
         for (int tier = 1; tier <= 3; tier++) {
-            int need = tierValue(tier);
-            if (before >= need || now < need) continue;
+            if ((before >> tier & 1) != 0 || !has(cap, a, tier)) continue;
             player.displayClientMessage(Component.translatable("attribute.myhunterxh.bonus_unlocked",
-                    Component.translatable(a.key()), need, Component.translatable(a.bonusKey(tier))), false);
+                    Component.translatable(a.key()), tierValue(tier), Component.translatable(a.bonusKey(tier))), false);
             player.level().playSound(null, player.blockPosition(),
                     ModSounds.vanilla("entity.player.levelup"), SoundSource.PLAYERS, 0.7F, 1.2F);
         }
@@ -214,7 +240,7 @@ public final class HunterAttributes {
 
     /** Fuerza: multiplicador de daño cuerpo a cuerpo y Ko. */
     public static float meleeMult(INenCapability cap) {
-        return 1.0F + cfg().attrStrengthDamage.get().floatValue() * frac(cap, HunterAttribute.FUERZA);
+        return 1.0F + cfg().attrStrengthDamage.get().floatValue() * blowFrac(cap, HunterAttribute.FUERZA);
     }
 
     /**
@@ -222,20 +248,27 @@ public final class HunterAttributes {
      * enemigos la aprovechan entera: su aguante ya sale de su nivel.
      */
     public static float auraDefense(LivingEntity target, INenCapability cap) {
-        return auraDefense(target, cap, 0.0F);
+        return auraDefense(target, cap, 0.0F, false);
     }
 
-    /** {@code guard}: 0 en Ten, 1 en Ken, que aprovecha mucho más incluso sin entrenar. */
-    public static float auraDefense(LivingEntity target, INenCapability cap, float guard) {
+    /** {@code guard}: 0 en Ten, 1 en Ken, que aprovecha mucho más incluso sin entrenar. {@code people}: entre personas, lo que pase de la mitad o no llegue a ella cuenta un tercio. */
+    public static float auraDefense(LivingEntity target, INenCapability cap, float guard, boolean people) {
         if (!(target instanceof Player)) return 1.0F;
         float ten = cfg().attrEnduranceFloor.get().floatValue(), ken = cfg().attrEnduranceFloorKen.get().floatValue();
         float floor = ten + (ken - ten) * guard;
-        return floor + (1.0F - floor) * frac(cap, HunterAttribute.RESISTENCIA);
+        float trained = frac(cap, HunterAttribute.RESISTENCIA);
+        if (people) trained = 0.5F + (trained - 0.5F) * cfg().guardPvpResistance.get().floatValue();
+        return floor + (1.0F - floor) * trained;
     }
 
     /** Aura: multiplicador del aura máxima. */
     public static float maxAuraMult(INenCapability cap) {
         return 1.0F + cfg().attrAuraMax.get().floatValue() * frac(cap, HunterAttribute.AURA);
+    }
+
+    /** El aura máxima que cuenta para lo que pega un Hatsu: la que dé la raza le dura más, pero no hace más daño. */
+    public static float blowAura(INenCapability cap) {
+        return cap.getMaxAura() * (1.0F + cfg().attrAuraMax.get().floatValue() * blowFrac(cap, HunterAttribute.AURA)) / maxAuraMult(cap);
     }
 
     /** Multiplicador del coste de cualquier técnica: Control y, con los nodos abiertos, el Ojo de Aura. */
@@ -278,7 +311,7 @@ public final class HunterAttributes {
         for (ResourceLocation id : GONE) set(e, Attributes.MAX_HEALTH, id, 0.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         set(e, Attributes.MOVEMENT_SPEED, SPEED_ID, cfg().attrAgilitySpeed.get() * agi,
                 AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-        set(e, Attributes.ATTACK_SPEED, ATTACK_SPEED_ID, cfg().attrAgilityAttackSpeed.get() * agi,
+        set(e, Attributes.ATTACK_SPEED, ATTACK_SPEED_ID, on ? cfg().attrAgilityAttackSpeed.get() * blowFrac(cap, HunterAttribute.AGILIDAD) : 0.0,
                 AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         set(e, Attributes.KNOCKBACK_RESISTANCE, STEADY_ID,
                 on && has(cap, HunterAttribute.RESISTENCIA, 1) ? cfg().attrSteady.get() : 0.0,
